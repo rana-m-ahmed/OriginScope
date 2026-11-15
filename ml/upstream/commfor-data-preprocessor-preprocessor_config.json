@@ -1,0 +1,7 @@
+{
+  "image_processor_type": "CommForImageProcessor",
+  "size": 384,
+  "auto_map": {
+    "AutoImageProcessor": "dataprocessor_hf.CommForImageProcessor"
+  }
+}

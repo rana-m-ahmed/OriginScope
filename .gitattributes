@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png -text
+# Qualification hashes refer to exact bytes; do not rewrite audited artifacts on checkout.
+ml/upstream/** -text -whitespace
+ml/cf224-manifest.json -text -whitespace
+services/worker/inference/cf224.py -text
+docs/CODEX_ORIGINSCOPE_MASTER_BUILD_DIRECTIVE.md -text -whitespace
+docs/ORIGINSCOPE_MASTER_PROJECT_PLAN_V3.md -text -whitespace

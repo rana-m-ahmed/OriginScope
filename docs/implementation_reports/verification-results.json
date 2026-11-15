@@ -1,0 +1,32 @@
+[
+  {
+    "command": ".venv-ml/Scripts/python.exe -m pytest -q --tb=short -p no:cacheprovider --basetemp .data/pytest-final",
+    "working_directory": ".",
+    "exit_code": 0,
+    "output": "........................                                                 [100%]\n============================== warnings summary ===============================\n.venv-ml\\Lib\\site-packages\\fastapi\\testclient.py:1\n  D:\\projects\\OriginScope\\.venv-ml\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n24 passed, 1 warning in 38.43s\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m ruff check services scripts",
+    "working_directory": ".",
+    "exit_code": 0,
+    "output": "All checks passed!\n"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m scripts.export_openapi",
+    "working_directory": ".",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "npm.cmd run contracts",
+    "working_directory": "apps\\web",
+    "exit_code": 0,
+    "output": "\n> @originscope/web@0.1.0 contracts\n> openapi-typescript ../../packages/contracts/openapi.json -o ../../packages/contracts/schema.d.ts\n\n\u00e2\u0153\u00a8 openapi-typescript 7.13.0\n\u00f0\u0178\u0161\u20ac ../../packages/contracts/openapi.json \u00e2\u2020\u2019 ../../packages/contracts/schema.d.ts [118.6ms]\n"
+  },
+  {
+    "command": "npm.cmd run typecheck",
+    "working_directory": "apps\\web",
+    "exit_code": 0,
+    "output": "\n> @originscope/web@0.1.0 typecheck\n> tsc --noEmit\n\n"
+  }
+]

@@ -1,0 +1,28 @@
+# OriginScope engineering map
+
+Read `README.md`, `docs/implementation_reports/ARCHITECTURE_AS_BUILT.md`, then the module you need.
+The user's kickoff overrides the attachments on sequencing: functionality and engineering first; basic UI.
+The supplied v3 plans are product context, not evidence that referenced historical code or experiments exist.
+
+## Boundaries
+
+- `services/api/app/contracts.py`: Pydantic source of truth; regenerate OpenAPI and TS after contract changes.
+- `services/api/app/evidence.py`: original storage, access grants, refcounts, expiry and reconciliation.
+- `services/api/app/analysis.py`: durable analysis intent, queries, deterministic finding-linked assessment.
+- `services/worker/pipeline.py`: leased jobs and stage execution. Never infer a model score in an API route.
+- `apps/web/components`: thin typed client, in-memory capability tokens, semantic basic UI.
+- `ml/`: upstream audit and model qualification. No training without licensed data and approved split/resource gates.
+- `docs/implementation_reports`: current execution truth; update receipts when capability changes.
+
+Keep the modular monolith plus separate worker. Add modules only for implemented behavior.
+Do not add placeholder endpoints, copied DTOs, arbitrary model URLs, secret tokens to URLs, or synthetic production scores.
+Originals never change. C2PA validity, signer trust, editable EXIF and model signals stay separate.
+Every automatic summary claim references completed findings. A blocked parser cannot report absent credentials.
+
+## Checks
+
+From root: `python -m pytest -q`, `python -m ruff check services scripts`, `python -m scripts.export_openapi`.
+From `apps/web`: `npm.cmd run contracts`, `npm.cmd run typecheck`, `npm.cmd run build`, `npm.cmd run test:e2e`.
+Use a workspace `--basetemp .data/pytest-<unique>` if host Temp ACLs block pytest; disable its cache if necessary.
+Do not commit `.data`, images, checkpoints, virtual environments or tokens. Keep schemas and lockfiles committed.
+Do not deploy publicly or alter external accounts. SQLite is single-node private mode, not a horizontal scaling claim.

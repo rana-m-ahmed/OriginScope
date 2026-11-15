@@ -1,0 +1,264 @@
+import asyncio
+import hashlib
+import os
+import re
+import secrets
+import time
+from contextlib import asynccontextmanager
+from uuid import uuid4
+
+from fastapi import Depends, FastAPI, Header, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
+
+from .analysis import authorize_analysis, create_analysis, get_analysis, models
+from .config import Settings
+from .contracts import Analysis, AnalysisRequest, Evidence, Health, ModelCard, Problem, UploadReceipt
+from .database import Database
+from .errors import DomainError
+from .evidence import EvidenceStore, authorize, public_evidence
+from .model_registry import qualification
+
+
+def bearer(authorization: str | None = Header(default=None)) -> str:
+    if not authorization or not re.fullmatch(r"Bearer [A-Za-z0-9_-]{32,128}", authorization):
+        raise DomainError(401, "AUTH_REQUIRED", "A valid evidence access token is required.")
+    return authorization[7:]
+
+
+def idempotency(idempotency_key: str | None = Header(default=None)) -> str | None:
+    if idempotency_key is not None and not re.fullmatch(r"[A-Za-z0-9_-]{8,128}", idempotency_key):
+        raise DomainError(
+            422, "INVALID_IDEMPOTENCY_KEY", "Use 8–128 letters, digits, underscores or hyphens."
+        )
+    return idempotency_key
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or Settings()
+    database = Database(settings.data_dir)
+    store = EvidenceStore(settings, database)
+
+    @asynccontextmanager
+    async def lifespan(app):
+        await asyncio.to_thread(store.reconcile)
+        yield
+
+    app = FastAPI(
+        title="OriginScope",
+        version="0.1.0",
+        lifespan=lifespan,
+        responses={401: {"model": Problem}, 404: {"model": Problem}, 422: {"model": Problem}},
+    )
+    app.state.database, app.state.store, app.state.settings = database, store, settings
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+        allow_methods=["GET", "POST", "DELETE"],
+        allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+        expose_headers=["X-Trace-ID", "X-Artifact-SHA256"],
+    )
+
+    @app.middleware("http")
+    async def safety_headers(request, call_next):
+        request.state.trace_id = str(uuid4())
+        try:
+            response = await call_next(request)
+        except Exception:  # noqa: BLE001 -- last boundary must not disclose private parser paths or data
+            response = JSONResponse(
+                status_code=500,
+                content=Problem(
+                    code="INTERNAL_ERROR",
+                    message="An internal operation failed.",
+                    trace_id=request.state.trace_id,
+                ).model_dump(),
+            )
+        response.headers.update(
+            {
+                "X-Trace-ID": request.state.trace_id,
+                "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff",
+                "Referrer-Policy": "no-referrer",
+            }
+        )
+        return response
+
+    @app.exception_handler(DomainError)
+    async def domain_error(request, error):
+        return JSONResponse(
+            status_code=error.status,
+            content=Problem(
+                code=error.code,
+                message=error.message,
+                retryable=error.retryable,
+                trace_id=request.state.trace_id,
+            ).model_dump(),
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request, error):
+        return JSONResponse(
+            status_code=422,
+            content=Problem(
+                code="INVALID_REQUEST",
+                message="Request fields do not match the API contract.",
+                trace_id=request.state.trace_id,
+            ).model_dump(),
+        )
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request, error):
+        return JSONResponse(
+            status_code=error.status_code,
+            content=Problem(
+                code="HTTP_ERROR",
+                message="The requested resource or method is unavailable.",
+                trace_id=request.state.trace_id,
+            ).model_dump(),
+        )
+
+    @app.get("/health/live", response_model=Health)
+    def live():
+        return Health(status="LIVE", storage="not_checked", worker="not_checked", model="not_checked")
+
+    @app.get("/health/ready", response_model=Health)
+    def ready(response: Response):
+        with database.connect() as db:
+            latest = db.execute("SELECT max(seen_at) FROM worker_heartbeats").fetchone()[0]
+        worker_ok = latest is not None and latest > time.time() - 30
+        if not worker_ok:
+            response.status_code = 503
+        return Health(
+            status="READY_PARTIAL" if worker_ok else "NOT_READY",
+            storage="SQLITE_READY",
+            worker="LIVE" if worker_ok else "NO_RECENT_HEARTBEAT",
+            model="QUALIFIED_LOCAL_ASSET" if qualification(settings) else "NOT_QUALIFIED",
+        )
+
+    @app.post(
+        "/v1/evidence",
+        response_model=UploadReceipt,
+        status_code=201,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {
+                    media: {"schema": {"type": "string", "format": "binary"}}
+                    for media in ("image/jpeg", "image/png", "image/webp", "application/octet-stream")
+                },
+            }
+        },
+    )
+    async def upload(request: Request, key: str | None = Depends(idempotency)):
+        # Raw binary streaming avoids accepting an unbounded multipart spool before our byte cap.
+        token = (
+            bearer(request.headers.get("authorization"))
+            if request.headers.get("authorization")
+            else secrets.token_urlsafe(32)
+        )
+        media = request.headers.get("content-type", "application/octet-stream").split(";")[0]
+        if media not in ("image/jpeg", "image/png", "image/webp", "application/octet-stream"):
+            raise DomainError(
+                415, "UNSUPPORTED_MEDIA_TYPE", "Send JPEG, PNG or WebP bytes as the request body."
+            )
+        length = request.headers.get("content-length")
+        if length and (not length.isdigit() or int(length) > settings.max_bytes):
+            raise DomainError(413, "BYTE_LIMIT", "The image exceeds the upload byte limit.")
+        temp = store.root / "quarantine" / uuid4().hex
+        digest, size = hashlib.sha256(), 0
+        try:
+            with temp.open("xb") as handle:
+                async with asyncio.timeout(60):
+                    async for chunk in request.stream():
+                        size += len(chunk)
+                        if size > settings.max_bytes:
+                            raise DomainError(413, "BYTE_LIMIT", "The image exceeds the upload byte limit.")
+                        digest.update(chunk)
+                        handle.write(chunk)
+                handle.flush()
+                os.fsync(handle.fileno())
+            return await asyncio.to_thread(store.finalize, temp, digest.hexdigest(), size, media, token, key)
+        except TimeoutError as exc:
+            raise DomainError(408, "UPLOAD_TIMEOUT", "Upload exceeded its time budget.", True) from exc
+        finally:
+            temp.unlink(missing_ok=True)
+
+    @app.get("/v1/evidence/{evidence_id}", response_model=Evidence)
+    def details(evidence_id: str, token: str = Depends(bearer)):
+        with database.connect() as db:
+            return public_evidence(authorize(db, evidence_id, token))
+
+    @app.get("/v1/evidence/{evidence_id}/preview", responses={200: {"content": {"image/jpeg": {}}}})
+    def preview(evidence_id: str, token: str = Depends(bearer)):
+        with database.transaction() as db:
+            authorize(db, evidence_id, token)
+            return Response(store.preview(evidence_id).read_bytes(), media_type="image/jpeg")
+
+    @app.get(
+        "/v1/evidence/{evidence_id}/content", responses={200: {"content": {"application/octet-stream": {}}}}
+    )
+    def content(evidence_id: str, token: str = Depends(bearer)):
+        with database.transaction() as db:
+            row = authorize(db, evidence_id, token)
+            payload = store.original(row["sha256"]).read_bytes()
+            db.execute(
+                "INSERT INTO audit_events(object_id,action,at) VALUES (?,?,?)",
+                (evidence_id, "ORIGINAL_DOWNLOADED", time.time()),
+            )
+        return Response(
+            payload,
+            media_type="application/octet-stream",
+            headers={"Content-Disposition": 'attachment; filename="original-image"'},
+        )
+
+    @app.delete("/v1/evidence/{evidence_id}", status_code=204)
+    def delete(evidence_id: str, token: str = Depends(bearer)):
+        store.delete(evidence_id, token)
+        return Response(status_code=204)
+
+    @app.post("/v1/analyses", response_model=Analysis, status_code=202)
+    def start(body: AnalysisRequest, token: str = Depends(bearer), key: str | None = Depends(idempotency)):
+        run_id = create_analysis(database, settings, body.evidence_id, token, key)
+        return get_analysis(database, run_id, token)
+
+    @app.get("/v1/analyses/{analysis_id}", response_model=Analysis)
+    def analysis(analysis_id: str, token: str = Depends(bearer)):
+        return get_analysis(database, analysis_id, token)
+
+    @app.post("/v1/analyses/{analysis_id}/cancel", response_model=Analysis)
+    def cancel(analysis_id: str, token: str = Depends(bearer)):
+        from services.worker.pipeline import Worker
+
+        with database.transaction() as db:
+            row = authorize_analysis(db, analysis_id, token)
+            if row["status"] in ("QUEUED", "RUNNING"):
+                db.execute("UPDATE analyses SET cancel_requested=1 WHERE analysis_id=?", (analysis_id,))
+                if row["status"] == "QUEUED":
+                    Worker.cancel(db, analysis_id)
+        return get_analysis(database, analysis_id, token)
+
+    @app.get("/v1/analyses/{analysis_id}/export", response_model=Analysis)
+    def export(analysis_id: str, token: str = Depends(bearer)):
+        snapshot = get_analysis(database, analysis_id, token)
+        if snapshot.status in ("QUEUED", "RUNNING"):
+            raise DomainError(409, "ANALYSIS_NOT_FINAL", "Wait for a terminal analysis state before export.")
+        payload = snapshot.model_dump_json(indent=2).encode()
+        return Response(
+            payload,
+            media_type="application/json",
+            headers={
+                "Content-Disposition": 'attachment; filename="analysis.json"',
+                "X-Artifact-SHA256": hashlib.sha256(payload).hexdigest(),
+            },
+        )
+
+    @app.get("/v1/models", response_model=list[ModelCard])
+    def registry():
+        return models(settings)
+
+    return app
+
+
+app = create_app()

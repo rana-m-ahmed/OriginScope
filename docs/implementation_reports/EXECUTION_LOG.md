@@ -1,0 +1,62 @@
+# Execution log — kickoff, 2026-11-15 (Asia/Karachi)
+
+## Baseline and inputs
+
+- Read both supplied v3 markdown files; copied unchanged and SHA-256 recorded in `input-sources.json`.
+- Empty workspace; no starter/old docs/code/archives/Git. Baseline pytest collected zero tests. Git inventory failed
+  because `.git` was absent. No prior four-test starter result was represented as current evidence.
+- Created Git branch `build/foundation`; no remote/deployment/account changes.
+- Verified package registry versions, official model source/processor/checkpoint and compatible installations.
+
+## Dependency and implementation receipts
+
+- `python -m venv .venv`; project-local package install: exit 0. Exact versions in `requirements.lock`;
+  Windows package source hashes in `python-install.json`. Python lock versions are cross-platform pins;
+  hashes in this receipt describe the Windows artifacts, not Linux wheels.
+- `npm install` in `apps/web`: exit 0; package-lock includes integrity hashes; latest audit: zero reported vulnerabilities.
+- Next 16.4.6, React 19.3.1, FastAPI 0.163.1, Pydantic 2.14.3, Pillow 13.0.0 installed and exercised.
+- Attempted TypeScript 7.0.2 with current OpenAPI generator: ERESOLVE (exit 1, generator peer requires TypeScript ^5).
+  Kept compatible pinned TypeScript 5.9.3; no forced peer resolution.
+- Optional ML environment reused existing global CPU torch 2.14.0+cpu through system-site packages; all additional
+  dependencies installed locally. Model and inference runtime pins in `ml/requirements.lock` and manifest.
+- Official CF safetensors downloaded at fixed revision; 86,678,644 bytes; SHA verified before real inference.
+- `python -m scripts.qualify_cf224`: exit 0. Three fixtures, tensor/logit max differences both 0. `cf224-parity.json`.
+- `pip check` in primary API venv: exit 0, no broken requirements.
+
+## Tests and builds
+
+Exact final backend/static/generation command outputs and exit codes are in `verification-results.json`.
+Latest full real-model backend suite: **24 passed**, including actual killed-child worker recovery, real official model
+worker parity and corrupt model rejection. There is one upstream Starlette TestClient deprecation warning for httpx;
+it does not fail tests. The no-model environment intentionally skips the two opt-in real-model checks.
+
+- `python -m ruff check services scripts`: exit 0.
+- `python -m scripts.export_openapi`: exit 0.
+- Web `npm run contracts`, `npm run typecheck`, `npm run build`: exit 0.
+- Browser no-model mode: 4 passed at 360/768/1024/1440px.
+- Browser qualified real CF-224 mode: 4 passed at those widths; API, worker and web were separate actual processes.
+- Browser tests include real decode/preview, raw model panel or honest unavailable state, JSON download, no horizontal
+  overflow and deletion. Final browser export also recomputes SHA-256 and checks the detached response header.
+- Screenshots retained in `screenshots/`; responsive results visually inspected.
+- `docker compose config`: unavailable command, Docker missing; container config/build/runtime are NOT_VERIFIED.
+- CI workflow written, not executed on a hosted runner.
+- `python -m scripts.run_local`: starts all three loopback services; final real-model browser suite with in-browser
+  export SHA verification: 4 passed (14.7s). The local launcher remains available for review.
+- Git index bytes were compared against qualified local artifacts; upstream/model/source/input byte preservation
+  is explicit in `.gitattributes`. No checkpoints, tokens, virtual environments or private `.data` files are staged.
+
+## Failures corrected or bounded
+
+- Host Temp and initial pytest cache ACLs caused 19 setup errors; using a workspace basetemp and disabling pytest
+  cache yielded passing tests. The errors were not reported as product test passes.
+- An initial npm build invocation from the repository root failed ENOENT; corrected to apps/web and passed.
+- Initial browser locator matched both prose and hidden JSON text; narrowed locator and all four tests passed.
+- Runtime version guard first used torchvision module version `0.29.0+cpu`, while installed distribution metadata is
+  `0.29.0`; corrected the manifest to the exact tested distribution, then reran parity successfully.
+- The sandbox process launcher reported setup refresh failures; reviewed escalated local executions continued.
+
+## Scope boundary
+
+This closes the first coherent functionality-first slice. Metadata/C2PA, PDF reporting, cases, Benchmark Lab, Deep
+Inspection, student ViT training, deployment and generalization validation are pending. No synthetic score was returned
+in place of missing inference. No original/private user image or checkpoint is committed. No external dataset was acquired.

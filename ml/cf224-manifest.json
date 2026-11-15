@@ -1,0 +1,49 @@
+{
+  "model_id": "commfor-224",
+  "weights_sha256": "a6cc439d5a6d2dfadd60c77d27a2838ad55b34e601ecd30f46ad97266d6ac4e0",
+  "source_commit": "ee5b71d43db0f3779e1edd64ee927b13f2dd6ad4",
+  "weights_revision": "26afc31e6b40c312c3fd42c05a758be62446215b",
+  "processor_revision": "3540a3f0d688f8bf492a8aed48613b891f88047e",
+  "processor_sha256": "53e74b057e29a1c8f0adde1a0450e0bef20e4f9dcaac0625140a66acd93f03f2",
+  "processor": {
+    "resize_short_edge": 256,
+    "interpolation": "torchvision default bilinear",
+    "antialias": true,
+    "center_crop": 224,
+    "color": "RGB",
+    "orientation": "encoded raster; no EXIF transpose (upstream policy)",
+    "scale": "uint8 / 255",
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "dtype": "float32"
+  },
+  "license_id": "MIT",
+  "score_direction": "higher_is_synthetic",
+  "threshold_policy": null,
+  "adapter_path": "services/worker/inference/cf224.py",
+  "adapter_sha256": "95bb44da708e9ef2b980de1e0db555e3117d50a7a5b960aec81aefae037c4fa1",
+  "upstream_files": {
+    "custom_transforms.py": "85e49fee816b20859d6f1f96fbe51d296c2d4c7b6c371326b764f57a58a25bdb",
+    "dataloader.py": "e33032c6bf5e18c5ae3ae0a0391a8571a7bb2cfa4b140c0eb80f5ce86f14562b",
+    "dataprocessor_hf.py": "3cec0839d2683694651187439f6e137928084aa0b49a80a692085fad9f5d9d92",
+    "eval.py": "ce7c2671c0a66bdf810d633021b1c95913f54adff1ce8b6958a4bfaa4c5c8815",
+    "LICENSE": "7ca7b8f7aaf663c7941e3bb851a4c1bbfdef51d5503be93711614f528569a5c6",
+    "models.py": "988f2f566aa4c177dd845bfccdab9eac2b3fa5174649332b09ee8cc840c8bb97",
+    "utils.py": "575afe3d7eb31e026037ca59e8fed3ac70bd4a446462ab608a3b956a6f2af9ab"
+  },
+  "label_evidence": "Official dataloader real:0,fake:1; eval BCEWithLogitsLoss; notebook sigmoid(raw logit)",
+  "runtime": {
+    "torch": "2.14.0+cpu",
+    "torchvision": "0.29.0",
+    "timm": "1.0.31",
+    "pillow": "13.0.0"
+  }
+}
