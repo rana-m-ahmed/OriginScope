@@ -164,7 +164,7 @@ The running worker purges expired evidence; offline expiry blocks reads immediat
 the worker/startup reconciliation. Deletion revokes reads and removes unreferenced objects and previews; shared objects
 remain while another live upload references them. No backup purge or filesystem secure-erasure promise is made.
 
-Analysis JSON export remains available. Reports now have their own immutable versions and durable jobs. `X-Artifact-SHA256` provides each download digest;
+Analysis JSON export remains available. Reports now have their own immutable versions and durable jobs, with human-readable interpretations and primary-source references. `X-Artifact-SHA256` provides each download digest;
 `python -m scripts.verify_artifact <file> <digest>` independently verifies bytes. Original images and tokens are excluded.
 
 Local private deployment only. The decoder has a timeout subprocess, not a complete OS resource sandbox. Hosted auth,
@@ -194,8 +194,8 @@ The worker freezes the analysis and method/policy identities, renders plain text
 resources, then computes detached artifact hashes. This intentionally avoids an HTML renderer's external resource resolver.
 New report requests create new versions; idempotent retries reuse the same request. Deleting evidence cascades its reports.
 
-The basic frontend still emphasizes upload/results. Report creation is currently an API workflow; use `/docs` or the smoke
-command below, not an unimplemented UI control. The bundled Vera font supports the tested Latin text; full complex-script
+The basic frontend now generates and downloads readable PDF and reviewer ZIP reports, with an optional unverified reviewer note.
+The bundled Vera font supports the tested Latin text; full complex-script
 typography and representative long-report layout review remain later work.
 
 ```powershell
@@ -211,3 +211,30 @@ This exercises a running local server with a generated signed QA raster, exports
 
 The verifier checks PDF/JSON hashes, sizes and finding references. It does not authenticate a signer of the detached receipt.
 Latest local verification: [LOCAL_BACKEND_PROVENANCE_REPORT_RECEIPT.md](docs/implementation_reports/LOCAL_BACKEND_PROVENANCE_REPORT_RECEIPT.md).
+
+## Readable forensic interpretation and bounded Deep mode
+
+The current report opens with a plain-language conclusion and scoped evidence-weight matrix. Each finding has its
+observation, interpretation, alternative viewpoint, explicitly hypothetical example, follow-up and primary-source
+references. Recorded values, coverage gaps, reviewer questions and a technical receipt appendix follow. Raw structured
+data stays in the accompanying JSON. Qualitative weights refer to the named claim scope, never an additive AI score.
+
+`POST /v1/analyses` accepts `mode=quick` or `mode=deep`. Quick now includes bounded technical diagnostics: file/color
+facts, JPEG quantization and chroma sampling, ICC presence and statistics on at most a 256-pixel longest-edge luminance
+sample. These measurements have no calibrated AI-origin threshold. They do not identify manipulation or camera noise.
+
+Deep adds three explicitly derived views (JPEG quality 90, JPEG quality 70, 75% resize then JPEG 90) to the native
+CF-224 response. It requires the qualified model, supports up to 8 MP, bounds derived bytes/time, checks cancellation
+between views and preserves original bytes. Four views remain one source image, not four independent votes. Native
+encoded orientation matches the official CF processor; previews have their own display-orientation policy.
+
+Use the checkbox in the basic upload form, or run the local QA smoke:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.backend_smoke --mode deep
+```
+
+The resulting new sample is saved under `docs/implementation_reports/sample-report-readable/`; the earlier sample
+is retained unchanged. A full forensic-method inventory explains unavailable localization, PRNU, watermark, contextual
+search, visual geometry and second-detector checks. No report claims every possible method ran or that a single image
+has a universally established AI/camera origin. Current validation is in `HUMAN_READABLE_FORENSIC_REPORT_RECEIPT.md`.

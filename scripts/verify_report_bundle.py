@@ -34,6 +34,13 @@ def verify(path: Path) -> dict:
             for c in snapshot["analysis"]["assessment"]["claims"]
         ):
             raise ValueError("Unresolved claim references")
+        if review := snapshot.get("review"):
+            references = {r["reference_id"] for r in review["references"]}
+            for panel in review["panels"]:
+                if not panel["finding_ids"] or not set(panel["finding_ids"]) <= findings:
+                    raise ValueError("Unresolved interpretation finding references")
+                if not set(panel["reference_ids"]) <= references:
+                    raise ValueError("Unresolved scientific references")
         return {
             "status": "BYTE_AND_REFERENCE_CHECKS_PASSED",
             "report_id": receipt["report_id"],

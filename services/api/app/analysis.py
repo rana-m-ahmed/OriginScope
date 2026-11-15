@@ -5,14 +5,20 @@ import json
 import time
 from uuid import uuid4
 
-from .contracts import Analysis, Assessment, Claim, Finding, ModelCard
+from .contracts import Analysis, Assessment, Claim, EvidenceReview, Finding, ModelCard
 from .errors import DomainError
 from .evidence import authorize
 from .forensic_policy import snapshot as forensic_snapshot
+from .interpretation import review
 from .model_registry import qualification
 
-STAGES = ("integrity", "container", "metadata", "c2pa", "cf224")
-CONFIG = {"pipeline": "quick-v2", "policy": "evidence-separation-v1", "stages": STAGES}
+STAGES = ("integrity", "container", "metadata", "c2pa", "technical", "cf224")
+CONFIG = {
+    "pipeline": "quick-v3",
+    "policy": "evidence-separation-v1",
+    "stages": STAGES,
+    "technical_recipe": "bounded-raster-v1",
+}
 CONFIG_SHA = hashlib.sha256(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest()
 
 
@@ -39,7 +45,9 @@ def models(settings) -> list[ModelCard]:
     ]
 
 
-def create_analysis(database, settings, evidence_id: str, token: str, key: str | None) -> str:
+def create_analysis(
+    database, settings, evidence_id: str, token: str, key: str | None, mode: str = "quick"
+) -> str:
     with database.transaction() as db:
         evidence = authorize(db, evidence_id, token)
         if key:
@@ -48,6 +56,13 @@ def create_analysis(database, settings, evidence_id: str, token: str, key: str |
                 (evidence_id, key),
             ).fetchone()
             if old:
+                previous = json.loads(
+                    db.execute(
+                        "SELECT payload FROM analysis_configs WHERE analysis_id=?", (old[0],)
+                    ).fetchone()[0]
+                )
+                if previous.get("mode", "quick") != mode:
+                    raise DomainError(409, "IDEMPOTENCY_CONFLICT", "Retry key has a different analysis mode.")
                 return old[0]
         pending = db.execute("SELECT count(*) FROM jobs WHERE state IN ('QUEUED','RUNNING')").fetchone()[0]
         if pending >= settings.max_pending_jobs:
@@ -59,6 +74,9 @@ def create_analysis(database, settings, evidence_id: str, token: str, key: str |
             "model": pinned,
             "cf224_enabled": pinned is not None,
             "forensics": forensic_snapshot(settings),
+            "mode": mode,
+            "stages": list(STAGES) + (["stability"] if mode == "deep" else []),
+            "stability_recipe": "jpeg90-jpeg70-resize75-v1" if mode == "deep" else None,
         }
         config_hash = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
         db.execute(
@@ -68,7 +86,7 @@ def create_analysis(database, settings, evidence_id: str, token: str, key: str |
         db.execute(
             "INSERT INTO analysis_configs VALUES (?,?)", (analysis_id, json.dumps(config, sort_keys=True))
         )
-        for name in STAGES:
+        for name in config["stages"]:
             db.execute(
                 "INSERT INTO stages(analysis_id,name,status) VALUES (?,?,'QUEUED')", (analysis_id, name)
             )
@@ -110,5 +128,6 @@ def get_analysis(database, analysis_id: str, token: str) -> Analysis:
             "Image origin remains unverified. Byte identity does not establish camera or scene authenticity.",
             "Unavailable evidence channels provide no positive or negative evidence of AI origin.",
         ],
+        review=EvidenceReview.model_validate(review([f.model_dump() for f in findings], stages)),
     )
     return Analysis(**dict(row), stages=stages, findings=findings, assessment=assessment)

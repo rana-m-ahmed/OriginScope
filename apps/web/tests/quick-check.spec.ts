@@ -19,7 +19,12 @@ test("real upload → worker → partial findings → JSON → delete", async ({
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download analysis JSON" }).click();
   expect((await download).suggestedFilename()).toBe("analysis.json");
-  await expect(page.getByRole("status")).toContainText("Export SHA-256 verified:");
+  await expect(page.getByRole("status").filter({ hasText: "Export SHA-256 verified:" })).toBeVisible();
+  await page.getByRole("button", { name: "Generate readable report" }).click();
+  await expect(page.getByRole("button", { name: "Download readable PDF" })).toBeVisible({ timeout: 30000 });
+  const pdfDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download readable PDF" }).click();
+  expect((await pdfDownload).suggestedFilename()).toBe("originscope-report.pdf");
   await page.getByRole("button", { name: "Delete evidence" }).click();
   await expect(page.getByText("Evidence and analysis access deleted.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Intake receipt" })).toHaveCount(0);

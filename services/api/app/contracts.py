@@ -33,7 +33,7 @@ class UploadReceipt(Evidence):
 
 class AnalysisRequest(BaseModel):
     evidence_id: str = Field(min_length=1, max_length=64)
-    mode: Literal["quick"] = "quick"
+    mode: Literal["quick", "deep"] = "quick"
 
 
 class Stage(BaseModel):
@@ -65,11 +65,57 @@ class Claim(BaseModel):
     finding_ids: list[str]
 
 
+class SourceReference(BaseModel):
+    reference_id: str
+    title: str
+    publisher: str
+    year: str
+    url: str
+    scope: str
+
+
+class InterpretationPanel(BaseModel):
+    label: str
+    title: str
+    finding_ids: list[str]
+    observation: str
+    weight: str
+    scope: str
+    origin_relevance: str
+    meaning: str
+    alternative_view: str
+    example: str
+    next_step: str
+    reference_ids: list[str]
+
+
+class CoverageGap(BaseModel):
+    method: str
+    status: str
+    reason: str
+
+
+class EvidenceReview(BaseModel):
+    policy_id: str
+    headline: str
+    conclusion: str
+    conclusion_finding_ids: list[str]
+    weighting_rule: str
+    completed_methods: int
+    requested_methods: int
+    panels: list[InterpretationPanel]
+    coverage_gaps: list[CoverageGap]
+    review_questions: list[str]
+    references: list[SourceReference]
+    example_scope: str
+
+
 class Assessment(BaseModel):
     policy_id: str = "evidence-separation-v1"
     status: Literal["INSUFFICIENT_EVIDENCE"] = "INSUFFICIENT_EVIDENCE"
     claims: list[Claim]
     limitations: list[str]
+    review: EvidenceReview | None = None
 
 
 class Analysis(BaseModel):
@@ -118,6 +164,7 @@ class ProvenanceRecord(BaseModel):
 
 class ReportRequest(BaseModel):
     analysis_id: str = Field(min_length=1, max_length=64)
+    reviewer_note: str = Field(default="", max_length=2000)
 
 
 class ReportInfo(BaseModel):

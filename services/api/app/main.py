@@ -232,7 +232,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/v1/analyses", response_model=Analysis, status_code=202)
     def start(body: AnalysisRequest, token: str = Depends(bearer), key: str | None = Depends(idempotency)):
-        run_id = create_analysis(database, settings, body.evidence_id, token, key)
+        run_id = create_analysis(database, settings, body.evidence_id, token, key, body.mode)
         return get_analysis(database, run_id, token)
 
     @app.get("/v1/analyses/{analysis_id}", response_model=Analysis)
@@ -274,7 +274,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def queue_report(
         body: ReportRequest, token: str = Depends(bearer), key: str | None = Depends(idempotency)
     ):
-        report_id = create_report(database, settings, body.analysis_id, token, key)
+        report_id = create_report(database, settings, body.analysis_id, token, key, body.reviewer_note)
         return report_info(database, report_id, token)
 
     @app.get("/v1/reports/{report_id}", response_model=ReportInfo)

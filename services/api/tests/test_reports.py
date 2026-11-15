@@ -59,6 +59,12 @@ def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path)
         assert receipt["sha256"] in text
         assert ready["pdf_sha256"] not in text
         assert "not a certificate of image authenticity" in text
+        assert "Alternative viewpoint" in text and "Hypothetical example" in text
+        assert "References and method scope" in text
+        assert "How to read the evidence weights" in text
+        assert "Technical appendix" in text
+        assert text.index("Image origin is not conclusively established") < text.index("Technical appendix")
+        assert "Value: {" not in text
         assert receipt["access_token"] not in text
         assert "scope" in json.loads(archive.read("receipt.json"))
         tampered = tmp_path / "tampered.zip"
@@ -89,6 +95,28 @@ def test_report_rejects_unfinished_or_unresolved_analysis(client, app):
         ).status_code
         == 409
     )
+
+
+def test_reviewer_note_is_unverified_and_idempotency_protected(client, app):
+    receipt, run, worker = analyzed(client, app)
+    headers = {**authorization(receipt), "Idempotency-Key": "reviewer-note-qa"}
+    body = {
+        "analysis_id": run["analysis_id"],
+        "reviewer_note": "Requester viewpoint: source history remains to be checked.",
+    }
+    first = client.post("/v1/reports", json=body, headers=headers)
+    assert first.status_code == 202
+    assert (
+        client.post(
+            "/v1/reports", json={**body, "reviewer_note": "Different viewpoint"}, headers=headers
+        ).status_code
+        == 409
+    )
+    assert worker.process_one()
+    downloaded = client.get(f"/v1/reports/{first.json()['report_id']}/pdf", headers=authorization(receipt))
+    text = "\n".join(p.extract_text() for p in PdfReader(io.BytesIO(downloaded.content)).pages)
+    assert "Human reviewer note (unverified statement)" in text
+    assert body["reviewer_note"] in text
 
 
 def test_report_recovery_is_bounded_and_failure_does_not_change_analysis(client, app):
@@ -124,7 +152,19 @@ def test_renderer_treats_markup_as_text_and_has_no_links():
             "config_sha256": "1" * 64,
             "assessment": {"claims": [{"text": hostile, "finding_ids": ["qa-finding"]}], "limitations": []},
             "stages": [],
-            "findings": [],
+            "findings": [
+                {
+                    "finding_id": "qa-finding",
+                    "claim_type": "METADATA_DECLARED",
+                    "method_id": "exiftool-allowlist",
+                    "method_version": "qa",
+                    "summary": hostile,
+                    "value": {"fields": {"Make": hostile}},
+                    "limitations": [],
+                    "input_original_sha256": "0" * 64,
+                    "method_configuration_sha256": "1" * 64,
+                }
+            ],
         },
     }
     pdf = render_pdf(snapshot, "2" * 64)

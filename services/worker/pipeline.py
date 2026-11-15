@@ -6,7 +6,6 @@ import sys
 import time
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
-from services.api.app.analysis import STAGES
 from services.api.app.contracts import Finding
 from services.worker.processes import ProcessFailure, run_bounded
 
@@ -68,6 +67,7 @@ class Worker:
     def process_one(self) -> bool:
         self.store.reconcile()
         from services.worker.reporting.jobs import process_one
+
         if self.analyses_since_report >= 4 and process_one(self):
             self.analyses_since_report = 0
             return True
@@ -79,7 +79,14 @@ class Worker:
         return True
 
     def execute(self, analysis_id: str, lease: str):
-        for name in STAGES:
+        with self.database.connect() as db:
+            names = [
+                r[0]
+                for r in db.execute(
+                    "SELECT name FROM stages WHERE analysis_id=? ORDER BY rowid", (analysis_id,)
+                )
+            ]
+        for name in names:
             with self.database.transaction() as db:
                 if not self.active(db, analysis_id, lease):
                     return
@@ -112,7 +119,7 @@ class Worker:
                     name, analysis_id, evidence, config, run["config_sha256"]
                 )
             except ProcessFailure as exc:
-                status, reason, finding = "ERROR", exc.code, None
+                status, reason, finding = "CANCELLED" if exc.code == "CANCELLED" else "ERROR", exc.code, None
             except Exception:  # noqa: BLE001 -- a failing plugin must not erase independent stage results
                 status, reason, finding = "ERROR", "STAGE_EXECUTION_FAILED", None
             with self.database.transaction() as db:
@@ -161,6 +168,94 @@ class Worker:
         db.execute("UPDATE jobs SET state='DONE',lease_until=NULL WHERE analysis_id=?", (analysis_id,))
 
     def analyze(self, name, analysis_id, evidence, config, config_sha):
+        if name == "technical":
+            path = self.store.original(evidence["sha256"])
+            with path.open("rb") as handle:
+                if hashlib.file_digest(handle, "sha256").hexdigest() != evidence["sha256"]:
+                    return "ERROR", "CHECKSUM_MISMATCH", None
+            value = json.loads(
+                run_bounded(
+                    [sys.executable, "-m", "services.worker.forensics.technical", str(path)], timeout=20
+                )
+            )
+            return (
+                "COMPLETED",
+                None,
+                Finding(
+                    finding_id=str(uuid5(NAMESPACE_URL, f"{analysis_id}/{name}/{config_sha}")),
+                    analysis_id=analysis_id,
+                    evidence_id=evidence["evidence_id"],
+                    channel="technical",
+                    claim_type="FILE_STRUCTURAL",
+                    method_id="bounded-raster-diagnostics",
+                    method_version="v1",
+                    input_original_sha256=evidence["sha256"],
+                    method_configuration_sha256=config_sha,
+                    observed_at=time.time(),
+                    summary="Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+                    value=value,
+                    limitations=[
+                        "Quality and compression observations do not establish image origin or identify editing.",
+                        "Statistics are measured on a bounded luminance sample and are not camera noise attribution.",
+                    ],
+                ),
+            )
+        if name == "stability":
+            if not config.get("cf224_enabled"):
+                return "UNSUPPORTED", "MODEL_NOT_QUALIFIED", None
+            with self.database.connect() as db:
+                row = db.execute(
+                    "SELECT payload FROM findings WHERE analysis_id=? AND stage_name='cf224'", (analysis_id,)
+                ).fetchone()
+            if not row:
+                return "UNSUPPORTED", "BASE_MODEL_RESULT_UNAVAILABLE", None
+            if self.cf224 is None:
+                from services.api.app.model_registry import qualification
+
+                from .inference.cf224 import CF224
+
+                if qualification(self.settings) != config["model"]:
+                    return "ERROR", "MODEL_CONFIGURATION_CHANGED", None
+                self.cf224 = CF224(self.settings.data_dir / "models" / "commfor-224" / "model.safetensors")
+            from .forensics.stability import inspect_stability
+
+            def check_cancel():
+                with self.database.connect() as db:
+                    state = db.execute(
+                        "SELECT cancel_requested FROM analyses WHERE analysis_id=?", (analysis_id,)
+                    ).fetchone()
+                if not state or state[0]:
+                    raise ProcessFailure("CANCELLED")
+
+            value = inspect_stability(
+                self.store.original(evidence["sha256"]),
+                self.cf224,
+                self.store.root / "quarantine",
+                json.loads(row[0])["value"],
+                check_cancel,
+            )
+            return (
+                "COMPLETED",
+                None,
+                Finding(
+                    finding_id=str(uuid5(NAMESPACE_URL, f"{analysis_id}/{name}/{config_sha}")),
+                    analysis_id=analysis_id,
+                    evidence_id=evidence["evidence_id"],
+                    channel="diagnostics",
+                    claim_type="PROCESSING_SENSITIVITY",
+                    method_id="cf224-processing-stability",
+                    method_version="v1",
+                    input_original_sha256=evidence["sha256"],
+                    method_configuration_sha256=config_sha,
+                    observed_at=time.time(),
+                    summary="CF-224 was evaluated on bounded derived copies to measure processing sensitivity, not tampering or origin.",
+                    value=value,
+                    limitations=[
+                        "Four views represent one source image, not four independent detector votes.",
+                        "No calibrated threshold or accuracy claim is available for these transformed responses.",
+                    ],
+                ),
+            )
         if name in ("metadata", "c2pa"):
             policy = config.get("forensics", {}).get(name)
             if not policy or not policy.get("enabled"):

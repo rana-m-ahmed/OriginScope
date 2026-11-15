@@ -23,3 +23,7 @@ public_hosting,BLOCKED,Identity quotas parser sandbox deployment gates pending
 hosted_ci,IMPLEMENTED_UNTESTED,Workflow exists; no remote CI run
 representative_performance,DEFERRED,Only three QA timings; no percentile or capacity claims
 local_venv_workflow,INTEGRATION_VERIFIED,Docker scaffolding removed at user request; both venv pip checks pass
+human_readable_interpretation,INTEGRATION_VERIFIED,Scoped weights alternative viewpoints hypothetical examples and primary references
+bounded_technical_diagnostics,INTEGRATION_VERIFIED,JPEG tables color facts and bounded luminance stats; no origin threshold
+processing_stability,REAL_INFERENCE_VERIFIED,Three derived CF224 views plus native baseline; one unique image
+report_download_controls,INTEGRATION_VERIFIED,Browser creates protected PDF ZIP with checksum verification

@@ -12,7 +12,9 @@ from .contracts import ReportInfo
 from .errors import DomainError
 
 
-def create_report(database, settings, analysis_id: str, token: str, key: str | None) -> str:
+def create_report(
+    database, settings, analysis_id: str, token: str, key: str | None, reviewer_note: str = ""
+) -> str:
     analysis = get_analysis(database, analysis_id, token)
     if analysis.status in ("QUEUED", "RUNNING"):
         raise DomainError(409, "ANALYSIS_NOT_FINAL", "A report requires a terminal analysis revision.")
@@ -26,6 +28,11 @@ def create_report(database, settings, analysis_id: str, token: str, key: str | N
                 "SELECT report_id FROM reports WHERE analysis_id=? AND idempotency_key=?", (analysis_id, key)
             ).fetchone()
             if existing:
+                previous = json.loads(
+                    db.execute("SELECT snapshot FROM reports WHERE report_id=?", (existing[0],)).fetchone()[0]
+                )
+                if previous.get("reviewer_note", "") != reviewer_note:
+                    raise DomainError(409, "IDEMPOTENCY_CONFLICT", "Retry key has a different reviewer note.")
                 return existing[0]
         if (
             db.execute("SELECT count(*) FROM reports WHERE status IN ('QUEUED','RUNNING')").fetchone()[0]
@@ -46,11 +53,13 @@ def create_report(database, settings, analysis_id: str, token: str, key: str | N
             config["forensics"]["c2pa"].pop("settings", None)
         snapshot = json.dumps(
             {
-                "schema_version": "report-v1",
+                "schema_version": "report-v2",
                 "report_id": report_id,
                 "version": version,
                 "created_at": created,
                 "analysis": analysis.model_dump(),
+                "review": analysis.assessment.review.model_dump() if analysis.assessment.review else None,
+                "reviewer_note": reviewer_note,
                 "configuration": config,
                 "privacy": "Raw original image, access tokens and location metadata are excluded.",
             },

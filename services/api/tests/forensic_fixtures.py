@@ -92,3 +92,21 @@ def signed_jpeg(*, remote_url=None):
             builder.set_no_embed()
         builder.sign(signer, "image/jpeg", source, dest)
     return dest.getvalue(), root_pem.decode()
+
+
+def tamper_jpeg_quantization(asset: bytes) -> bytes:
+    data = bytearray(asset)
+    offset = 2
+    while offset + 4 < len(data):
+        if data[offset] != 0xFF:
+            raise ValueError("Expected JPEG segment marker")
+        marker = data[offset + 1]
+        if marker == 0xDB:
+            position = offset + 5
+            data[position] = data[position] + 1 if data[position] < 254 else data[position] - 1
+            return bytes(data)
+        if marker == 0xDA:
+            break
+        length = int.from_bytes(data[offset + 2 : offset + 4], "big")
+        offset += 2 + length
+    raise ValueError("No JPEG quantization segment found")

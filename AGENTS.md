@@ -27,3 +27,15 @@ From `apps/web`: `npm.cmd run contracts`, `npm.cmd run typecheck`, `npm.cmd run 
 Use a workspace `--basetemp .data/pytest-<unique>` if host Temp ACLs block pytest; disable its cache if necessary.
 Do not commit `.data`, images, checkpoints, virtual environments or tokens. Keep schemas and lockfiles committed.
 Do not deploy publicly or alter external accounts. SQLite is single-node private mode, not a horizontal scaling claim.
+
+## Interpretation and report boundaries
+
+`interpretation.py` and `source_types.py` own scoped evidence weights and exact IPTC declaration semantics.
+`references.py` supplies primary references frozen into reports. Every interpretation panel must resolve both
+finding IDs and reference IDs. Examples must stay explicitly hypothetical. Strong byte/credential evidence is
+strong only within its stated scope; never sum channels or label sigmoid as an origin probability.
+`technical.py` emits descriptive measurements without AI thresholds. `stability.py` is opt-in and bounded; four
+views are one image, not independent votes. Preserve the native CF orientation and immutable originals.
+`reporting/render.py` escapes all dynamic text before static flowable markup; never accept user HTML/image URLs.
+Reports should prioritize human interpretation, clear units, references and viewpoints; raw structured values
+belong in report.json. Keep reviewer notes separate and unverified. Inspect rendered pagination after report edits.

@@ -39,7 +39,15 @@ def test_durable_partial_pipeline_and_export(client, app):
     assert next(s for s in result["stages"] if s["name"] == "cf224")["status"] == "UNSUPPORTED"
     ids = {f["finding_id"] for f in result["findings"]}
     assert all(set(c["finding_ids"]) <= ids for c in result["assessment"]["claims"])
-    assert "probability" not in str(result)
+
+    def keys(value):
+        if isinstance(value, dict):
+            return set(value) | set().union(*(keys(v) for v in value.values()))
+        if isinstance(value, list):
+            return set().union(*(keys(v) for v in value))
+        return set()
+
+    assert not {"probability_fake", "probability_real", "authenticity_probability"} & keys(result)
     assert client.get(path, headers={"Authorization": "Bearer " + "b" * 43}).status_code == 404
     export = client.get(path + "/export", headers=authorization(receipt))
     assert export.headers["x-artifact-sha256"] == hashlib.sha256(export.content).hexdigest()

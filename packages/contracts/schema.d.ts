@@ -277,9 +277,9 @@ export interface components {
             /**
              * Mode
              * @default quick
-             * @constant
+             * @enum {string}
              */
-            mode: "quick";
+            mode: "quick" | "deep";
         };
         /** Assessment */
         Assessment: {
@@ -298,6 +298,7 @@ export interface components {
             claims: components["schemas"]["Claim"][];
             /** Limitations */
             limitations: string[];
+            review?: components["schemas"]["EvidenceReview"] | null;
         };
         /** Claim */
         Claim: {
@@ -305,6 +306,15 @@ export interface components {
             text: string;
             /** Finding Ids */
             finding_ids: string[];
+        };
+        /** CoverageGap */
+        CoverageGap: {
+            /** Method */
+            method: string;
+            /** Status */
+            status: string;
+            /** Reason */
+            reason: string;
         };
         /** Evidence */
         Evidence: {
@@ -326,6 +336,33 @@ export interface components {
             expires_at: number;
             /** Preview Sha256 */
             preview_sha256: string;
+        };
+        /** EvidenceReview */
+        EvidenceReview: {
+            /** Policy Id */
+            policy_id: string;
+            /** Headline */
+            headline: string;
+            /** Conclusion */
+            conclusion: string;
+            /** Conclusion Finding Ids */
+            conclusion_finding_ids: string[];
+            /** Weighting Rule */
+            weighting_rule: string;
+            /** Completed Methods */
+            completed_methods: number;
+            /** Requested Methods */
+            requested_methods: number;
+            /** Panels */
+            panels: components["schemas"]["InterpretationPanel"][];
+            /** Coverage Gaps */
+            coverage_gaps: components["schemas"]["CoverageGap"][];
+            /** Review Questions */
+            review_questions: string[];
+            /** References */
+            references: components["schemas"]["SourceReference"][];
+            /** Example Scope */
+            example_scope: string;
         };
         /** Finding */
         Finding: {
@@ -368,6 +405,33 @@ export interface components {
             worker: string;
             /** Model */
             model: string;
+        };
+        /** InterpretationPanel */
+        InterpretationPanel: {
+            /** Label */
+            label: string;
+            /** Title */
+            title: string;
+            /** Finding Ids */
+            finding_ids: string[];
+            /** Observation */
+            observation: string;
+            /** Weight */
+            weight: string;
+            /** Scope */
+            scope: string;
+            /** Origin Relevance */
+            origin_relevance: string;
+            /** Meaning */
+            meaning: string;
+            /** Alternative View */
+            alternative_view: string;
+            /** Example */
+            example: string;
+            /** Next Step */
+            next_step: string;
+            /** Reference Ids */
+            reference_ids: string[];
         };
         /** ModelCard */
         ModelCard: {
@@ -433,6 +497,26 @@ export interface components {
         ReportRequest: {
             /** Analysis Id */
             analysis_id: string;
+            /**
+             * Reviewer Note
+             * @default
+             */
+            reviewer_note: string;
+        };
+        /** SourceReference */
+        SourceReference: {
+            /** Reference Id */
+            reference_id: string;
+            /** Title */
+            title: string;
+            /** Publisher */
+            publisher: string;
+            /** Year */
+            year: string;
+            /** Url */
+            url: string;
+            /** Scope */
+            scope: string;
         };
         /** Stage */
         Stage: {

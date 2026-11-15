@@ -1188,7 +1188,10 @@
           },
           "mode": {
             "type": "string",
-            "const": "quick",
+            "enum": [
+              "quick",
+              "deep"
+            ],
             "title": "Mode",
             "default": "quick"
           }
@@ -1225,6 +1228,16 @@
             },
             "type": "array",
             "title": "Limitations"
+          },
+          "review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReview"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -1254,6 +1267,29 @@
           "finding_ids"
         ],
         "title": "Claim"
+      },
+      "CoverageGap": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "status",
+          "reason"
+        ],
+        "title": "CoverageGap"
       },
       "Evidence": {
         "properties": {
@@ -1307,6 +1343,89 @@
           "preview_sha256"
         ],
         "title": "Evidence"
+      },
+      "EvidenceReview": {
+        "properties": {
+          "policy_id": {
+            "type": "string",
+            "title": "Policy Id"
+          },
+          "headline": {
+            "type": "string",
+            "title": "Headline"
+          },
+          "conclusion": {
+            "type": "string",
+            "title": "Conclusion"
+          },
+          "conclusion_finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conclusion Finding Ids"
+          },
+          "weighting_rule": {
+            "type": "string",
+            "title": "Weighting Rule"
+          },
+          "completed_methods": {
+            "type": "integer",
+            "title": "Completed Methods"
+          },
+          "requested_methods": {
+            "type": "integer",
+            "title": "Requested Methods"
+          },
+          "panels": {
+            "items": {
+              "$ref": "#/components/schemas/InterpretationPanel"
+            },
+            "type": "array",
+            "title": "Panels"
+          },
+          "coverage_gaps": {
+            "items": {
+              "$ref": "#/components/schemas/CoverageGap"
+            },
+            "type": "array",
+            "title": "Coverage Gaps"
+          },
+          "review_questions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Review Questions"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "example_scope": {
+            "type": "string",
+            "title": "Example Scope"
+          }
+        },
+        "type": "object",
+        "required": [
+          "policy_id",
+          "headline",
+          "conclusion",
+          "conclusion_finding_ids",
+          "weighting_rule",
+          "completed_methods",
+          "requested_methods",
+          "panels",
+          "coverage_gaps",
+          "review_questions",
+          "references",
+          "example_scope"
+        ],
+        "title": "EvidenceReview"
       },
       "Finding": {
         "properties": {
@@ -1412,6 +1531,80 @@
           "model"
         ],
         "title": "Health"
+      },
+      "InterpretationPanel": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          },
+          "observation": {
+            "type": "string",
+            "title": "Observation"
+          },
+          "weight": {
+            "type": "string",
+            "title": "Weight"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "origin_relevance": {
+            "type": "string",
+            "title": "Origin Relevance"
+          },
+          "meaning": {
+            "type": "string",
+            "title": "Meaning"
+          },
+          "alternative_view": {
+            "type": "string",
+            "title": "Alternative View"
+          },
+          "example": {
+            "type": "string",
+            "title": "Example"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          },
+          "reference_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reference Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "title",
+          "finding_ids",
+          "observation",
+          "weight",
+          "scope",
+          "origin_relevance",
+          "meaning",
+          "alternative_view",
+          "example",
+          "next_step",
+          "reference_ids"
+        ],
+        "title": "InterpretationPanel"
       },
       "ModelCard": {
         "properties": {
@@ -1609,6 +1802,12 @@
             "maxLength": 64,
             "minLength": 1,
             "title": "Analysis Id"
+          },
+          "reviewer_note": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Reviewer Note",
+            "default": ""
           }
         },
         "type": "object",
@@ -1616,6 +1815,44 @@
           "analysis_id"
         ],
         "title": "ReportRequest"
+      },
+      "SourceReference": {
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "title": "Reference Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "publisher": {
+            "type": "string",
+            "title": "Publisher"
+          },
+          "year": {
+            "type": "string",
+            "title": "Year"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reference_id",
+          "title",
+          "publisher",
+          "year",
+          "url",
+          "scope"
+        ],
+        "title": "SourceReference"
       },
       "Stage": {
         "properties": {

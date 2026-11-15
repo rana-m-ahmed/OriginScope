@@ -14,7 +14,7 @@ from services.worker.pipeline import Worker
 from services.worker.processes import ProcessFailure, run_bounded
 
 from .conftest import authorization, image_bytes, upload
-from .forensic_fixtures import signed_jpeg
+from .forensic_fixtures import signed_jpeg, tamper_jpeg_quantization
 from .test_analysis import start
 
 
@@ -43,10 +43,7 @@ def test_real_c2pa_trusted_untrusted_and_invalid_binding(app, tmp_path):
     trusted = inspect_provenance(image, "image/jpeg", trusted_policy)
     assert trusted.validation == "VALID" and trusted.trust == "TRUSTED_UNDER_POLICY"
     assert trusted.anchors_sha256 != untrusted.anchors_sha256
-    modified = bytearray(asset)
-    offset = modified.index(b"\xff\xdb") + 5
-    modified[offset] = modified[offset] + 1 if modified[offset] < 254 else modified[offset] - 1
-    image.write_bytes(modified)
+    image.write_bytes(tamper_jpeg_quantization(asset))
     invalid = inspect_provenance(image, "image/jpeg", trusted_policy)
     assert invalid.presence == "PRESENT" and invalid.validation == "INVALID"
     assert "assertion.dataHash.mismatch" in invalid.validation_codes
@@ -54,6 +51,7 @@ def test_real_c2pa_trusted_untrusted_and_invalid_binding(app, tmp_path):
 
 def test_corrupt_manifest_is_parser_error_not_absent(app, tmp_path):
     import c2pa
+
     asset, _ = signed_jpeg()
     image = tmp_path / "broken-claim.jpg"
     image.write_bytes(asset.replace(b"c2pa.actions.v2", b"c2pa.actions.x2", 1))

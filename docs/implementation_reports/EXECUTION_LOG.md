@@ -81,3 +81,20 @@ it does not fail tests. The no-model environment intentionally skips the two opt
 This closes the first coherent functionality-first slice. Metadata/C2PA, PDF reporting, cases, Benchmark Lab, Deep
 Inspection, student ViT training, deployment and generalization validation are pending. No synthetic score was returned
 in place of missing inference. No original/private user image or checkpoint is committed. No external dataset was acquired.
+
+## Human-readable forensic report continuation (latest)
+
+Implemented typed deterministic interpretation panels, scoped qualitative weights, primary references, alternative
+viewpoints, explicitly hypothetical examples, measurement definitions and coverage gaps. Added neutral bounded
+technical diagnostics and opt-in real CF224 JPEG/resize processing sensitivity. Original bytes stay unchanged;
+repeated views represent one source image. Added reviewer notes and browser report generation/download controls.
+
+Full real-model suite: 53 passed (75.17s). Later report/interpretation regressions after layout/definition changes:
+12 passed (16.09s). Browser suite including readable PDF generation/download: 4 passed (22.2s). TS/build/Ruff and
+both venv pip checks passed. The live Deep smoke completed seven stages and independently verified its PDF/JSON
+receipt, then deleted the generated QA evidence. Sample: sample-report-readable/. No earlier sample was overwritten.
+
+All PDF pages were inspected through rendered contact sheets, with cover/processing/appendix inspected at readable
+size. Removed a sparse overflow appendix page and replaced raw JSON paragraphs with interpretation and value tables.
+The full JSON retains measurements/recipes; the PDF includes a traceable method index. Cases, independent Benchmark
+Lab validation, CF384 and own trained ViT remain incomplete; no dataset/training/generalization claim was invented.

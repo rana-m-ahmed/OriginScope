@@ -1,0 +1,206 @@
+"""Deterministic, finding-linked interpretations; qualitative weight always names its claim scope."""
+
+from copy import deepcopy
+
+from .references import REFERENCES
+from .source_types import generative_declaration
+
+POLICY_ID = "human-evidence-review-v1"
+
+BLIND_SPOTS = [
+    {
+        "method": "Pixel-level manipulation localization",
+        "status": "NOT_IMPLEMENTED",
+        "reason": "A whole-image origin classifier cannot locate edited pixels.",
+    },
+    {
+        "method": "Camera attribution / PRNU",
+        "status": "REFERENCE_REQUIRED",
+        "reason": "Needs trusted images from the same physical camera and a validated comparison protocol.",
+    },
+    {
+        "method": "Independent second detector / own trained ViT",
+        "status": "NOT_QUALIFIED",
+        "reason": "No second validated checkpoint or team-trained artifact is available. Same-model transformations are not independent votes.",
+    },
+    {
+        "method": "Reverse-source and publication-history search",
+        "status": "NOT_REQUESTED",
+        "reason": "Private images are not sent to external search services without explicit consent.",
+    },
+    {
+        "method": "Issuer-specific watermark verification",
+        "status": "NOT_IMPLEMENTED",
+        "reason": "Requires a supported issuer and verification method; missing watermark is not evidence of AI origin.",
+    },
+    {
+        "method": "Visual content, shadows, anatomy and text plausibility",
+        "status": "HUMAN_REVIEW_REQUIRED",
+        "reason": "No validated visual-reasoning or geometry analyzer ran. Unusual content alone cannot attribute generation.",
+    },
+    {
+        "method": "Universal real/fake probability",
+        "status": "UNSUPPORTED_CLAIM",
+        "reason": "No calibrated, source-matched origin probability or universal error rate is established.",
+    },
+    {
+        "method": "ELA / noise / frequency / double-compression attribution",
+        "status": "NOT_QUALIFIED",
+        "reason": "Compression and processing can produce similar patterns in camera and generated files; no validated origin rule is deployed.",
+    },
+]
+
+
+def review(findings: list[dict], stages: list[dict]) -> dict:
+    panels = []
+    for index, f in enumerate(findings, 1):
+        value, kind = f["value"], f["claim_type"]
+        common = {
+            "finding_ids": [f["finding_id"]],
+            "label": f"F{index}",
+            "observation": f["summary"],
+            "reference_ids": [],
+            "weight": "CONTEXT_ONLY",
+            "origin_relevance": "NO_ORIGIN_CONCLUSION",
+        }
+        if kind == "BYTE_INTEGRITY":
+            panel = {
+                "title": "Original-file integrity",
+                "weight": "STRONG_WITHIN_SCOPE",
+                "scope": "Identity of bytes since upload, not capture history",
+                "meaning": "The stored bytes agree with the SHA-256 receipt taken at intake. This supports the application's handling of this file.",
+                "alternative_view": "An AI-generated image and a camera photo can both have perfectly preserved hashes.",
+                "example": "Hypothetical example: a generated portrait uploaded without alteration passes this check just like a camera JPEG.",
+                "next_step": "Use this digest when comparing the supplied original with exported receipts or later copies.",
+            }
+        elif kind == "METADATA_DECLARED":
+            count = len(value.get("fields", {}))
+            panel = {
+                "title": "Editable camera and software declarations",
+                "scope": "What selected metadata fields declare",
+                "reference_ids": ["R4"],
+                "meaning": f"The parser returned {count} allowlisted metadata fields. A make/model/date/software tag is a declaration, not independently verified capture history.",
+                "alternative_view": "A genuine photo may lose metadata during sharing. A generated or edited image may carry copied camera tags.",
+                "example": "Hypothetical example: a messaging app removes camera tags from a genuine photograph; their absence does not make it synthetic.",
+                "next_step": "If capture provenance matters, obtain the consented original/RAW file and compare a documented source history.",
+            }
+            declarations = [
+                generative_declaration(str(v))
+                for k, v in value.get("fields", {}).items()
+                if k.split(":")[-1] == "DigitalSourceType"
+            ]
+            if declared := [v for v in declarations if v]:
+                panel["meaning"] += (
+                    " The editable digital-source-type declaration states: "
+                    + "; ".join(declared)
+                    + ". That declaration has not been independently verified."
+                )
+                panel["origin_relevance"] = "EDITABLE_GENERATIVE_DECLARATION"
+                panel["reference_ids"].append("R7")
+        elif kind == "PROVENANCE_PRESENCE":
+            presence, validation, trust = value.get("presence"), value.get("validation"), value.get("trust")
+            generative = any(
+                generative_declaration(str(action.get("digitalSourceType", "")))
+                for assertion in value.get("assertions", [])
+                for action in assertion.get("actions", [])
+            )
+            if presence == "ABSENT":
+                meaning = "The supported Content Credentials scan found no manifest. This is a neutral result for AI origin."
+            elif validation == "VALID":
+                meaning = f"The active claim's signature and content binding validate. Signer trust is {trust.lower().replace('_', ' ')} under the recorded local policy."
+                if generative:
+                    meaning += " Its signed action data declares a trained-algorithmic-media source type. This is a signed assertion, not a claim that every pixel is synthetic."
+            elif validation == "INVALID":
+                meaning = "Credential validation reported a mismatch or invalid claim. This concerns the credential/content relationship; it does not identify AI generation."
+            else:
+                meaning = "Credential presence or validity could not be fully assessed. An unavailable scan is not equivalent to absent credentials."
+            panel = {
+                "title": "Signed provenance and declared history",
+                "scope": "Signed claims and trust under a named policy",
+                "reference_ids": ["R1", "R7"],
+                "weight": "STRONG_WITHIN_SCOPE"
+                if validation == "VALID" and trust == "TRUSTED_UNDER_POLICY"
+                else "QUALIFIED_ASSERTION"
+                if validation == "VALID"
+                else "CONTEXT_ONLY",
+                "origin_relevance": "SIGNED_GENERATIVE_ASSERTION"
+                if generative and validation == "VALID"
+                else "NO_ORIGIN_CONCLUSION",
+                "meaning": meaning,
+                "alternative_view": "A signature can accurately record editing or generation history without establishing that a pictured event happened. An untrusted signer may still have a valid signature.",
+                "example": "Hypothetical example: a valid signed claim records AI-assisted retouching of a camera photograph; this does not imply the complete scene was generated.",
+                "next_step": "Review the signed actions and signer policy, then corroborate important historical claims with source material.",
+            }
+        elif kind == "MODEL_ORIGIN_SIGNAL":
+            panel = {
+                "title": "CF-224 statistical response",
+                "weight": "EXPERIMENTAL_SIGNAL",
+                "scope": "This checkpoint's response to this input and processor",
+                "reference_ids": ["R2", "R3", "R6"],
+                "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
+                "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. A logit is the model response before scaling; sigmoid maps it monotonically onto 0 to 1. Higher values are more synthetic-like for this model. Neither value is a calibrated probability that the image is AI generated.",
+                "alternative_view": "Unseen generators may evade a detector, and genuine images from unfamiliar sources or processing pipelines may trigger a response. No validated decision threshold is applied here.",
+                "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
+                "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",
+            }
+        elif kind == "PROCESSING_SENSITIVITY":
+            panel = {
+                "title": "Sensitivity to controlled processing",
+                "weight": "EXPERIMENTAL_DIAGNOSTIC",
+                "scope": "Same model, one original, repeated transformed views",
+                "reference_ids": ["R2", "R5", "R6"],
+                "meaning": "The model was rerun on explicitly derived JPEG/resized copies. The table shows how its continuous output changes; transformed copies are repeated measurements of one image.",
+                "alternative_view": "Sensitivity can occur for both generated and camera images. Stable output also cannot establish authenticity, and these views are not independent detector votes.",
+                "example": "Hypothetical example: a social-media JPEG conversion shifts the model score without changing what the scene depicts.",
+                "next_step": "Compare response changes with the intended deployment's normal processing, using independently labeled image groups.",
+            }
+        else:
+            panel = {
+                "title": "File and image-processing observations",
+                "scope": "Observable file structure and bounded raster statistics",
+                "reference_ids": ["R5"],
+                "meaning": "Format, dimensions, color encoding, JPEG tables and bounded image statistics describe this file's representation. These checks have no validated AI-origin threshold.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+            }
+            if f["method_id"] == "container":
+                panel["title"] = "Container and dimensions at intake"
+                panel["meaning"] = (
+                    f"The intake receipt records {value.get('media_type')} with encoded dimensions {value.get('width')} x {value.get('height')}. These describe the accepted representation, not its origin."
+                )
+        panels.append({**common, **panel})
+    covered = {stage["name"] for stage in stages if stage["status"] == "COMPLETED"}
+    missing = [
+        {"method": s["name"], "status": s["status"], "reason": s.get("reason_code") or "No completed finding"}
+        for s in stages
+        if s["status"] != "COMPLETED"
+    ]
+    signed = [p for p in panels if p["origin_relevance"] == "SIGNED_GENERATIVE_ASSERTION"]
+    declared = [p for p in panels if p["origin_relevance"] == "EDITABLE_GENERATIVE_DECLARATION"]
+    conclusion = (
+        "A credential with valid signature/content binding declares generative media. Signer trust is reported separately; this qualified assertion does not verify all pixels or scene truth."
+        if signed
+        else "Editable metadata declares generative AI creation or editing. That declaration is unverified; the available checks do not independently establish image origin."
+        if declared
+        else "The available checks do not establish whether this image is AI generated or camera captured. Review the separate evidence channels and their limitations."
+    )
+    return {
+        "policy_id": POLICY_ID,
+        "headline": "Image origin is not conclusively established",
+        "conclusion": conclusion,
+        "conclusion_finding_ids": [f for p in signed + declared for f in p["finding_ids"]],
+        "weighting_rule": "Qualitative weights apply only to each stated claim scope. No cross-channel sum, vote or authenticity probability is calculated.",
+        "completed_methods": len(covered),
+        "requested_methods": len(stages),
+        "panels": panels,
+        "coverage_gaps": missing + deepcopy(BLIND_SPOTS),
+        "review_questions": [
+            "Can the provider supply a consented original/RAW file or a documented earlier copy?",
+            "Do signed actions, editable declarations and source records describe compatible histories?",
+            "Was the image resized, recompressed, screenshotted or exported before upload?",
+            "Does an independently evaluated detector cover this camera/generator/source domain?",
+        ],
+        "references": deepcopy(REFERENCES),
+        "example_scope": "Every example is hypothetical educational context, not an observed event in this image.",
+    }

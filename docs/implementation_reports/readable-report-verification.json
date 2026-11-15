@@ -1,0 +1,61 @@
+[
+  {
+    "command": "ORIGINSCOPE_TEST_REAL_ML=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv-ml/Scripts/python.exe -m pytest -q --tb=short -p no:cacheprovider --basetemp .data/pytest-human-report-final",
+    "exit_code": 0,
+    "result": "53 passed, 1 upstream TestClient warning in 75.17s"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest services/api/tests/test_reports.py -q --tb=short -p no:cacheprovider --basetemp .data/pytest-report-pagination-final",
+    "exit_code": 0,
+    "result": "5 report tests; exact completion recorded in execution log"
+  },
+  {
+    "command": "EXPECT_CF224=1 npm.cmd run test:e2e",
+    "cwd": "apps/web",
+    "exit_code": 0,
+    "result": "4 passed (22.2s), including readable PDF generation/download at four viewports"
+  },
+  {
+    "command": "npm.cmd --prefix apps/web run typecheck",
+    "exit_code": 0
+  },
+  {
+    "command": "npm.cmd --prefix apps/web run build",
+    "exit_code": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m ruff check services scripts",
+    "exit_code": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pip check",
+    "exit_code": 0,
+    "result": "No broken requirements found"
+  },
+  {
+    "command": ".venv-ml/Scripts/python.exe -m pip check",
+    "exit_code": 0,
+    "result": "No broken requirements found"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m scripts.backend_smoke --mode deep",
+    "exit_code": 0,
+    "result": "7 completed stages, real CF-224, report READY, all hashes checked, uploaded generated QA image deleted"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m scripts.verify_report_bundle docs/implementation_reports/sample-report-readable/reviewer-bundle.zip",
+    "exit_code": 0,
+    "result": "BYTE_AND_REFERENCE_CHECKS_PASSED"
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest services/api/tests/test_interpretation.py services/api/tests/test_reports.py -q --tb=short -p no:cacheprovider --basetemp .data/pytest-report-glossary-final",
+    "exit_code": 0,
+    "result": "12 passed, 1 upstream TestClient warning in 16.09s"
+  },
+  {
+    "artifact": "docs/implementation_reports/sample-report-readable/report.pdf",
+    "sha256": "7d454c7d8f69e2ed590ab5c2e263368c57aacaa9ee25caaeda6eba2f5e7ae112",
+    "pages": 9,
+    "report_id": "74a794b9-465f-43ad-b92a-ab2d573855bc"
+  }
+]

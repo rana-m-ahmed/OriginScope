@@ -1,5 +1,6 @@
 """Exercise the running local API with a generated signed QA raster; export a sample then delete the evidence."""
 
+import argparse
 import hashlib
 import json
 import secrets
@@ -12,7 +13,13 @@ from services.api.tests.forensic_fixtures import signed_jpeg
 
 
 def main():
-    folder = Path("docs/implementation_reports/sample-report")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=("quick", "deep"), default="quick")
+    parser.add_argument(
+        "--output", type=Path, default=Path("docs/implementation_reports/sample-report-readable")
+    )
+    args = parser.parse_args()
+    folder = args.output
     folder.mkdir(parents=True, exist_ok=True)
     token = secrets.token_urlsafe(32)
     headers = {"Authorization": "Bearer " + token}
@@ -25,7 +32,11 @@ def main():
         evidence = accepted.json()
         assert evidence["sha256"] == hashlib.sha256(image).hexdigest()
         try:
-            run = client.post("/v1/analyses", json={"evidence_id": evidence["evidence_id"]}, headers=headers)
+            run = client.post(
+                "/v1/analyses",
+                json={"evidence_id": evidence["evidence_id"], "mode": args.mode},
+                headers=headers,
+            )
             run.raise_for_status()
             run_id = run.json()["analysis_id"]
             for _ in range(120):

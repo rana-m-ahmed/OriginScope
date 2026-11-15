@@ -99,3 +99,17 @@ Relevant entry points: `forensic_policy.py`, `services/worker/forensics/`, `repo
 `policies/README.md` explains the default deny anchor and opt-in local trust root bundle. The current C2PA policy does
 not represent a maintained public publisher trust list. This remains local private software with timeout isolation,
 not a full OS parser security sandbox or public deployment certification.
+
+## Interpretable evidence review and bounded Deep continuation
+
+`interpretation.py`, `source_types.py` and `references.py` build typed deterministic evidence panels, scope-specific
+weights, examples, viewpoints, references and coverage gaps. They contain no origin score fusion. Review objects are
+frozen into report-v2 snapshots. `technical.py` emits bounded neutral structural/quality observations; `stability.py`
+uses at most three explicit derived views with the already-qualified resident model. Quick has six stages; opt-in Deep
+has seven. The stage list is frozen per run so old queued revisions retain their requested modules. Recovery can
+reload CF before unfinished stability work. Original hashes and bounded scratch cleanup are enforced.
+
+The PDF uses flowable tables and escaped dynamic text with a reference-indexed human narrative and technical appendix.
+There are no image tags, external fetches or active links in the renderer. JSON retains exact raw values/recipes.
+The UI's ReportControls uses generated types and capability-authorized, checksum-verified downloads; reviewer notes
+remain explicitly unverified human text. Earlier raw-style report artifacts are retained unchanged.

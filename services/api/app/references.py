@@ -1,0 +1,60 @@
+"""Reviewed primary references. Frozen into each report; never fetched by the report renderer."""
+
+REFERENCES = [
+    {
+        "reference_id": "R7",
+        "title": "IPTC NewsCodes: Digital Source Type",
+        "publisher": "IPTC",
+        "year": "accessed 2026-11-15",
+        "url": "https://cv.iptc.org/newscodes/digitalsourcetype/",
+        "scope": "Declared source types distinguish generative creation, generative editing, camera capture and computational capture; a vocabulary term is not independent verification.",
+    },
+    {
+        "reference_id": "R1",
+        "title": "C2PA Explainer (v2.3)",
+        "publisher": "C2PA",
+        "year": "accessed 2026-11-15",
+        "url": "https://spec.c2pa.org/specifications/specifications/2.3/explainer/Explainer.html",
+        "scope": "Signed provenance, trust and the limits of claims about depicted events.",
+    },
+    {
+        "reference_id": "R2",
+        "title": "Community Forensics: Using Thousands of Generators to Train Fake Image Detectors",
+        "publisher": "Park and Owens, CVPR",
+        "year": "2025",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.html",
+        "scope": "Reference detector research and generalization limits; paper metrics are not this app's measured accuracy.",
+    },
+    {
+        "reference_id": "R3",
+        "title": "Towards Universal Fake Image Detectors That Generalize Across Generative Models",
+        "publisher": "Ojha, Li and Lee, CVPR",
+        "year": "2023",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Ojha_Towards_Universal_Fake_Image_Detectors_That_Generalize_Across_Generative_Models_CVPR_2023_paper.pdf",
+        "scope": "Detector domain shift and why a low detector response cannot certify a camera photograph.",
+    },
+    {
+        "reference_id": "R4",
+        "title": "ExifTool application documentation",
+        "publisher": "Phil Harvey",
+        "year": "accessed 2026-11-15",
+        "url": "https://exiftool.org/exiftool_pod.html",
+        "scope": "Reading and writing metadata; metadata declarations are editable.",
+    },
+    {
+        "reference_id": "R5",
+        "title": "Pillow image file formats and JPEG options",
+        "publisher": "Pillow maintainers",
+        "year": "accessed 2026-11-15",
+        "url": "https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html",
+        "scope": "Encoding options, JPEG quantization and image-container observations; no origin decision rule.",
+    },
+    {
+        "reference_id": "R6",
+        "title": "Official Community Forensics implementation",
+        "publisher": "Jeongsoo Park / OwensLab",
+        "year": "pinned local revision",
+        "url": "https://github.com/JeongsooP/Community-Forensics",
+        "scope": "Exact model, native preprocessing and score direction; local manifest records revision and hashes.",
+    },
+]

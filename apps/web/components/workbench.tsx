@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
 import { api, apiUrl, auth } from "./api";
+import ReportControls from "./report-controls";
 
 type Evidence = components["schemas"]["UploadReceipt"];
 type Analysis = components["schemas"]["Analysis"];
@@ -18,6 +19,7 @@ export default function Workbench() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const [deep, setDeep] = useState(false);
 
   useEffect(() => {
     if (!evidence) return;
@@ -49,7 +51,7 @@ export default function Workbench() {
   async function start(receipt: Evidence) {
     const { data, error } = await api.POST("/v1/analyses", {
       headers: { ...auth(receipt.access_token), "Idempotency-Key": crypto.randomUUID() },
-      body: { evidence_id: receipt.evidence_id, mode: "quick" },
+      body: { evidence_id: receipt.evidence_id, mode: deep ? "deep" : "quick" },
     });
     if (error) throw error;
     if (data) setAnalysis(data);
@@ -109,9 +111,10 @@ export default function Workbench() {
 
   return <>
     <aside className="scope">Each channel reports its own evidence and availability. Metadata is editable, signed credentials have a separate trust policy, and CF-224 is an experimental model signal.</aside>
-    {!evidence && <form onSubmit={upload} className="panel"><label htmlFor="image">Select an image</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={event => setFile(event.target.files?.[0] ?? null)} /><p>JPEG, PNG or still WebP · 20 MiB · 30 megapixels</p><p className="muted">Private local storage. Access expires after 24 hours. Keep this tab open to retain access; closing it loses the token. You can delete the evidence below.</p><button disabled={busy || !file}>{busy ? "Accepting image…" : "Upload and inspect"}</button></form>}
+    {!evidence && <form onSubmit={upload} className="panel"><label htmlFor="image">Select an image</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={event => setFile(event.target.files?.[0] ?? null)} /><p>JPEG, PNG or still WebP · 20 MiB · 30 megapixels</p><label className="check"><input type="checkbox" checked={deep} onChange={event => setDeep(event.target.checked)} disabled={busy} />Add processing sensitivity (3 extra model evaluations; maximum 8 megapixels)</label><p className="muted">Private local storage. Access expires after 24 hours. Keep this tab open to retain access; closing it loses the token. You can delete the evidence below.</p><button disabled={busy || !file}>{busy ? "Accepting image…" : "Upload and inspect"}</button></form>}
     <p role="status" aria-live="polite">{notice || (busy ? "Working…" : "")}</p>
     {evidence && <section className="panel"><h2>Intake receipt</h2>{preview && <img className="preview" src={preview} alt="Sanitized preview of uploaded evidence" />}<dl><dt>Original SHA-256</dt><dd className="hash">{evidence.sha256}</dd><dt>Container</dt><dd>{evidence.media_type} · {evidence.width} × {evidence.height} · {evidence.size.toLocaleString()} bytes</dd><dt>Access expires</dt><dd>{new Date(evidence.expires_at * 1000).toLocaleString()}</dd></dl><button className="secondary" disabled={busy} onClick={remove}>Delete evidence</button>{!analysis && <button onClick={() => start(evidence).catch(error => setNotice(errorMessage(error)))}>Start analysis</button>}</section>}
     {analysis && <section className="panel"><div className="row"><h2>Analysis</h2><strong aria-live="polite">{analysis.status}</strong></div>{["QUEUED", "RUNNING"].includes(analysis.status) && <><p>Waiting for the worker or processing. Start the separate worker if this remains queued.</p><button className="secondary" onClick={cancel}>Cancel analysis</button></>}<ul className="stages">{analysis.stages.map(stage => <li key={stage.name}><span>{stage.name}</span><strong>{stage.status}</strong>{stage.reason_code && <small>{stage.reason_code}</small>}</li>)}</ul><h3>Evidence statements</h3>{analysis.assessment.claims.length === 0 && <p>No completed findings yet.</p>}{analysis.assessment.claims.map(claim => <p key={claim.finding_ids.join()}>{claim.text} <small>Finding: {claim.finding_ids.join(", ")}</small></p>)}{analysis.findings.filter(finding => finding.claim_type === "MODEL_ORIGIN_SIGNAL").map(finding => <div className="scope" key={finding.finding_id}><h3>CF-224 / Experimental signal</h3><p>Raw logit: <strong>{String(finding.value.raw_logit)}</strong><br/>Sigmoid score: <strong>{String(finding.value.sigmoid_score)}</strong></p><p>Higher scores indicate a stronger synthetic-origin model response. This is not the probability that the image is AI generated. No calibrated decision threshold is available.</p><p className="hash"><small>Weights: {String(finding.value.weights_sha256)}</small></p></div>)}{analysis.assessment.limitations.map(text => <p className="muted" key={text}>{text}</p>)}<details><summary>Inspect method records</summary><pre>{JSON.stringify(analysis.findings, null, 2)}</pre></details>{!["QUEUED", "RUNNING"].includes(analysis.status) && <div className="actions"><button onClick={download}>Download analysis JSON</button><button className="secondary" onClick={() => start(evidence!).catch(error => setNotice(errorMessage(error)))}>Create new analysis revision</button></div>}</section>}
+    {analysis && evidence && !["QUEUED", "RUNNING"].includes(analysis.status) && <ReportControls key={analysis.analysis_id} analysisId={analysis.analysis_id} token={evidence.access_token} />}
   </>;
 }
