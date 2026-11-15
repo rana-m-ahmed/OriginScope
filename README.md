@@ -124,6 +124,11 @@ Create an owner locally with `.venv\Scripts\python.exe -m scripts.create_owner`;
 contains its secret key. See [the private workspace receipt](docs/implementation_reports/PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md)
 for retention, revocation, API usage, sample reports and verification. Do not use an owner key as an upload key.
 
+The latest reader-facing PDF uses an image preview, scoped color flags, contrast/detail charts and compression
+comparisons. [Open the consumer report sample](docs/implementation_reports/sample-consumer-report/report.pdf).
+The sample uses illustrative owned QA artwork; it is not an independent accuracy example. New PDF/JSON downloads
+contain visible image content through a sanitized preview. Existing report revisions remain unchanged.
+
 ## Verify
 
 ```powershell

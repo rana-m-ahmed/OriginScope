@@ -61,10 +61,15 @@ def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path)
         assert "not a certificate of image authenticity" in text
         assert "Alternative viewpoint" in text and "Hypothetical example" in text
         assert "References and method scope" in text
-        assert "How to read the evidence weights" in text
+        assert "How the colors work" in text
         assert "Technical appendix" in text
-        assert text.index("Image origin is not conclusively established") < text.index("Technical appendix")
+        assert text.index("What does this image tell us?") < text.index("Technical appendix")
+        assert "Your image compared with camera and AI images" in text
+        assert "No source-matched reference set admitted" in " ".join(text.split())
+        assert json.loads(archive.read("report.json"))["display_image"]["encoding"] == "base64-jpeg"
+        assert any(page.images for page in PdfReader(io.BytesIO(archive.read("report.pdf"))).pages)
         assert "Value: {" not in text
+        assert "Paragraph(" not in text and "ParagraphStyle" not in text
         assert receipt["access_token"] not in text
         assert "scope" in json.loads(archive.read("receipt.json"))
         tampered = tmp_path / "tampered.zip"
@@ -95,6 +100,21 @@ def test_report_rejects_unfinished_or_unresolved_analysis(client, app):
         ).status_code
         == 409
     )
+
+
+def test_report_preview_corruption_or_absence_is_explicit(client, app):
+    receipt, run, _ = analyzed(client, app)
+    preview = app.state.store.preview(receipt["evidence_id"])
+    preview.write_bytes(b"corrupt preview")
+    response = client.post(
+        "/v1/reports", json={"analysis_id": run["analysis_id"]}, headers=authorization(receipt)
+    )
+    assert response.status_code == 409 and response.json()["code"] == "REPORT_PREVIEW_INVALID"
+    preview.unlink()
+    response = client.post(
+        "/v1/reports", json={"analysis_id": run["analysis_id"]}, headers=authorization(receipt)
+    )
+    assert response.status_code == 409 and response.json()["code"] == "REPORT_PREVIEW_UNAVAILABLE"
 
 
 def test_reviewer_note_is_unverified_and_idempotency_protected(client, app):

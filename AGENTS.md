@@ -39,6 +39,12 @@ finding IDs and reference IDs. Examples must stay explicitly hypothetical. Stron
 strong only within its stated scope; never sum channels or label sigmoid as an origin probability.
 `technical.py` emits descriptive measurements without AI thresholds. `stability.py` is opt-in and bounded; four
 views are one image, not independent votes. Preserve the native CF orientation and immutable originals.
-`reporting/render.py` escapes all dynamic text before static flowable markup; never accept user HTML/image URLs.
+The report renderer escapes all dynamic text before static flowable markup; never accept user HTML/image URLs.
+`reporting/visual_report.py` owns the consumer PDF; `reader.py` owns scoped color flags and embedded-image validation;
+`visuals.py` owns vector measurement charts. The thin `render.py` entry point runs in the bounded child process.
+Only a hashed server-sanitized JPEG embedded in the immutable snapshot may be pictured. Never load image paths/URLs
+from report text. Contrast/entropy/compression are context, with no invented camera/AI bands or origin thresholds.
+Red currently means a valid signed generative declaration, amber means review, green means only its named check
+passed. Do not turn an uncalibrated detector response into a red/green verdict. Keep exact recipes and findings in JSON.
 Reports should prioritize human interpretation, clear units, references and viewpoints; raw structured values
 belong in report.json. Keep reviewer notes separate and unverified. Inspect rendered pagination after report edits.

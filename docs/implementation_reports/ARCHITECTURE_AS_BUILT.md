@@ -134,3 +134,17 @@ Case reports snapshot only applicable notes on explicit inclusion and require th
 original image capability is known. Schema/contract generation includes all private APIs. They currently have
 API-explorer access; browser case/benchmark controls, hosted identity and independent evaluation remain future work.
 Migration 006 indexes grants by evidence, owner/expiry lookups, case histories and benchmark queue/lease scans.
+
+## Consumer visual report revision
+
+Report-v3 snapshots freeze a verified sanitized JPEG preview plus the original structured findings. The consumer
+renderer prioritizes picture/result summary, scoped red/amber/green/context labels, plain-language test results,
+brightness/contrast/tonal-variety vector charts, camera/AI comparison limitations, an illustrative preview compression
+strip and actual Deep score reruns. The preview compression strip is explicitly distinct from original-based model
+reruns. No contrast/entropy AI thresholds or fictional camera/AI distributions are supplied. References and the file
+receipt follow the reader's next steps; precise findings and recipes remain in JSON.
+
+Only bounded, hashed embedded JPEG bytes may enter the PDF renderer, never dynamic image URLs or filesystem paths.
+The original image remains excluded, but the report now contains visible picture content; the browser says so before
+download. Preview absence/corruption blocks a new report with an explicit error. Older immutable revisions remain
+unchanged and are readable without embedded pictures. Every dynamic text field remains escaped, with no active links.

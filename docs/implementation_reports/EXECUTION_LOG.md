@@ -122,3 +122,16 @@ inspected; all page text extracted. Artifacts: sample-private-workspace/. Existi
 Case/benchmark management currently uses the API explorer; basic Quick Check/report UI remains verified.
 No independent accuracy, dataset ancestry certification, calibrated threshold, training, hosted identity or public
 deployment claim. Latest full scope and reproduction steps: PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md.
+
+## Consumer report redesign (latest)
+
+Replaced the engineering-document PDF with a six-page visual reader flow: picture/result, scoped colored test flags,
+plain-language findings, measured contrast/detail charts, camera/AI comparison limitations, compression pictures and
+actual Deep rerun responses, next steps, then references/compact receipt. Report-v3 freezes a hashed sanitized preview;
+missing/corrupt preview fails explicitly. Dynamic image paths/URLs remain prohibited. The browser discloses visible
+image content in downloads. Existing immutable sample/report revisions were preserved.
+
+Full real-ML backend suite: 75 passed in 94.70s. Browser: 4 passed in 32.6s. Ruff/TS/build passed. Live seven-stage
+Deep smoke, report hashes, detached bundle verification and QA deletion passed. All six sample pages visually checked;
+four embedded pictures and no active annotations. See CONSUMER_VISUAL_REPORT_RECEIPT.md and sample-consumer-report/.
+No invented contrast/AI thresholds, reference distributions, calibrated probabilities or new accuracy claims.

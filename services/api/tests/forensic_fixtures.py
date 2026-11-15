@@ -11,7 +11,7 @@ from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 from PIL import Image
 
 
-def signed_jpeg(*, remote_url=None):
+def signed_jpeg(*, remote_url=None, source_bytes=None):
     import c2pa
 
     now = datetime.now(UTC)
@@ -58,7 +58,10 @@ def signed_jpeg(*, remote_url=None):
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
     )
     source = io.BytesIO()
-    Image.new("RGB", (48, 32), (110, 170, 220)).save(source, format="JPEG")
+    if source_bytes is None:
+        Image.new("RGB", (48, 32), (110, 170, 220)).save(source, format="JPEG")
+    else:
+        source.write(source_bytes)
     source.seek(0)
     dest = io.BytesIO()
     policy = {

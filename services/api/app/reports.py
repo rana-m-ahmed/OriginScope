@@ -1,5 +1,6 @@
 """Immutable versioned report snapshots and capability-authorized artifacts."""
 
+import base64
 import hashlib
 import io
 import json
@@ -98,9 +99,34 @@ def create_report(
         # Omit internal paths and PEM bodies; retain public identities and policy hashes.
         if config.get("forensics", {}).get("c2pa"):
             config["forensics"]["c2pa"].pop("settings", None)
+        display_image = None
+        preview = settings.data_dir / "previews" / f"{analysis.evidence_id}.jpg"
+        if not preview.is_file():
+            raise DomainError(
+                409,
+                "REPORT_PREVIEW_UNAVAILABLE",
+                "The report picture preview is unavailable; no substitute picture will be used.",
+            )
+        if preview.is_file():
+            raw_preview = preview.read_bytes()
+            expected_preview = db.execute(
+                "SELECT preview_sha256 FROM evidence WHERE evidence_id=?", (analysis.evidence_id,)
+            ).fetchone()[0]
+            if len(raw_preview) > 1024 * 1024 or hashlib.sha256(raw_preview).hexdigest() != expected_preview:
+                raise DomainError(
+                    409, "REPORT_PREVIEW_INVALID", "The report preview failed its size or integrity check."
+                )
+            display_image = {
+                "encoding": "base64-jpeg",
+                "sha256": expected_preview,
+                "data": base64.b64encode(raw_preview).decode("ascii"),
+                "scope": "Sanitized display preview; not original analysis pixels.",
+            }
         snapshot = json.dumps(
             {
-                "schema_version": "report-v2",
+                "schema_version": "report-v3",
+                "reader_policy": "visual-reader-v1",
+                "display_image": display_image,
                 "report_id": report_id,
                 "version": version,
                 "created_at": created,
@@ -111,7 +137,7 @@ def create_report(
                 "include_case_notes": include_case_notes,
                 "case_context": case_context,
                 "configuration": config,
-                "privacy": "Raw originals and access tokens are excluded; GPS metadata tags are excluded. Optional human notes may contain personal information supplied by their author.",
+                "privacy": "This report includes a sanitized picture preview. Raw originals, access tokens and GPS metadata tags are excluded. Picture content and optional human notes may still contain personal information.",
             },
             sort_keys=True,
             ensure_ascii=False,
