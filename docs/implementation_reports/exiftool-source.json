@@ -1,0 +1,10 @@
+{
+  "version": "13.63",
+  "distribution": "exiftool-vendored.exe npm mirror",
+  "url": "https://registry.npmjs.org/exiftool-vendored.exe/-/exiftool-vendored.exe-13.63.0.tgz",
+  "distribution_sha512": "bg4uG2cHIcDu7TgT4HpALGztPu7wtOLZorCHuT/qYGaAMchumVgHKasec+JkDOE0jHjyaE7/kwOw+NGmqKc18Q==",
+  "archive_sha256": "f431ac57554006104ccc38949c0bb660c3791c1bc80e5a1132bbe4468cb2215e",
+  "executable_relative_path": ".tools/exiftool/package/bin/exiftool.exe",
+  "executable_sha256": "222576d3176ee2f75337f2e9f8ad1089923e2316d1a3a03d757c2d4c0627d7a7",
+  "source_note": "Official SourceForge endpoints reset connections; mirror verified against pinned npm integrity, not upstream zip checksum."
+}

@@ -2,11 +2,13 @@
 
 import hashlib
 import json
+import sys
 import time
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from services.api.app.analysis import STAGES
 from services.api.app.contracts import Finding
+from services.worker.processes import ProcessFailure, run_bounded
 
 
 class Worker:
@@ -14,6 +16,7 @@ class Worker:
         self.settings, self.database, self.store = settings, database, store
         self.worker_id = str(uuid4())
         self.cf224 = None
+        self.analyses_since_report = 0
 
     def claim(self):
         now = time.time()
@@ -64,10 +67,15 @@ class Worker:
 
     def process_one(self) -> bool:
         self.store.reconcile()
+        from services.worker.reporting.jobs import process_one
+        if self.analyses_since_report >= 4 and process_one(self):
+            self.analyses_since_report = 0
+            return True
         job = self.claim()
         if job is None:
-            return False
+            return process_one(self)
         self.execute(*job)
+        self.analyses_since_report += 1
         return True
 
     def execute(self, analysis_id: str, lease: str):
@@ -103,6 +111,8 @@ class Worker:
                 status, reason, finding = self.analyze(
                     name, analysis_id, evidence, config, run["config_sha256"]
                 )
+            except ProcessFailure as exc:
+                status, reason, finding = "ERROR", exc.code, None
             except Exception:  # noqa: BLE001 -- a failing plugin must not erase independent stage results
                 status, reason, finding = "ERROR", "STAGE_EXECUTION_FAILED", None
             with self.database.transaction() as db:
@@ -151,6 +161,88 @@ class Worker:
         db.execute("UPDATE jobs SET state='DONE',lease_until=NULL WHERE analysis_id=?", (analysis_id,))
 
     def analyze(self, name, analysis_id, evidence, config, config_sha):
+        if name in ("metadata", "c2pa"):
+            policy = config.get("forensics", {}).get(name)
+            if not policy or not policy.get("enabled"):
+                return (
+                    "UNSUPPORTED",
+                    "EXIFTOOL_UNAVAILABLE" if name == "metadata" else "C2PA_SDK_UNAVAILABLE",
+                    None,
+                )
+            path = self.store.original(evidence["sha256"])
+            with path.open("rb") as handle:
+                if hashlib.file_digest(handle, "sha256").hexdigest() != evidence["sha256"]:
+                    return "ERROR", "CHECKSUM_MISMATCH", None
+            if name == "metadata":
+                from .forensics.metadata import inspect_metadata, tool_info
+
+                tool = tool_info()
+                if (
+                    not tool
+                    or tool["executable_sha256"] != policy["executable_sha256"]
+                    or tool["version"] != policy["version"]
+                ):
+                    return "ERROR", "METADATA_TOOL_CHANGED", None
+                value = inspect_metadata(path, tool)
+                summary = "The allowlisted metadata fields are editable declarations, not verified camera provenance."
+                claim_type, channel, version = "METADATA_DECLARED", "metadata", policy["version"]
+                limitations = [
+                    "Missing or editable metadata provides no determination of AI origin.",
+                    value["privacy"],
+                ]
+            else:
+                from services.api.app.contracts import ProvenanceRecord
+
+                payload = run_bounded(
+                    [
+                        sys.executable,
+                        "-m",
+                        "services.worker.forensics.provenance",
+                        str(path),
+                        evidence["media_type"],
+                    ],
+                    stdin=json.dumps(policy).encode(),
+                    timeout=20,
+                )
+                record = ProvenanceRecord.model_validate_json(payload)
+                value = record.model_dump()
+                if record.presence == "ABSENT":
+                    summary = "No supported Content Credentials manifest was found; absence is neutral for image origin."
+                elif record.validation == "VALID":
+                    summary = (
+                        "Content Credentials binding and signature validate; the signer is trusted under the configured policy."
+                        if record.trust == "TRUSTED_UNDER_POLICY"
+                        else "Content Credentials binding and signature validate; the signer is not trusted under the configured policy."
+                    )
+                elif record.validation == "INVALID":
+                    summary = "Content Credentials validation reported an invalid claim or content binding."
+                else:
+                    summary = "Content Credentials inspection could not establish binding and signature validity under this policy."
+                claim_type, channel, version = "PROVENANCE_PRESENCE", "provenance", policy["sdk_version"]
+                limitations = [
+                    "Signed assertions do not establish the factual truth of the depicted scene.",
+                    "Remote manifest and OCSP fetching are disabled; revocation freshness is not established.",
+                    record.privacy,
+                ]
+            return (
+                "COMPLETED",
+                None,
+                Finding(
+                    finding_id=str(uuid5(NAMESPACE_URL, f"{analysis_id}/{name}/{config_sha}")),
+                    analysis_id=analysis_id,
+                    evidence_id=evidence["evidence_id"],
+                    channel=channel,
+                    claim_type=claim_type,
+                    method_id="exiftool-allowlist" if name == "metadata" else "c2pa-reader",
+                    method_version=version,
+                    input_original_sha256=evidence["sha256"],
+                    method_configuration_sha256=config_sha,
+                    observed_at=time.time(),
+                    summary=summary,
+                    value=value,
+                    limitations=limitations,
+                ),
+            )
         if name == "cf224" and config.get("cf224_enabled"):
             from dataclasses import asdict
 

@@ -3,6 +3,7 @@
 Read `README.md`, `docs/implementation_reports/ARCHITECTURE_AS_BUILT.md`, then the module you need.
 The user's kickoff overrides the attachments on sequencing: functionality and engineering first; basic UI.
 The supplied v3 plans are product context, not evidence that referenced historical code or experiments exist.
+Backend development and validation run locally in virtual environments. Docker is not required or a release blocker.
 
 ## Boundaries
 

@@ -12,14 +12,14 @@ cf224_decision_calibration,BLOCKED,No admitted calibration set or threshold poli
 generated_contracts,INTEGRATION_VERIFIED,OpenAPI to TypeScript and production web build
 basic_quick_check_ui,INTEGRATION_VERIFIED,4 viewports real API worker ML upload export delete
 json_export,INTEGRATION_VERIFIED,Detached header hash browser rehash and independent verifier
-exiftool_metadata,DEFERRED,Next coherent provenance/report tranche
-c2pa_validation,DEFERRED,SDK truth table and licensed signed fixtures pending
-pdf_report,DEFERRED,Renderer isolation and versioned artifact schema pending
+exiftool_metadata,INTEGRATION_VERIFIED,Real ExifTool 13.63 allowlist and GPS tag exclusion
+c2pa_validation,INTEGRATION_VERIFIED,SDK 0.39 absent trusted untrusted tampered corrupt and no-network QA
+pdf_report,INTEGRATION_VERIFIED,Queued immutable PDF JSON ZIP and detached hashes; direct text renderer
 cases_and_user_auth,DEFERRED,Only per-evidence capabilities implemented
 deep_inspection,DEFERRED,No CF384 or transformation diagnostic run
 benchmark_lab,DEFERRED,No dataset admission or benchmark executed
 team_trained_vit,BLOCKED,No rights-cleared training data or team checkpoint
 public_hosting,BLOCKED,Identity quotas parser sandbox deployment gates pending
-docker_runtime,BLOCKED,Docker command missing on local machine
 hosted_ci,IMPLEMENTED_UNTESTED,Workflow exists; no remote CI run
 representative_performance,DEFERRED,Only three QA timings; no percentile or capacity claims
+local_venv_workflow,INTEGRATION_VERIFIED,Docker scaffolding removed at user request; both venv pip checks pass

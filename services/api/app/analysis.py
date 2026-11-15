@@ -8,10 +8,11 @@ from uuid import uuid4
 from .contracts import Analysis, Assessment, Claim, Finding, ModelCard
 from .errors import DomainError
 from .evidence import authorize
+from .forensic_policy import snapshot as forensic_snapshot
 from .model_registry import qualification
 
 STAGES = ("integrity", "container", "metadata", "c2pa", "cf224")
-CONFIG = {"pipeline": "quick-v1", "policy": "evidence-separation-v1", "stages": STAGES}
+CONFIG = {"pipeline": "quick-v2", "policy": "evidence-separation-v1", "stages": STAGES}
 CONFIG_SHA = hashlib.sha256(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest()
 
 
@@ -53,7 +54,12 @@ def create_analysis(database, settings, evidence_id: str, token: str, key: str |
             raise DomainError(429, "QUEUE_FULL", "The local analysis queue is full. Retry later.", True)
         analysis_id = str(uuid4())
         pinned = qualification(settings)
-        config = {**CONFIG, "model": pinned, "cf224_enabled": pinned is not None}
+        config = {
+            **CONFIG,
+            "model": pinned,
+            "cf224_enabled": pinned is not None,
+            "forensics": forensic_snapshot(settings),
+        }
         config_hash = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
         db.execute(
             "INSERT INTO analyses VALUES (?,?,?,?,?,'QUEUED',0,?)",

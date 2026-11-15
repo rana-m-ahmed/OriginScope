@@ -1,0 +1,48 @@
+"""Independently verify an exported private-safe reviewer bundle without running the server."""
+
+import argparse
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+
+def verify(path: Path) -> dict:
+    with zipfile.ZipFile(path) as archive:
+        if (
+            set(archive.namelist()) != {"report.pdf", "report.json", "receipt.json"}
+            or len(archive.namelist()) != 3
+        ):
+            raise ValueError("Unexpected or duplicate bundle entries")
+        if sum(info.file_size for info in archive.infolist()) > 16 * 1024 * 1024:
+            raise ValueError("Bundle exceeds verification size budget")
+        receipt = json.loads(archive.read("receipt.json"))
+        if set(receipt["artifacts"]) != {"report.pdf", "report.json"}:
+            raise ValueError("Incomplete detached artifact manifest")
+        for name, expected in receipt["artifacts"].items():
+            data = archive.read(name)
+            if len(data) != expected["size"] or hashlib.sha256(data).hexdigest() != expected["sha256"]:
+                raise ValueError("Artifact digest or length mismatch: " + name)
+        snapshot = json.loads(archive.read("report.json"))
+        if receipt["snapshot_sha256"] != hashlib.sha256(archive.read("report.json")).hexdigest():
+            raise ValueError("Snapshot digest mismatch")
+        if (snapshot["report_id"], snapshot["version"]) != (receipt["report_id"], receipt["version"]):
+            raise ValueError("Report identity mismatch")
+        findings = {f["finding_id"] for f in snapshot["analysis"]["findings"]}
+        if any(
+            not c["finding_ids"] or not set(c["finding_ids"]) <= findings
+            for c in snapshot["analysis"]["assessment"]["claims"]
+        ):
+            raise ValueError("Unresolved claim references")
+        return {
+            "status": "BYTE_AND_REFERENCE_CHECKS_PASSED",
+            "report_id": receipt["report_id"],
+            "scope": "Checks internal consistency, not authenticity or a trusted signature on this receipt.",
+        }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("bundle", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(verify(args.bundle), indent=2))

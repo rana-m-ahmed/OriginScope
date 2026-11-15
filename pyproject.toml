@@ -7,10 +7,10 @@ name = "originscope"
 version = "0.1.0"
 description = "Evidence-first private image investigation workbench"
 requires-python = ">=3.12"
-dependencies = ["fastapi==0.163.1", "pydantic==2.14.3", "pillow==13.0.0", "uvicorn==0.54.0"]
+dependencies = ["fastapi==0.163.1", "pydantic==2.14.3", "pillow==13.0.0", "uvicorn==0.54.0", "c2pa-python==0.39.0", "reportlab==5.1.0"]
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0", "httpx==0.28.1", "ruff==0.17.5"]
+dev = ["pytest==9.2.0", "httpx==0.28.1", "ruff==0.17.5", "cryptography==48.0.1", "pypdf==7.1.0"]
 
 [tool.setuptools.packages.find]
 include = ["services*"]

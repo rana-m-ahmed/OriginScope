@@ -15,3 +15,10 @@ class Settings:
     max_pending_jobs: int = 100
     lease_seconds: int = 120
     max_attempts: int = 3
+    trust_anchors: Path | None = field(
+        default_factory=lambda: (
+            Path(os.environ["ORIGINSCOPE_TRUST_ANCHORS"]).resolve()
+            if os.getenv("ORIGINSCOPE_TRUST_ANCHORS")
+            else None
+        )
+    )

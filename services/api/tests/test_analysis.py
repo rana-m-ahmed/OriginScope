@@ -30,12 +30,13 @@ def test_durable_partial_pipeline_and_export(client, app):
     path = f"/v1/analyses/{run['analysis_id']}"
     result = client.get(path, headers=authorization(receipt)).json()
     assert result["status"] == "PARTIAL"
-    assert len(result["findings"]) == 2
-    assert {s["name"] for s in result["stages"] if s["status"] == "UNSUPPORTED"} == {
-        "metadata",
-        "c2pa",
-        "cf224",
-    }
+    assert len(result["findings"]) >= 3
+    assert next(s for s in result["stages"] if s["name"] == "c2pa")["status"] == "COMPLETED"
+    assert (
+        next(f for f in result["findings"] if f["method_id"] == "c2pa-reader")["value"]["presence"]
+        == "ABSENT"
+    )
+    assert next(s for s in result["stages"] if s["name"] == "cf224")["status"] == "UNSUPPORTED"
     ids = {f["finding_id"] for f in result["findings"]}
     assert all(set(c["finding_ids"]) <= ids for c in result["assessment"]["claims"])
     assert "probability" not in str(result)
@@ -77,7 +78,8 @@ def test_recovery_fences_old_worker_and_replays_without_duplicate_findings(clien
     second.execute(*recovered)
     result = client.get(f"/v1/analyses/{run['analysis_id']}", headers=authorization(receipt)).json()
     assert result["status"] == "PARTIAL"
-    assert len(result["findings"]) == 2
+    assert len(result["findings"]) == len({f["finding_id"] for f in result["findings"]})
+    assert len(result["findings"]) >= 3
 
 
 def test_corrupt_original_is_never_a_custody_success(client, app):

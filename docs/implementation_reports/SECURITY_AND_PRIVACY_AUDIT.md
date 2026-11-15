@@ -1,5 +1,8 @@
 # Private foundation security review
 
+Continuation: Docker is no longer required. Metadata/C2PA and direct text PDF reports are now implemented;
+see LOCAL_BACKEND_PROVENANCE_REPORT_RECEIPT.md for their current tests and remaining local security limits.
+
 Verified: hashed expiring bearer capabilities; no guessed-UUID access; cross-token preview/content/details and analysis
 isolation; deletion cascades access; private storage; no token in URL or persisted browser storage; byte/pixel/dimension
 caps; malformed and mismatched uploads rejected; original byte digest; EXIF-stripped raster previews; duplicate
@@ -17,6 +20,8 @@ provides timeout/fault separation, not a full security sandbox. Python and Node 
 immutable image digests; containers were not executed because Docker is missing. Do not expose this build publicly.
 
 Deletion means access revocation and logical filesystem removal, not certified physical secure erase.
+Report BLOBs cascade on evidence deletion, but SQLite freelist/WAL pages and backups may retain bytes until reused;
+this is not a secure-erasure or backup-purge promise.
 Default 24-hour retention is implemented by startup/running-worker cleanup; no timer runs when every process is offline.
 
 ## Review passes

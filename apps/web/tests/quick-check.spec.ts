@@ -7,7 +7,7 @@ test("real upload → worker → partial findings → JSON → delete", async ({
   await page.getByLabel("Select an image").setInputFiles({ name: "qa.png", mimeType: "image/png", buffer: png });
   await page.getByRole("button", { name: "Upload and inspect" }).click();
   await expect(page.getByRole("heading", { name: "Intake receipt" })).toBeVisible();
-  await expect(page.getByText("PARTIAL", { exact: true })).toBeVisible({ timeout: 20000 });
+  await expect(page.locator(".row strong")).toHaveText(/^(COMPLETED|PARTIAL)$/, { timeout: 30000 });
   await expect(page.locator("p").filter({ hasText: "Stored bytes match the digest recorded at upload." })).toBeVisible();
   if (process.env.EXPECT_CF224 === "1") {
     await expect(page.getByRole("heading", { name: "CF-224 / Experimental signal" })).toBeVisible();

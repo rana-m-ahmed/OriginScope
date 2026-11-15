@@ -99,3 +99,35 @@ class Health(BaseModel):
     storage: str
     worker: str
     model: str
+
+
+class ProvenanceRecord(BaseModel):
+    presence: Literal["ABSENT", "PRESENT", "UNKNOWN"]
+    validation: Literal["VALID", "INVALID", "UNSUPPORTED", "ERROR", "NOT_APPLICABLE"]
+    trust: Literal["TRUSTED_UNDER_POLICY", "UNTRUSTED", "UNASSESSED"]
+    active_manifest: str | None = None
+    assertions: list[dict[str, Any]] = []
+    ingredients: list[dict[str, Any]] = []
+    validation_codes: list[str] = []
+    sdk_version: str
+    policy_id: str
+    anchors_sha256: str
+    remote_fetch: Literal[False] = False
+    privacy: str = "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+
+
+class ReportRequest(BaseModel):
+    analysis_id: str = Field(min_length=1, max_length=64)
+
+
+class ReportInfo(BaseModel):
+    report_id: str
+    analysis_id: str
+    version: int
+    status: Literal["QUEUED", "RUNNING", "READY", "ERROR"]
+    created_at: float
+    finished_at: float | None = None
+    snapshot_sha256: str
+    pdf_sha256: str | None = None
+    json_sha256: str | None = None
+    reason_code: str | None = None

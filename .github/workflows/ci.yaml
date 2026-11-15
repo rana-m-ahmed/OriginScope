@@ -20,7 +20,6 @@ jobs:
       - run: npm ci && npm run contracts && npm run typecheck && npm run build
         working-directory: apps/web
       - run: git diff --exit-code packages/contracts
-      - run: docker compose config --quiet
       - run: npx playwright install --with-deps chromium
         working-directory: apps/web
       - name: Run complete local pipeline

@@ -1,5 +1,6 @@
 .venv/
 .venv-ml/
+.tools/
 *.tsbuildinfo
 node_modules/
 .next/

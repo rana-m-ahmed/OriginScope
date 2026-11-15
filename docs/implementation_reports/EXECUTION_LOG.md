@@ -1,5 +1,26 @@
 # Execution log — kickoff, 2026-11-15 (Asia/Karachi)
 
+## Local backend continuation (latest)
+
+The user removed Docker from scope. Its files and Compose CI check were removed. `.venv` / `.venv-ml` are canonical.
+Implemented metadata/C2PA and immutable PDF/JSON/ZIP reports; full suite: 37 passed with real CF-224. Both `pip check`
+commands, Ruff, TS generation/typecheck and production build passed. The live backend smoke completed all five
+stages, exported a verified sample bundle and deleted the QA evidence. See LOCAL_BACKEND_PROVENANCE_REPORT_RECEIPT.md
+and local-backend-verification.json for exact details. Report-specific follow-up tests also reject a tampered bundle
+and assert identical ZIP bytes on repeated downloads of one immutable report.
+
+The browser regression initially used a running Next production server while `.next` had been rebuilt; all four
+tests stalled before hydrated file selection. Restarting against the final assets resolved this: 4/4 passed (29.9s)
+against the real updated backend/model. No timeout was relaxed to hide that failure.
+
+ExifTool official mirrors reset connections; pinned npm SHA-512 fallback is disclosed in exiftool-source.json.
+C2PA's `Remote:` base-error mapping and rejected empty trust bundle were resolved with pinned-version handling
+and an explicit default-deny CA anchor. An inherited ML tooling constraint required cryptography 48.0.1 for QA;
+both virtual environments were rechecked without conflicts. No global installation was changed.
+
+The sections below are retained historical kickoff receipts; the Docker blocker and pending EXIF/C2PA/PDF entries
+are superseded by the local continuation, not current requirements.
+
 ## Baseline and inputs
 
 - Read both supplied v3 markdown files; copied unchanged and SHA-256 recorded in `input-sources.json`.

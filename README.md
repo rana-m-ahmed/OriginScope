@@ -4,8 +4,8 @@ An evidence-first image investigation workbench. This kickoff implements a worki
 original upload → SHA-256 receipt → protected sanitized preview → durable worker → independent findings →
 real CF-224 CPU inference when qualified → JSON export → deletion.
 
-**This is the first engineering milestone, not the completed product.** Metadata/Content Credentials,
-PDF reports, cases, Deep Inspection and Benchmark Lab are still pending. No calibrated AI probability,
+**This is an evolving backend milestone, not the completed product.** Metadata/Content Credentials and versioned
+PDF/JSON/ZIP reports are implemented. Cases, Deep Inspection and Benchmark Lab are still pending. No calibrated AI probability,
 universal authenticity verdict, forensic certification or independent accuracy claim is provided.
 
 ## Start the already-installed local build
@@ -45,8 +45,7 @@ python -m scripts.run_local
 ```
 
 Without qualified model assets the same journey works with `PARTIAL` results and explicit model `UNSUPPORTED`.
-Docker Compose is included for this no-model mode but **not tested locally: Docker is not installed**.
-Do not equate YAML presence with container verification. The optional model runtime is not included in that image yet.
+All development and validation run locally in `.venv` / `.venv-ml`. Docker is not required; its scaffolding and CI check have been removed per the user request.
 
 ## Optional real CF-224
 
@@ -165,8 +164,50 @@ The running worker purges expired evidence; offline expiry blocks reads immediat
 the worker/startup reconciliation. Deletion revokes reads and removes unreferenced objects and previews; shared objects
 remain while another live upload references them. No backup purge or filesystem secure-erasure promise is made.
 
-JSON export is the analysis record, not a completed forensic PDF report. `X-Artifact-SHA256` provides its detached digest;
+Analysis JSON export remains available. Reports now have their own immutable versions and durable jobs. `X-Artifact-SHA256` provides each download digest;
 `python -m scripts.verify_artifact <file> <digest>` independently verifies bytes. Original images and tokens are excluded.
 
 Local private deployment only. The decoder has a timeout subprocess, not a complete OS resource sandbox. Hosted auth,
 quotas/rate limits, parser memory isolation, PostgreSQL/multi-host queues and deployment testing remain release gates.
+
+## Metadata, provenance and report APIs
+
+Install the pinned local portable ExifTool on Windows (no system installation):
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.setup_exiftool
+```
+
+The default installer uses the pinned `exiftool-vendored.exe` npm mirror with SHA-512 verification. Official SourceForge
+downloads failed in this environment; `--source official` remains available and checks the author's ZIP SHA-256. The
+actual source receipt is in `.tools/exiftool/receipt.json`. On other platforms configure `ORIGINSCOPE_EXIFTOOL` explicitly.
+
+The normal worker now extracts an allowlist of EXIF/XMP/IPTC fields with a timeout/output cap. GPS tags, serial numbers,
+ownership and arbitrary free-text fields are excluded. Selected metadata fields remain user-editable assertions.
+C2PA uses the official SDK in a bounded child process: presence, signature/binding and signer trust are separate. Remote
+manifest/OCSP fetching is disabled and tested with a local network sentinel. Default trust deliberately accepts no publisher;
+see [policies/README.md](policies/README.md) before configuring `ORIGINSCOPE_TRUST_ANCHORS`.
+
+After an analysis reaches a terminal state, call authenticated `POST /v1/reports` with `{"analysis_id": "..."}`.
+Poll `GET /v1/reports/{id}`. Download `/pdf`, `/json`, `/receipt` or `/bundle` with the same evidence bearer token.
+The worker freezes the analysis and method/policy identities, renders plain text directly to PDF without HTML or network
+resources, then computes detached artifact hashes. This intentionally avoids an HTML renderer's external resource resolver.
+New report requests create new versions; idempotent retries reuse the same request. Deleting evidence cascades its reports.
+
+The basic frontend still emphasizes upload/results. Report creation is currently an API workflow; use `/docs` or the smoke
+command below, not an unimplemented UI control. The bundled Vera font supports the tested Latin text; full complex-script
+typography and representative long-report layout review remain later work.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.backend_smoke
+```
+
+This exercises a running local server with a generated signed QA raster, exports a sample under
+`docs/implementation_reports/sample-report/`, then deletes the uploaded evidence. It does not establish real-world detector accuracy.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.verify_report_bundle docs/implementation_reports/sample-report/reviewer-bundle.zip
+```
+
+The verifier checks PDF/JSON hashes, sizes and finding references. It does not authenticate a signer of the detached receipt.
+Latest local verification: [LOCAL_BACKEND_PROVENANCE_REPORT_RECEIPT.md](docs/implementation_reports/LOCAL_BACKEND_PROVENANCE_REPORT_RECEIPT.md).

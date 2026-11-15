@@ -1,9 +1,0 @@
-.git
-.venv*
-.data
-.npm-cache
-**/node_modules
-**/.next
-**/__pycache__
-**/test-results
-**/*.tsbuildinfo

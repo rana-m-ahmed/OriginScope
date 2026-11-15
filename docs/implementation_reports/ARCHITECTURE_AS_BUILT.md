@@ -46,7 +46,7 @@ durability of directory metadata have not been certified.
 Versioned SQL migrations create stored_objects, evidence, analyses, stages, findings, jobs, audit_events,
 worker_heartbeats and immutable per-run analysis_configs. Foreign keys cascade analysis records on evidence deletion.
 The current persistence adapter is SQLite-specific. PostgreSQL requires an explicit later adapter/migration;
-it is not claimed to work by changing a connection string. Cases/reports/benchmarks will get real schemas when implemented.
+it is not claimed to work by changing a connection string. Reports now use migration 003 with frozen snapshots and immutable artifact BLOBs; cases/benchmarks remain future modules.
 
 ## Durable execution
 
@@ -77,6 +77,25 @@ No threshold is calibrated: raw logit and sigmoid score are model response, not 
 ## Current constraints
 
 Tokens live only in UI memory; page reload loses access. The basic UI polls at 1.2 seconds.
-No durable browser session, case auth, PDF report or hosted/public mode is implemented.
-Metadata and C2PA are explicitly UNSUPPORTED, not negative/ABSENT findings.
+No durable browser session, case auth or hosted/public mode is implemented.
+ExifTool metadata and official C2PA are implemented with per-run frozen policies; missing tools still produce explicit unsupported states.
+Versioned PDF/JSON/receipt exports are queued in the same DB and inherit evidence authorization and deletion.
 All current claims cite successful findings; the assessment stays INSUFFICIENT_EVIDENCE.
+
+## Local provenance/report continuation
+
+The user's latest instruction removes Docker from the workflow. Run locally in `.venv` / `.venv-ml`; Docker files and
+the CI Compose check were removed. The worker now bounds metadata/C2PA child runtime and stdout/stderr. It validates
+original SHA before parsing. Metadata uses a fixed allowlist with GPS/serial/owner/free-text exclusion; C2PA uses explicit
+trust anchors (default deny) and disabled remote/OCSP fetching. Policy/tool identities and roots are frozen per analysis.
+
+Report jobs persist immutable snapshots and status/lease state in `reports`. PDF/JSON/receipt BLOBs finalize atomically
+under a fenced lease. Text goes directly through ReportLab canvas; no HTML/URLs/images enter a renderer. Final PDF/JSON
+hashes live in a detached receipt, not inside the PDF itself. Deletion cascades artifacts. The local queue gives reports
+a turn after four analyses to avoid unbounded starvation; otherwise analyses keep priority. Report creation remains an
+API workflow, without spending this backend tranche on UI controls.
+
+Relevant entry points: `forensic_policy.py`, `services/worker/forensics/`, `reports.py`, `services/worker/reporting/`.
+`policies/README.md` explains the default deny anchor and opt-in local trust root bundle. The current C2PA policy does
+not represent a maintained public publisher trust list. This remains local private software with timeout isolation,
+not a full OS parser security sandbox or public deployment certification.

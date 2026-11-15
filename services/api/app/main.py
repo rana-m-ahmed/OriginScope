@@ -5,6 +5,7 @@ import re
 import secrets
 import time
 from contextlib import asynccontextmanager
+from typing import Literal
 from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Header, Request, Response
@@ -15,11 +16,22 @@ from starlette.exceptions import HTTPException
 
 from .analysis import authorize_analysis, create_analysis, get_analysis, models
 from .config import Settings
-from .contracts import Analysis, AnalysisRequest, Evidence, Health, ModelCard, Problem, UploadReceipt
+from .contracts import (
+    Analysis,
+    AnalysisRequest,
+    Evidence,
+    Health,
+    ModelCard,
+    Problem,
+    ReportInfo,
+    ReportRequest,
+    UploadReceipt,
+)
 from .database import Database
 from .errors import DomainError
 from .evidence import EvidenceStore, authorize, public_evidence
 from .model_registry import qualification
+from .reports import create_report, report_artifact, report_info
 
 
 def bearer(authorization: str | None = Header(default=None)) -> str:
@@ -257,6 +269,31 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/v1/models", response_model=list[ModelCard])
     def registry():
         return models(settings)
+
+    @app.post("/v1/reports", response_model=ReportInfo, status_code=202)
+    def queue_report(
+        body: ReportRequest, token: str = Depends(bearer), key: str | None = Depends(idempotency)
+    ):
+        report_id = create_report(database, settings, body.analysis_id, token, key)
+        return report_info(database, report_id, token)
+
+    @app.get("/v1/reports/{report_id}", response_model=ReportInfo)
+    def get_report(report_id: str, token: str = Depends(bearer)):
+        return report_info(database, report_id, token)
+
+    @app.get("/v1/reports/{report_id}/{kind}")
+    def download_report(
+        report_id: str, kind: Literal["pdf", "json", "receipt", "bundle"], token: str = Depends(bearer)
+    ):
+        payload, media, filename = report_artifact(database, report_id, token, kind)
+        return Response(
+            payload,
+            media_type=media,
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "X-Artifact-SHA256": hashlib.sha256(payload).hexdigest(),
+            },
+        )
 
     return app
 

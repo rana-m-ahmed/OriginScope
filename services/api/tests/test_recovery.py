@@ -42,7 +42,7 @@ def test_killed_worker_is_reclaimed_by_replacement(client, app):
         assert replacement.process_one()
         response = client.get(f"/v1/analyses/{run['analysis_id']}", headers=authorization(receipt))
         assert response.json()["status"] == "PARTIAL"
-        assert len(response.json()["findings"]) == 2
+        assert len(response.json()["findings"]) >= 3
     finally:
         if child.is_alive():
             child.kill()

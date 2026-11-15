@@ -1,0 +1,135 @@
+import hashlib
+import io
+import json
+import time
+import zipfile
+
+import pytest
+from pypdf import PdfReader
+
+from services.worker.pipeline import Worker
+
+from .conftest import authorization, upload
+from .test_analysis import start
+
+
+def analyzed(client, app):
+    receipt = upload(client).json()
+    run = start(client, receipt)
+    worker = Worker(app.state.settings, app.state.database, app.state.store)
+    assert worker.process_one()
+    return receipt, run, worker
+
+
+def queue(client, receipt, run, key="report-retry-key"):
+    response = client.post(
+        "/v1/reports",
+        json={"analysis_id": run["analysis_id"]},
+        headers={**authorization(receipt), "Idempotency-Key": key},
+    )
+    assert response.status_code == 202, response.text
+    return response.json()
+
+
+def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path):
+    receipt, run, worker = analyzed(client, app)
+    report = queue(client, receipt, run)
+    assert queue(client, receipt, run)["report_id"] == report["report_id"]
+    base = f"/v1/reports/{report['report_id']}"
+    assert client.get(base + "/pdf", headers=authorization(receipt)).status_code == 409
+    assert worker.process_one()
+    ready = client.get(base, headers=authorization(receipt)).json()
+    assert ready["status"] == "READY"
+    bundle = client.get(base + "/bundle", headers=authorization(receipt))
+    assert hashlib.sha256(bundle.content).hexdigest() == bundle.headers["x-artifact-sha256"]
+    assert client.get(base + "/bundle", headers=authorization(receipt)).content == bundle.content
+    from scripts.verify_report_bundle import verify
+
+    exported = tmp_path / "reviewer.zip"
+    exported.write_bytes(bundle.content)
+    assert verify(exported)["status"] == "BYTE_AND_REFERENCE_CHECKS_PASSED"
+    with zipfile.ZipFile(io.BytesIO(bundle.content)) as archive:
+        assert set(archive.namelist()) == {"report.pdf", "report.json", "receipt.json"}
+        manifest = json.loads(archive.read("receipt.json"))
+        for name, entry in manifest["artifacts"].items():
+            payload = archive.read(name)
+            assert hashlib.sha256(payload).hexdigest() == entry["sha256"]
+            assert len(payload) == entry["size"]
+        text = "\n".join(p.extract_text() for p in PdfReader(io.BytesIO(archive.read("report.pdf"))).pages)
+        assert receipt["sha256"] in text
+        assert ready["pdf_sha256"] not in text
+        assert "not a certificate of image authenticity" in text
+        assert receipt["access_token"] not in text
+        assert "scope" in json.loads(archive.read("receipt.json"))
+        tampered = tmp_path / "tampered.zip"
+        with zipfile.ZipFile(tampered, "w") as changed:
+            for name in archive.namelist():
+                changed.writestr(name, b"tampered" if name == "report.pdf" else archive.read(name))
+    with pytest.raises(ValueError, match="Artifact digest or length mismatch"):
+        verify(tampered)
+    assert client.get(base + "/pdf", headers={"Authorization": "Bearer " + "b" * 43}).status_code == 404
+    second = queue(client, receipt, run, "report-new-version")
+    assert second["version"] == 2 and second["report_id"] != report["report_id"]
+    assert client.get(base, headers=authorization(receipt)).json()["pdf_sha256"] == ready["pdf_sha256"]
+    assert (
+        client.delete(f"/v1/evidence/{receipt['evidence_id']}", headers=authorization(receipt)).status_code
+        == 204
+    )
+    assert client.get(base + "/bundle", headers=authorization(receipt)).status_code == 404
+    with app.state.database.connect() as db:
+        assert db.execute("SELECT count(*) FROM reports").fetchone()[0] == 0
+
+
+def test_report_rejects_unfinished_or_unresolved_analysis(client, app):
+    receipt = upload(client).json()
+    run = start(client, receipt)
+    assert (
+        client.post(
+            "/v1/reports", json={"analysis_id": run["analysis_id"]}, headers=authorization(receipt)
+        ).status_code
+        == 409
+    )
+
+
+def test_report_recovery_is_bounded_and_failure_does_not_change_analysis(client, app):
+    receipt, run, worker = analyzed(client, app)
+    report = queue(client, receipt, run)
+    with app.state.database.transaction() as db:
+        db.execute(
+            "UPDATE reports SET status='RUNNING',lease_until=0,attempts=?", (app.state.settings.max_attempts,)
+        )
+    assert not worker.process_one()
+    info = client.get(f"/v1/reports/{report['report_id']}", headers=authorization(receipt)).json()
+    assert info["status"] == "ERROR" and info["reason_code"] == "REPORT_RETRY_EXHAUSTED"
+    assert (
+        client.get(f"/v1/analyses/{run['analysis_id']}", headers=authorization(receipt)).json()["status"]
+        == "PARTIAL"
+    )
+
+
+def test_renderer_treats_markup_as_text_and_has_no_links():
+    from services.worker.reporting.render import render_pdf
+
+    hostile = '<a href="file:///secret">café</a><script>alert(1)</script>'
+    snapshot = {
+        "report_id": "qa",
+        "version": 1,
+        "created_at": time.time(),
+        "privacy": "redacted",
+        "configuration": {},
+        "analysis": {
+            "analysis_id": "qa",
+            "status": "PARTIAL",
+            "original_sha256": "0" * 64,
+            "config_sha256": "1" * 64,
+            "assessment": {"claims": [{"text": hostile, "finding_ids": ["qa-finding"]}], "limitations": []},
+            "stages": [],
+            "findings": [],
+        },
+    }
+    pdf = render_pdf(snapshot, "2" * 64)
+    reader = PdfReader(io.BytesIO(pdf))
+    text = "\n".join(p.extract_text() for p in reader.pages)
+    assert "café" in text and "<script>" in text
+    assert all(not page.get("/Annots") for page in reader.pages)
+    assert not reader.trailer["/Root"].get("/OpenAction")
