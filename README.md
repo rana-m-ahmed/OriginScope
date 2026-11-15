@@ -5,7 +5,7 @@ original upload → SHA-256 receipt → protected sanitized preview → durable 
 real CF-224 CPU inference when qualified → JSON export → deletion.
 
 **This is an evolving backend milestone, not the completed product.** Metadata/Content Credentials and versioned
-PDF/JSON/ZIP reports are implemented. Cases, Deep Inspection and Benchmark Lab are still pending. No calibrated AI probability,
+PDF/JSON/ZIP reports, private case APIs, bounded Deep diagnostics and development-only Benchmark Lab APIs are implemented. No calibrated AI probability,
 universal authenticity verdict, forensic certification or independent accuracy claim is provided.
 
 ## Start the already-installed local build
@@ -105,6 +105,9 @@ npm.cmd --prefix apps/web run start
 | Evidence storage and expiry | `services/api/app/evidence.py` |
 | Schema and migrations | `services/api/app/database.py`, `migrations/` |
 | Durable analysis intent and assessment | `services/api/app/analysis.py` |
+| Private owners, cases and human notes | `services/api/app/owners.py`, `cases.py`, `case_routes.py` |
+| Dataset admission and frozen benchmark intent | `services/api/app/benchmark_preflight.py`, `benchmarks.py` |
+| Real benchmark execution and metrics | `services/worker/benchmarks/` |
 | Leased worker and stage isolation | `services/worker/pipeline.py` |
 | Model protocol and official adapter | `services/worker/inference/` |
 | Canonical API types | `services/api/app/contracts.py` |
@@ -115,6 +118,11 @@ npm.cmd --prefix apps/web run start
 
 Read [AGENTS.md](AGENTS.md) for concise change boundaries. Avoid scanning upstream ML source for ordinary API edits.
 The supplied plan references an older starter and archives that are absent here; no historical experiments were recovered.
+
+Private cases and Benchmark Lab currently use the API explorer, while the browser retains the basic Quick Check.
+Create an owner locally with `.venv\Scripts\python.exe -m scripts.create_owner`; the ignored `.data/private-owner.json`
+contains its secret key. See [the private workspace receipt](docs/implementation_reports/PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md)
+for retention, revocation, API usage, sample reports and verification. Do not use an owner key as an upload key.
 
 ## Verify
 

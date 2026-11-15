@@ -46,7 +46,7 @@ durability of directory metadata have not been certified.
 Versioned SQL migrations create stored_objects, evidence, analyses, stages, findings, jobs, audit_events,
 worker_heartbeats and immutable per-run analysis_configs. Foreign keys cascade analysis records on evidence deletion.
 The current persistence adapter is SQLite-specific. PostgreSQL requires an explicit later adapter/migration;
-it is not claimed to work by changing a connection string. Reports now use migration 003 with frozen snapshots and immutable artifact BLOBs; cases/benchmarks remain future modules.
+it is not claimed to work by changing a connection string. Reports use migration 003 with frozen snapshots and immutable artifact BLOBs. Migrations 004/005 add private owners, case retention/notes, immutable dataset manifests and leased benchmark runs.
 
 ## Durable execution
 
@@ -77,7 +77,7 @@ No threshold is calibrated: raw logit and sigmoid score are model response, not 
 ## Current constraints
 
 Tokens live only in UI memory; page reload loses access. The basic UI polls at 1.2 seconds.
-No durable browser session, case auth or hosted/public mode is implemented.
+No durable browser session or hosted/public mode is implemented. Private case authorization uses locally bootstrapped owner keys, not hosted identity.
 ExifTool metadata and official C2PA are implemented with per-run frozen policies; missing tools still produce explicit unsupported states.
 Versioned PDF/JSON/receipt exports are queued in the same DB and inherit evidence authorization and deletion.
 All current claims cite successful findings; the assessment stays INSUFFICIENT_EVIDENCE.
@@ -90,10 +90,10 @@ original SHA before parsing. Metadata uses a fixed allowlist with GPS/serial/own
 trust anchors (default deny) and disabled remote/OCSP fetching. Policy/tool identities and roots are frozen per analysis.
 
 Report jobs persist immutable snapshots and status/lease state in `reports`. PDF/JSON/receipt BLOBs finalize atomically
-under a fenced lease. Text goes directly through ReportLab canvas; no HTML/URLs/images enter a renderer. Final PDF/JSON
+under a fenced lease. Escaped text flows through static ReportLab flowables; no user HTML/URLs/images enter a renderer. Final PDF/JSON
 hashes live in a detached receipt, not inside the PDF itself. Deletion cascades artifacts. The local queue gives reports
-a turn after four analyses to avoid unbounded starvation; otherwise analyses keep priority. Report creation remains an
-API workflow, without spending this backend tranche on UI controls.
+a turn after four analyses and benchmarks a turn after eight other completed jobs. Report creation also has basic
+browser controls; private case and benchmark workflows currently use the API explorer.
 
 Relevant entry points: `forensic_policy.py`, `services/worker/forensics/`, `reports.py`, `services/worker/reporting/`.
 `policies/README.md` explains the default deny anchor and opt-in local trust root bundle. The current C2PA policy does
@@ -113,3 +113,24 @@ The PDF uses flowable tables and escaped dynamic text with a reference-indexed h
 There are no image tags, external fetches or active links in the renderer. JSON retains exact raw values/recipes.
 The UI's ReportControls uses generated types and capability-authorized, checksum-verified downloads; reviewer notes
 remain explicitly unverified human text. Earlier raw-style report artifacts are retained unchanged.
+
+## Private workspaces and development evaluation
+
+`owners.py` owns hashed expiring/revocable local keys; `cases.py` owns case mutations, bounded immutable note
+revisions and explicit retention grants. Evidence authorization accepts the original live image capability or
+a live owner key with a current case/dataset grant. Storage retention is the maximum of anonymous expiry and
+all explicit grant deadlines. Anonymous access does not extend when storage does. Cascading deletes and
+reconciliation preserve shared physical-object refcounts; originals remain unchanged.
+
+`benchmark_preflight.py` checks manifests, not legal rights or independent ancestry. `benchmarks.py` strips raw
+capabilities, checks original identities and commits a frozen model/task/selection/code/threshold spec together
+with queued intent. Only development/QA roles execute. The separate worker module persists one row at a time
+under a fenced lease and reuses committed rows after interruption. Missing originals are error rows with no score.
+`metrics.py` separates performance-only QA from binary-origin metrics, carries sample/dependence limitations
+and uses only a declared threshold. `scripts/recompute_benchmark.py` checks exported row identities against the
+frozen spec and replays the same published metric function without model/API services.
+
+Case reports snapshot only applicable notes on explicit inclusion and require the case owner even when the
+original image capability is known. Schema/contract generation includes all private APIs. They currently have
+API-explorer access; browser case/benchmark controls, hosted identity and independent evaluation remain future work.
+Migration 006 indexes grants by evidence, owner/expiry lookups, case histories and benchmark queue/lease scans.

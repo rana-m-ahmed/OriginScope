@@ -21,15 +21,42 @@ def token_digest(token: str) -> str:
     return digest_bytes(token.encode())
 
 
-def authorize(db, evidence_id: str, token: str):
+def authorize(db, evidence_id: str, token: str, *, allow_owner: bool = True):
     row = db.execute("SELECT * FROM evidence WHERE evidence_id=?", (evidence_id,)).fetchone()
     if (
-        row is None
-        or row["expires_at"] <= time.time()
-        or not secrets.compare_digest(row["token_hash"], token_digest(token))
+        row is not None
+        and row["expires_at"] > time.time()
+        and secrets.compare_digest(row["token_hash"], token_digest(token))
     ):
-        raise DomainError(404, "NOT_FOUND", "Evidence is unavailable or access has expired.")
-    return row
+        return row
+    if allow_owner:
+        from .owners import owner_for_token
+
+        owner = owner_for_token(db, token)
+        if owner:
+            return authorize_owner_evidence(db, evidence_id, owner["owner_id"])
+    raise DomainError(404, "NOT_FOUND", "Evidence is unavailable or access has expired.")
+
+
+def authorize_owner_evidence(db, evidence_id: str, owner_id: str):
+    from .owners import require_owner
+
+    require_owner(db, owner_id)
+    now = time.time()
+    row = db.execute(
+        "SELECT * FROM evidence WHERE evidence_id=? AND retention_until>?", (evidence_id, now)
+    ).fetchone()
+    case_grant = db.execute(
+        "SELECT 1 FROM case_evidence e JOIN cases c USING(case_id) WHERE e.evidence_id=? AND c.owner_id=? AND e.retain_until>?",
+        (evidence_id, owner_id, now),
+    ).fetchone()
+    dataset_grant = db.execute(
+        "SELECT 1 FROM dataset_evidence e JOIN benchmark_datasets d USING(dataset_id) WHERE e.evidence_id=? AND d.owner_id=? AND e.retain_until>?",
+        (evidence_id, owner_id, now),
+    ).fetchone()
+    if row and (case_grant or dataset_grant):
+        return row
+    raise DomainError(404, "NOT_FOUND", "Evidence is unavailable or access has expired.")
 
 
 def public_evidence(row) -> dict:
@@ -138,7 +165,7 @@ class EvidenceStore:
                     (digest, size),
                 )
                 db.execute(
-                    "INSERT INTO evidence VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO evidence(evidence_id,sha256,size,media_type,width,height,preview_sha256,token_hash,created_at,expires_at,upload_key,retention_until) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         evidence_id,
                         digest,
@@ -151,6 +178,7 @@ class EvidenceStore:
                         now,
                         expires,
                         key,
+                        expires,
                     ),
                 )
                 db.execute(
@@ -167,8 +195,11 @@ class EvidenceStore:
         """Exclusive DB lock also fences finalization; delete only objects with no live references."""
         with self.database.transaction() as db:
             if expire:
+                from .cases import recalculate_retention
+
+                recalculate_retention(db)
                 expired = db.execute(
-                    "SELECT evidence_id,sha256 FROM evidence WHERE expires_at<=?", (time.time(),)
+                    "SELECT evidence_id,sha256 FROM evidence WHERE retention_until<=?", (time.time(),)
                 )
                 for row in expired.fetchall():
                     db.execute("DELETE FROM evidence WHERE evidence_id=?", (row["evidence_id"],))

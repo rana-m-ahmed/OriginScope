@@ -13,7 +13,14 @@ from .errors import DomainError
 
 
 def create_report(
-    database, settings, analysis_id: str, token: str, key: str | None, reviewer_note: str = ""
+    database,
+    settings,
+    analysis_id: str,
+    token: str,
+    key: str | None,
+    reviewer_note: str = "",
+    case_id: str | None = None,
+    include_case_notes: bool = False,
 ) -> str:
     analysis = get_analysis(database, analysis_id, token)
     if analysis.status in ("QUEUED", "RUNNING"):
@@ -23,6 +30,42 @@ def create_report(
         raise DomainError(409, "UNRESOLVED_CLAIM", "A report claim does not resolve to completed evidence.")
     with database.transaction() as db:
         authorize_analysis(db, analysis_id, token)
+        case_context = None
+        if case_id:
+            from .cases import authorized_case
+            from .owners import owner_for_token
+
+            owner = owner_for_token(db, token)
+            if not owner:
+                raise DomainError(
+                    401, "OWNER_AUTH_REQUIRED", "Case report context requires the private owner key."
+                )
+            case = authorized_case(db, case_id, owner["owner_id"])
+            if not db.execute(
+                "SELECT 1 FROM case_evidence WHERE case_id=? AND evidence_id=? AND retain_until>?",
+                (case_id, analysis.evidence_id, time.time()),
+            ).fetchone():
+                raise DomainError(404, "NOT_FOUND", "The analysis evidence is not available in this case.")
+            notes = []
+            if include_case_notes:
+                notes = [
+                    dict(n)
+                    for n in db.execute(
+                        "SELECT n.note_id,n.revision,n.text,n.evidence_id,n.created_at FROM case_notes n WHERE case_id=? "
+                        "AND (evidence_id IS NULL OR evidence_id=?) AND revision=(SELECT max(r.revision) FROM case_notes r WHERE r.note_id=n.note_id) ORDER BY created_at LIMIT 50",
+                        (case_id, analysis.evidence_id),
+                    )
+                ]
+            case_context = {
+                "case_id": case_id,
+                "title": case["title"],
+                "case_version": case["version"],
+                "notes": notes,
+                "notes_included": include_case_notes,
+                "note_scope": "At most 50 latest case-wide or selected-evidence notes; human statements, not automatic findings.",
+            }
+        elif include_case_notes:
+            raise DomainError(422, "CASE_REQUIRED", "Select an authorized case before including its notes.")
         if key:
             existing = db.execute(
                 "SELECT report_id FROM reports WHERE analysis_id=? AND idempotency_key=?", (analysis_id, key)
@@ -31,7 +74,11 @@ def create_report(
                 previous = json.loads(
                     db.execute("SELECT snapshot FROM reports WHERE report_id=?", (existing[0],)).fetchone()[0]
                 )
-                if previous.get("reviewer_note", "") != reviewer_note:
+                if (
+                    previous.get("reviewer_note", "") != reviewer_note
+                    or previous.get("case_id") != case_id
+                    or previous.get("include_case_notes", False) != include_case_notes
+                ):
                     raise DomainError(409, "IDEMPOTENCY_CONFLICT", "Retry key has a different reviewer note.")
                 return existing[0]
         if (
@@ -60,17 +107,20 @@ def create_report(
                 "analysis": analysis.model_dump(),
                 "review": analysis.assessment.review.model_dump() if analysis.assessment.review else None,
                 "reviewer_note": reviewer_note,
+                "case_id": case_id,
+                "include_case_notes": include_case_notes,
+                "case_context": case_context,
                 "configuration": config,
-                "privacy": "Raw original image, access tokens and location metadata are excluded.",
+                "privacy": "Raw originals and access tokens are excluded; GPS metadata tags are excluded. Optional human notes may contain personal information supplied by their author.",
             },
             sort_keys=True,
             ensure_ascii=False,
         ).encode()
         digest = hashlib.sha256(snapshot).hexdigest()
         db.execute(
-            "INSERT INTO reports(report_id,analysis_id,version,status,created_at,snapshot_sha256,snapshot,idempotency_key) "
-            "VALUES (?,?,?,'QUEUED',?,?,?,?)",
-            (report_id, analysis_id, version, created, digest, snapshot, key),
+            "INSERT INTO reports(report_id,analysis_id,version,status,created_at,snapshot_sha256,snapshot,idempotency_key,case_id) "
+            "VALUES (?,?,?,'QUEUED',?,?,?,?,?)",
+            (report_id, analysis_id, version, created, digest, snapshot, key, case_id),
         )
         db.execute(
             "INSERT INTO audit_events(object_id,action,at) VALUES (?,?,?)",
@@ -84,6 +134,14 @@ def authorized_report(db, report_id: str, token: str):
     if not row:
         raise DomainError(404, "NOT_FOUND", "Report is unavailable.")
     authorize_analysis(db, row["analysis_id"], token)
+    if row["case_id"]:
+        from .cases import authorized_case
+        from .owners import owner_for_token
+
+        owner = owner_for_token(db, token)
+        if not owner:
+            raise DomainError(404, "NOT_FOUND", "Case report is unavailable.")
+        authorized_case(db, row["case_id"], owner["owner_id"])
     return row
 
 

@@ -16,6 +16,7 @@ class Worker:
         self.worker_id = str(uuid4())
         self.cf224 = None
         self.analyses_since_report = 0
+        self.jobs_since_benchmark = 0
 
     def claim(self):
         now = time.time()
@@ -66,16 +67,28 @@ class Worker:
 
     def process_one(self) -> bool:
         self.store.reconcile()
+        from services.worker.benchmarks.jobs import process_one as benchmark_one
         from services.worker.reporting.jobs import process_one
 
+        if self.jobs_since_benchmark >= 8 and benchmark_one(self):
+            self.jobs_since_benchmark = 0
+            return True
         if self.analyses_since_report >= 4 and process_one(self):
             self.analyses_since_report = 0
+            self.jobs_since_benchmark += 1
             return True
         job = self.claim()
         if job is None:
-            return process_one(self)
+            if process_one(self):
+                self.jobs_since_benchmark += 1
+                return True
+            if benchmark_one(self):
+                self.jobs_since_benchmark = 0
+                return True
+            return False
         self.execute(*job)
         self.analyses_since_report += 1
+        self.jobs_since_benchmark += 1
         return True
 
     def execute(self, analysis_id: str, lease: str):

@@ -15,9 +15,9 @@ json_export,INTEGRATION_VERIFIED,Detached header hash browser rehash and indepen
 exiftool_metadata,INTEGRATION_VERIFIED,Real ExifTool 13.63 allowlist and GPS tag exclusion
 c2pa_validation,INTEGRATION_VERIFIED,SDK 0.39 absent trusted untrusted tampered corrupt and no-network QA
 pdf_report,INTEGRATION_VERIFIED,Queued immutable PDF JSON ZIP and detached hashes; direct text renderer
-cases_and_user_auth,DEFERRED,Only per-evidence capabilities implemented
-deep_inspection,DEFERRED,No CF384 or transformation diagnostic run
-benchmark_lab,DEFERRED,No dataset admission or benchmark executed
+cases_and_user_auth,API_INTEGRATION_VERIFIED,Local owner keys cases retention and revisioned notes; hosted login and case UI pending
+deep_inspection,BOUNDED_REAL_INFERENCE_VERIFIED,CF224 transformation diagnostics implemented; independent second detector pending
+benchmark_lab,API_REAL_INFERENCE_VERIFIED,Dataset admission frozen runs real QA inference and replay; no independent accuracy dataset
 team_trained_vit,BLOCKED,No rights-cleared training data or team checkpoint
 public_hosting,BLOCKED,Identity quotas parser sandbox deployment gates pending
 hosted_ci,IMPLEMENTED_UNTESTED,Workflow exists; no remote CI run
@@ -27,3 +27,5 @@ human_readable_interpretation,INTEGRATION_VERIFIED,Scoped weights alternative vi
 bounded_technical_diagnostics,INTEGRATION_VERIFIED,JPEG tables color facts and bounded luminance stats; no origin threshold
 processing_stability,REAL_INFERENCE_VERIFIED,Three derived CF224 views plus native baseline; one unique image
 report_download_controls,INTEGRATION_VERIFIED,Browser creates protected PDF ZIP with checksum verification
+case_report_privacy,INTEGRATION_VERIFIED,Frozen human notes require case owner; original image key cannot read private report
+benchmark_metric_arithmetic,REFERENCE_PARITY_VERIFIED,250 deterministic score arrays agree with scikit-learn within 1.12e-16

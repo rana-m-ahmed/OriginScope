@@ -1,0 +1,8 @@
+﻿{
+  "status": "REFERENCE_PARITY_PASSED",
+  "cases": 250,
+  "seed": 1729,
+  "sklearn_version": "1.9.0",
+  "max_absolute_error": 1.1102230246251565e-16,
+  "scope": "AUROC and standardized pAUC arithmetic on generated score/label arrays including ties. No images, model accuracy, thresholds, or independent dataset validation."
+}

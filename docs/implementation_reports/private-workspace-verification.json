@@ -1,0 +1,12 @@
+{
+  "checkpoint": "2026-11-16-private-workspace-benchmark",
+  "environment": "Windows local .venv and .venv-ml; no Docker",
+  "backend_full": {"passed": 70, "failed": 0, "skipped": 0, "seconds": 94.03, "real_cf224": true},
+  "final_benchmark_regression": {"passed": 13, "failed": 0, "skipped": 0, "seconds": 16.76, "real_cf224": true},
+  "indexed_migration_case_regression": {"passed": 4, "failed": 0, "seconds": 6.60},
+  "browser": {"passed": 4, "failed": 0, "seconds": 19.0, "widths": [360, 768, 1024, 1440], "EXPECT_CF224": "1"},
+  "checks": {"ruff": "PASSED", "typescript": "PASSED", "generated_contracts": "PASSED", "production_build": "PASSED", "venv_pip_check": "PASSED", "ml_venv_pip_check": "PASSED", "owner_create_revoke_cli": "PASSED", "metric_reference": "metric-reference-parity.json", "live_http": "sample-private-workspace/verification.json", "benchmark_recompute": "RECOMPUTED", "report_bundle": "BYTE_AND_REFERENCE_CHECKS_PASSED", "pdf_pages": 9, "pdf_visual_inspection": [1, 7]},
+  "known_test_warning": "Upstream Starlette/httpx deprecation; no failing local assertion",
+  "scope": "Local backend functionality and generated procedural QA. No independent accuracy, calibration, training, hosted release or representative performance claim.",
+  "remaining": ["case and benchmark browser management", "additional qualified detectors and forensic methods", "rights-cleared independent datasets and calibration", "team-trained ViT", "hosted identity and quotas", "full native parser/model process isolation"]
+}

@@ -1,21 +1,25 @@
-# Current local backend checkpoint
+﻿# Current local backend checkpoint
 
-**READY_PRIVATE_DEMO on the tested local machine; public/coursework-complete release remains incomplete.**
-Docker is not required and is no longer a development or acceptance dependency, per the user's latest instruction.
+**READY_PRIVATE_DEMO on the tested local machine; the complete product/public release remains incomplete.**
+Development runs locally in `.venv` / `.venv-ml`. Docker is not required.
 
-Working: private upload/hash/original preservation; sanitized preview; durable jobs and recovery; real qualified CF-224
-CPU inference; allowlisted ExifTool metadata with GPS tag exclusion; official C2PA validation with explicit trust policy;
-finding-linked assessment; immutable versioned PDF/JSON reports and detached hash receipt/reviewer ZIP; deletion.
+Working: private immutable image intake, sanitized previews, durable worker recovery, actual qualified CF-224 CPU
+inference, allowlisted metadata, official C2PA verification with explicit trust policy, scoped human interpretation,
+bounded technical/Deep sensitivity diagnostics, immutable readable PDF/JSON/ZIP reports, protected downloads and deletion.
 
-Latest receipt: HUMAN_READABLE_FORENSIC_REPORT_RECEIPT.md and readable-report-verification.json. Full backend suite:
-53 passed with real ML enabled. TypeScript and production frontend build passed. Both venv dependency checks passed.
-The live smoke completed all five analysis stages and exported a verified real PDF bundle before deleting QA evidence.
+New backend APIs: local owner keys, private cases, explicit retention grants, versioned human notes, frozen private
+case reports; immutable dataset admission QA; development-only real checkpoint evaluation, frozen specifications,
+row-level outputs, cancellation/recovery and separately replayable metrics. The basic Quick Check/report browser
+workflow is verified. Case/benchmark browser management remains pending; use the local API explorer for those APIs.
 
-Remaining product work: case ownership/notes; Benchmark Lab rights/roles and metrics; CF-384/second-model Deep comparison; real team-trained
-ViT; hosted identity, quotas and complete OS-level parser resource isolation. No public
-deployment, independent benchmark, calibrated threshold or representative latency target is claimed.
+Latest receipt: [PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md](PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md).
+Full real-model backend suite: **70 passed**. Browser flow: **4 passed** at four viewport widths. Ruff, generated
+contracts, TypeScript, production build and both environment dependency checks passed. AUROC/pAUC arithmetic
+matched scikit-learn on 250 test arrays. A live Deep case report and four-image performance-only benchmark passed
+checksum/replay/reference checks and cleanup. The nine-page generated sample is in `sample-private-workspace/`.
 
-Next backend tranche: private case ownership and notes, then benchmark manifest preflight with strict data-role/rights
-gates. Keep UI refinement later. Current tests/receipts supersede the earlier kickoff status; historical receipts are retained.
-
-Latest additions: human-readable evidence interpretation with primary references, scoped qualitative weights, alternative viewpoints, hypothetical examples and coverage gaps; bounded technical observations; opt-in real CF-224 processing sensitivity with one-image/four-view semantics. A nine-page final sample and detached receipts are in sample-report-readable/. The report does not claim every forensic method ran.
+Remaining: case/benchmark browser controls; additional qualified detectors and validated forensic methods;
+rights-cleared independent calibration/evaluation data; real team-trained ViT; hosted identity/quotas; full native
+parser/model process isolation and deployment gates. No training, independent accuracy, universal forensic coverage,
+calibrated probability, representative p95 latency or public deployment is claimed. Historical receipts remain
+preserved; the latest dated receipt is the current execution record.

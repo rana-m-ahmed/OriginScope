@@ -1,0 +1,32 @@
+{
+  "analysis_status": "COMPLETED",
+  "report_status": "READY",
+  "report_hashes": {
+    "report.pdf": "9d82535d37a09b2ae1314e4d738d9b766a2f336f0b0b37a45d34aa716ed8c8b6",
+    "report.json": "6205d53f765f93a27ca3c693efafc5d86b75dd7f93883c96b44d321ee69e24a8",
+    "receipt.json": "b36f15afefc735d10f141da6c964720e5060f79a5d99374fb7b97ddded042dea",
+    "reviewer-bundle.zip": "89dc38075a1045cf9a9f266f435ebbddb64ad91032d121ef3b37af54abde8644"
+  },
+  "benchmark_status": "COMPLETED",
+  "benchmark_metrics": {
+    "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+    "recipe": "auc-pauc05-group-fpr-v1",
+    "eligible_rows": 4,
+    "completed_images": 4,
+    "error_images": 0,
+    "unique_images": 4,
+    "source_count": 1,
+    "threshold": null,
+    "threshold_policy": "NOT_APPLIED",
+    "inference_seconds": {
+      "n": 4,
+      "mean": 0.19039537495700642,
+      "total": 0.7615814998280257,
+      "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+    },
+    "classification_metrics": "NOT_APPLICABLE_TO_DEPLOYMENT_PERFORMANCE",
+    "expected_images": 4
+  },
+  "scope": "Live loopback HTTP and real CPU inference on four self-created procedural images. No accuracy or representative performance claim.",
+  "cleanup": "QA evidence, case, dataset and server-side reports removed; disposable owner key revoked. Generated sample artifacts retained."
+}

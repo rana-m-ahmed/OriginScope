@@ -68,7 +68,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
-        allow_methods=["GET", "POST", "DELETE"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
         expose_headers=["X-Trace-ID", "X-Artifact-SHA256"],
     )
@@ -170,6 +170,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if request.headers.get("authorization")
             else secrets.token_urlsafe(32)
         )
+        with database.connect() as db:
+            from .evidence import token_digest
+
+            if db.execute("SELECT 1 FROM owner_keys WHERE token_hash=?", (token_digest(token),)).fetchone():
+                raise DomainError(
+                    400,
+                    "TOKEN_SCOPE_MISMATCH",
+                    "Use a separate per-image token for upload, then attach with your owner key.",
+                )
         media = request.headers.get("content-type", "application/octet-stream").split(";")[0]
         if media not in ("image/jpeg", "image/png", "image/webp", "application/octet-stream"):
             raise DomainError(
@@ -274,7 +283,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def queue_report(
         body: ReportRequest, token: str = Depends(bearer), key: str | None = Depends(idempotency)
     ):
-        report_id = create_report(database, settings, body.analysis_id, token, key, body.reviewer_note)
+        report_id = create_report(
+            database,
+            settings,
+            body.analysis_id,
+            token,
+            key,
+            body.reviewer_note,
+            body.case_id,
+            body.include_case_notes,
+        )
         return report_info(database, report_id, token)
 
     @app.get("/v1/reports/{report_id}", response_model=ReportInfo)
@@ -295,6 +313,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             },
         )
 
+    from .case_routes import router as case_router
+
+    app.include_router(case_router(database, store, bearer, idempotency))
+    from .benchmark_routes import router as benchmark_router
+
+    app.include_router(benchmark_router(database, settings, store, bearer, idempotency))
     return app
 
 

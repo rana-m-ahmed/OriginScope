@@ -298,6 +298,13 @@ def render_pdf(snapshot: dict, snapshot_sha: str) -> bytes:
             "The following text was supplied by the report requester. It is not an automatic finding, a validated conclusion or a signed provenance assertion."
         )
         add(snapshot["reviewer_note"])
+    if context := snapshot.get("case_context"):
+        add("Private case context", "h2")
+        add(f"{context['title']} | Case {context['case_id']} | Frozen case version {context['case_version']}")
+        add(context["note_scope"], "small")
+        for note in context["notes"]:
+            add(f"Human note {note['note_id']}, revision {note['revision']} (unverified)", "h2")
+            add(note["text"])
     add(snapshot["privacy"])
     story.append(PageBreak())
     add("References and method scope", "h1")

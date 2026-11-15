@@ -165,6 +165,8 @@ class ProvenanceRecord(BaseModel):
 class ReportRequest(BaseModel):
     analysis_id: str = Field(min_length=1, max_length=64)
     reviewer_note: str = Field(default="", max_length=2000)
+    case_id: str | None = Field(default=None, max_length=64)
+    include_case_notes: bool = False
 
 
 class ReportInfo(BaseModel):

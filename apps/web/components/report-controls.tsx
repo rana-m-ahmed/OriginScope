@@ -25,7 +25,7 @@ export default function ReportControls({ analysisId, token }: { analysisId: stri
   async function generate() {
     setBusy(true); setMessage("");
     try {
-      const { data, error } = await api.POST("/v1/reports", { body: { analysis_id: analysisId, reviewer_note: note }, headers: { ...auth(token), "Idempotency-Key": crypto.randomUUID() } });
+      const { data, error } = await api.POST("/v1/reports", { body: { analysis_id: analysisId, reviewer_note: note, include_case_notes: false }, headers: { ...auth(token), "Idempotency-Key": crypto.randomUUID() } });
       if (error) { setMessage(error.message); return; }
       if (data) setReport(data);
     } catch { setMessage("Report creation failed. Check the local API."); }

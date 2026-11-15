@@ -98,3 +98,27 @@ All PDF pages were inspected through rendered contact sheets, with cover/process
 size. Removed a sparse overflow appendix page and replaced raw JSON paragraphs with interpretation and value tables.
 The full JSON retains measurements/recipes; the PDF includes a traceable method index. Cases, independent Benchmark
 Lab validation, CF384 and own trained ViT remain incomplete; no dataset/training/generalization claim was invented.
+
+## Private workspace / benchmark continuation (16 November 2026, latest)
+
+Implemented local owner bootstrap/revocation, owner-isolated cases, explicit case/dataset retention, versioned human
+notes with optimistic concurrency and private case-report snapshots. Added immutable capability-free dataset
+manifests, development-only admission checks, qualified real CF224 benchmark jobs with frozen specs, fenced
+row persistence/recovery/cancellation and hashed exports. Added replay CLI and bounded binary metric recipe.
+Fixed scheduler fairness so a stream of report jobs cannot starve queued benchmarks.
+
+Full suite with actual CPU checkpoint: 70 passed in 94.03s. Final targeted benchmark run, including exhausted
+retry recovery: 13 passed in 16.76s. AUROC and standardized pAUC matched scikit-learn 1.9.0 across 250 score
+arrays (max difference 1.1102230246251565e-16). Ruff, TS, generated contracts, production build and both pip checks
+passed. Browser workflow: 4 passed in 19.0s with EXPECT_CF224=1. Initial browser test setting expected absent
+ML and failed that assertion; corrected the test invocation, then all four viewports passed.
+
+Live local API smoke created private case attachments/notes, ran seven-stage Deep analysis, generated the new
+nine-page readable case report and executed four procedural performance-only benchmark rows using the actual model.
+Verified report/benchmark hashes, separate-process replay and detached bundle reference consistency; deleted QA
+server records and revoked the disposable owner key. Sample PDF opening matrix and case-note section visually
+inspected; all page text extracted. Artifacts: sample-private-workspace/. Existing samples preserved.
+
+Case/benchmark management currently uses the API explorer; basic Quick Check/report UI remains verified.
+No independent accuracy, dataset ancestry certification, calibrated threshold, training, hosted identity or public
+deployment claim. Latest full scope and reproduction steps: PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md.

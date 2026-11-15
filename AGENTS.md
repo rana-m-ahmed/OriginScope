@@ -9,6 +9,9 @@ Backend development and validation run locally in virtual environments. Docker i
 
 - `services/api/app/contracts.py`: Pydantic source of truth; regenerate OpenAPI and TS after contract changes.
 - `services/api/app/evidence.py`: original storage, access grants, refcounts, expiry and reconciliation.
+- `workspace_contracts.py`, `owners.py`, `cases.py`, `case_routes.py`: local owners, bounded case notes and retention grants.
+- `benchmark_contracts.py`, `benchmark_preflight.py`, `benchmarks.py`: immutable dataset QA and frozen run intent. Never persist raw image capabilities.
+- `services/worker/benchmarks/`: real checkpoint execution, fencing and development-only metrics; `scripts/recompute_benchmark.py` validates exports.
 - `services/api/app/analysis.py`: durable analysis intent, queries, deterministic finding-linked assessment.
 - `services/worker/pipeline.py`: leased jobs and stage execution. Never infer a model score in an API route.
 - `apps/web/components`: thin typed client, in-memory capability tokens, semantic basic UI.

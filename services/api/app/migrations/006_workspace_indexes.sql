@@ -1,0 +1,13 @@
+BEGIN IMMEDIATE;
+CREATE INDEX case_evidence_by_image ON case_evidence(evidence_id,retain_until);
+CREATE INDEX dataset_evidence_by_image ON dataset_evidence(evidence_id,retain_until);
+CREATE INDEX cases_by_owner ON cases(owner_id,created_at);
+CREATE INDEX case_notes_by_case ON case_notes(case_id,note_id,revision);
+CREATE INDEX case_events_by_case ON case_events(case_id,event_id);
+CREATE INDEX owner_keys_by_owner ON owner_keys(owner_id,revoked,expires_at);
+CREATE INDEX datasets_by_owner ON benchmark_datasets(owner_id,created_at);
+CREATE INDEX benchmark_queue ON benchmark_runs(status,created_at);
+CREATE INDEX benchmark_lease ON benchmark_runs(status,lease_until);
+CREATE INDEX reports_by_case ON reports(case_id);
+INSERT INTO schema_migrations(version) VALUES ('006_workspace_indexes.sql');
+COMMIT;
