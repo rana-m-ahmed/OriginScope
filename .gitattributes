@@ -1,5 +1,7 @@
 * text=auto eol=lf
 *.png -text
+*.pdf binary
+*.zip binary
 # Qualification hashes refer to exact bytes; do not rewrite audited artifacts on checkout.
 ml/upstream/** -text -whitespace
 ml/cf224-manifest.json -text -whitespace
