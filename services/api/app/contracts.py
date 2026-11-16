@@ -110,12 +110,33 @@ class EvidenceReview(BaseModel):
     example_scope: str
 
 
+class OriginVerdict(BaseModel):
+    policy_id: str = "origin-verdict-v1"
+    code: Literal[
+        "PENDING",
+        "AI_GENERATION_DECLARED",
+        "AI_EDITING_DECLARED",
+        "AI_USE_UNVERIFIED",
+        "CAMERA_CAPTURE_DECLARED",
+        "INCONCLUSIVE",
+    ]
+    title: str
+    explanation: str
+    color: Literal["RED", "AMBER", "BLUE", "GRAY"]
+    finding_ids: list[str]
+    reference_ids: list[str]
+    signer_trust: Literal["TRUSTED_UNDER_POLICY", "UNTRUSTED", "UNASSESSED"] = "UNASSESSED"
+    model_decision: Literal["NOT_CALIBRATED"] = "NOT_CALIBRATED"
+    limitations: list[str]
+
+
 class Assessment(BaseModel):
     policy_id: str = "evidence-separation-v1"
     status: Literal["INSUFFICIENT_EVIDENCE"] = "INSUFFICIENT_EVIDENCE"
     claims: list[Claim]
     limitations: list[str]
     review: EvidenceReview | None = None
+    verdict: OriginVerdict | None = None
 
 
 class Analysis(BaseModel):

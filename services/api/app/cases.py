@@ -1,5 +1,7 @@
 """Owner-scoped case records; grants require the original per-evidence capability and explicit bounded retention."""
 
+import hashlib
+import json
 import time
 from uuid import uuid4
 
@@ -34,6 +36,7 @@ def recalculate_retention(db):
 
 
 def create_case(database, owner_id, body, key):
+    payload_sha = hashlib.sha256(json.dumps(body.model_dump(), sort_keys=True).encode()).hexdigest()
     with database.transaction() as db:
         require_owner(db, owner_id)
         if key and (
@@ -41,7 +44,15 @@ def create_case(database, owner_id, body, key):
                 "SELECT * FROM cases WHERE owner_id=? AND idempotency_key=?", (owner_id, key)
             ).fetchone()
         ):
-            if (old["title"], old["description"]) != (body.title, body.description):
+            intent = db.execute(
+                "SELECT payload_sha256 FROM case_creation_intents WHERE case_id=?", (old["case_id"],)
+            ).fetchone()
+            matches = (
+                intent[0] == payload_sha
+                if intent
+                else (old["title"], old["description"]) == (body.title, body.description)
+            )
+            if not matches:
                 raise DomainError(409, "IDEMPOTENCY_CONFLICT", "Retry key has a different case payload.")
             return old["case_id"]
         if db.execute("SELECT count(*) FROM cases WHERE owner_id=?", (owner_id,)).fetchone()[0] >= 100:
@@ -51,6 +62,7 @@ def create_case(database, owner_id, body, key):
             "INSERT INTO cases VALUES (?,?,?,?,1,?,?,?)",
             (case_id, owner_id, body.title, body.description, now, now, key),
         )
+        db.execute("INSERT INTO case_creation_intents VALUES (?,?)", (case_id, payload_sha))
         db.execute(
             "INSERT INTO case_events(case_id,action,object_id,at) VALUES (?,'CASE_CREATED',NULL,?)",
             (case_id, now),

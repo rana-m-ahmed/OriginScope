@@ -6,7 +6,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Response
 
 from . import benchmarks
-from .benchmark_contracts import BenchmarkInfo, BenchmarkRequest, DatasetCreate, DatasetInfo
+from .benchmark_contracts import BenchmarkInfo, BenchmarkRequest, BenchmarkSummary, DatasetCreate, DatasetInfo
 from .cases import recalculate_retention
 from .errors import DomainError
 from .owners import authenticate
@@ -74,6 +74,18 @@ def router(database, settings, store, bearer, idempotency):
     ):
         run_id = benchmarks.create_run(database, settings, account.owner_id, body, key)
         return benchmarks.run_info(database, run_id, account.owner_id)
+
+    @routes.get("/datasets/{dataset_id}/runs", response_model=list[BenchmarkSummary])
+    def run_history(dataset_id: str, account: Annotated[OwnerInfo, Depends(owner)]):
+        with database.connect() as db:
+            benchmarks.authorized_dataset(db, dataset_id, account.owner_id)
+            return [
+                BenchmarkSummary(**dict(r))
+                for r in db.execute(
+                    "SELECT run_id,dataset_id,status,spec_sha256,created_at,finished_at,reason_code FROM benchmark_runs WHERE dataset_id=? AND owner_id=? ORDER BY created_at DESC LIMIT 100",
+                    (dataset_id, account.owner_id),
+                )
+            ]
 
     @routes.get("/runs/{run_id}", response_model=BenchmarkInfo)
     def run(run_id: str, account: Annotated[OwnerInfo, Depends(owner)]):

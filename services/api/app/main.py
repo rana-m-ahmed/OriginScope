@@ -214,8 +214,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/v1/evidence/{evidence_id}/preview", responses={200: {"content": {"image/jpeg": {}}}})
     def preview(evidence_id: str, token: str = Depends(bearer)):
         with database.transaction() as db:
-            authorize(db, evidence_id, token)
-            return Response(store.preview(evidence_id).read_bytes(), media_type="image/jpeg")
+            row = authorize(db, evidence_id, token)
+            try:
+                payload = store.preview(evidence_id).read_bytes()
+            except OSError as exc:
+                raise DomainError(409, "PREVIEW_UNAVAILABLE", "The stored preview is unavailable.") from exc
+            if hashlib.sha256(payload).hexdigest() != row["preview_sha256"]:
+                raise DomainError(
+                    409, "PREVIEW_CHECKSUM_MISMATCH", "The stored preview failed its integrity check."
+                )
+            return Response(
+                payload, media_type="image/jpeg", headers={"X-Artifact-SHA256": row["preview_sha256"]}
+            )
 
     @app.get(
         "/v1/evidence/{evidence_id}/content", responses={200: {"content": {"application/octet-stream": {}}}}
@@ -223,7 +233,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def content(evidence_id: str, token: str = Depends(bearer)):
         with database.transaction() as db:
             row = authorize(db, evidence_id, token)
-            payload = store.original(row["sha256"]).read_bytes()
+            try:
+                payload = store.original(row["sha256"]).read_bytes()
+            except OSError as exc:
+                raise DomainError(409, "ORIGINAL_UNAVAILABLE", "The stored original is unavailable.") from exc
+            if hashlib.sha256(payload).hexdigest() != row["sha256"]:
+                raise DomainError(409, "CHECKSUM_MISMATCH", "The stored original failed its integrity check.")
             db.execute(
                 "INSERT INTO audit_events(object_id,action,at) VALUES (?,?,?)",
                 (evidence_id, "ORIGINAL_DOWNLOADED", time.time()),
@@ -231,7 +246,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return Response(
             payload,
             media_type="application/octet-stream",
-            headers={"Content-Disposition": 'attachment; filename="original-image"'},
+            headers={
+                "Content-Disposition": 'attachment; filename="original-image"',
+                "X-Artifact-SHA256": row["sha256"],
+            },
         )
 
     @app.delete("/v1/evidence/{evidence_id}", status_code=204)

@@ -23,6 +23,7 @@ from reportlab.platypus import (
 )
 
 from services.api.app.interpretation import review as build_review
+from services.api.app.verdict import verdict as build_verdict
 
 from .reader import PALETTE, flags, picture
 from .visuals import Bars, raster
@@ -158,13 +159,11 @@ def render_pdf(snapshot, snapshot_sha):
     image = picture(snapshot)
     alerts = flags(analysis, review)
     red = [f for f in alerts if f["color"] == "RED"]
-    title = (
-        "AI use is declared in a signed record"
-        if red
-        else "AI use is declared, but unverified"
-        if alerts
-        else "We cannot confirm how this image was made"
+    decision = (
+        analysis["assessment"].get("verdict")
+        or build_verdict(analysis["findings"], analysis.get("status", "PARTIAL")).model_dump()
     )
+    title = decision["title"]
 
     add("ORIGINSCOPE  /  YOUR IMAGE REPORT", "eyebrow")
     add("What does this image tell us?", "h1")
@@ -180,14 +179,24 @@ def render_pdf(snapshot, snapshot_sha):
             ),
         ]
         table([[display, summary]], [225, 280])
-    plain_conclusion = (
-        "A signed history record says AI was used to create or edit this picture. The record matches the file. Check the signer's trust status on the next page before relying on that declaration."
-        if red
-        else "Editable information says AI was used. That text can be changed, so it needs independent corroboration."
-        if alerts
-        else "These checks cannot reliably decide whether this picture came from a camera or an AI tool. The following pages show what was observed and what remains unknown."
+    card(
+        decision["color"],
+        "VERDICT: " + title,
+        [
+            decision["explanation"],
+            "Supporting evidence: "
+            + (
+                ", ".join(
+                    f"F{index}"
+                    for index, finding in enumerate(analysis["findings"], 1)
+                    if finding["finding_id"] in decision["finding_ids"]
+                )
+                or "No completed finding establishes an origin decision."
+            )
+            + " | Sources: "
+            + ", ".join(decision["reference_ids"]),
+        ],
     )
-    card("RED" if red else "AMBER", title, [plain_conclusion])
     add("Your result at a glance", "h2")
     summary_rows = [["Check", "Result", "What it means for you"]]
     model = values.get("MODEL_ORIGIN_SIGNAL")
@@ -543,8 +552,8 @@ def render_pdf(snapshot, snapshot_sha):
         "SHA-256 is a file fingerprint. The detached receipt verifies PDF/JSON bytes; it does not certify image origin. Exact findings, methods, recipes and configuration are retained in report.json.",
         "small",
     )
-    for f in analysis["findings"]:
-        add(f"{f['method_id']} {f['method_version']} / finding {f['finding_id']}", "small")
+    for index, f in enumerate(analysis["findings"], 1):
+        add(f"F{index}: {f['method_id']} {f['method_version']} / finding {f['finding_id']}", "small")
 
     def footer(canvas, doc):
         if doc.page > 100:

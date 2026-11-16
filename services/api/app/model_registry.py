@@ -7,6 +7,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / "ml" / "cf224-manifest.json"
+INFERENCE_RUNTIME = {
+    "policy_id": "resident-cf224-v1",
+    "startup_timeout_seconds": 60,
+    "request_timeout_seconds": 30,
+    "max_response_bytes": 16384,
+}
 
 
 def qualification(settings) -> dict | None:

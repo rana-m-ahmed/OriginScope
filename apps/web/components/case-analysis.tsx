@@ -1,0 +1,30 @@
+"use client";
+import { useEffect, useState } from "react";
+import type { components } from "../../../packages/contracts/schema";
+import { api, auth } from "./api";
+import { message, pending, unwrap } from "./workspace-utils";
+import VerdictCard from "./verdict-card";
+import ReportControls from "./report-controls";
+
+export default function CaseAnalysis({ analysisId, token, caseId }: { analysisId: string; token: string; caseId: string }) {
+  const [analysis, setAnalysis] = useState<components["schemas"]["Analysis"] | null>(null);
+  const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController(); let timer: ReturnType<typeof setTimeout>;
+    async function poll() {
+      try {
+        const value = unwrap(await api.GET("/v1/analyses/{analysis_id}", { params: { path: { analysis_id: analysisId } }, headers: auth(token), signal: controller.signal }));
+        if (controller.signal.aborted) return;
+        setAnalysis(value); setError("");
+        if (pending(value.status)) timer = setTimeout(poll, 1500);
+      } catch (e) { if (!controller.signal.aborted) setError(message(e)); }
+    }
+    void poll(); return () => { controller.abort(); clearTimeout(timer); };
+  }, [analysisId, token, retry]);
+  async function cancel() {
+    try { setAnalysis(unwrap(await api.POST("/v1/analyses/{analysis_id}/cancel", { params: { path: { analysis_id: analysisId } }, headers: auth(token) }))); }
+    catch (e) { setError(message(e)); }
+  }
+  return <section aria-label="Case analysis"><h3>Selected analysis</h3><p role="status">{error || analysis?.status || "Loading analysis…"}</p>{analysis && <><VerdictCard verdict={analysis.assessment.verdict} /><ul className="stages">{analysis.stages.map(stage => <li key={stage.name}>{stage.name}<strong>{stage.status}</strong>{stage.reason_code && <small>{stage.reason_code}</small>}</li>)}</ul>{pending(analysis.status) ? <button className="secondary" onClick={cancel}>Cancel analysis</button> : <ReportControls analysisId={analysisId} token={token} caseId={caseId} />}<details><summary>Supporting findings</summary>{analysis.assessment.claims.map(claim => <p key={claim.finding_ids.join()}>{claim.text}</p>)}</details></>}</section>;
+}

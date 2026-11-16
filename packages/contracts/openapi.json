@@ -1577,6 +1577,170 @@
         }
       }
     },
+    "/v1/cases/{case_id}/analyses": {
+      "get": {
+        "tags": [
+          "private cases"
+        ],
+        "summary": "Analyses",
+        "operationId": "analyses_v1_cases__case_id__analyses_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnalysisSummary"
+                  },
+                  "title": "Response Analyses V1 Cases  Case Id  Analyses Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/reports": {
+      "get": {
+        "tags": [
+          "private cases"
+        ],
+        "summary": "Reports",
+        "operationId": "reports_v1_cases__case_id__reports_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReportInfo"
+                  },
+                  "title": "Response Reports V1 Cases  Case Id  Reports Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
     "/v1/cases/{case_id}/evidence": {
       "post": {
         "tags": [
@@ -2605,6 +2769,88 @@
         }
       }
     },
+    "/v1/benchmarks/datasets/{dataset_id}/runs": {
+      "get": {
+        "tags": [
+          "private benchmark lab"
+        ],
+        "summary": "Run History",
+        "operationId": "run_history_v1_benchmarks_datasets__dataset_id__runs_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BenchmarkSummary"
+                  },
+                  "title": "Response Run History V1 Benchmarks Datasets  Dataset Id  Runs Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
     "/v1/benchmarks/runs/{run_id}": {
       "get": {
         "tags": [
@@ -2930,6 +3176,34 @@
         ],
         "title": "AnalysisRequest"
       },
+      "AnalysisSummary": {
+        "properties": {
+          "analysis_id": {
+            "type": "string",
+            "title": "Analysis Id"
+          },
+          "evidence_id": {
+            "type": "string",
+            "title": "Evidence Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "number",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysis_id",
+          "evidence_id",
+          "status",
+          "created_at"
+        ],
+        "title": "AnalysisSummary"
+      },
       "Assessment": {
         "properties": {
           "policy_id": {
@@ -2961,6 +3235,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/EvidenceReview"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OriginVerdict"
               },
               {
                 "type": "null"
@@ -3016,6 +3300,17 @@
             ],
             "title": "Finished At"
           },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          },
           "metrics": {
             "anyOf": [
               {
@@ -3027,17 +3322,6 @@
               }
             ],
             "title": "Metrics"
-          },
-          "reason_code": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reason Code"
           },
           "predictions": {
             "items": {
@@ -3201,6 +3485,69 @@
           "dataset_id"
         ],
         "title": "BenchmarkRequest"
+      },
+      "BenchmarkSummary": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "COMPLETED",
+              "PARTIAL",
+              "FAILED",
+              "CANCELLED"
+            ],
+            "title": "Status"
+          },
+          "spec_sha256": {
+            "type": "string",
+            "title": "Spec Sha256"
+          },
+          "created_at": {
+            "type": "number",
+            "title": "Created At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "dataset_id",
+          "status",
+          "spec_sha256",
+          "created_at"
+        ],
+        "title": "BenchmarkSummary"
       },
       "CaseAttachment": {
         "properties": {
@@ -4283,6 +4630,93 @@
           "expected_revision"
         ],
         "title": "NoteRevision"
+      },
+      "OriginVerdict": {
+        "properties": {
+          "policy_id": {
+            "type": "string",
+            "title": "Policy Id",
+            "default": "origin-verdict-v1"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "AI_GENERATION_DECLARED",
+              "AI_EDITING_DECLARED",
+              "AI_USE_UNVERIFIED",
+              "CAMERA_CAPTURE_DECLARED",
+              "INCONCLUSIVE"
+            ],
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "RED",
+              "AMBER",
+              "BLUE",
+              "GRAY"
+            ],
+            "title": "Color"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          },
+          "reference_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reference Ids"
+          },
+          "signer_trust": {
+            "type": "string",
+            "enum": [
+              "TRUSTED_UNDER_POLICY",
+              "UNTRUSTED",
+              "UNASSESSED"
+            ],
+            "title": "Signer Trust",
+            "default": "UNASSESSED"
+          },
+          "model_decision": {
+            "type": "string",
+            "const": "NOT_CALIBRATED",
+            "title": "Model Decision",
+            "default": "NOT_CALIBRATED"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "explanation",
+          "color",
+          "finding_ids",
+          "reference_ids",
+          "limitations"
+        ],
+        "title": "OriginVerdict"
       },
       "OwnerInfo": {
         "properties": {

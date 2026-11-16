@@ -1,0 +1,68 @@
+{
+  "analysis_status": "COMPLETED",
+  "stages": [
+    {
+      "name": "integrity",
+      "status": "COMPLETED",
+      "reason_code": null,
+      "started_at": 1794839938.7104838,
+      "finished_at": 1794839938.7195094
+    },
+    {
+      "name": "container",
+      "status": "COMPLETED",
+      "reason_code": null,
+      "started_at": 1794839938.7356217,
+      "finished_at": 1794839938.7410707
+    },
+    {
+      "name": "metadata",
+      "status": "COMPLETED",
+      "reason_code": null,
+      "started_at": 1794839938.7525916,
+      "finished_at": 1794839939.553101
+    },
+    {
+      "name": "c2pa",
+      "status": "COMPLETED",
+      "reason_code": null,
+      "started_at": 1794839939.553101,
+      "finished_at": 1794839940.3005965
+    },
+    {
+      "name": "technical",
+      "status": "COMPLETED",
+      "reason_code": null,
+      "started_at": 1794839940.3035932,
+      "finished_at": 1794839940.6517534
+    },
+    {
+      "name": "cf224",
+      "status": "COMPLETED",
+      "reason_code": null,
+      "started_at": 1794839940.6712804,
+      "finished_at": 1794839950.604925
+    },
+    {
+      "name": "stability",
+      "status": "COMPLETED",
+      "reason_code": null,
+      "started_at": 1794839950.6181197,
+      "finished_at": 1794839951.3873627
+    }
+  ],
+  "report": {
+    "report_id": "959f7dfa-9e3b-4e37-a41b-512d675b6bb5",
+    "analysis_id": "5a9836d1-9f40-4d97-9b50-8ae9123f121f",
+    "version": 1,
+    "status": "READY",
+    "created_at": 1794839951.8225951,
+    "finished_at": 1794839953.8236887,
+    "snapshot_sha256": "d5127032314b8d96d2d77bf2b4e3c3971857fe81ff33754d82f9528eb3a610ba",
+    "pdf_sha256": "001e2f19c60cb7f5ed5d968d8b1862c333d02b1f5597f89ec743f1e2a72d6849",
+    "json_sha256": "d5127032314b8d96d2d77bf2b4e3c3971857fe81ff33754d82f9528eb3a610ba",
+    "reason_code": null
+  },
+  "source": "Generated QA raster; no independent accuracy claim",
+  "cleanup": "Uploaded generated QA evidence and server-side reports deleted."
+}

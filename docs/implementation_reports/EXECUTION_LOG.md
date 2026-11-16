@@ -135,3 +135,28 @@ Full real-ML backend suite: 75 passed in 94.70s. Browser: 4 passed in 32.6s. Ruf
 Deep smoke, report hashes, detached bundle verification and QA deletion passed. All six sample pages visually checked;
 four embedded pictures and no active annotations. See CONSUMER_VISUAL_REPORT_RECEIPT.md and sample-consumer-report/.
 No invented contrast/AI thresholds, reference distributions, calibrated probabilities or new accuracy claims.
+
+## Verdict / private workflow / supervised runtime delivery (latest)
+
+Completed `/workspace` owner-key, case management, consented upload/retention, preview/original verification, notes,
+optimistic revisions, analysis/report recovery and private note-inclusive PDF flows. Added Benchmark Lab registration,
+JSON import, admission display, run selection/cancellation/history and verified exports. Added bounded owner-scoped
+history APIs; original case-creation intent digests survive later edits. Summary/status reads avoid large BLOBs.
+
+Added shared typed verdict policy: signed generation/editing declarations, unverified editable declarations,
+trusted capture declarations, pending and inconclusive. No unvalidated score threshold decides origin. The verdict
+is first in the six-page sample-verdict-report/ PDF and resolves to completed finding/reference IDs.
+
+Added supervised resident CF224 process with hard deadlines, bounded transport, confined inputs, finite output
+validation and cleanup/restart. Kept pinned native adapter unchanged. Fixed a Windows import/input-reader ordering
+stall exposed by the first real-model regression; corrected native parity/Deep/benchmark regressions: 25 passed.
+Process transport probes: 6 passed. Independent CLI heartbeat remains separate from fenced job leases.
+
+Final full real-model backend: 94 passed (126.25s). Final verdict/report wording regressions: 16 passed (16.13s).
+Full browser Quick Check and workspace: 8 passed (59.4s); additional preview/download/retention mobile+desktop:
+2 passed (18.0s). Ruff/TS/build and both venv dependency checks passed. Live Deep sample, receipt/reference checks
+and QA cleanup passed; verdict cover visually checked and inconclusive browser PDFs confirmed six pages.
+
+Prepared ignored `.data/private-owner.json` for local access without printing/committing the key. No new training,
+calibration dataset, independent detector accuracy, public deployment or complete OS sandbox claim. Full receipt:
+VERDICT_WORKSPACE_RUNTIME_RECEIPT.md. Existing immutable samples preserved.

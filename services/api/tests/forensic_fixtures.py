@@ -11,7 +11,7 @@ from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 from PIL import Image
 
 
-def signed_jpeg(*, remote_url=None, source_bytes=None):
+def signed_jpeg(*, remote_url=None, source_bytes=None, source_type="trainedAlgorithmicMedia"):
     import c2pa
 
     now = datetime.now(UTC)
@@ -78,7 +78,7 @@ def signed_jpeg(*, remote_url=None, source_bytes=None):
                     "actions": [
                         {
                             "action": "c2pa.created",
-                            "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+                            "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/" + source_type,
                         }
                     ]
                 },

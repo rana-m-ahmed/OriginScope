@@ -297,6 +297,40 @@ export interface paths {
         patch: operations["update_v1_cases__case_id__patch"];
         trace?: never;
     };
+    "/v1/cases/{case_id}/analyses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Analyses */
+        get: operations["analyses_v1_cases__case_id__analyses_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cases/{case_id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reports */
+        get: operations["reports_v1_cases__case_id__reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/cases/{case_id}/evidence": {
         parameters: {
             query?: never;
@@ -469,6 +503,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/benchmarks/datasets/{dataset_id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Run History */
+        get: operations["run_history_v1_benchmarks_datasets__dataset_id__runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/benchmarks/runs/{run_id}": {
         parameters: {
             query?: never;
@@ -558,6 +609,17 @@ export interface components {
              */
             mode: "quick" | "deep";
         };
+        /** AnalysisSummary */
+        AnalysisSummary: {
+            /** Analysis Id */
+            analysis_id: string;
+            /** Evidence Id */
+            evidence_id: string;
+            /** Status */
+            status: string;
+            /** Created At */
+            created_at: number;
+        };
         /** Assessment */
         Assessment: {
             /**
@@ -576,6 +638,7 @@ export interface components {
             /** Limitations */
             limitations: string[];
             review?: components["schemas"]["EvidenceReview"] | null;
+            verdict?: components["schemas"]["OriginVerdict"] | null;
         };
         /** BenchmarkInfo */
         BenchmarkInfo: {
@@ -594,12 +657,12 @@ export interface components {
             created_at: number;
             /** Finished At */
             finished_at?: number | null;
+            /** Reason Code */
+            reason_code?: string | null;
             /** Metrics */
             metrics?: {
                 [key: string]: unknown;
             } | null;
-            /** Reason Code */
-            reason_code?: string | null;
             /** Predictions */
             predictions: components["schemas"]["BenchmarkPrediction"][];
         };
@@ -637,6 +700,26 @@ export interface components {
             image_ids?: string[] | null;
             /** Threshold */
             threshold?: number | null;
+        };
+        /** BenchmarkSummary */
+        BenchmarkSummary: {
+            /** Run Id */
+            run_id: string;
+            /** Dataset Id */
+            dataset_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "QUEUED" | "RUNNING" | "COMPLETED" | "PARTIAL" | "FAILED" | "CANCELLED";
+            /** Spec Sha256 */
+            spec_sha256: string;
+            /** Created At */
+            created_at: number;
+            /** Finished At */
+            finished_at?: number | null;
+            /** Reason Code */
+            reason_code?: string | null;
         };
         /** CaseAttachment */
         CaseAttachment: {
@@ -1038,6 +1121,46 @@ export interface components {
             text: string;
             /** Expected Revision */
             expected_revision: number;
+        };
+        /** OriginVerdict */
+        OriginVerdict: {
+            /**
+             * Policy Id
+             * @default origin-verdict-v1
+             */
+            policy_id: string;
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "PENDING" | "AI_GENERATION_DECLARED" | "AI_EDITING_DECLARED" | "AI_USE_UNVERIFIED" | "CAMERA_CAPTURE_DECLARED" | "INCONCLUSIVE";
+            /** Title */
+            title: string;
+            /** Explanation */
+            explanation: string;
+            /**
+             * Color
+             * @enum {string}
+             */
+            color: "RED" | "AMBER" | "BLUE" | "GRAY";
+            /** Finding Ids */
+            finding_ids: string[];
+            /** Reference Ids */
+            reference_ids: string[];
+            /**
+             * Signer Trust
+             * @default UNASSESSED
+             * @enum {string}
+             */
+            signer_trust: "TRUSTED_UNDER_POLICY" | "UNTRUSTED" | "UNASSESSED";
+            /**
+             * Model Decision
+             * @default NOT_CALIBRATED
+             * @constant
+             */
+            model_decision: "NOT_CALIBRATED";
+            /** Limitations */
+            limitations: string[];
         };
         /** OwnerInfo */
         OwnerInfo: {
@@ -2252,6 +2375,108 @@ export interface operations {
             };
         };
     };
+    analyses_v1_cases__case_id__analyses_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisSummary"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reports_v1_cases__case_id__reports_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportInfo"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     attach_v1_cases__case_id__evidence_post: {
         parameters: {
             query?: never;
@@ -2849,6 +3074,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BenchmarkInfo"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    run_history_v1_benchmarks_datasets__dataset_id__runs_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                dataset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BenchmarkSummary"][];
                 };
             };
             /** @description Unauthorized */

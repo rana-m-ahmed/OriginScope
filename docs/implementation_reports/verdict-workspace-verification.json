@@ -1,0 +1,14 @@
+{
+  "checkpoint": "2026-11-16-verdict-workspace-runtime",
+  "backend": {"passed": 94, "failed": 0, "skipped": 0, "seconds": 126.25, "real_cpu_model": true, "supervised_resident_runtime": true},
+  "wording_report_regression": {"passed": 16, "failed": 0, "seconds": 16.13},
+  "real_runtime_deep_benchmark_regression": {"passed": 25, "failed": 0, "seconds": 54.73},
+  "transport_safety": {"passed": 6, "failed": 0},
+  "browser": {"passed": 8, "failed": 0, "seconds": 59.4, "viewports": [360, 768, 1024, 1440], "EXPECT_CF224": "1"},
+  "browser_preview_retention_extension": {"passed": 2, "failed": 0, "seconds": 18.0, "viewports": [360, 1440]},
+  "checks": {"ruff": "PASSED", "typescript": "PASSED", "production_build": "PASSED", "generated_contracts": "PASSED", "core_pip_check": "PASSED", "ml_pip_check": "PASSED", "bundle_verifier": "BYTE_AND_REFERENCE_CHECKS_PASSED"},
+  "sample": "sample-verdict-report/verification.json",
+  "verdict_scope": "Finding-linked signed/editable declarations and inconclusive evidence; no calibrated model-origin threshold.",
+  "privacy": "Keys remain local and ignored; no user originals or checkpoints committed. Sample is illustrative owned QA artwork.",
+  "remaining": ["source-matched rights-cleared calibration and independent evaluation", "additional qualified forensic methods and detectors", "team-trained model after approved data/split/resource gates", "hosted identity and quotas", "full OS resource sandbox and public deployment gates"]
+}

@@ -27,6 +27,8 @@ def create_report(
     if analysis.status in ("QUEUED", "RUNNING"):
         raise DomainError(409, "ANALYSIS_NOT_FINAL", "A report requires a terminal analysis revision.")
     ids = {f.finding_id for f in analysis.findings}
+    if analysis.assessment.verdict and not set(analysis.assessment.verdict.finding_ids) <= ids:
+        raise DomainError(409, "UNRESOLVED_VERDICT", "The verdict does not resolve to completed findings.")
     if any(not c.finding_ids or not set(c.finding_ids) <= ids for c in analysis.assessment.claims):
         raise DomainError(409, "UNRESOLVED_CLAIM", "A report claim does not resolve to completed evidence.")
     with database.transaction() as db:
@@ -155,8 +157,11 @@ def create_report(
     return report_id
 
 
-def authorized_report(db, report_id: str, token: str):
-    row = db.execute("SELECT * FROM reports WHERE report_id=?", (report_id,)).fetchone()
+def authorized_report(db, report_id: str, token: str, *, artifacts: bool = False):
+    columns = "report_id,analysis_id,version,status,created_at,finished_at,snapshot_sha256,pdf_sha256,json_sha256,reason_code,case_id"
+    if artifacts:
+        columns += ",pdf,json_artifact,receipt"
+    row = db.execute(f"SELECT {columns} FROM reports WHERE report_id=?", (report_id,)).fetchone()
     if not row:
         raise DomainError(404, "NOT_FOUND", "Report is unavailable.")
     authorize_analysis(db, row["analysis_id"], token)
@@ -178,7 +183,7 @@ def report_info(database, report_id: str, token: str) -> ReportInfo:
 
 def report_artifact(database, report_id: str, token: str, kind: str) -> tuple[bytes, str, str]:
     with database.connect() as db:
-        row = authorized_report(db, report_id, token)
+        row = authorized_report(db, report_id, token, artifacts=True)
         if row["status"] != "READY":
             raise DomainError(409, "REPORT_NOT_READY", "Report generation has not completed.")
         if kind == "pdf":

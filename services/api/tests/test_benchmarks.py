@@ -193,6 +193,9 @@ def test_real_benchmark_replay_recovery_cancel_and_integrity(app, client, monkey
     keyed = {**headers, "Idempotency-Key": "benchmark-run-key"}
     queued = client.post("/v1/benchmarks/runs", json=request, headers=keyed)
     assert queued.status_code == 202, queued.text
+    history_path = "/v1/benchmarks/datasets/" + dataset["dataset_id"] + "/runs"
+    assert client.get(history_path, headers=headers).json()[0]["run_id"] == queued.json()["run_id"]
+    assert client.get(history_path, headers=other).status_code == 404
     run_id = queued.json()["run_id"]
     path = "/v1/benchmarks/runs/" + run_id
     assert client.post("/v1/benchmarks/runs", json=request, headers=keyed).json()["run_id"] == run_id

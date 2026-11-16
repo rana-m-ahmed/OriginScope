@@ -78,3 +78,10 @@ class CaseEvent(BaseModel):
     action: str
     object_id: str | None
     at: float
+
+
+class AnalysisSummary(BaseModel):
+    analysis_id: str
+    evidence_id: str
+    status: str
+    created_at: float

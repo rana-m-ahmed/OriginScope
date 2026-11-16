@@ -10,7 +10,9 @@ from .errors import DomainError
 from .evidence import authorize
 from .forensic_policy import snapshot as forensic_snapshot
 from .interpretation import review
-from .model_registry import qualification
+from .model_registry import INFERENCE_RUNTIME, qualification
+from .verdict import POLICY_ID as VERDICT_POLICY
+from .verdict import verdict
 
 STAGES = ("integrity", "container", "metadata", "c2pa", "technical", "cf224")
 CONFIG = {
@@ -75,6 +77,8 @@ def create_analysis(
             "cf224_enabled": pinned is not None,
             "forensics": forensic_snapshot(settings),
             "mode": mode,
+            "verdict_policy": VERDICT_POLICY,
+            "inference_runtime": INFERENCE_RUNTIME,
             "stages": list(STAGES) + (["stability"] if mode == "deep" else []),
             "stability_recipe": "jpeg90-jpeg70-resize75-v1" if mode == "deep" else None,
         }
@@ -122,12 +126,18 @@ def get_analysis(database, analysis_id: str, token: str) -> Analysis:
         ]
     # Only completed observations become claims; blocked channels cannot become negative findings.
     claims = [Claim(text=f.summary, finding_ids=[f.finding_id]) for f in findings]
+    decision = verdict([f.model_dump() for f in findings], row["status"])
+    evidence_review = review([f.model_dump() for f in findings], stages)
+    evidence_review.update(
+        headline=decision.title, conclusion=decision.explanation, conclusion_finding_ids=decision.finding_ids
+    )
     assessment = Assessment(
+        verdict=decision,
         claims=claims,
         limitations=[
             "Image origin remains unverified. Byte identity does not establish camera or scene authenticity.",
             "Unavailable evidence channels provide no positive or negative evidence of AI origin.",
         ],
-        review=EvidenceReview.model_validate(review([f.model_dump() for f in findings], stages)),
+        review=EvidenceReview.model_validate(evidence_review),
     )
     return Analysis(**dict(row), stages=stages, findings=findings, assessment=assessment)

@@ -9,7 +9,8 @@ from uuid import uuid4
 
 from services.api.app.errors import DomainError
 from services.api.app.evidence import authorize_owner_evidence
-from services.api.app.model_registry import qualification
+from services.api.app.model_registry import INFERENCE_RUNTIME, qualification
+from services.worker.processes import ProcessFailure
 
 from .metrics import calculate
 
@@ -76,9 +77,12 @@ def process_one(worker):
     if qualification(settings) != spec["model"]:
         finish("FAILED", "MODEL_CONFIGURATION_CHANGED")
         return True
+    if spec.get("inference_runtime", INFERENCE_RUNTIME) != INFERENCE_RUNTIME:
+        finish("FAILED", "MODEL_RUNTIME_POLICY_CHANGED")
+        return True
     try:
         if worker.cf224 is None:
-            from services.worker.inference.cf224 import CF224
+            from services.worker.inference.isolated import IsolatedCF224 as CF224
 
             worker.cf224 = CF224(settings.data_dir / "models/commfor-224/model.safetensors")
         for image in spec["images"]:
@@ -164,6 +168,8 @@ def process_one(worker):
             else "FAILED",
             metrics=metrics,
         )
+    except ProcessFailure as exc:
+        finish("FAILED", exc.code)
     except Exception:  # noqa: BLE001 -- isolate model/runtime failures without inventing predictions or leaking data
         finish("FAILED", "BENCHMARK_EXECUTION_FAILED")
     return True

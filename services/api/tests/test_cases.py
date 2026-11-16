@@ -33,6 +33,8 @@ def test_case_identity_isolation_revisions_and_idempotency(app, client):
         == 409
     )
     assert client.get(path, headers=other).status_code == 404
+    assert client.get(path + "/analyses", headers=other).status_code == 404
+    assert client.get(path + "/reports", headers=other).status_code == 404
     assert client.get("/v1/cases", headers=other).json() == []
     assert client.get("/v1/cases").status_code == 401
     assert token not in json.dumps(client.get(path, headers=headers).json())
@@ -40,6 +42,7 @@ def test_case_identity_isolation_revisions_and_idempotency(app, client):
         path, json={"title": "Updated case", "expected_version": case["version"]}, headers=headers
     )
     assert updated.status_code == 200
+    assert new_case(client, headers)["case_id"] == case["case_id"]
     assert (
         client.patch(
             path, json={"title": "Stale", "expected_version": case["version"]}, headers=headers
@@ -153,6 +156,11 @@ def test_case_report_freezes_notes_and_requires_owner(app, client):
     assert report.status_code == 202, report.text
     assert worker.process_one()
     report_path = f"/v1/reports/{report.json()['report_id']}"
+    summaries = client.get(path + "/analyses", headers=headers)
+    assert summaries.status_code == 200 and summaries.json()[0]["analysis_id"] == run["analysis_id"]
+    history = client.get(path + "/reports", headers=headers)
+    assert history.status_code == 200 and history.json()[0]["report_id"] == report.json()["report_id"]
+    assert "pdf" not in history.json()[0] and "snapshot" not in history.json()[0]
     snapshot = client.get(report_path + "/json", headers=headers).json()
     assert snapshot["case_context"]["notes"][0]["text"] == "Case hypothesis, not a finding."
     assert client.get(report_path + "/pdf", headers=authorization(receipt)).status_code == 404

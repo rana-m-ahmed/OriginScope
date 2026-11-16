@@ -81,13 +81,16 @@ class BenchmarkPrediction(BaseModel):
     reason_code: str | None = None
 
 
-class BenchmarkInfo(BaseModel):
+class BenchmarkSummary(BaseModel):
     run_id: str
     dataset_id: str
     status: Literal["QUEUED", "RUNNING", "COMPLETED", "PARTIAL", "FAILED", "CANCELLED"]
     spec_sha256: str
     created_at: float
     finished_at: float | None = None
-    metrics: dict[str, Any] | None = None
     reason_code: str | None = None
+
+
+class BenchmarkInfo(BenchmarkSummary):
+    metrics: dict[str, Any] | None = None
     predictions: list[BenchmarkPrediction]

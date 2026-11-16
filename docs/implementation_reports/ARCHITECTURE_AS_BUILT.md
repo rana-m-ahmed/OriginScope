@@ -132,7 +132,7 @@ frozen spec and replays the same published metric function without model/API ser
 
 Case reports snapshot only applicable notes on explicit inclusion and require the case owner even when the
 original image capability is known. Schema/contract generation includes all private APIs. They currently have
-API-explorer access; browser case/benchmark controls, hosted identity and independent evaluation remain future work.
+API-explorer access; browser case/benchmark controls were subsequently completed as recorded below. Hosted identity and independent evaluation remain future work.
 Migration 006 indexes grants by evidence, owner/expiry lookups, case histories and benchmark queue/lease scans.
 
 ## Consumer visual report revision
@@ -148,3 +148,27 @@ Only bounded, hashed embedded JPEG bytes may enter the PDF renderer, never dynam
 The original image remains excluded, but the report now contains visible picture content; the browser says so before
 download. Preview absence/corruption blocks a new report with an explicit error. Older immutable revisions remain
 unchanged and are readable without embedded pictures. Every dynamic text field remains escaped, with no active links.
+
+## Verdict and complete private browser workflows
+
+`verdict.py` returns a typed, versioned, finding-linked result shared by API, browser and frozen reports. It
+distinguishes generation/editing declarations, editable unverified tags, trusted capture declarations and abstention.
+Unknown/invalid credentials and uncalibrated scores cannot establish a binary origin decision. Reports put the
+verdict before supporting material and link short F-labels to the finding receipt. Exact source-type semantics
+come from IPTC; computational capture is not conflated with generative AI editing.
+
+The `/workspace` route uses private-workspace, case-manager, case-image-controls, case-analysis and benchmark-manager
+components. Keys remain only in tab memory. Cases, notes, retained evidence, analysis/report history and benchmark
+runs survive reload behind owner authorization. Imported manifests remain server-validated. Mutation retry keys
+preserve uncertain intent; migration 007 retains original case creation digests. History responses are bounded
+metadata, avoiding artifact BLOB reads. Dataset summaries project task metadata without decoding whole manifests.
+
+Native CF224 now runs through `isolated.py` / `resident.py` / `service.py` in a resident child, with serial request IDs,
+bounded JSON/stderr, startup/request deadlines, strict finite result checks, path confinement and cleanup/restart.
+Native initialization precedes the Windows pipe-reader thread to avoid a tested numerical-library import stall.
+The pinned CF224 adapter and preprocessing remain unchanged. Runtime policy is frozen in new run configurations.
+Worker process heartbeat is separate from queue lease fencing. This is failure isolation, not an OS memory sandbox.
+
+Original/preview routes hash stored bytes before serving and send a detached digest for browser verification.
+Corruption or missing storage produces a typed failure. Reports retain their existing capability/privacy/deletion
+boundaries. See VERDICT_WORKSPACE_RUNTIME_RECEIPT.md for tests and remaining research/public-release gates.

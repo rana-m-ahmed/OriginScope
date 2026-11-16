@@ -119,10 +119,16 @@ npm.cmd --prefix apps/web run start
 Read [AGENTS.md](AGENTS.md) for concise change boundaries. Avoid scanning upstream ML source for ordinary API edits.
 The supplied plan references an older starter and archives that are absent here; no historical experiments were recovered.
 
-Private cases and Benchmark Lab currently use the API explorer, while the browser retains the basic Quick Check.
+Private cases and Benchmark Lab are available at http://127.0.0.1:3000/workspace alongside Quick Check.
 Create an owner locally with `.venv\Scripts\python.exe -m scripts.create_owner`; the ignored `.data/private-owner.json`
 contains its secret key. See [the private workspace receipt](docs/implementation_reports/PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md)
 for retention, revocation, API usage, sample reports and verification. Do not use an owner key as an upload key.
+
+The local setup now includes `.data/private-owner.json` on this machine. Paste its key into the workspace form;
+it remains only in tab memory. Fresh checkouts still need the create-owner command. Reload/lock requires the key
+again, while saved cases, note revisions, analysis/report history and benchmark runs remain on the server until deleted.
+New workflows, verdict semantics and runtime hardening are recorded in
+[VERDICT_WORKSPACE_RUNTIME_RECEIPT.md](docs/implementation_reports/VERDICT_WORKSPACE_RUNTIME_RECEIPT.md).
 
 The latest reader-facing PDF uses an image preview, scoped color flags, contrast/detail charts and compression
 comparisons. [Open the consumer report sample](docs/implementation_reports/sample-consumer-report/report.pdf).
@@ -227,10 +233,16 @@ Latest local verification: [LOCAL_BACKEND_PROVENANCE_REPORT_RECEIPT.md](docs/imp
 
 ## Readable forensic interpretation and bounded Deep mode
 
-The current report opens with a plain-language conclusion and scoped evidence-weight matrix. Each finding has its
-observation, interpretation, alternative viewpoint, explicitly hypothetical example, follow-up and primary-source
-references. Recorded values, coverage gaps, reviewer questions and a technical receipt appendix follow. Raw structured
-data stays in the accompanying JSON. Qualitative weights refer to the named claim scope, never an additive AI score.
+The current report opens with an explicit evidence-based verdict, then its supporting findings and references,
+scoped color flags, image preview, contrast/detail charts, compression pictures, actual Deep score reruns and next
+steps. Full measurements and scoped qualitative interpretations stay in JSON. Verdicts distinguish signed AI
+generation, signed AI editing, unverified editable declarations, trusted capture declarations and inconclusive
+evidence. A camera-capture declaration does not exclude later AI editing. No model threshold or probability is invented.
+
+[Open the verdict-first sample](docs/implementation_reports/sample-verdict-report/report.pdf).
+CF-224 now runs in a reusable child process with a 60-second startup deadline, 30-second request deadline and bounded
+JSON transport. The official adapter, weights and native preprocessing remain unchanged; real parity tests pass.
+This isolates native failures, but is not a complete operating-system memory/security sandbox.
 
 `POST /v1/analyses` accepts `mode=quick` or `mode=deep`. Quick now includes bounded technical diagnostics: file/color
 facts, JPEG quantization and chroma sampling, ICC presence and statistics on at most a 256-pixel longest-edge luminance

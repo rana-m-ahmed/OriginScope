@@ -15,12 +15,12 @@ json_export,INTEGRATION_VERIFIED,Detached header hash browser rehash and indepen
 exiftool_metadata,INTEGRATION_VERIFIED,Real ExifTool 13.63 allowlist and GPS tag exclusion
 c2pa_validation,INTEGRATION_VERIFIED,SDK 0.39 absent trusted untrusted tampered corrupt and no-network QA
 pdf_report,INTEGRATION_VERIFIED,Queued immutable PDF JSON ZIP and detached hashes; direct text renderer
-cases_and_user_auth,API_INTEGRATION_VERIFIED,Local owner keys cases retention and revisioned notes; hosted login and case UI pending
+cases_and_user_auth,BROWSER_INTEGRATION_VERIFIED,Local owner keys case CRUD retention notes private reports and reload recovery; hosted login pending
 deep_inspection,BOUNDED_REAL_INFERENCE_VERIFIED,CF224 transformation diagnostics implemented; independent second detector pending
-benchmark_lab,API_REAL_INFERENCE_VERIFIED,Dataset admission frozen runs real QA inference and replay; no independent accuracy dataset
+benchmark_lab,BROWSER_REAL_INFERENCE_VERIFIED,Dataset registration admission frozen runs real inference cancel history and verified export; no independent accuracy dataset
 team_trained_vit,BLOCKED,No rights-cleared training data or team checkpoint
 public_hosting,BLOCKED,Identity quotas parser sandbox deployment gates pending
-hosted_ci,IMPLEMENTED_UNTESTED,Workflow exists; no remote CI run
+hosted_ci,PRIOR_RUN_PASSED,Private GitHub foundation workflow passed; current head checked after push
 representative_performance,DEFERRED,Only three QA timings; no percentile or capacity claims
 local_venv_workflow,INTEGRATION_VERIFIED,Docker scaffolding removed at user request; both venv pip checks pass
 human_readable_interpretation,INTEGRATION_VERIFIED,Scoped weights alternative viewpoints hypothetical examples and primary references
@@ -29,3 +29,6 @@ processing_stability,REAL_INFERENCE_VERIFIED,Three derived CF224 views plus nati
 report_download_controls,INTEGRATION_VERIFIED,Browser creates protected PDF ZIP with checksum verification
 case_report_privacy,INTEGRATION_VERIFIED,Frozen human notes require case owner; original image key cannot read private report
 benchmark_metric_arithmetic,REFERENCE_PARITY_VERIFIED,250 deterministic score arrays agree with scikit-learn within 1.12e-16
+origin_verdict,INTEGRATION_VERIFIED,Scoped finding-linked generation editing capture and inconclusive verdicts; no unvalidated binary classifier
+resident_model_isolation,REAL_INFERENCE_VERIFIED,Resident child hard deadlines malformed-output guards restart cleanup and unchanged native parity
+verified_original_download,INTEGRATION_VERIFIED,Original and preview corruption fail closed; browser downloads verify SHA-256

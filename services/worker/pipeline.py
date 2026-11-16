@@ -181,6 +181,11 @@ class Worker:
         db.execute("UPDATE jobs SET state='DONE',lease_until=NULL WHERE analysis_id=?", (analysis_id,))
 
     def analyze(self, name, analysis_id, evidence, config, config_sha):
+        if name in ("cf224", "stability"):
+            from services.api.app.model_registry import INFERENCE_RUNTIME
+
+            if config.get("inference_runtime", INFERENCE_RUNTIME) != INFERENCE_RUNTIME:
+                return "ERROR", "MODEL_RUNTIME_POLICY_CHANGED", None
         if name == "technical":
             path = self.store.original(evidence["sha256"])
             with path.open("rb") as handle:
@@ -225,7 +230,7 @@ class Worker:
             if self.cf224 is None:
                 from services.api.app.model_registry import qualification
 
-                from .inference.cf224 import CF224
+                from .inference.isolated import IsolatedCF224 as CF224
 
                 if qualification(self.settings) != config["model"]:
                     return "ERROR", "MODEL_CONFIGURATION_CHANGED", None
@@ -356,7 +361,7 @@ class Worker:
 
             from services.api.app.model_registry import qualification
 
-            from .inference.cf224 import CF224
+            from .inference.isolated import IsolatedCF224 as CF224
 
             pinned = qualification(self.settings)
             if pinned != config["model"]:

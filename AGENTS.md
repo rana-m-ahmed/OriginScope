@@ -13,8 +13,11 @@ Backend development and validation run locally in virtual environments. Docker i
 - `benchmark_contracts.py`, `benchmark_preflight.py`, `benchmarks.py`: immutable dataset QA and frozen run intent. Never persist raw image capabilities.
 - `services/worker/benchmarks/`: real checkpoint execution, fencing and development-only metrics; `scripts/recompute_benchmark.py` validates exports.
 - `services/api/app/analysis.py`: durable analysis intent, queries, deterministic finding-linked assessment.
+- `services/api/app/verdict.py`: typed declaration-scoped origin verdicts; queued work stays pending, unvalidated model output stays inconclusive.
 - `services/worker/pipeline.py`: leased jobs and stage execution. Never infer a model score in an API route.
 - `apps/web/components`: thin typed client, in-memory capability tokens, semantic basic UI.
+- `private-workspace.tsx`, `case-manager.tsx`, `benchmark-manager.tsx`: functional private workflows. Never persist owner/image keys in browser storage.
+- `services/worker/inference/isolated.py`, `resident.py`, `service.py`: resident model child with deadlines, bounded transport, cleanup and confined image paths. Do not edit the pinned native adapter for orchestration changes.
 - `ml/`: upstream audit and model qualification. No training without licensed data and approved split/resource gates.
 - `docs/implementation_reports`: current execution truth; update receipts when capability changes.
 

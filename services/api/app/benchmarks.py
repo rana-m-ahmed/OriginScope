@@ -11,14 +11,19 @@ from .benchmark_preflight import preflight
 from .cases import recalculate_retention
 from .errors import DomainError
 from .evidence import authorize, authorize_owner_evidence
-from .model_registry import qualification
+from .model_registry import INFERENCE_RUNTIME, qualification
 from .owners import require_owner
 
 
-def authorized_dataset(db, dataset_id, owner_id):
+def authorized_dataset(db, dataset_id, owner_id, *, summary=False):
     require_owner(db, owner_id)
+    columns = (
+        "dataset_id,name,manifest_sha256,created_at,preflight,json_extract(manifest,'$.task') AS task"
+        if summary
+        else "*"
+    )
     row = db.execute(
-        "SELECT * FROM benchmark_datasets WHERE dataset_id=? AND owner_id=?", (dataset_id, owner_id)
+        f"SELECT {columns} FROM benchmark_datasets WHERE dataset_id=? AND owner_id=?", (dataset_id, owner_id)
     ).fetchone()
     if not row:
         raise DomainError(404, "NOT_FOUND", "Dataset is unavailable.")
@@ -27,12 +32,10 @@ def authorized_dataset(db, dataset_id, owner_id):
 
 def dataset_info(database, dataset_id, owner_id):
     with database.connect() as db:
-        row = authorized_dataset(db, dataset_id, owner_id)
-        manifest = json.loads(row["manifest"])
+        row = authorized_dataset(db, dataset_id, owner_id, summary=True)
         return DatasetInfo(
             **{
                 **dict(row),
-                "task": manifest["task"],
                 "preflight": DatasetPreflight.model_validate_json(row["preflight"]),
             }
         )
@@ -54,6 +57,13 @@ def register_dataset(database, owner_id, body, key):
             if old["manifest_sha256"] != digest:
                 raise DomainError(409, "IDEMPOTENCY_CONFLICT", "Retry key has a different manifest.")
             return old["dataset_id"]
+        if (
+            db.execute("SELECT count(*) FROM benchmark_datasets WHERE owner_id=?", (owner_id,)).fetchone()[0]
+            >= 100
+        ):
+            raise DomainError(
+                429, "DATASET_LIMIT", "Private local mode supports at most 100 datasets per owner."
+            )
         grants = []
         for image in body.images:
             if image.evidence_id:
@@ -156,6 +166,7 @@ def create_run(database, settings, owner_id, body, key):
             "scope": "DEVELOPMENT_ONLY; user-declared rights/labels; ancestry UNVERIFIED",
             "device": "cpu",
             "precision": "float32",
+            "inference_runtime": INFERENCE_RUNTIME,
             "metrics_recipe": "auc-pauc05-group-fpr-v1",
             "bootstrap_seed": 1729,
             "bootstrap_replicates": 500,

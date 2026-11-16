@@ -3,8 +3,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Response
 
 from . import cases
+from .contracts import ReportInfo
 from .errors import DomainError
 from .workspace_contracts import (
+    AnalysisSummary,
     CaseAttachment,
     CaseCreate,
     CaseEvent,
@@ -53,6 +55,34 @@ def router(database, store, bearer, idempotency):
     @routes.get("/cases/{case_id}", response_model=CaseInfo)
     def get(case_id: str, account: Annotated[OwnerInfo, Depends(owner)]):
         return cases.get_case(database, case_id, account.owner_id)
+
+    @routes.get("/cases/{case_id}/analyses", response_model=list[AnalysisSummary])
+    def analyses(case_id: str, account: Annotated[OwnerInfo, Depends(owner)]):
+        import time
+
+        with database.connect() as db:
+            cases.authorized_case(db, case_id, account.owner_id)
+            return [
+                AnalysisSummary(**dict(r))
+                for r in db.execute(
+                    "SELECT a.analysis_id,a.evidence_id,a.status,a.created_at FROM analyses a JOIN case_evidence e USING(evidence_id) WHERE e.case_id=? AND e.retain_until>? ORDER BY a.created_at DESC LIMIT 100",
+                    (case_id, time.time()),
+                )
+            ]
+
+    @routes.get("/cases/{case_id}/reports", response_model=list[ReportInfo])
+    def reports(case_id: str, account: Annotated[OwnerInfo, Depends(owner)]):
+        import time
+
+        with database.connect() as db:
+            cases.authorized_case(db, case_id, account.owner_id)
+            return [
+                ReportInfo(**dict(r))
+                for r in db.execute(
+                    "SELECT r.report_id,r.analysis_id,r.version,r.status,r.created_at,r.finished_at,r.snapshot_sha256,r.pdf_sha256,r.json_sha256,r.reason_code FROM reports r JOIN analyses a USING(analysis_id) JOIN case_evidence e USING(evidence_id) WHERE r.case_id=? AND e.case_id=? AND e.retain_until>? ORDER BY r.created_at DESC LIMIT 100",
+                    (case_id, case_id, time.time()),
+                )
+            ]
 
     @routes.patch("/cases/{case_id}", response_model=CaseInfo)
     def update(case_id: str, body: CaseUpdate, account: Annotated[OwnerInfo, Depends(owner)]):

@@ -29,6 +29,12 @@ def verify(path: Path) -> dict:
         if (snapshot["report_id"], snapshot["version"]) != (receipt["report_id"], receipt["version"]):
             raise ValueError("Report identity mismatch")
         findings = {f["finding_id"] for f in snapshot["analysis"]["findings"]}
+        if verdict := snapshot["analysis"]["assessment"].get("verdict"):
+            if not set(verdict["finding_ids"]) <= findings:
+                raise ValueError("Unresolved verdict finding references")
+            references = {r["reference_id"] for r in snapshot["review"]["references"]}
+            if not set(verdict["reference_ids"]) <= references:
+                raise ValueError("Unresolved verdict scientific references")
         if any(
             not c["finding_ids"] or not set(c["finding_ids"]) <= findings
             for c in snapshot["analysis"]["assessment"]["claims"]

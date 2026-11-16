@@ -6,5 +6,5 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><header><a href="/">OriginScope</a><span>Private development preview</span></header><main>{children}</main><footer>Evidence informs an investigation. It does not establish scene truth.</footer></body></html>;
+  return <html lang="en"><body><header><a href="/">OriginScope</a><nav aria-label="Main navigation"><a href="/">Quick check</a><a href="/workspace">Cases &amp; benchmarks</a></nav></header><main>{children}</main><footer>Evidence informs an investigation. It does not establish scene truth.</footer></body></html>;
 }
