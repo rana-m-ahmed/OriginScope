@@ -42,7 +42,7 @@ test("private case → note revision → verdict report → benchmark → reload
     await expect(selectedCase.getByText("Case retention updated.", { exact: true })).toBeVisible();
     await page.getByLabel("Unverified human note", { exact: true }).fill("Initial hypothesis — unverified.");
     await page.getByRole("button", { name: "Add human note", exact: true }).click();
-    await expect(selectedCase.getByText("Initial hypothesis — unverified.", { exact: true })).toBeVisible();
+    await expect(selectedCase.locator("p").filter({ hasText: /^Initial hypothesis — unverified\.$/ })).toBeVisible();
     await selectedCase.getByText("Revise note or read history", { exact: true }).click();
     await page.getByLabel("Revised human note", { exact: true }).fill("Revised human hypothesis — unverified.");
     await page.getByRole("button", { name: "Save note revision", exact: true }).click();

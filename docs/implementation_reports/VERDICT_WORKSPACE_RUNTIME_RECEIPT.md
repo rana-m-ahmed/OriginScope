@@ -71,6 +71,9 @@ Memory quotas, multi-host execution and public identity/abuse controls remain fu
   The verdict-first cover was rendered and visually inspected. Browser inconclusive PDFs also have six pages with
   no sparse overflow. Sample: `sample-verdict-report/`.
 - Prior GitHub foundation CI passed. The new pushed workflow is checked separately after publication.
+  The first new run passed backend/lint/build/contracts and 7 of 8 browser scenarios; one mobile note assertion
+  ambiguously matched its paragraph and hidden edit textarea. Its selector was narrowed to the displayed paragraph
+  and the workflow rerun. This does not change app behavior or relax the required assertion.
 
 The sole backend warning is the existing Starlette/httpx deprecation. The initial browser reload assertion matched
 both a note paragraph and textarea; a specific paragraph selector corrected it. Initial native isolation exposed a
