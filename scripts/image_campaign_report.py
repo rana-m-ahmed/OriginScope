@@ -36,7 +36,7 @@ def load(name):
 
 
 def write(name, value):
-    (OUT / name).write_text(json.dumps(value, indent=2), encoding="utf-8")
+    (OUT / name).write_text(json.dumps(value, indent=2), encoding="utf-8", newline="\n")
 
 
 def run():
@@ -436,6 +436,10 @@ def run():
         topMargin=40,
         bottomMargin=43,
     ).build(story, onFirstPage=footer, onLaterPages=footer)
+    # Git stores LF text. Freeze the same bytes on Windows before computing the receipt.
+    for artifact in OUT.rglob("*"):
+        if artifact.is_file() and artifact.suffix in (".json", ".csv", ".md"):
+            artifact.write_bytes(artifact.read_bytes().replace(b"\r\n", b"\n"))
     # Receipt covers final artifact bytes; never includes private state or raw pictures.
     write(
         "artifact-hashes.json",
