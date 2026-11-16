@@ -3,6 +3,17 @@
 **READY_PRIVATE_DEMO on the tested local machine; the complete product/public release remains incomplete.**
 Development runs locally in `.venv` / `.venv-ml`. Docker is not required.
 
+Latest detector challenge: [image-evaluation-20261116/EVALUATION.md](image-evaluation-20261116/EVALUATION.md)
+and its four-page PDF. Eight freshly generated images plus eight documented camera photographs, six processing
+conditions, 112 analyses and six real CF-224 benchmark runs completed. Main checks 558/558; adversarial checks
+32/32; killed-claimant/replacement-model recovery 6/6; cleanup 235/235. Full opt-in backend 94/94; browser 8/8.
+**Binary AI/camera detection remains unqualified:** matched PNG AUROC 0.844 fell to 0.625-0.672 on JPEGs;
+the frozen diagnostic 0.5 threshold missed all eight generated images at JPEG Q90/Q70. All 96 normalized product
+verdicts were inconclusive. Preserved generated files carried signed generative declarations, a separate channel.
+A valid but false untrusted declaration on a camera photograph demonstrates the limit of declaration-based verdicts.
+This is a small convenience challenge with 16 parents, one generator and possible camera training overlap,
+not independent generalization evidence. No threshold fitting or training occurred.
+
 Working: private immutable image intake, sanitized previews, durable worker recovery, actual qualified CF-224 CPU
 inference, allowlisted metadata, official C2PA verification with explicit trust policy, scoped human interpretation,
 bounded technical/Deep sensitivity diagnostics, immutable readable PDF/JSON/ZIP reports, protected downloads and deletion.

@@ -1,6 +1,22 @@
 # Execution log — kickoff, 2026-11-15 (Asia/Karachi)
 
-## Local backend continuation (latest)
+## Real-image/model evaluation, 2026-11-16 (latest)
+
+Executed a frozen 16-parent challenge: eight first valid generated outputs and eight documented camera photos,
+six normalized processing conditions plus preserved sources. Real CF-224: six benchmark runs, 112 analyses,
+16 Deep analyses. Checks: 558 main, 32 adversarial, six killed-claimant/replacement-model recovery, 235 cleanup;
+all passed. Full opt-in backend: 94 passed (114.58s); model-enabled browser: eight passed (42.3s).
+Initial no-model browser expectations and a one-second replacement lease were harness configuration errors;
+initial backend run skipped four opt-in model tests. Corrected runs and limits are recorded separately.
+Independent sklearn AUROC/pAUC replay agreed exactly. JPEG recompression exposed poor detection:
+AUROC 0.625-0.672 versus matched PNG 0.844; diagnostic 0.5 missed 8/8 generated JPEG Q90/Q70 images.
+No thresholds were fitted or deployed. All normalized product verdicts remain inconclusive; signed declarations
+are scoped credential findings, and an intentionally false untrusted declaration on a camera photo was reported
+as such. No raw images, keys, virtual environments or checkpoints committed. Added reproducible campaign
+tools, raw numeric exports, source/rights ledger and a visually checked four-page evaluation PDF.
+See [image-evaluation-20261116/EVALUATION.md](image-evaluation-20261116/EVALUATION.md).
+
+## Local backend continuation
 
 The user removed Docker from scope. Its files and Compose CI check were removed. `.venv` / `.venv-ml` are canonical.
 Implemented metadata/C2PA and immutable PDF/JSON/ZIP reports; full suite: 37 passed with real CF-224. Both `pip check`

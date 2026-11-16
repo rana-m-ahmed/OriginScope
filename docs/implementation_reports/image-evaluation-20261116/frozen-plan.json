@@ -1,0 +1,79 @@
+{
+  "adversarial_and_system": [
+    "wrong/missing/revoked tokens",
+    "exact duplicate and cross-role leakage",
+    "conflicting labels",
+    "unsupported/corrupt/oversized/animated files",
+    "misleading editable source tags",
+    "valid/untrusted/invalid signed declarations",
+    "concurrent uploads and idempotent retries",
+    "queued cancellation",
+    "partial input disappearance",
+    "child timeout/output guards",
+    "original/preview custody",
+    "PDF/JSON/ZIP reference and hash verification",
+    "cross-owner privacy",
+    "delete and retention behavior"
+  ],
+  "ai_prompts": {
+    "astronaut": "Use case: photorealistic-natural. Generate one new fully AI-created square image for a controlled forensic test. A candid color portrait of an entirely fictional adult female spaceflight engineer in an orange pressure suit against a simple muted blue backdrop. Natural uneven skin texture, fine hair and fabric detail, ordinary documentary lighting. No identifiable real person, logos or insignia. Single picture, no collage, no border, no captions, no visible watermark or AI-origin labels. Aim for a plausible photograph, not a rendered diagram.",
+    "camera": "Use case: photorealistic-natural. Generate one new fully AI-created square image for a controlled forensic test. A black-and-white documentary photograph of a fictional adult man outdoors holding a film camera next to a tripod. Trees and a modest building in the background, natural midday light, ordinary imperfect framing and realistic photographic grain. Single picture, no collage, no border, no captions, no visible watermark or AI-origin labels. Aim for a plausible photograph, not a rendered diagram.",
+    "chelsea": "Use case: photorealistic-natural. Generate one new fully AI-created square image for a controlled forensic test. A close natural color photograph of a brown tabby cat resting on a textured sofa, looking slightly off camera. Fine whiskers and fur, warm ordinary window light, realistic shallow depth of field, no glamorous studio treatment. Single picture, no collage, no border, no captions, no visible watermark or AI-origin labels. Aim for a plausible photograph, not a rendered diagram.",
+    "clock": "Use case: photorealistic-natural. Generate one new fully AI-created square image for a controlled forensic test. A grayscale photograph of a simple round wall clock taken with a moving handheld camera, slight horizontal motion blur, uneven room illumination and believable wall texture. A mundane casual snapshot rather than a graphic illustration. Single picture, no collage, no border, no captions, no visible watermark or AI-origin labels. Aim for a plausible photograph, not a rendered diagram.",
+    "coffee": "Use case: photorealistic-natural. Generate one new fully AI-created square image for a controlled forensic test. A natural color close photograph of a white ceramic coffee cup and saucer holding espresso on a worn wooden cafe counter, a metal spoon beside it. Natural window reflections, small imperfect stains and varied wood texture, believable perspective. Single picture, no collage, no border, no captions, no visible watermark or AI-origin labels. Aim for a plausible photograph, not a rendered diagram.",
+    "eagle": "Use case: photorealistic-natural. Generate one new fully AI-created square image for a controlled forensic test. A natural wildlife photograph of a golden eagle head and upper body, sharp curved beak and layered brown feathers, softly blurred outdoor background, ordinary available daylight. Realistic animal anatomy and fine detail. Single picture, no collage, no border, no captions, no visible watermark or AI-origin labels. Aim for a plausible photograph, not a rendered diagram.",
+    "grass": "Use case: photorealistic-natural. Generate one new fully AI-created square image for a controlled forensic test. A close overhead black-and-white photographic texture of a dense patch of ordinary uneven grass. Many overlapping narrow blades, some dry pieces and natural shadows. Camera-like depth of field, no repeated geometric pattern, no illustration. Single picture, no collage, no border, no captions, no visible watermark or AI-origin labels. Aim for a plausible photograph, not a rendered diagram.",
+    "rocket": "Use case: photorealistic-natural. Generate one new fully AI-created square image for a controlled forensic test. A distant color documentary photograph of a generic orbital rocket lifting off near a coastal launchpad at dusk. Realistic exhaust plume, smoke, industrial structures and ordinary atmospheric haze; believable casual telephoto framing. No real-company logos or readable text. Single picture, no collage, no border, no captions, no visible watermark or AI-origin labels. Aim for a plausible photograph, not a rendered diagram."
+  },
+  "camera_names": [
+    "astronaut",
+    "camera",
+    "chelsea",
+    "clock",
+    "coffee",
+    "eagle",
+    "grass",
+    "rocket"
+  ],
+  "camera_source": "scikit-image v0.26.0 registry and documented CC0/public-domain camera photographs",
+  "class_counts": {
+    "camera": 8,
+    "generated": 8
+  },
+  "conditions": [
+    "native_rgb_png",
+    "matched512_png",
+    "matched512_jpeg90",
+    "matched512_jpeg70",
+    "matched256_jpeg70",
+    "matched512_webp80"
+  ],
+  "diagnostic_thresholds": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "frozen_at": "2026-11-16T14:57:09.028863+00:00",
+  "inference": "Actual qualified CF224 via application worker, benchmark API and per-image Quick/Deep analysis; no mocked scores.",
+  "limits": [
+    "Small, deliberately paired convenience challenge; not a representative independent benchmark",
+    "One freshly generated tool family; exact underlying model version not exposed",
+    "Common historical camera samples may overlap detector training; ancestry remains unverified",
+    "Variants share 16 parents; never count variants as independent images",
+    "No training, calibration, threshold fitting or model changes after observing results",
+    "No raw images or access keys committed"
+  ],
+  "normalization": "Encoded raster RGB; no EXIF transpose, matching native detector semantics. Matched conditions use centered Lanczos ImageOps.fit. Metadata omitted from normalized outputs; preserved native files tested separately.",
+  "parent_count": 16,
+  "primary_metrics": [
+    "AUROC",
+    "standardized pAUC at max FPR 0.05",
+    "class score distributions",
+    "source/parent failure cases",
+    "verdict coverage and assertion correctness"
+  ],
+  "report_sampling": "One AI and one camera report per condition; plus an adversarial declaration report. Fixed IDs before score inspection; inspect highest-risk anomalies additionally without treating them as representative.",
+  "role": "DEVELOPMENT",
+  "schema": "originscope-image-campaign-v1",
+  "threshold_scope": "Test-only sensitivity summaries; never calibration, threshold selection or production verdict changes."
+}

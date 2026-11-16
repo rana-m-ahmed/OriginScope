@@ -1,0 +1,32 @@
+{
+  "scope": "Actual OS-killed claimant; isolated local API transport and database; claimant lease shortened to one second, replacement uses production-default 120 seconds and real pinned model. Not a power-loss or distributed failover certification.",
+  "harness_correction": "Initial replacement also used a one-second lease, which correctly fenced its slow model startup and left CF RUNNING. Corrected replacement to default 120 seconds; this was a test configuration error, not a successful model recovery.",
+  "checks": [
+    {
+      "name": "real_claimant_killed",
+      "passed": true
+    },
+    {
+      "name": "replacement_completed_real_model",
+      "passed": true,
+      "logit": -2.7210888862609863
+    },
+    {
+      "name": "lease_reclaimed_once",
+      "passed": true,
+      "attempts": 2
+    },
+    {
+      "name": "unique_findings",
+      "passed": true
+    },
+    {
+      "name": "original_unchanged",
+      "passed": true
+    },
+    {
+      "name": "isolated_evidence_deleted",
+      "passed": true
+    }
+  ]
+}

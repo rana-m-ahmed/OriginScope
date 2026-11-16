@@ -1,0 +1,986 @@
+{
+  "native_rgb_png": {
+    "0.1": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.1,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.22131315621663816,
+        "total": 3.5410104994662106,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.828125,
+      "standardized_pauc_5pct": 0.7435897435897436,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 5,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.625,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.625
+        }
+      }
+    },
+    "0.5": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.5,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.22131315621663816,
+        "total": 3.5410104994662106,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.828125,
+      "standardized_pauc_5pct": 0.7435897435897436,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 0,
+      "synthetic_true_positives": 3,
+      "authentic_fpr": 0.0,
+      "synthetic_recall": 0.375,
+      "authentic_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.0,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.375
+        }
+      }
+    },
+    "0.9": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.9,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.22131315621663816,
+        "total": 3.5410104994662106,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.828125,
+      "standardized_pauc_5pct": 0.7435897435897436,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 0,
+      "synthetic_true_positives": 1,
+      "authentic_fpr": 0.0,
+      "synthetic_recall": 0.125,
+      "authentic_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.0,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.125
+        }
+      }
+    }
+  },
+  "matched512_png": {
+    "0.1": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.1,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.186489156272728,
+        "total": 2.983826500363648,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.84375,
+      "standardized_pauc_5pct": 0.7435897435897436,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 5,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.625,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.625
+        }
+      }
+    },
+    "0.5": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.5,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.186489156272728,
+        "total": 2.983826500363648,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.84375,
+      "standardized_pauc_5pct": 0.7435897435897436,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 0,
+      "synthetic_true_positives": 3,
+      "authentic_fpr": 0.0,
+      "synthetic_recall": 0.375,
+      "authentic_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.0,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.375
+        }
+      }
+    },
+    "0.9": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.9,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.186489156272728,
+        "total": 2.983826500363648,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.84375,
+      "standardized_pauc_5pct": 0.7435897435897436,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 0,
+      "synthetic_true_positives": 2,
+      "authentic_fpr": 0.0,
+      "synthetic_recall": 0.25,
+      "authentic_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.0,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.25
+        }
+      }
+    }
+  },
+  "matched512_jpeg90": {
+    "0.1": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.1,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.17126465622277465,
+        "total": 2.7402344995643944,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.625,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 0,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.0,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.0
+        }
+      }
+    },
+    "0.5": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.5,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.17126465622277465,
+        "total": 2.7402344995643944,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.625,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 0,
+      "synthetic_true_positives": 0,
+      "authentic_fpr": 0.0,
+      "synthetic_recall": 0.0,
+      "authentic_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.0,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.0
+        }
+      }
+    },
+    "0.9": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.9,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.17126465622277465,
+        "total": 2.7402344995643944,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.625,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 0,
+      "synthetic_true_positives": 0,
+      "authentic_fpr": 0.0,
+      "synthetic_recall": 0.0,
+      "authentic_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.0,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.0
+        }
+      }
+    }
+  },
+  "matched512_jpeg70": {
+    "0.1": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.1,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.16540138750860933,
+        "total": 2.6464222001377493,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.671875,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 0,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.0,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.0
+        }
+      }
+    },
+    "0.5": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.5,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.16540138750860933,
+        "total": 2.6464222001377493,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.671875,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 0,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.0,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.0
+        }
+      }
+    },
+    "0.9": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.9,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.16540138750860933,
+        "total": 2.6464222001377493,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.671875,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 0,
+      "synthetic_true_positives": 0,
+      "authentic_fpr": 0.0,
+      "synthetic_recall": 0.0,
+      "authentic_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.0,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.0
+        }
+      }
+    }
+  },
+  "matched256_jpeg70": {
+    "0.1": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.1,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.17919144373445306,
+        "total": 2.867063099751249,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.625,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 4,
+      "synthetic_true_positives": 4,
+      "authentic_fpr": 0.5,
+      "synthetic_recall": 0.5,
+      "authentic_fpr_wilson_95": [
+        0.21521606221387757,
+        0.7847839377861224
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.125,
+        0.875
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.5,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.5
+        }
+      }
+    },
+    "0.5": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.5,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.17919144373445306,
+        "total": 2.867063099751249,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.625,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 1,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.125,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.125
+        }
+      }
+    },
+    "0.9": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.9,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.17919144373445306,
+        "total": 2.867063099751249,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.625,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 0,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.0,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.0
+        }
+      }
+    }
+  },
+  "matched512_webp80": {
+    "0.1": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.1,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.21080982500279788,
+        "total": 3.372957200044766,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.734375,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 3,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.375,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.375
+        }
+      }
+    },
+    "0.5": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.5,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.21080982500279788,
+        "total": 3.372957200044766,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.734375,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 1,
+      "synthetic_true_positives": 1,
+      "authentic_fpr": 0.125,
+      "synthetic_recall": 0.125,
+      "authentic_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.375
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.125,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.125
+        }
+      }
+    },
+    "0.9": {
+      "scope": "DEVELOPMENT_ONLY; declared labels/rights; no independent generalization or calibrated probability claim",
+      "recipe": "auc-pauc05-group-fpr-v1",
+      "eligible_rows": 16,
+      "completed_images": 16,
+      "error_images": 0,
+      "unique_images": 16,
+      "source_count": 2,
+      "threshold": 0.9,
+      "threshold_policy": "USER_DECLARED_UNCALIBRATED",
+      "inference_seconds": {
+        "n": 16,
+        "mean": 0.21080982500279788,
+        "total": 3.372957200044766,
+        "scope": "Measured per-image worker inference incl. native preprocessing; not end-to-end or representative load/p95."
+      },
+      "auroc": 0.734375,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "pauc_convention": "McClish standardization, same convention as sklearn roc_auc_score(max_fpr=0.05)",
+      "label_convention": "0=authentic, 1=fully synthetic; higher score is synthetic",
+      "authentic_n": 8,
+      "synthetic_n": 8,
+      "authentic_false_positives": 0,
+      "synthetic_true_positives": 0,
+      "authentic_fpr": 0.0,
+      "synthetic_recall": 0.0,
+      "authentic_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "wilson_assumption": "Image-level Bernoulli descriptive interval; dependence may invalidate nominal coverage.",
+      "sample_warning": "INSUFFICIENT_N",
+      "authentic_parent_groups": 8,
+      "authentic_fpr_parent_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "per_source": {
+        "documented_camera": {
+          "n": 8,
+          "authentic_n": 8,
+          "synthetic_n": 0,
+          "authentic_fpr": 0.0,
+          "synthetic_recall": null
+        },
+        "generated_builtin": {
+          "n": 8,
+          "authentic_n": 0,
+          "synthetic_n": 8,
+          "authentic_fpr": null,
+          "synthetic_recall": 0.0
+        }
+      }
+    }
+  }
+}

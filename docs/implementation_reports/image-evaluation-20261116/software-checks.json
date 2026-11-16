@@ -1,0 +1,6752 @@
+[
+  {
+    "name": "upload_identity:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-camera__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-camera__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-camera__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-camera__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-camera__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-camera__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-chelsea__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-chelsea__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-chelsea__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-chelsea__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-chelsea__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-clock__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-chelsea__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-clock__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-clock__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-clock__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-clock__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-coffee__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-clock__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-coffee__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-coffee__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-coffee__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-coffee__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-coffee__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-eagle__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-eagle__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-eagle__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-eagle__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-eagle__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-grass__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-eagle__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-grass__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-grass__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-grass__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-grass__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-grass__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-rocket__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-rocket__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-rocket__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-rocket__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-rocket__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-rocket__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-camera__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-camera__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-camera__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-camera__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-camera__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-camera__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-chelsea__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-chelsea__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-chelsea__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-chelsea__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-chelsea__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-clock__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-chelsea__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-clock__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-clock__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-clock__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-clock__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-coffee__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-coffee__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-clock__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-coffee__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-coffee__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-coffee__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-coffee__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-eagle__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-eagle__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-eagle__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-eagle__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-eagle__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-eagle__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-grass__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-grass__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-grass__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-grass__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-grass__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-rocket__native_rgb_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-grass__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-rocket__matched512_png",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-rocket__matched512_jpeg90",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-rocket__matched512_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-rocket__matched256_jpeg70",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-rocket__matched512_webp80",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "analysis_completed:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-camera__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-chelsea__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-clock__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-coffee__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-eagle__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-grass__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-rocket__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-camera__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-chelsea__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-clock__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-coffee__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-eagle__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-grass__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-rocket__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "stability",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-camera__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-chelsea__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-clock__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-coffee__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-eagle__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-grass__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-rocket__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-camera__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-chelsea__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-clock__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-coffee__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-eagle__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-grass__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-rocket__matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-camera__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-chelsea__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-clock__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-coffee__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-eagle__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-grass__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-rocket__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-camera__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-chelsea__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-clock__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-coffee__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-eagle__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-grass__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-rocket__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-camera__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-chelsea__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-clock__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-coffee__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-eagle__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-grass__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-rocket__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-camera__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-chelsea__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-clock__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-coffee__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-eagle__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-grass__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-rocket__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-camera__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-chelsea__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-clock__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-coffee__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-eagle__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-grass__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-rocket__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-camera__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-chelsea__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-clock__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-coffee__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-eagle__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-grass__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-rocket__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-camera__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-chelsea__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-clock__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-coffee__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-eagle__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-grass__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-rocket__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-camera__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-chelsea__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-clock__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-coffee__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-eagle__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-grass__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-rocket__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "upload_identity:camera-astronaut__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-camera__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-chelsea__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-clock__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-coffee__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-eagle__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-grass__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:camera-rocket__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-astronaut__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-camera__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-chelsea__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-clock__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-coffee__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-eagle__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-grass__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "upload_identity:ai-rocket__preserved_source",
+    "passed": true,
+    "detail": "Server receipt agrees with immutable campaign input."
+  },
+  {
+    "name": "analysis_completed:camera-chelsea__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-clock__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-astronaut__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-camera__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-coffee__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-eagle__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-grass__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:camera-rocket__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-astronaut__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-camera__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-chelsea__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-clock__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-coffee__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-eagle__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-grass__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "analysis_completed:ai-rocket__preserved_source",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "stages": [
+        {
+          "name": "integrity",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "container",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "metadata",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "c2pa",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "technical",
+          "status": "COMPLETED",
+          "reason_code": null
+        },
+        {
+          "name": "cf224",
+          "status": "COMPLETED",
+          "reason_code": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "benchmark_export_hash:native_rgb_png",
+    "passed": true,
+    "detail": "Detached response digest verified."
+  },
+  {
+    "name": "benchmark_completed:native_rgb_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "row_count": 16,
+      "reason": null
+    }
+  },
+  {
+    "name": "independent_process_replay:native_rgb_png",
+    "passed": true,
+    "detail": "Separate-process replay of published metric code; not independent ground truth."
+  },
+  {
+    "name": "benchmark_export_hash:matched512_png",
+    "passed": true,
+    "detail": "Detached response digest verified."
+  },
+  {
+    "name": "benchmark_completed:matched512_png",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "row_count": 16,
+      "reason": null
+    }
+  },
+  {
+    "name": "independent_process_replay:matched512_png",
+    "passed": true,
+    "detail": "Separate-process replay of published metric code; not independent ground truth."
+  },
+  {
+    "name": "benchmark_export_hash:matched512_jpeg90",
+    "passed": true,
+    "detail": "Detached response digest verified."
+  },
+  {
+    "name": "benchmark_completed:matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "row_count": 16,
+      "reason": null
+    }
+  },
+  {
+    "name": "independent_process_replay:matched512_jpeg90",
+    "passed": true,
+    "detail": "Separate-process replay of published metric code; not independent ground truth."
+  },
+  {
+    "name": "benchmark_export_hash:matched512_jpeg70",
+    "passed": true,
+    "detail": "Detached response digest verified."
+  },
+  {
+    "name": "benchmark_completed:matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "row_count": 16,
+      "reason": null
+    }
+  },
+  {
+    "name": "independent_process_replay:matched512_jpeg70",
+    "passed": true,
+    "detail": "Separate-process replay of published metric code; not independent ground truth."
+  },
+  {
+    "name": "benchmark_export_hash:matched256_jpeg70",
+    "passed": true,
+    "detail": "Detached response digest verified."
+  },
+  {
+    "name": "benchmark_completed:matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "row_count": 16,
+      "reason": null
+    }
+  },
+  {
+    "name": "independent_process_replay:matched256_jpeg70",
+    "passed": true,
+    "detail": "Separate-process replay of published metric code; not independent ground truth."
+  },
+  {
+    "name": "benchmark_export_hash:matched512_webp80",
+    "passed": true,
+    "detail": "Detached response digest verified."
+  },
+  {
+    "name": "benchmark_completed:matched512_webp80",
+    "passed": true,
+    "detail": {
+      "status": "COMPLETED",
+      "row_count": 16,
+      "reason": null
+    }
+  },
+  {
+    "name": "independent_process_replay:matched512_webp80",
+    "passed": true,
+    "detail": "Separate-process replay of published metric code; not independent ground truth."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-camera__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-camera__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-camera__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-camera__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-camera__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-camera__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-chelsea__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-chelsea__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-chelsea__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-chelsea__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-chelsea__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-chelsea__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-clock__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-clock__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-clock__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-clock__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-clock__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-clock__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-coffee__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-coffee__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-coffee__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-coffee__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-coffee__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-coffee__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-eagle__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-eagle__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-eagle__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-eagle__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-eagle__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-eagle__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-grass__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-grass__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-grass__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-grass__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-grass__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-grass__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-rocket__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-rocket__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-rocket__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-rocket__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-rocket__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-rocket__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-camera__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-camera__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-camera__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-camera__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-camera__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-camera__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-chelsea__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-chelsea__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-chelsea__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-chelsea__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-chelsea__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-chelsea__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-clock__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-clock__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-clock__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-clock__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-clock__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-clock__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-coffee__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-coffee__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-coffee__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-coffee__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-coffee__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-coffee__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-eagle__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-eagle__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-eagle__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-eagle__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-eagle__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-eagle__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-grass__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-grass__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-grass__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-grass__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-grass__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-grass__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-rocket__native_rgb_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-rocket__matched512_png",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-rocket__matched512_jpeg90",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-rocket__matched512_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-rocket__matched256_jpeg70",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-rocket__matched512_webp80",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-astronaut__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-camera__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-chelsea__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-clock__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-coffee__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-eagle__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-grass__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:camera-rocket__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-astronaut__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-camera__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-chelsea__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-clock__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-coffee__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-eagle__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-grass__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "post_analysis_original_integrity:ai-rocket__preserved_source",
+    "passed": true,
+    "detail": "All analysis processing preserved the submitted original bytes."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-camera__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-chelsea__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-clock__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-coffee__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-eagle__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-grass__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-rocket__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-camera__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-chelsea__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-clock__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-coffee__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-eagle__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-grass__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-rocket__native_rgb_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-camera__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-chelsea__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-clock__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-coffee__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-eagle__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-grass__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-rocket__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-camera__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-chelsea__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-clock__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-coffee__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-eagle__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-grass__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-rocket__matched512_png",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-camera__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-chelsea__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-clock__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-coffee__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-eagle__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-grass__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-rocket__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-camera__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-chelsea__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-clock__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-coffee__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-eagle__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-grass__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-rocket__matched512_jpeg90",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-camera__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-chelsea__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-clock__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-coffee__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-eagle__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-grass__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-rocket__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-camera__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-chelsea__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-clock__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-coffee__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-eagle__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-grass__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-rocket__matched512_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-camera__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-chelsea__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-clock__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-coffee__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-eagle__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-grass__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-rocket__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-camera__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-chelsea__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-clock__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-coffee__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-eagle__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-grass__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-rocket__matched256_jpeg70",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-camera__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-chelsea__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-clock__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-coffee__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-eagle__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-grass__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:ai-rocket__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-camera__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-chelsea__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-clock__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-coffee__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-eagle__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-grass__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "analysis_benchmark_parity:camera-rocket__matched512_webp80",
+    "passed": true,
+    "detail": "Same input, checkpoint and native preprocessing agree within 1e-5 raw logit."
+  },
+  {
+    "name": "report_ready:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:ai-astronaut__native_rgb_png:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__native_rgb_png:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__native_rgb_png:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__native_rgb_png:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:ai-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:camera-astronaut__native_rgb_png:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__native_rgb_png:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__native_rgb_png:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__native_rgb_png:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:camera-astronaut__native_rgb_png",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_png:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_png:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_png:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_png:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:ai-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_png:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_png:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_png:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_png:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:camera-astronaut__matched512_png",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_jpeg90:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_jpeg90:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_jpeg90:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_jpeg90:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:ai-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_jpeg90:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_jpeg90:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_jpeg90:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_jpeg90:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:camera-astronaut__matched512_jpeg90",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_jpeg70:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_jpeg70:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_jpeg70:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_jpeg70:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:ai-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_jpeg70:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_jpeg70:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_jpeg70:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_jpeg70:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:camera-astronaut__matched512_jpeg70",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched256_jpeg70:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched256_jpeg70:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched256_jpeg70:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched256_jpeg70:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:ai-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched256_jpeg70:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched256_jpeg70:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched256_jpeg70:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched256_jpeg70:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:camera-astronaut__matched256_jpeg70",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_webp80:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_webp80:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_webp80:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:ai-astronaut__matched512_webp80:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:ai-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  },
+  {
+    "name": "report_ready:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_webp80:pdf",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_webp80:json",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_webp80:receipt",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_hash:camera-astronaut__matched512_webp80:bundle",
+    "passed": true,
+    "detail": "Verified downloaded artifact bytes."
+  },
+  {
+    "name": "report_references:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Finding, verdict and primary-reference links resolve."
+  },
+  {
+    "name": "report_structure:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": {
+      "pages": 6,
+      "verdict_first": true,
+      "tokens_excluded": true
+    }
+  },
+  {
+    "name": "private_report_denial:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Another valid owner cannot read this report."
+  },
+  {
+    "name": "anonymous_case_report_denial:camera-astronaut__matched512_webp80",
+    "passed": true,
+    "detail": "Original image capability cannot reveal case notes."
+  }
+]

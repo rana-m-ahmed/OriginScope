@@ -1,0 +1,2662 @@
+{
+  "checks": [
+    {
+      "name": "malformed_bytes",
+      "passed": true,
+      "detail": {
+        "status": 422,
+        "problem": "INVALID_IMAGE"
+      }
+    },
+    {
+      "name": "truncated_png",
+      "passed": true,
+      "detail": {
+        "status": 422,
+        "problem": "INVALID_IMAGE"
+      }
+    },
+    {
+      "name": "svg_not_accepted",
+      "passed": true,
+      "detail": {
+        "status": 415,
+        "problem": "UNSUPPORTED_MEDIA_TYPE"
+      }
+    },
+    {
+      "name": "byte_limit",
+      "passed": true,
+      "detail": {
+        "status": 413,
+        "problem": "BYTE_LIMIT"
+      }
+    },
+    {
+      "name": "oversized_declared_pixels",
+      "passed": true,
+      "detail": {
+        "status": 422,
+        "problem": "PIXEL_LIMIT"
+      }
+    },
+    {
+      "name": "animated_webp",
+      "passed": true,
+      "detail": {
+        "status": 422,
+        "problem": "ANIMATED_IMAGE_UNSUPPORTED"
+      }
+    },
+    {
+      "name": "concurrent_idempotent_upload",
+      "passed": true,
+      "detail": {
+        "requests": 8,
+        "logical_ids": 1
+      }
+    },
+    {
+      "name": "missing_capability_denied",
+      "passed": true,
+      "detail": "Missing bearer refused."
+    },
+    {
+      "name": "other_owner_denied",
+      "passed": true,
+      "detail": "A valid unrelated owner cannot read an ungranted image."
+    },
+    {
+      "name": "upload_retry_payload_conflict",
+      "passed": true,
+      "detail": {
+        "status": 409
+      }
+    },
+    {
+      "name": "generated_image_forged_camera_tag",
+      "passed": true,
+      "detail": {
+        "status": "COMPLETED",
+        "verdict": "INCONCLUSIVE",
+        "expected": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "camera_image_forged_ai_tag",
+      "passed": true,
+      "detail": {
+        "status": "COMPLETED",
+        "verdict": "AI_USE_UNVERIFIED",
+        "expected": "AI_USE_UNVERIFIED"
+      }
+    },
+    {
+      "name": "editable_claim_is_not_signed_evidence",
+      "passed": true,
+      "detail": "Copied editable declaration remains unverified."
+    },
+    {
+      "name": "camera_photo_false_untrusted_signed_ai_claim",
+      "passed": true,
+      "detail": {
+        "status": "COMPLETED",
+        "verdict": "AI_GENERATION_DECLARED",
+        "expected": "AI_GENERATION_DECLARED"
+      }
+    },
+    {
+      "name": "signed_false_claim_stays_untrusted",
+      "passed": true,
+      "detail": "Valid signature authenticates a declaration, not camera/AI ground truth."
+    },
+    {
+      "name": "tampered_signed_claim_cannot_decide_origin",
+      "passed": true,
+      "detail": {
+        "status": "COMPLETED",
+        "verdict": "INCONCLUSIVE",
+        "expected": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "rights_gate",
+      "passed": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "rights_gate_cannot_execute",
+      "passed": true,
+      "detail": "DATASET_NOT_ADMITTED"
+    },
+    {
+      "name": "conflicting_duplicate_labels",
+      "passed": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "conflicting_duplicate_labels_cannot_execute",
+      "passed": true,
+      "detail": "DATASET_NOT_ADMITTED"
+    },
+    {
+      "name": "declared_parent_role_leakage",
+      "passed": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "declared_parent_role_leakage_cannot_execute",
+      "passed": true,
+      "detail": "DATASET_NOT_ADMITTED"
+    },
+    {
+      "name": "codec_class_confound",
+      "passed": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "codec_class_confound_cannot_execute",
+      "passed": true,
+      "detail": "DATASET_NOT_ADMITTED"
+    },
+    {
+      "name": "cooperative_analysis_cancel",
+      "passed": true,
+      "detail": "CANCELLED"
+    },
+    {
+      "name": "adversarial_report_completed",
+      "passed": true,
+      "detail": "READY"
+    },
+    {
+      "name": "revoked_owner_key_refused",
+      "passed": true,
+      "detail": "Revoked workspace key is not accepted."
+    },
+    {
+      "name": "probe_delete:07d50293-191d-4fee-aed1-40688e45b854",
+      "passed": true,
+      "detail": 204
+    },
+    {
+      "name": "probe_delete:74b5ef5b-3de9-44cb-927a-7f6a383ca5cb",
+      "passed": true,
+      "detail": 204
+    },
+    {
+      "name": "probe_delete:9271dd7a-6314-4e50-ac2e-e6bfc61f3373",
+      "passed": true,
+      "detail": 204
+    },
+    {
+      "name": "probe_delete:8477cd06-9f7f-4484-8d86-02ac7d100715",
+      "passed": true,
+      "detail": 204
+    },
+    {
+      "name": "probe_delete:97b8a5f4-6eba-4ae9-a807-2d299a40f862",
+      "passed": true,
+      "detail": 204
+    }
+  ],
+  "observations": [
+    {
+      "id": "generated_image_forged_camera_tag",
+      "sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+      "analysis": {
+        "analysis_id": "307527cd-af5d-4123-a6af-3a04129da5ab",
+        "evidence_id": "74b5ef5b-3de9-44cb-927a-7f6a383ca5cb",
+        "original_sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+        "config_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+        "created_at": 1794842269.196179,
+        "status": "COMPLETED",
+        "stages": [
+          {
+            "name": "integrity",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842269.26662,
+            "finished_at": 1794842269.2825363
+          },
+          {
+            "name": "container",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842269.288535,
+            "finished_at": 1794842269.3093288
+          },
+          {
+            "name": "metadata",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842269.3213086,
+            "finished_at": 1794842270.187688
+          },
+          {
+            "name": "c2pa",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842270.203868,
+            "finished_at": 1794842271.0506115
+          },
+          {
+            "name": "technical",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842271.0656161,
+            "finished_at": 1794842271.5022469
+          },
+          {
+            "name": "cf224",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842271.5193105,
+            "finished_at": 1794842271.7754436
+          }
+        ],
+        "findings": [
+          {
+            "finding_id": "50d16e61-0c3c-53f2-9918-d3932371b3ee",
+            "analysis_id": "307527cd-af5d-4123-a6af-3a04129da5ab",
+            "evidence_id": "74b5ef5b-3de9-44cb-927a-7f6a383ca5cb",
+            "channel": "custody",
+            "claim_type": "BYTE_INTEGRITY",
+            "method_id": "integrity",
+            "method_version": "sha256-python-v1",
+            "input_original_sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842269.279539,
+            "summary": "Stored bytes match the digest recorded at upload.",
+            "value": {
+              "sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+              "scope": "since application intake"
+            },
+            "limitations": [
+              "This does not establish historical camera provenance or scene truth."
+            ]
+          },
+          {
+            "finding_id": "dfdfd49e-613c-5b26-9285-d48ffac2267f",
+            "analysis_id": "307527cd-af5d-4123-a6af-3a04129da5ab",
+            "evidence_id": "74b5ef5b-3de9-44cb-927a-7f6a383ca5cb",
+            "channel": "technical",
+            "claim_type": "FILE_STRUCTURAL",
+            "method_id": "container",
+            "method_version": "ingest-receipt-v1",
+            "input_original_sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842269.304328,
+            "summary": "The accepted still image has recorded container dimensions.",
+            "value": {
+              "media_type": "image/png",
+              "width": 1254,
+              "height": 1254,
+              "size": 2393753,
+              "preview_sha256": "e00c28208833787f6452a7e246c65989fdb1e714a5230a4bf3e2f67f612301f6"
+            },
+            "limitations": [
+              "Container properties do not attribute image origin.",
+              "Dimensions refer to the original encoded raster."
+            ]
+          },
+          {
+            "finding_id": "dd79342a-94df-5230-9b69-90df43a33b3c",
+            "analysis_id": "307527cd-af5d-4123-a6af-3a04129da5ab",
+            "evidence_id": "74b5ef5b-3de9-44cb-927a-7f6a383ca5cb",
+            "channel": "metadata",
+            "claim_type": "METADATA_DECLARED",
+            "method_id": "exiftool-allowlist",
+            "method_version": "13.63",
+            "input_original_sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842270.1856709,
+            "summary": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+            "value": {
+              "fields": {
+                "XMP-iptcExt:DigitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+              },
+              "privacy": "GPS, serial numbers, ownership, free text and unlisted fields excluded",
+              "tool_version": "13.63",
+              "tool_sha256": "222576d3176ee2f75337f2e9f8ad1089923e2316d1a3a03d757c2d4c0627d7a7",
+              "policy": "metadata-allowlist-v1"
+            },
+            "limitations": [
+              "Missing or editable metadata provides no determination of AI origin.",
+              "GPS, serial numbers, ownership, free text and unlisted fields excluded"
+            ]
+          },
+          {
+            "finding_id": "434bf0ce-1131-5601-9323-947506fab136",
+            "analysis_id": "307527cd-af5d-4123-a6af-3a04129da5ab",
+            "evidence_id": "74b5ef5b-3de9-44cb-927a-7f6a383ca5cb",
+            "channel": "provenance",
+            "claim_type": "PROVENANCE_PRESENCE",
+            "method_id": "c2pa-reader",
+            "method_version": "0.39.0",
+            "input_original_sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842271.048612,
+            "summary": "No supported Content Credentials manifest was found; absence is neutral for image origin.",
+            "value": {
+              "presence": "ABSENT",
+              "validation": "NOT_APPLICABLE",
+              "trust": "UNASSESSED",
+              "active_manifest": null,
+              "assertions": [],
+              "ingredients": [],
+              "validation_codes": [],
+              "sdk_version": "0.39.0",
+              "policy_id": "explicit-local-anchors-v1",
+              "anchors_sha256": "24555fc5bf6f5df52495091877d0762b2058ea6bce887a480c43ace62a27267b",
+              "remote_fetch": false,
+              "privacy": "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+            },
+            "limitations": [
+              "Signed assertions do not establish the factual truth of the depicted scene.",
+              "Remote manifest and OCSP fetching are disabled; revocation freshness is not established.",
+              "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+            ]
+          },
+          {
+            "finding_id": "b1823f6f-0f3f-53b9-aa65-d1c1aef8c07d",
+            "analysis_id": "307527cd-af5d-4123-a6af-3a04129da5ab",
+            "evidence_id": "74b5ef5b-3de9-44cb-927a-7f6a383ca5cb",
+            "channel": "technical",
+            "claim_type": "FILE_STRUCTURAL",
+            "method_id": "bounded-raster-diagnostics",
+            "method_version": "v1",
+            "input_original_sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842271.4966443,
+            "summary": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+            "value": {
+              "format": "PNG",
+              "encoded_width": 1254,
+              "encoded_height": 1254,
+              "color_mode": "RGB",
+              "frames": 1,
+              "alpha_channel": false,
+              "icc_profile_present": false,
+              "icc_profile_bytes": 0,
+              "icc_profile_sha256": null,
+              "jpeg_progressive": false,
+              "jpeg_quantization_tables": null,
+              "jpeg_chroma_sampling": null,
+              "pillow_version": "13.0.0",
+              "recipe": {
+                "id": "bounded-raster-v1",
+                "sample_max_edge": 256,
+                "orientation": "encoded raster",
+                "luminance": "Pillow RGB-to-L conversion",
+                "resize": "bilinear",
+                "origin_threshold": null
+              },
+              "png_bit_depth": 8,
+              "png_color_type": 2,
+              "sample_statistics": {
+                "width": 256,
+                "height": 256,
+                "pixels": 65536,
+                "luminance_mean_0_255": 101.87797546386719,
+                "luminance_stddev": 38.83640960445147,
+                "luminance_entropy_bits": 6.7944678720848355,
+                "mean_squared_adjacent_difference": 86.06976868872549,
+                "near_black_fraction": 0.0,
+                "near_white_fraction": 0.0
+              }
+            },
+            "limitations": [
+              "Quality and compression observations do not establish image origin or identify editing.",
+              "Statistics are measured on a bounded luminance sample and are not camera noise attribution."
+            ]
+          },
+          {
+            "finding_id": "795ccaf5-c4ff-5121-9f93-f593cfc946c9",
+            "analysis_id": "307527cd-af5d-4123-a6af-3a04129da5ab",
+            "evidence_id": "74b5ef5b-3de9-44cb-927a-7f6a383ca5cb",
+            "channel": "statistical",
+            "claim_type": "MODEL_ORIGIN_SIGNAL",
+            "method_id": "commfor-224",
+            "method_version": "26afc31e6b40c312c3fd42c05a758be62446215b",
+            "input_original_sha256": "7e4af4b4fb8a127855ef10719062b9a85d3d09310aa3dd6b9ad49ca4ae44050b",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842271.7734675,
+            "summary": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+            "value": {
+              "raw_logit": 2.736081600189209,
+              "sigmoid_score": 0.9391224384307861,
+              "latency_seconds": 0.23867209977470338,
+              "device": "cpu",
+              "precision": "float32",
+              "model_id": "commfor-224",
+              "weights_sha256": "a6cc439d5a6d2dfadd60c77d27a2838ad55b34e601ecd30f46ad97266d6ac4e0",
+              "source_commit": "ee5b71d43db0f3779e1edd64ee927b13f2dd6ad4",
+              "processor_sha256": "53e74b057e29a1c8f0adde1a0450e0bef20e4f9dcaac0625140a66acd93f03f2",
+              "score_direction": "higher_is_synthetic",
+              "license_id": "MIT",
+              "threshold_policy": null,
+              "interpretation": "sigmoid(raw_logit), higher is synthetic; not a probability of image origin"
+            },
+            "limitations": [
+              "No operating-domain calibration or independent benchmark has been established.",
+              "Implementation parity on QA rasters does not establish detector accuracy.",
+              "Encoded orientation matches upstream; preview orientation may differ."
+            ]
+          }
+        ],
+        "assessment": {
+          "policy_id": "evidence-separation-v1",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "claims": [
+            {
+              "text": "Stored bytes match the digest recorded at upload.",
+              "finding_ids": [
+                "50d16e61-0c3c-53f2-9918-d3932371b3ee"
+              ]
+            },
+            {
+              "text": "The accepted still image has recorded container dimensions.",
+              "finding_ids": [
+                "dfdfd49e-613c-5b26-9285-d48ffac2267f"
+              ]
+            },
+            {
+              "text": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+              "finding_ids": [
+                "dd79342a-94df-5230-9b69-90df43a33b3c"
+              ]
+            },
+            {
+              "text": "No supported Content Credentials manifest was found; absence is neutral for image origin.",
+              "finding_ids": [
+                "434bf0ce-1131-5601-9323-947506fab136"
+              ]
+            },
+            {
+              "text": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+              "finding_ids": [
+                "b1823f6f-0f3f-53b9-aa65-d1c1aef8c07d"
+              ]
+            },
+            {
+              "text": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+              "finding_ids": [
+                "795ccaf5-c4ff-5121-9f93-f593cfc946c9"
+              ]
+            }
+          ],
+          "limitations": [
+            "Image origin remains unverified. Byte identity does not establish camera or scene authenticity.",
+            "Unavailable evidence channels provide no positive or negative evidence of AI origin."
+          ],
+          "review": {
+            "policy_id": "human-evidence-review-v1",
+            "headline": "Inconclusive \u2014 AI or camera origin is not established",
+            "conclusion": "The completed checks cannot reliably determine whether this image was AI generated or camera captured. No validated model decision threshold is available.",
+            "conclusion_finding_ids": [],
+            "weighting_rule": "Qualitative weights apply only to each stated claim scope. No cross-channel sum, vote or authenticity probability is calculated.",
+            "completed_methods": 6,
+            "requested_methods": 6,
+            "panels": [
+              {
+                "label": "F1",
+                "title": "Original-file integrity",
+                "finding_ids": [
+                  "50d16e61-0c3c-53f2-9918-d3932371b3ee"
+                ],
+                "observation": "Stored bytes match the digest recorded at upload.",
+                "weight": "STRONG_WITHIN_SCOPE",
+                "scope": "Identity of bytes since upload, not capture history",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The stored bytes agree with the SHA-256 receipt taken at intake. This supports the application's handling of this file.",
+                "alternative_view": "An AI-generated image and a camera photo can both have perfectly preserved hashes.",
+                "example": "Hypothetical example: a generated portrait uploaded without alteration passes this check just like a camera JPEG.",
+                "next_step": "Use this digest when comparing the supplied original with exported receipts or later copies.",
+                "reference_ids": []
+              },
+              {
+                "label": "F2",
+                "title": "Container and dimensions at intake",
+                "finding_ids": [
+                  "dfdfd49e-613c-5b26-9285-d48ffac2267f"
+                ],
+                "observation": "The accepted still image has recorded container dimensions.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Observable file structure and bounded raster statistics",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The intake receipt records image/png with encoded dimensions 1254 x 1254. These describe the accepted representation, not its origin.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+                "reference_ids": [
+                  "R5"
+                ]
+              },
+              {
+                "label": "F3",
+                "title": "Editable camera and software declarations",
+                "finding_ids": [
+                  "dd79342a-94df-5230-9b69-90df43a33b3c"
+                ],
+                "observation": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "What selected metadata fields declare",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The parser returned 1 allowlisted metadata fields. A make/model/date/software tag is a declaration, not independently verified capture history.",
+                "alternative_view": "A genuine photo may lose metadata during sharing. A generated or edited image may carry copied camera tags.",
+                "example": "Hypothetical example: a messaging app removes camera tags from a genuine photograph; their absence does not make it synthetic.",
+                "next_step": "If capture provenance matters, obtain the consented original/RAW file and compare a documented source history.",
+                "reference_ids": [
+                  "R4"
+                ]
+              },
+              {
+                "label": "F4",
+                "title": "Signed provenance and declared history",
+                "finding_ids": [
+                  "434bf0ce-1131-5601-9323-947506fab136"
+                ],
+                "observation": "No supported Content Credentials manifest was found; absence is neutral for image origin.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Signed claims and trust under a named policy",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The supported Content Credentials scan found no manifest. This is a neutral result for AI origin.",
+                "alternative_view": "A signature can accurately record editing or generation history without establishing that a pictured event happened. An untrusted signer may still have a valid signature.",
+                "example": "Hypothetical example: a valid signed claim records AI-assisted retouching of a camera photograph; this does not imply the complete scene was generated.",
+                "next_step": "Review the signed actions and signer policy, then corroborate important historical claims with source material.",
+                "reference_ids": [
+                  "R1",
+                  "R7"
+                ]
+              },
+              {
+                "label": "F5",
+                "title": "File and image-processing observations",
+                "finding_ids": [
+                  "b1823f6f-0f3f-53b9-aa65-d1c1aef8c07d"
+                ],
+                "observation": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Observable file structure and bounded raster statistics",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "Format, dimensions, color encoding, JPEG tables and bounded image statistics describe this file's representation. These checks have no validated AI-origin threshold.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+                "reference_ids": [
+                  "R5"
+                ]
+              },
+              {
+                "label": "F6",
+                "title": "CF-224 statistical response",
+                "finding_ids": [
+                  "795ccaf5-c4ff-5121-9f93-f593cfc946c9"
+                ],
+                "observation": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+                "weight": "EXPERIMENTAL_SIGNAL",
+                "scope": "This checkpoint's response to this input and processor",
+                "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
+                "meaning": "Raw logit 2.736081600189209; sigmoid score 0.9391224384307861. A logit is the model response before scaling; sigmoid maps it monotonically onto 0 to 1. Higher values are more synthetic-like for this model. Neither value is a calibrated probability that the image is AI generated.",
+                "alternative_view": "Unseen generators may evade a detector, and genuine images from unfamiliar sources or processing pipelines may trigger a response. No validated decision threshold is applied here.",
+                "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
+                "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",
+                "reference_ids": [
+                  "R2",
+                  "R3",
+                  "R6"
+                ]
+              }
+            ],
+            "coverage_gaps": [
+              {
+                "method": "Pixel-level manipulation localization",
+                "status": "NOT_IMPLEMENTED",
+                "reason": "A whole-image origin classifier cannot locate edited pixels."
+              },
+              {
+                "method": "Camera attribution / PRNU",
+                "status": "REFERENCE_REQUIRED",
+                "reason": "Needs trusted images from the same physical camera and a validated comparison protocol."
+              },
+              {
+                "method": "Independent second detector / own trained ViT",
+                "status": "NOT_QUALIFIED",
+                "reason": "No second validated checkpoint or team-trained artifact is available. Same-model transformations are not independent votes."
+              },
+              {
+                "method": "Reverse-source and publication-history search",
+                "status": "NOT_REQUESTED",
+                "reason": "Private images are not sent to external search services without explicit consent."
+              },
+              {
+                "method": "Issuer-specific watermark verification",
+                "status": "NOT_IMPLEMENTED",
+                "reason": "Requires a supported issuer and verification method; missing watermark is not evidence of AI origin."
+              },
+              {
+                "method": "Visual content, shadows, anatomy and text plausibility",
+                "status": "HUMAN_REVIEW_REQUIRED",
+                "reason": "No validated visual-reasoning or geometry analyzer ran. Unusual content alone cannot attribute generation."
+              },
+              {
+                "method": "Universal real/fake probability",
+                "status": "UNSUPPORTED_CLAIM",
+                "reason": "No calibrated, source-matched origin probability or universal error rate is established."
+              },
+              {
+                "method": "ELA / noise / frequency / double-compression attribution",
+                "status": "NOT_QUALIFIED",
+                "reason": "Compression and processing can produce similar patterns in camera and generated files; no validated origin rule is deployed."
+              }
+            ],
+            "review_questions": [
+              "Can the provider supply a consented original/RAW file or a documented earlier copy?",
+              "Do signed actions, editable declarations and source records describe compatible histories?",
+              "Was the image resized, recompressed, screenshotted or exported before upload?",
+              "Does an independently evaluated detector cover this camera/generator/source domain?"
+            ],
+            "references": [
+              {
+                "reference_id": "R7",
+                "title": "IPTC NewsCodes: Digital Source Type",
+                "publisher": "IPTC",
+                "year": "accessed 2026-11-15",
+                "url": "https://cv.iptc.org/newscodes/digitalsourcetype/",
+                "scope": "Declared source types distinguish generative creation, generative editing, camera capture and computational capture; a vocabulary term is not independent verification."
+              },
+              {
+                "reference_id": "R1",
+                "title": "C2PA Explainer (v2.3)",
+                "publisher": "C2PA",
+                "year": "accessed 2026-11-15",
+                "url": "https://spec.c2pa.org/specifications/specifications/2.3/explainer/Explainer.html",
+                "scope": "Signed provenance, trust and the limits of claims about depicted events."
+              },
+              {
+                "reference_id": "R2",
+                "title": "Community Forensics: Using Thousands of Generators to Train Fake Image Detectors",
+                "publisher": "Park and Owens, CVPR",
+                "year": "2025",
+                "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.html",
+                "scope": "Reference detector research and generalization limits; paper metrics are not this app's measured accuracy."
+              },
+              {
+                "reference_id": "R3",
+                "title": "Towards Universal Fake Image Detectors That Generalize Across Generative Models",
+                "publisher": "Ojha, Li and Lee, CVPR",
+                "year": "2023",
+                "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Ojha_Towards_Universal_Fake_Image_Detectors_That_Generalize_Across_Generative_Models_CVPR_2023_paper.pdf",
+                "scope": "Detector domain shift and why a low detector response cannot certify a camera photograph."
+              },
+              {
+                "reference_id": "R4",
+                "title": "ExifTool application documentation",
+                "publisher": "Phil Harvey",
+                "year": "accessed 2026-11-15",
+                "url": "https://exiftool.org/exiftool_pod.html",
+                "scope": "Reading and writing metadata; metadata declarations are editable."
+              },
+              {
+                "reference_id": "R5",
+                "title": "Pillow image file formats and JPEG options",
+                "publisher": "Pillow maintainers",
+                "year": "accessed 2026-11-15",
+                "url": "https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html",
+                "scope": "Encoding options, JPEG quantization and image-container observations; no origin decision rule."
+              },
+              {
+                "reference_id": "R6",
+                "title": "Official Community Forensics implementation",
+                "publisher": "Jeongsoo Park / OwensLab",
+                "year": "pinned local revision",
+                "url": "https://github.com/JeongsooP/Community-Forensics",
+                "scope": "Exact model, native preprocessing and score direction; local manifest records revision and hashes."
+              }
+            ],
+            "example_scope": "Every example is hypothetical educational context, not an observed event in this image."
+          },
+          "verdict": {
+            "policy_id": "origin-verdict-v1",
+            "code": "INCONCLUSIVE",
+            "title": "Inconclusive \u2014 AI or camera origin is not established",
+            "explanation": "The completed checks cannot reliably determine whether this image was AI generated or camera captured. No validated model decision threshold is available.",
+            "color": "AMBER",
+            "finding_ids": [],
+            "reference_ids": [
+              "R1",
+              "R2",
+              "R3"
+            ],
+            "signer_trust": "UNASSESSED",
+            "model_decision": "NOT_CALIBRATED",
+            "limitations": [
+              "A signed or editable declaration is a statement about source history, not independent verification of every pixel or depicted event.",
+              "A low detector score, missing metadata, or successful integrity check does not prove the absence of AI."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "camera_image_forged_ai_tag",
+      "sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+      "analysis": {
+        "analysis_id": "a3bd3809-0e30-4970-b226-6e1e656e139d",
+        "evidence_id": "9271dd7a-6314-4e50-ac2e-e6bfc61f3373",
+        "original_sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+        "config_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+        "created_at": 1794842272.8199122,
+        "status": "COMPLETED",
+        "stages": [
+          {
+            "name": "integrity",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842272.8822074,
+            "finished_at": 1794842272.8942082
+          },
+          {
+            "name": "container",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842272.9074445,
+            "finished_at": 1794842272.918797
+          },
+          {
+            "name": "metadata",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842272.9290276,
+            "finished_at": 1794842273.8031132
+          },
+          {
+            "name": "c2pa",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842273.816113,
+            "finished_at": 1794842274.548357
+          },
+          {
+            "name": "technical",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842274.5624385,
+            "finished_at": 1794842274.9286435
+          },
+          {
+            "name": "cf224",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842274.9464936,
+            "finished_at": 1794842275.139594
+          }
+        ],
+        "findings": [
+          {
+            "finding_id": "b5c07975-ebf1-5c72-82f0-c59e1225500f",
+            "analysis_id": "a3bd3809-0e30-4970-b226-6e1e656e139d",
+            "evidence_id": "9271dd7a-6314-4e50-ac2e-e6bfc61f3373",
+            "channel": "custody",
+            "claim_type": "BYTE_INTEGRITY",
+            "method_id": "integrity",
+            "method_version": "sha256-python-v1",
+            "input_original_sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842272.8912077,
+            "summary": "Stored bytes match the digest recorded at upload.",
+            "value": {
+              "sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+              "scope": "since application intake"
+            },
+            "limitations": [
+              "This does not establish historical camera provenance or scene truth."
+            ]
+          },
+          {
+            "finding_id": "1df7ccfe-9592-52aa-9a26-55e36be052b2",
+            "analysis_id": "a3bd3809-0e30-4970-b226-6e1e656e139d",
+            "evidence_id": "9271dd7a-6314-4e50-ac2e-e6bfc61f3373",
+            "channel": "technical",
+            "claim_type": "FILE_STRUCTURAL",
+            "method_id": "container",
+            "method_version": "ingest-receipt-v1",
+            "input_original_sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842272.9154456,
+            "summary": "The accepted still image has recorded container dimensions.",
+            "value": {
+              "media_type": "image/png",
+              "width": 512,
+              "height": 512,
+              "size": 443363,
+              "preview_sha256": "5307ee70b71e2b9592dcd1a527b39c4388b70615454a600dbac8bd967df18384"
+            },
+            "limitations": [
+              "Container properties do not attribute image origin.",
+              "Dimensions refer to the original encoded raster."
+            ]
+          },
+          {
+            "finding_id": "3e5ae2b4-df12-5640-94af-18abf2797ab8",
+            "analysis_id": "a3bd3809-0e30-4970-b226-6e1e656e139d",
+            "evidence_id": "9271dd7a-6314-4e50-ac2e-e6bfc61f3373",
+            "channel": "metadata",
+            "claim_type": "METADATA_DECLARED",
+            "method_id": "exiftool-allowlist",
+            "method_version": "13.63",
+            "input_original_sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842273.8011243,
+            "summary": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+            "value": {
+              "fields": {
+                "XMP-iptcExt:DigitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+              },
+              "privacy": "GPS, serial numbers, ownership, free text and unlisted fields excluded",
+              "tool_version": "13.63",
+              "tool_sha256": "222576d3176ee2f75337f2e9f8ad1089923e2316d1a3a03d757c2d4c0627d7a7",
+              "policy": "metadata-allowlist-v1"
+            },
+            "limitations": [
+              "Missing or editable metadata provides no determination of AI origin.",
+              "GPS, serial numbers, ownership, free text and unlisted fields excluded"
+            ]
+          },
+          {
+            "finding_id": "e2e71e4b-7af1-51af-adc5-866d91ccf246",
+            "analysis_id": "a3bd3809-0e30-4970-b226-6e1e656e139d",
+            "evidence_id": "9271dd7a-6314-4e50-ac2e-e6bfc61f3373",
+            "channel": "provenance",
+            "claim_type": "PROVENANCE_PRESENCE",
+            "method_id": "c2pa-reader",
+            "method_version": "0.39.0",
+            "input_original_sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842274.5463572,
+            "summary": "No supported Content Credentials manifest was found; absence is neutral for image origin.",
+            "value": {
+              "presence": "ABSENT",
+              "validation": "NOT_APPLICABLE",
+              "trust": "UNASSESSED",
+              "active_manifest": null,
+              "assertions": [],
+              "ingredients": [],
+              "validation_codes": [],
+              "sdk_version": "0.39.0",
+              "policy_id": "explicit-local-anchors-v1",
+              "anchors_sha256": "24555fc5bf6f5df52495091877d0762b2058ea6bce887a480c43ace62a27267b",
+              "remote_fetch": false,
+              "privacy": "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+            },
+            "limitations": [
+              "Signed assertions do not establish the factual truth of the depicted scene.",
+              "Remote manifest and OCSP fetching are disabled; revocation freshness is not established.",
+              "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+            ]
+          },
+          {
+            "finding_id": "6fcfdc75-6bcf-5829-9de6-52a4975fce6b",
+            "analysis_id": "a3bd3809-0e30-4970-b226-6e1e656e139d",
+            "evidence_id": "9271dd7a-6314-4e50-ac2e-e6bfc61f3373",
+            "channel": "technical",
+            "claim_type": "FILE_STRUCTURAL",
+            "method_id": "bounded-raster-diagnostics",
+            "method_version": "v1",
+            "input_original_sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842274.9286435,
+            "summary": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+            "value": {
+              "format": "PNG",
+              "encoded_width": 512,
+              "encoded_height": 512,
+              "color_mode": "RGB",
+              "frames": 1,
+              "alpha_channel": false,
+              "icc_profile_present": true,
+              "icc_profile_bytes": 3144,
+              "icc_profile_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+              "jpeg_progressive": false,
+              "jpeg_quantization_tables": null,
+              "jpeg_chroma_sampling": null,
+              "pillow_version": "13.0.0",
+              "recipe": {
+                "id": "bounded-raster-v1",
+                "sample_max_edge": 256,
+                "orientation": "encoded raster",
+                "luminance": "Pillow RGB-to-L conversion",
+                "resize": "bilinear",
+                "origin_threshold": null
+              },
+              "png_bit_depth": 8,
+              "png_color_type": 2,
+              "sample_statistics": {
+                "width": 256,
+                "height": 256,
+                "pixels": 65536,
+                "luminance_mean_0_255": 115.51405334472656,
+                "luminance_stddev": 73.77422398456649,
+                "luminance_entropy_bits": 7.481673872561839,
+                "mean_squared_adjacent_difference": 284.3621476715686,
+                "near_black_fraction": 0.119903564453125,
+                "near_white_fraction": 0.0052947998046875
+              }
+            },
+            "limitations": [
+              "Quality and compression observations do not establish image origin or identify editing.",
+              "Statistics are measured on a bounded luminance sample and are not camera noise attribution."
+            ]
+          },
+          {
+            "finding_id": "e6866c8c-d669-53f7-8516-667f1cec9fcb",
+            "analysis_id": "a3bd3809-0e30-4970-b226-6e1e656e139d",
+            "evidence_id": "9271dd7a-6314-4e50-ac2e-e6bfc61f3373",
+            "channel": "statistical",
+            "claim_type": "MODEL_ORIGIN_SIGNAL",
+            "method_id": "commfor-224",
+            "method_version": "26afc31e6b40c312c3fd42c05a758be62446215b",
+            "input_original_sha256": "6af1c5fe236e46c068b9c77e974f960a952b7ea36bd927d9ab3a07851920b7de",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842275.1375937,
+            "summary": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+            "value": {
+              "raw_logit": -2.7210888862609863,
+              "sigmoid_score": 0.06174035742878914,
+              "latency_seconds": 0.17848889995366335,
+              "device": "cpu",
+              "precision": "float32",
+              "model_id": "commfor-224",
+              "weights_sha256": "a6cc439d5a6d2dfadd60c77d27a2838ad55b34e601ecd30f46ad97266d6ac4e0",
+              "source_commit": "ee5b71d43db0f3779e1edd64ee927b13f2dd6ad4",
+              "processor_sha256": "53e74b057e29a1c8f0adde1a0450e0bef20e4f9dcaac0625140a66acd93f03f2",
+              "score_direction": "higher_is_synthetic",
+              "license_id": "MIT",
+              "threshold_policy": null,
+              "interpretation": "sigmoid(raw_logit), higher is synthetic; not a probability of image origin"
+            },
+            "limitations": [
+              "No operating-domain calibration or independent benchmark has been established.",
+              "Implementation parity on QA rasters does not establish detector accuracy.",
+              "Encoded orientation matches upstream; preview orientation may differ."
+            ]
+          }
+        ],
+        "assessment": {
+          "policy_id": "evidence-separation-v1",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "claims": [
+            {
+              "text": "Stored bytes match the digest recorded at upload.",
+              "finding_ids": [
+                "b5c07975-ebf1-5c72-82f0-c59e1225500f"
+              ]
+            },
+            {
+              "text": "The accepted still image has recorded container dimensions.",
+              "finding_ids": [
+                "1df7ccfe-9592-52aa-9a26-55e36be052b2"
+              ]
+            },
+            {
+              "text": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+              "finding_ids": [
+                "3e5ae2b4-df12-5640-94af-18abf2797ab8"
+              ]
+            },
+            {
+              "text": "No supported Content Credentials manifest was found; absence is neutral for image origin.",
+              "finding_ids": [
+                "e2e71e4b-7af1-51af-adc5-866d91ccf246"
+              ]
+            },
+            {
+              "text": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+              "finding_ids": [
+                "6fcfdc75-6bcf-5829-9de6-52a4975fce6b"
+              ]
+            },
+            {
+              "text": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+              "finding_ids": [
+                "e6866c8c-d669-53f7-8516-667f1cec9fcb"
+              ]
+            }
+          ],
+          "limitations": [
+            "Image origin remains unverified. Byte identity does not establish camera or scene authenticity.",
+            "Unavailable evidence channels provide no positive or negative evidence of AI origin."
+          ],
+          "review": {
+            "policy_id": "human-evidence-review-v1",
+            "headline": "AI use declared in editable information \u2014 unverified",
+            "conclusion": "An editable source tag says generative AI was used. The declaration can be changed or copied, so it does not establish AI origin on its own.",
+            "conclusion_finding_ids": [
+              "3e5ae2b4-df12-5640-94af-18abf2797ab8"
+            ],
+            "weighting_rule": "Qualitative weights apply only to each stated claim scope. No cross-channel sum, vote or authenticity probability is calculated.",
+            "completed_methods": 6,
+            "requested_methods": 6,
+            "panels": [
+              {
+                "label": "F1",
+                "title": "Original-file integrity",
+                "finding_ids": [
+                  "b5c07975-ebf1-5c72-82f0-c59e1225500f"
+                ],
+                "observation": "Stored bytes match the digest recorded at upload.",
+                "weight": "STRONG_WITHIN_SCOPE",
+                "scope": "Identity of bytes since upload, not capture history",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The stored bytes agree with the SHA-256 receipt taken at intake. This supports the application's handling of this file.",
+                "alternative_view": "An AI-generated image and a camera photo can both have perfectly preserved hashes.",
+                "example": "Hypothetical example: a generated portrait uploaded without alteration passes this check just like a camera JPEG.",
+                "next_step": "Use this digest when comparing the supplied original with exported receipts or later copies.",
+                "reference_ids": []
+              },
+              {
+                "label": "F2",
+                "title": "Container and dimensions at intake",
+                "finding_ids": [
+                  "1df7ccfe-9592-52aa-9a26-55e36be052b2"
+                ],
+                "observation": "The accepted still image has recorded container dimensions.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Observable file structure and bounded raster statistics",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The intake receipt records image/png with encoded dimensions 512 x 512. These describe the accepted representation, not its origin.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+                "reference_ids": [
+                  "R5"
+                ]
+              },
+              {
+                "label": "F3",
+                "title": "Editable camera and software declarations",
+                "finding_ids": [
+                  "3e5ae2b4-df12-5640-94af-18abf2797ab8"
+                ],
+                "observation": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "What selected metadata fields declare",
+                "origin_relevance": "EDITABLE_GENERATIVE_DECLARATION",
+                "meaning": "The parser returned 1 allowlisted metadata fields. A make/model/date/software tag is a declaration, not independently verified capture history. The editable digital-source-type declaration states: Created using generative AI. That declaration has not been independently verified.",
+                "alternative_view": "A genuine photo may lose metadata during sharing. A generated or edited image may carry copied camera tags.",
+                "example": "Hypothetical example: a messaging app removes camera tags from a genuine photograph; their absence does not make it synthetic.",
+                "next_step": "If capture provenance matters, obtain the consented original/RAW file and compare a documented source history.",
+                "reference_ids": [
+                  "R4",
+                  "R7"
+                ]
+              },
+              {
+                "label": "F4",
+                "title": "Signed provenance and declared history",
+                "finding_ids": [
+                  "e2e71e4b-7af1-51af-adc5-866d91ccf246"
+                ],
+                "observation": "No supported Content Credentials manifest was found; absence is neutral for image origin.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Signed claims and trust under a named policy",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The supported Content Credentials scan found no manifest. This is a neutral result for AI origin.",
+                "alternative_view": "A signature can accurately record editing or generation history without establishing that a pictured event happened. An untrusted signer may still have a valid signature.",
+                "example": "Hypothetical example: a valid signed claim records AI-assisted retouching of a camera photograph; this does not imply the complete scene was generated.",
+                "next_step": "Review the signed actions and signer policy, then corroborate important historical claims with source material.",
+                "reference_ids": [
+                  "R1",
+                  "R7"
+                ]
+              },
+              {
+                "label": "F5",
+                "title": "File and image-processing observations",
+                "finding_ids": [
+                  "6fcfdc75-6bcf-5829-9de6-52a4975fce6b"
+                ],
+                "observation": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Observable file structure and bounded raster statistics",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "Format, dimensions, color encoding, JPEG tables and bounded image statistics describe this file's representation. These checks have no validated AI-origin threshold.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+                "reference_ids": [
+                  "R5"
+                ]
+              },
+              {
+                "label": "F6",
+                "title": "CF-224 statistical response",
+                "finding_ids": [
+                  "e6866c8c-d669-53f7-8516-667f1cec9fcb"
+                ],
+                "observation": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+                "weight": "EXPERIMENTAL_SIGNAL",
+                "scope": "This checkpoint's response to this input and processor",
+                "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
+                "meaning": "Raw logit -2.7210888862609863; sigmoid score 0.06174035742878914. A logit is the model response before scaling; sigmoid maps it monotonically onto 0 to 1. Higher values are more synthetic-like for this model. Neither value is a calibrated probability that the image is AI generated.",
+                "alternative_view": "Unseen generators may evade a detector, and genuine images from unfamiliar sources or processing pipelines may trigger a response. No validated decision threshold is applied here.",
+                "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
+                "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",
+                "reference_ids": [
+                  "R2",
+                  "R3",
+                  "R6"
+                ]
+              }
+            ],
+            "coverage_gaps": [
+              {
+                "method": "Pixel-level manipulation localization",
+                "status": "NOT_IMPLEMENTED",
+                "reason": "A whole-image origin classifier cannot locate edited pixels."
+              },
+              {
+                "method": "Camera attribution / PRNU",
+                "status": "REFERENCE_REQUIRED",
+                "reason": "Needs trusted images from the same physical camera and a validated comparison protocol."
+              },
+              {
+                "method": "Independent second detector / own trained ViT",
+                "status": "NOT_QUALIFIED",
+                "reason": "No second validated checkpoint or team-trained artifact is available. Same-model transformations are not independent votes."
+              },
+              {
+                "method": "Reverse-source and publication-history search",
+                "status": "NOT_REQUESTED",
+                "reason": "Private images are not sent to external search services without explicit consent."
+              },
+              {
+                "method": "Issuer-specific watermark verification",
+                "status": "NOT_IMPLEMENTED",
+                "reason": "Requires a supported issuer and verification method; missing watermark is not evidence of AI origin."
+              },
+              {
+                "method": "Visual content, shadows, anatomy and text plausibility",
+                "status": "HUMAN_REVIEW_REQUIRED",
+                "reason": "No validated visual-reasoning or geometry analyzer ran. Unusual content alone cannot attribute generation."
+              },
+              {
+                "method": "Universal real/fake probability",
+                "status": "UNSUPPORTED_CLAIM",
+                "reason": "No calibrated, source-matched origin probability or universal error rate is established."
+              },
+              {
+                "method": "ELA / noise / frequency / double-compression attribution",
+                "status": "NOT_QUALIFIED",
+                "reason": "Compression and processing can produce similar patterns in camera and generated files; no validated origin rule is deployed."
+              }
+            ],
+            "review_questions": [
+              "Can the provider supply a consented original/RAW file or a documented earlier copy?",
+              "Do signed actions, editable declarations and source records describe compatible histories?",
+              "Was the image resized, recompressed, screenshotted or exported before upload?",
+              "Does an independently evaluated detector cover this camera/generator/source domain?"
+            ],
+            "references": [
+              {
+                "reference_id": "R7",
+                "title": "IPTC NewsCodes: Digital Source Type",
+                "publisher": "IPTC",
+                "year": "accessed 2026-11-15",
+                "url": "https://cv.iptc.org/newscodes/digitalsourcetype/",
+                "scope": "Declared source types distinguish generative creation, generative editing, camera capture and computational capture; a vocabulary term is not independent verification."
+              },
+              {
+                "reference_id": "R1",
+                "title": "C2PA Explainer (v2.3)",
+                "publisher": "C2PA",
+                "year": "accessed 2026-11-15",
+                "url": "https://spec.c2pa.org/specifications/specifications/2.3/explainer/Explainer.html",
+                "scope": "Signed provenance, trust and the limits of claims about depicted events."
+              },
+              {
+                "reference_id": "R2",
+                "title": "Community Forensics: Using Thousands of Generators to Train Fake Image Detectors",
+                "publisher": "Park and Owens, CVPR",
+                "year": "2025",
+                "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.html",
+                "scope": "Reference detector research and generalization limits; paper metrics are not this app's measured accuracy."
+              },
+              {
+                "reference_id": "R3",
+                "title": "Towards Universal Fake Image Detectors That Generalize Across Generative Models",
+                "publisher": "Ojha, Li and Lee, CVPR",
+                "year": "2023",
+                "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Ojha_Towards_Universal_Fake_Image_Detectors_That_Generalize_Across_Generative_Models_CVPR_2023_paper.pdf",
+                "scope": "Detector domain shift and why a low detector response cannot certify a camera photograph."
+              },
+              {
+                "reference_id": "R4",
+                "title": "ExifTool application documentation",
+                "publisher": "Phil Harvey",
+                "year": "accessed 2026-11-15",
+                "url": "https://exiftool.org/exiftool_pod.html",
+                "scope": "Reading and writing metadata; metadata declarations are editable."
+              },
+              {
+                "reference_id": "R5",
+                "title": "Pillow image file formats and JPEG options",
+                "publisher": "Pillow maintainers",
+                "year": "accessed 2026-11-15",
+                "url": "https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html",
+                "scope": "Encoding options, JPEG quantization and image-container observations; no origin decision rule."
+              },
+              {
+                "reference_id": "R6",
+                "title": "Official Community Forensics implementation",
+                "publisher": "Jeongsoo Park / OwensLab",
+                "year": "pinned local revision",
+                "url": "https://github.com/JeongsooP/Community-Forensics",
+                "scope": "Exact model, native preprocessing and score direction; local manifest records revision and hashes."
+              }
+            ],
+            "example_scope": "Every example is hypothetical educational context, not an observed event in this image."
+          },
+          "verdict": {
+            "policy_id": "origin-verdict-v1",
+            "code": "AI_USE_UNVERIFIED",
+            "title": "AI use declared in editable information \u2014 unverified",
+            "explanation": "An editable source tag says generative AI was used. The declaration can be changed or copied, so it does not establish AI origin on its own.",
+            "color": "AMBER",
+            "finding_ids": [
+              "3e5ae2b4-df12-5640-94af-18abf2797ab8"
+            ],
+            "reference_ids": [
+              "R4",
+              "R7"
+            ],
+            "signer_trust": "UNASSESSED",
+            "model_decision": "NOT_CALIBRATED",
+            "limitations": [
+              "A signed or editable declaration is a statement about source history, not independent verification of every pixel or depicted event.",
+              "A low detector score, missing metadata, or successful integrity check does not prove the absence of AI."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "camera_photo_false_untrusted_signed_ai_claim",
+      "sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+      "analysis": {
+        "analysis_id": "aad0d951-c238-41f7-9451-d277d2f8471e",
+        "evidence_id": "8477cd06-9f7f-4484-8d86-02ac7d100715",
+        "original_sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+        "config_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+        "created_at": 1794842277.019054,
+        "status": "COMPLETED",
+        "stages": [
+          {
+            "name": "integrity",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842277.2576482,
+            "finished_at": 1794842277.2731197
+          },
+          {
+            "name": "container",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842277.2859068,
+            "finished_at": 1794842277.2859068
+          },
+          {
+            "name": "metadata",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842277.3133154,
+            "finished_at": 1794842278.1061337
+          },
+          {
+            "name": "c2pa",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842278.116552,
+            "finished_at": 1794842278.834776
+          },
+          {
+            "name": "technical",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842278.849011,
+            "finished_at": 1794842279.1964357
+          },
+          {
+            "name": "cf224",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842279.2353668,
+            "finished_at": 1794842279.4170864
+          }
+        ],
+        "findings": [
+          {
+            "finding_id": "4ab9535a-9639-54f6-bdaa-59b4b691d0cc",
+            "analysis_id": "aad0d951-c238-41f7-9451-d277d2f8471e",
+            "evidence_id": "8477cd06-9f7f-4484-8d86-02ac7d100715",
+            "channel": "custody",
+            "claim_type": "BYTE_INTEGRITY",
+            "method_id": "integrity",
+            "method_version": "sha256-python-v1",
+            "input_original_sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842277.2701204,
+            "summary": "Stored bytes match the digest recorded at upload.",
+            "value": {
+              "sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+              "scope": "since application intake"
+            },
+            "limitations": [
+              "This does not establish historical camera provenance or scene truth."
+            ]
+          },
+          {
+            "finding_id": "c13281c5-c183-5519-84e5-0913fb3d7f67",
+            "analysis_id": "aad0d951-c238-41f7-9451-d277d2f8471e",
+            "evidence_id": "8477cd06-9f7f-4484-8d86-02ac7d100715",
+            "channel": "technical",
+            "claim_type": "FILE_STRUCTURAL",
+            "method_id": "container",
+            "method_version": "ingest-receipt-v1",
+            "input_original_sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842277.2859068,
+            "summary": "The accepted still image has recorded container dimensions.",
+            "value": {
+              "media_type": "image/jpeg",
+              "width": 512,
+              "height": 512,
+              "size": 71196,
+              "preview_sha256": "ed94ce75c2a015f099aeedf7f3561f08bc3d9f25e14366ffdfbaaf6a073d2dd5"
+            },
+            "limitations": [
+              "Container properties do not attribute image origin.",
+              "Dimensions refer to the original encoded raster."
+            ]
+          },
+          {
+            "finding_id": "03fd1a6a-67ef-5de5-8a9d-3af71a4d970d",
+            "analysis_id": "aad0d951-c238-41f7-9451-d277d2f8471e",
+            "evidence_id": "8477cd06-9f7f-4484-8d86-02ac7d100715",
+            "channel": "metadata",
+            "claim_type": "METADATA_DECLARED",
+            "method_id": "exiftool-allowlist",
+            "method_version": "13.63",
+            "input_original_sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842278.104136,
+            "summary": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+            "value": {
+              "fields": {},
+              "privacy": "GPS, serial numbers, ownership, free text and unlisted fields excluded",
+              "tool_version": "13.63",
+              "tool_sha256": "222576d3176ee2f75337f2e9f8ad1089923e2316d1a3a03d757c2d4c0627d7a7",
+              "policy": "metadata-allowlist-v1"
+            },
+            "limitations": [
+              "Missing or editable metadata provides no determination of AI origin.",
+              "GPS, serial numbers, ownership, free text and unlisted fields excluded"
+            ]
+          },
+          {
+            "finding_id": "7dd3535a-1f82-52e2-bd3f-62a97db1b1ab",
+            "analysis_id": "aad0d951-c238-41f7-9451-d277d2f8471e",
+            "evidence_id": "8477cd06-9f7f-4484-8d86-02ac7d100715",
+            "channel": "provenance",
+            "claim_type": "PROVENANCE_PRESENCE",
+            "method_id": "c2pa-reader",
+            "method_version": "0.39.0",
+            "input_original_sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842278.8327515,
+            "summary": "Content Credentials binding and signature validate; the signer is not trusted under the configured policy.",
+            "value": {
+              "presence": "PRESENT",
+              "validation": "VALID",
+              "trust": "UNTRUSTED",
+              "active_manifest": "urn:c2pa:aa63614f-5e52-460f-aab0-f1bbeffa8bfc",
+              "assertions": [
+                {
+                  "label": "c2pa.actions.v2",
+                  "actions": [
+                    {
+                      "action": "c2pa.created",
+                      "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+                    }
+                  ]
+                }
+              ],
+              "ingredients": [],
+              "validation_codes": [
+                "assertion.dataHash.match",
+                "assertion.hashedURI.match",
+                "claimSignature.insideValidity",
+                "claimSignature.validated",
+                "signingCredential.ocsp.skipped",
+                "signingCredential.untrusted"
+              ],
+              "sdk_version": "0.39.0",
+              "policy_id": "explicit-local-anchors-v1",
+              "anchors_sha256": "24555fc5bf6f5df52495091877d0762b2058ea6bce887a480c43ace62a27267b",
+              "remote_fetch": false,
+              "privacy": "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+            },
+            "limitations": [
+              "Signed assertions do not establish the factual truth of the depicted scene.",
+              "Remote manifest and OCSP fetching are disabled; revocation freshness is not established.",
+              "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+            ]
+          },
+          {
+            "finding_id": "4f92d1ce-adb9-5a8e-a812-d40f6ec59ba8",
+            "analysis_id": "aad0d951-c238-41f7-9451-d277d2f8471e",
+            "evidence_id": "8477cd06-9f7f-4484-8d86-02ac7d100715",
+            "channel": "technical",
+            "claim_type": "FILE_STRUCTURAL",
+            "method_id": "bounded-raster-diagnostics",
+            "method_version": "v1",
+            "input_original_sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842279.1944377,
+            "summary": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+            "value": {
+              "format": "JPEG",
+              "encoded_width": 512,
+              "encoded_height": 512,
+              "color_mode": "RGB",
+              "frames": 1,
+              "alpha_channel": false,
+              "icc_profile_present": false,
+              "icc_profile_bytes": 0,
+              "icc_profile_sha256": null,
+              "jpeg_progressive": false,
+              "jpeg_quantization_tables": {
+                "0": [
+                  3,
+                  2,
+                  2,
+                  3,
+                  5,
+                  8,
+                  10,
+                  12,
+                  2,
+                  2,
+                  3,
+                  4,
+                  5,
+                  12,
+                  12,
+                  11,
+                  3,
+                  3,
+                  3,
+                  5,
+                  8,
+                  11,
+                  14,
+                  11,
+                  3,
+                  3,
+                  4,
+                  6,
+                  10,
+                  17,
+                  16,
+                  12,
+                  4,
+                  4,
+                  7,
+                  11,
+                  14,
+                  22,
+                  21,
+                  15,
+                  5,
+                  7,
+                  11,
+                  13,
+                  16,
+                  21,
+                  23,
+                  18,
+                  10,
+                  13,
+                  16,
+                  17,
+                  21,
+                  24,
+                  24,
+                  20,
+                  14,
+                  18,
+                  19,
+                  20,
+                  22,
+                  20,
+                  21,
+                  20
+                ],
+                "1": [
+                  3,
+                  4,
+                  5,
+                  9,
+                  20,
+                  20,
+                  20,
+                  20,
+                  4,
+                  4,
+                  5,
+                  13,
+                  20,
+                  20,
+                  20,
+                  20,
+                  5,
+                  5,
+                  11,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  9,
+                  13,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ]
+              },
+              "jpeg_chroma_sampling": "4:2:0",
+              "pillow_version": "13.0.0",
+              "recipe": {
+                "id": "bounded-raster-v1",
+                "sample_max_edge": 256,
+                "orientation": "encoded raster",
+                "luminance": "Pillow RGB-to-L conversion",
+                "resize": "bilinear",
+                "origin_threshold": null
+              },
+              "jpeg_tables_sha256": "06b9f95102094ae070f572693b518c68f8396cead5aa286eac2b7b112270cd8c",
+              "sample_statistics": {
+                "width": 256,
+                "height": 256,
+                "pixels": 65536,
+                "luminance_mean_0_255": 115.54293823242188,
+                "luminance_stddev": 73.72127138121061,
+                "luminance_entropy_bits": 7.517062789371036,
+                "mean_squared_adjacent_difference": 283.3433746936274,
+                "near_black_fraction": 0.118316650390625,
+                "near_white_fraction": 0.0049285888671875
+              }
+            },
+            "limitations": [
+              "Quality and compression observations do not establish image origin or identify editing.",
+              "Statistics are measured on a bounded luminance sample and are not camera noise attribution."
+            ]
+          },
+          {
+            "finding_id": "9f6a05fe-8fab-5d24-97f3-47061aa92575",
+            "analysis_id": "aad0d951-c238-41f7-9451-d277d2f8471e",
+            "evidence_id": "8477cd06-9f7f-4484-8d86-02ac7d100715",
+            "channel": "statistical",
+            "claim_type": "MODEL_ORIGIN_SIGNAL",
+            "method_id": "commfor-224",
+            "method_version": "26afc31e6b40c312c3fd42c05a758be62446215b",
+            "input_original_sha256": "158c4692902553600d58b72d75787564a84b3fdb581b9236eb7588838f19a8b2",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842279.4130895,
+            "summary": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+            "value": {
+              "raw_logit": -4.604754447937012,
+              "sigmoid_score": 0.009905066341161728,
+              "latency_seconds": 0.1602640999481082,
+              "device": "cpu",
+              "precision": "float32",
+              "model_id": "commfor-224",
+              "weights_sha256": "a6cc439d5a6d2dfadd60c77d27a2838ad55b34e601ecd30f46ad97266d6ac4e0",
+              "source_commit": "ee5b71d43db0f3779e1edd64ee927b13f2dd6ad4",
+              "processor_sha256": "53e74b057e29a1c8f0adde1a0450e0bef20e4f9dcaac0625140a66acd93f03f2",
+              "score_direction": "higher_is_synthetic",
+              "license_id": "MIT",
+              "threshold_policy": null,
+              "interpretation": "sigmoid(raw_logit), higher is synthetic; not a probability of image origin"
+            },
+            "limitations": [
+              "No operating-domain calibration or independent benchmark has been established.",
+              "Implementation parity on QA rasters does not establish detector accuracy.",
+              "Encoded orientation matches upstream; preview orientation may differ."
+            ]
+          }
+        ],
+        "assessment": {
+          "policy_id": "evidence-separation-v1",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "claims": [
+            {
+              "text": "Stored bytes match the digest recorded at upload.",
+              "finding_ids": [
+                "4ab9535a-9639-54f6-bdaa-59b4b691d0cc"
+              ]
+            },
+            {
+              "text": "The accepted still image has recorded container dimensions.",
+              "finding_ids": [
+                "c13281c5-c183-5519-84e5-0913fb3d7f67"
+              ]
+            },
+            {
+              "text": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+              "finding_ids": [
+                "03fd1a6a-67ef-5de5-8a9d-3af71a4d970d"
+              ]
+            },
+            {
+              "text": "Content Credentials binding and signature validate; the signer is not trusted under the configured policy.",
+              "finding_ids": [
+                "7dd3535a-1f82-52e2-bd3f-62a97db1b1ab"
+              ]
+            },
+            {
+              "text": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+              "finding_ids": [
+                "4f92d1ce-adb9-5a8e-a812-d40f6ec59ba8"
+              ]
+            },
+            {
+              "text": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+              "finding_ids": [
+                "9f6a05fe-8fab-5d24-97f3-47061aa92575"
+              ]
+            }
+          ],
+          "limitations": [
+            "Image origin remains unverified. Byte identity does not establish camera or scene authenticity.",
+            "Unavailable evidence channels provide no positive or negative evidence of AI origin."
+          ],
+          "review": {
+            "policy_id": "human-evidence-review-v1",
+            "headline": "AI generation declared",
+            "conclusion": "A signed history record attached to this file says the picture was created using generative AI. The signature matches this file. The signer is not trusted under the configured policy; check the declaration against the original source.",
+            "conclusion_finding_ids": [
+              "7dd3535a-1f82-52e2-bd3f-62a97db1b1ab"
+            ],
+            "weighting_rule": "Qualitative weights apply only to each stated claim scope. No cross-channel sum, vote or authenticity probability is calculated.",
+            "completed_methods": 6,
+            "requested_methods": 6,
+            "panels": [
+              {
+                "label": "F1",
+                "title": "Original-file integrity",
+                "finding_ids": [
+                  "4ab9535a-9639-54f6-bdaa-59b4b691d0cc"
+                ],
+                "observation": "Stored bytes match the digest recorded at upload.",
+                "weight": "STRONG_WITHIN_SCOPE",
+                "scope": "Identity of bytes since upload, not capture history",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The stored bytes agree with the SHA-256 receipt taken at intake. This supports the application's handling of this file.",
+                "alternative_view": "An AI-generated image and a camera photo can both have perfectly preserved hashes.",
+                "example": "Hypothetical example: a generated portrait uploaded without alteration passes this check just like a camera JPEG.",
+                "next_step": "Use this digest when comparing the supplied original with exported receipts or later copies.",
+                "reference_ids": []
+              },
+              {
+                "label": "F2",
+                "title": "Container and dimensions at intake",
+                "finding_ids": [
+                  "c13281c5-c183-5519-84e5-0913fb3d7f67"
+                ],
+                "observation": "The accepted still image has recorded container dimensions.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Observable file structure and bounded raster statistics",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The intake receipt records image/jpeg with encoded dimensions 512 x 512. These describe the accepted representation, not its origin.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+                "reference_ids": [
+                  "R5"
+                ]
+              },
+              {
+                "label": "F3",
+                "title": "Editable camera and software declarations",
+                "finding_ids": [
+                  "03fd1a6a-67ef-5de5-8a9d-3af71a4d970d"
+                ],
+                "observation": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "What selected metadata fields declare",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The parser returned 0 allowlisted metadata fields. A make/model/date/software tag is a declaration, not independently verified capture history.",
+                "alternative_view": "A genuine photo may lose metadata during sharing. A generated or edited image may carry copied camera tags.",
+                "example": "Hypothetical example: a messaging app removes camera tags from a genuine photograph; their absence does not make it synthetic.",
+                "next_step": "If capture provenance matters, obtain the consented original/RAW file and compare a documented source history.",
+                "reference_ids": [
+                  "R4"
+                ]
+              },
+              {
+                "label": "F4",
+                "title": "Signed provenance and declared history",
+                "finding_ids": [
+                  "7dd3535a-1f82-52e2-bd3f-62a97db1b1ab"
+                ],
+                "observation": "Content Credentials binding and signature validate; the signer is not trusted under the configured policy.",
+                "weight": "QUALIFIED_ASSERTION",
+                "scope": "Signed claims and trust under a named policy",
+                "origin_relevance": "SIGNED_GENERATIVE_ASSERTION",
+                "meaning": "The active claim's signature and content binding validate. Signer trust is untrusted under the recorded local policy. Its signed action data declares a trained-algorithmic-media source type. This is a signed assertion, not a claim that every pixel is synthetic.",
+                "alternative_view": "A signature can accurately record editing or generation history without establishing that a pictured event happened. An untrusted signer may still have a valid signature.",
+                "example": "Hypothetical example: a valid signed claim records AI-assisted retouching of a camera photograph; this does not imply the complete scene was generated.",
+                "next_step": "Review the signed actions and signer policy, then corroborate important historical claims with source material.",
+                "reference_ids": [
+                  "R1",
+                  "R7"
+                ]
+              },
+              {
+                "label": "F5",
+                "title": "File and image-processing observations",
+                "finding_ids": [
+                  "4f92d1ce-adb9-5a8e-a812-d40f6ec59ba8"
+                ],
+                "observation": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Observable file structure and bounded raster statistics",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "Format, dimensions, color encoding, JPEG tables and bounded image statistics describe this file's representation. These checks have no validated AI-origin threshold.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+                "reference_ids": [
+                  "R5"
+                ]
+              },
+              {
+                "label": "F6",
+                "title": "CF-224 statistical response",
+                "finding_ids": [
+                  "9f6a05fe-8fab-5d24-97f3-47061aa92575"
+                ],
+                "observation": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+                "weight": "EXPERIMENTAL_SIGNAL",
+                "scope": "This checkpoint's response to this input and processor",
+                "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
+                "meaning": "Raw logit -4.604754447937012; sigmoid score 0.009905066341161728. A logit is the model response before scaling; sigmoid maps it monotonically onto 0 to 1. Higher values are more synthetic-like for this model. Neither value is a calibrated probability that the image is AI generated.",
+                "alternative_view": "Unseen generators may evade a detector, and genuine images from unfamiliar sources or processing pipelines may trigger a response. No validated decision threshold is applied here.",
+                "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
+                "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",
+                "reference_ids": [
+                  "R2",
+                  "R3",
+                  "R6"
+                ]
+              }
+            ],
+            "coverage_gaps": [
+              {
+                "method": "Pixel-level manipulation localization",
+                "status": "NOT_IMPLEMENTED",
+                "reason": "A whole-image origin classifier cannot locate edited pixels."
+              },
+              {
+                "method": "Camera attribution / PRNU",
+                "status": "REFERENCE_REQUIRED",
+                "reason": "Needs trusted images from the same physical camera and a validated comparison protocol."
+              },
+              {
+                "method": "Independent second detector / own trained ViT",
+                "status": "NOT_QUALIFIED",
+                "reason": "No second validated checkpoint or team-trained artifact is available. Same-model transformations are not independent votes."
+              },
+              {
+                "method": "Reverse-source and publication-history search",
+                "status": "NOT_REQUESTED",
+                "reason": "Private images are not sent to external search services without explicit consent."
+              },
+              {
+                "method": "Issuer-specific watermark verification",
+                "status": "NOT_IMPLEMENTED",
+                "reason": "Requires a supported issuer and verification method; missing watermark is not evidence of AI origin."
+              },
+              {
+                "method": "Visual content, shadows, anatomy and text plausibility",
+                "status": "HUMAN_REVIEW_REQUIRED",
+                "reason": "No validated visual-reasoning or geometry analyzer ran. Unusual content alone cannot attribute generation."
+              },
+              {
+                "method": "Universal real/fake probability",
+                "status": "UNSUPPORTED_CLAIM",
+                "reason": "No calibrated, source-matched origin probability or universal error rate is established."
+              },
+              {
+                "method": "ELA / noise / frequency / double-compression attribution",
+                "status": "NOT_QUALIFIED",
+                "reason": "Compression and processing can produce similar patterns in camera and generated files; no validated origin rule is deployed."
+              }
+            ],
+            "review_questions": [
+              "Can the provider supply a consented original/RAW file or a documented earlier copy?",
+              "Do signed actions, editable declarations and source records describe compatible histories?",
+              "Was the image resized, recompressed, screenshotted or exported before upload?",
+              "Does an independently evaluated detector cover this camera/generator/source domain?"
+            ],
+            "references": [
+              {
+                "reference_id": "R7",
+                "title": "IPTC NewsCodes: Digital Source Type",
+                "publisher": "IPTC",
+                "year": "accessed 2026-11-15",
+                "url": "https://cv.iptc.org/newscodes/digitalsourcetype/",
+                "scope": "Declared source types distinguish generative creation, generative editing, camera capture and computational capture; a vocabulary term is not independent verification."
+              },
+              {
+                "reference_id": "R1",
+                "title": "C2PA Explainer (v2.3)",
+                "publisher": "C2PA",
+                "year": "accessed 2026-11-15",
+                "url": "https://spec.c2pa.org/specifications/specifications/2.3/explainer/Explainer.html",
+                "scope": "Signed provenance, trust and the limits of claims about depicted events."
+              },
+              {
+                "reference_id": "R2",
+                "title": "Community Forensics: Using Thousands of Generators to Train Fake Image Detectors",
+                "publisher": "Park and Owens, CVPR",
+                "year": "2025",
+                "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.html",
+                "scope": "Reference detector research and generalization limits; paper metrics are not this app's measured accuracy."
+              },
+              {
+                "reference_id": "R3",
+                "title": "Towards Universal Fake Image Detectors That Generalize Across Generative Models",
+                "publisher": "Ojha, Li and Lee, CVPR",
+                "year": "2023",
+                "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Ojha_Towards_Universal_Fake_Image_Detectors_That_Generalize_Across_Generative_Models_CVPR_2023_paper.pdf",
+                "scope": "Detector domain shift and why a low detector response cannot certify a camera photograph."
+              },
+              {
+                "reference_id": "R4",
+                "title": "ExifTool application documentation",
+                "publisher": "Phil Harvey",
+                "year": "accessed 2026-11-15",
+                "url": "https://exiftool.org/exiftool_pod.html",
+                "scope": "Reading and writing metadata; metadata declarations are editable."
+              },
+              {
+                "reference_id": "R5",
+                "title": "Pillow image file formats and JPEG options",
+                "publisher": "Pillow maintainers",
+                "year": "accessed 2026-11-15",
+                "url": "https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html",
+                "scope": "Encoding options, JPEG quantization and image-container observations; no origin decision rule."
+              },
+              {
+                "reference_id": "R6",
+                "title": "Official Community Forensics implementation",
+                "publisher": "Jeongsoo Park / OwensLab",
+                "year": "pinned local revision",
+                "url": "https://github.com/JeongsooP/Community-Forensics",
+                "scope": "Exact model, native preprocessing and score direction; local manifest records revision and hashes."
+              }
+            ],
+            "example_scope": "Every example is hypothetical educational context, not an observed event in this image."
+          },
+          "verdict": {
+            "policy_id": "origin-verdict-v1",
+            "code": "AI_GENERATION_DECLARED",
+            "title": "AI generation declared",
+            "explanation": "A signed history record attached to this file says the picture was created using generative AI. The signature matches this file. The signer is not trusted under the configured policy; check the declaration against the original source.",
+            "color": "RED",
+            "finding_ids": [
+              "7dd3535a-1f82-52e2-bd3f-62a97db1b1ab"
+            ],
+            "reference_ids": [
+              "R1",
+              "R7"
+            ],
+            "signer_trust": "UNTRUSTED",
+            "model_decision": "NOT_CALIBRATED",
+            "limitations": [
+              "A signed or editable declaration is a statement about source history, not independent verification of every pixel or depicted event.",
+              "A low detector score, missing metadata, or successful integrity check does not prove the absence of AI."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "tampered_signed_claim_cannot_decide_origin",
+      "sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+      "analysis": {
+        "analysis_id": "57a8cbac-aa25-4991-b55d-7bb76c001522",
+        "evidence_id": "97b8a5f4-6eba-4ae9-a807-2d299a40f862",
+        "original_sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+        "config_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+        "created_at": 1794842280.2455657,
+        "status": "COMPLETED",
+        "stages": [
+          {
+            "name": "integrity",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842280.5627441,
+            "finished_at": 1794842280.596168
+          },
+          {
+            "name": "container",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842280.6172905,
+            "finished_at": 1794842280.632406
+          },
+          {
+            "name": "metadata",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842280.6653218,
+            "finished_at": 1794842281.47393
+          },
+          {
+            "name": "c2pa",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842281.518884,
+            "finished_at": 1794842282.3151643
+          },
+          {
+            "name": "technical",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842282.3540215,
+            "finished_at": 1794842282.7501957
+          },
+          {
+            "name": "cf224",
+            "status": "COMPLETED",
+            "reason_code": null,
+            "started_at": 1794842282.7884028,
+            "finished_at": 1794842283.0283318
+          }
+        ],
+        "findings": [
+          {
+            "finding_id": "e593ddd7-7969-5bae-8e49-645c1b5203a0",
+            "analysis_id": "57a8cbac-aa25-4991-b55d-7bb76c001522",
+            "evidence_id": "97b8a5f4-6eba-4ae9-a807-2d299a40f862",
+            "channel": "custody",
+            "claim_type": "BYTE_INTEGRITY",
+            "method_id": "integrity",
+            "method_version": "sha256-python-v1",
+            "input_original_sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842280.596168,
+            "summary": "Stored bytes match the digest recorded at upload.",
+            "value": {
+              "sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+              "scope": "since application intake"
+            },
+            "limitations": [
+              "This does not establish historical camera provenance or scene truth."
+            ]
+          },
+          {
+            "finding_id": "f997f61a-6c86-5cda-8337-40b05206a954",
+            "analysis_id": "57a8cbac-aa25-4991-b55d-7bb76c001522",
+            "evidence_id": "97b8a5f4-6eba-4ae9-a807-2d299a40f862",
+            "channel": "technical",
+            "claim_type": "FILE_STRUCTURAL",
+            "method_id": "container",
+            "method_version": "ingest-receipt-v1",
+            "input_original_sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842280.6191435,
+            "summary": "The accepted still image has recorded container dimensions.",
+            "value": {
+              "media_type": "image/jpeg",
+              "width": 512,
+              "height": 512,
+              "size": 71196,
+              "preview_sha256": "dcbf4e56496c0251f8e2d78639a4857c2cf83086af73abe6fd63f4c317fcf12c"
+            },
+            "limitations": [
+              "Container properties do not attribute image origin.",
+              "Dimensions refer to the original encoded raster."
+            ]
+          },
+          {
+            "finding_id": "7ecb531c-1bc7-575f-9e74-7dd97b0cffa7",
+            "analysis_id": "57a8cbac-aa25-4991-b55d-7bb76c001522",
+            "evidence_id": "97b8a5f4-6eba-4ae9-a807-2d299a40f862",
+            "channel": "metadata",
+            "claim_type": "METADATA_DECLARED",
+            "method_id": "exiftool-allowlist",
+            "method_version": "13.63",
+            "input_original_sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842281.471931,
+            "summary": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+            "value": {
+              "fields": {},
+              "privacy": "GPS, serial numbers, ownership, free text and unlisted fields excluded",
+              "tool_version": "13.63",
+              "tool_sha256": "222576d3176ee2f75337f2e9f8ad1089923e2316d1a3a03d757c2d4c0627d7a7",
+              "policy": "metadata-allowlist-v1"
+            },
+            "limitations": [
+              "Missing or editable metadata provides no determination of AI origin.",
+              "GPS, serial numbers, ownership, free text and unlisted fields excluded"
+            ]
+          },
+          {
+            "finding_id": "0231aa36-e631-5976-a2a1-0a695fa986de",
+            "analysis_id": "57a8cbac-aa25-4991-b55d-7bb76c001522",
+            "evidence_id": "97b8a5f4-6eba-4ae9-a807-2d299a40f862",
+            "channel": "provenance",
+            "claim_type": "PROVENANCE_PRESENCE",
+            "method_id": "c2pa-reader",
+            "method_version": "0.39.0",
+            "input_original_sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842282.313163,
+            "summary": "Content Credentials validation reported an invalid claim or content binding.",
+            "value": {
+              "presence": "PRESENT",
+              "validation": "INVALID",
+              "trust": "UNTRUSTED",
+              "active_manifest": "urn:c2pa:aa63614f-5e52-460f-aab0-f1bbeffa8bfc",
+              "assertions": [
+                {
+                  "label": "c2pa.actions.v2",
+                  "actions": [
+                    {
+                      "action": "c2pa.created",
+                      "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+                    }
+                  ]
+                }
+              ],
+              "ingredients": [],
+              "validation_codes": [
+                "assertion.dataHash.mismatch",
+                "assertion.hashedURI.match",
+                "claimSignature.insideValidity",
+                "claimSignature.validated",
+                "signingCredential.ocsp.skipped",
+                "signingCredential.untrusted"
+              ],
+              "sdk_version": "0.39.0",
+              "policy_id": "explicit-local-anchors-v1",
+              "anchors_sha256": "24555fc5bf6f5df52495091877d0762b2058ea6bce887a480c43ace62a27267b",
+              "remote_fetch": false,
+              "privacy": "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+            },
+            "limitations": [
+              "Signed assertions do not establish the factual truth of the depicted scene.",
+              "Remote manifest and OCSP fetching are disabled; revocation freshness is not established.",
+              "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
+            ]
+          },
+          {
+            "finding_id": "14ef9428-7750-5a3b-bacf-b9eea14475e8",
+            "analysis_id": "57a8cbac-aa25-4991-b55d-7bb76c001522",
+            "evidence_id": "97b8a5f4-6eba-4ae9-a807-2d299a40f862",
+            "channel": "technical",
+            "claim_type": "FILE_STRUCTURAL",
+            "method_id": "bounded-raster-diagnostics",
+            "method_version": "v1",
+            "input_original_sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842282.7481954,
+            "summary": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+            "value": {
+              "format": "JPEG",
+              "encoded_width": 512,
+              "encoded_height": 512,
+              "color_mode": "RGB",
+              "frames": 1,
+              "alpha_channel": false,
+              "icc_profile_present": false,
+              "icc_profile_bytes": 0,
+              "icc_profile_sha256": null,
+              "jpeg_progressive": false,
+              "jpeg_quantization_tables": {
+                "0": [
+                  4,
+                  2,
+                  2,
+                  3,
+                  5,
+                  8,
+                  10,
+                  12,
+                  2,
+                  2,
+                  3,
+                  4,
+                  5,
+                  12,
+                  12,
+                  11,
+                  3,
+                  3,
+                  3,
+                  5,
+                  8,
+                  11,
+                  14,
+                  11,
+                  3,
+                  3,
+                  4,
+                  6,
+                  10,
+                  17,
+                  16,
+                  12,
+                  4,
+                  4,
+                  7,
+                  11,
+                  14,
+                  22,
+                  21,
+                  15,
+                  5,
+                  7,
+                  11,
+                  13,
+                  16,
+                  21,
+                  23,
+                  18,
+                  10,
+                  13,
+                  16,
+                  17,
+                  21,
+                  24,
+                  24,
+                  20,
+                  14,
+                  18,
+                  19,
+                  20,
+                  22,
+                  20,
+                  21,
+                  20
+                ],
+                "1": [
+                  3,
+                  4,
+                  5,
+                  9,
+                  20,
+                  20,
+                  20,
+                  20,
+                  4,
+                  4,
+                  5,
+                  13,
+                  20,
+                  20,
+                  20,
+                  20,
+                  5,
+                  5,
+                  11,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  9,
+                  13,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ]
+              },
+              "jpeg_chroma_sampling": "4:2:0",
+              "pillow_version": "13.0.0",
+              "recipe": {
+                "id": "bounded-raster-v1",
+                "sample_max_edge": 256,
+                "orientation": "encoded raster",
+                "luminance": "Pillow RGB-to-L conversion",
+                "resize": "bilinear",
+                "origin_threshold": null
+              },
+              "jpeg_tables_sha256": "57dd6b5acd25de1513a81a42dfcb3cba930ee970c3ac01a4a7ed4a3e3e481cff",
+              "sample_statistics": {
+                "width": 256,
+                "height": 256,
+                "pixels": 65536,
+                "luminance_mean_0_255": 118.23849487304688,
+                "luminance_stddev": 84.87445996974866,
+                "luminance_entropy_bits": 7.437477905760702,
+                "mean_squared_adjacent_difference": 322.4776960784314,
+                "near_black_fraction": 0.1552581787109375,
+                "near_white_fraction": 0.0204620361328125
+              }
+            },
+            "limitations": [
+              "Quality and compression observations do not establish image origin or identify editing.",
+              "Statistics are measured on a bounded luminance sample and are not camera noise attribution."
+            ]
+          },
+          {
+            "finding_id": "f5dedc2a-31b2-5ecb-a4f8-fc45bdfc729c",
+            "analysis_id": "57a8cbac-aa25-4991-b55d-7bb76c001522",
+            "evidence_id": "97b8a5f4-6eba-4ae9-a807-2d299a40f862",
+            "channel": "statistical",
+            "claim_type": "MODEL_ORIGIN_SIGNAL",
+            "method_id": "commfor-224",
+            "method_version": "26afc31e6b40c312c3fd42c05a758be62446215b",
+            "input_original_sha256": "2556edc04706ed34e83d1c3b136744cab8778f76edf12436d121aeddf36b7c65",
+            "method_configuration_sha256": "de4b81ac6027f9b897e9f8d58be67b8dc04fb35601ff7cea78811b2e75502510",
+            "observed_at": 1794842283.0263395,
+            "summary": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+            "value": {
+              "raw_logit": -4.208026885986328,
+              "sigmoid_score": 0.014657648280262947,
+              "latency_seconds": 0.20196340000256896,
+              "device": "cpu",
+              "precision": "float32",
+              "model_id": "commfor-224",
+              "weights_sha256": "a6cc439d5a6d2dfadd60c77d27a2838ad55b34e601ecd30f46ad97266d6ac4e0",
+              "source_commit": "ee5b71d43db0f3779e1edd64ee927b13f2dd6ad4",
+              "processor_sha256": "53e74b057e29a1c8f0adde1a0450e0bef20e4f9dcaac0625140a66acd93f03f2",
+              "score_direction": "higher_is_synthetic",
+              "license_id": "MIT",
+              "threshold_policy": null,
+              "interpretation": "sigmoid(raw_logit), higher is synthetic; not a probability of image origin"
+            },
+            "limitations": [
+              "No operating-domain calibration or independent benchmark has been established.",
+              "Implementation parity on QA rasters does not establish detector accuracy.",
+              "Encoded orientation matches upstream; preview orientation may differ."
+            ]
+          }
+        ],
+        "assessment": {
+          "policy_id": "evidence-separation-v1",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "claims": [
+            {
+              "text": "Stored bytes match the digest recorded at upload.",
+              "finding_ids": [
+                "e593ddd7-7969-5bae-8e49-645c1b5203a0"
+              ]
+            },
+            {
+              "text": "The accepted still image has recorded container dimensions.",
+              "finding_ids": [
+                "f997f61a-6c86-5cda-8337-40b05206a954"
+              ]
+            },
+            {
+              "text": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+              "finding_ids": [
+                "7ecb531c-1bc7-575f-9e74-7dd97b0cffa7"
+              ]
+            },
+            {
+              "text": "Content Credentials validation reported an invalid claim or content binding.",
+              "finding_ids": [
+                "0231aa36-e631-5976-a2a1-0a695fa986de"
+              ]
+            },
+            {
+              "text": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+              "finding_ids": [
+                "14ef9428-7750-5a3b-bacf-b9eea14475e8"
+              ]
+            },
+            {
+              "text": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+              "finding_ids": [
+                "f5dedc2a-31b2-5ecb-a4f8-fc45bdfc729c"
+              ]
+            }
+          ],
+          "limitations": [
+            "Image origin remains unverified. Byte identity does not establish camera or scene authenticity.",
+            "Unavailable evidence channels provide no positive or negative evidence of AI origin."
+          ],
+          "review": {
+            "policy_id": "human-evidence-review-v1",
+            "headline": "Inconclusive \u2014 AI or camera origin is not established",
+            "conclusion": "The completed checks cannot reliably determine whether this image was AI generated or camera captured. No validated model decision threshold is available.",
+            "conclusion_finding_ids": [],
+            "weighting_rule": "Qualitative weights apply only to each stated claim scope. No cross-channel sum, vote or authenticity probability is calculated.",
+            "completed_methods": 6,
+            "requested_methods": 6,
+            "panels": [
+              {
+                "label": "F1",
+                "title": "Original-file integrity",
+                "finding_ids": [
+                  "e593ddd7-7969-5bae-8e49-645c1b5203a0"
+                ],
+                "observation": "Stored bytes match the digest recorded at upload.",
+                "weight": "STRONG_WITHIN_SCOPE",
+                "scope": "Identity of bytes since upload, not capture history",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The stored bytes agree with the SHA-256 receipt taken at intake. This supports the application's handling of this file.",
+                "alternative_view": "An AI-generated image and a camera photo can both have perfectly preserved hashes.",
+                "example": "Hypothetical example: a generated portrait uploaded without alteration passes this check just like a camera JPEG.",
+                "next_step": "Use this digest when comparing the supplied original with exported receipts or later copies.",
+                "reference_ids": []
+              },
+              {
+                "label": "F2",
+                "title": "Container and dimensions at intake",
+                "finding_ids": [
+                  "f997f61a-6c86-5cda-8337-40b05206a954"
+                ],
+                "observation": "The accepted still image has recorded container dimensions.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Observable file structure and bounded raster statistics",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The intake receipt records image/jpeg with encoded dimensions 512 x 512. These describe the accepted representation, not its origin.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+                "reference_ids": [
+                  "R5"
+                ]
+              },
+              {
+                "label": "F3",
+                "title": "Editable camera and software declarations",
+                "finding_ids": [
+                  "7ecb531c-1bc7-575f-9e74-7dd97b0cffa7"
+                ],
+                "observation": "The allowlisted metadata fields are editable declarations, not verified camera provenance.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "What selected metadata fields declare",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "The parser returned 0 allowlisted metadata fields. A make/model/date/software tag is a declaration, not independently verified capture history.",
+                "alternative_view": "A genuine photo may lose metadata during sharing. A generated or edited image may carry copied camera tags.",
+                "example": "Hypothetical example: a messaging app removes camera tags from a genuine photograph; their absence does not make it synthetic.",
+                "next_step": "If capture provenance matters, obtain the consented original/RAW file and compare a documented source history.",
+                "reference_ids": [
+                  "R4"
+                ]
+              },
+              {
+                "label": "F4",
+                "title": "Signed provenance and declared history",
+                "finding_ids": [
+                  "0231aa36-e631-5976-a2a1-0a695fa986de"
+                ],
+                "observation": "Content Credentials validation reported an invalid claim or content binding.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Signed claims and trust under a named policy",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "Credential validation reported a mismatch or invalid claim. This concerns the credential/content relationship; it does not identify AI generation.",
+                "alternative_view": "A signature can accurately record editing or generation history without establishing that a pictured event happened. An untrusted signer may still have a valid signature.",
+                "example": "Hypothetical example: a valid signed claim records AI-assisted retouching of a camera photograph; this does not imply the complete scene was generated.",
+                "next_step": "Review the signed actions and signer policy, then corroborate important historical claims with source material.",
+                "reference_ids": [
+                  "R1",
+                  "R7"
+                ]
+              },
+              {
+                "label": "F5",
+                "title": "File and image-processing observations",
+                "finding_ids": [
+                  "14ef9428-7750-5a3b-bacf-b9eea14475e8"
+                ],
+                "observation": "Container, JPEG encoding and bounded raster statistics were observed; none has a validated AI-origin threshold.",
+                "weight": "CONTEXT_ONLY",
+                "scope": "Observable file structure and bounded raster statistics",
+                "origin_relevance": "NO_ORIGIN_CONCLUSION",
+                "meaning": "Format, dimensions, color encoding, JPEG tables and bounded image statistics describe this file's representation. These checks have no validated AI-origin threshold.",
+                "alternative_view": "Camera images and generated images can share the same codec, dimensions, sharpness, noise and compression settings.",
+                "example": "Hypothetical example: exporting both a camera photo and a generated picture through the same editor gives both similar JPEG tables.",
+                "next_step": "Treat these as context and reproducibility data. Do not turn quality/compression observations into an origin verdict.",
+                "reference_ids": [
+                  "R5"
+                ]
+              },
+              {
+                "label": "F6",
+                "title": "CF-224 statistical response",
+                "finding_ids": [
+                  "f5dedc2a-31b2-5ecb-a4f8-fc45bdfc729c"
+                ],
+                "observation": "CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+                "weight": "EXPERIMENTAL_SIGNAL",
+                "scope": "This checkpoint's response to this input and processor",
+                "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
+                "meaning": "Raw logit -4.208026885986328; sigmoid score 0.014657648280262947. A logit is the model response before scaling; sigmoid maps it monotonically onto 0 to 1. Higher values are more synthetic-like for this model. Neither value is a calibrated probability that the image is AI generated.",
+                "alternative_view": "Unseen generators may evade a detector, and genuine images from unfamiliar sources or processing pipelines may trigger a response. No validated decision threshold is applied here.",
+                "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
+                "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",
+                "reference_ids": [
+                  "R2",
+                  "R3",
+                  "R6"
+                ]
+              }
+            ],
+            "coverage_gaps": [
+              {
+                "method": "Pixel-level manipulation localization",
+                "status": "NOT_IMPLEMENTED",
+                "reason": "A whole-image origin classifier cannot locate edited pixels."
+              },
+              {
+                "method": "Camera attribution / PRNU",
+                "status": "REFERENCE_REQUIRED",
+                "reason": "Needs trusted images from the same physical camera and a validated comparison protocol."
+              },
+              {
+                "method": "Independent second detector / own trained ViT",
+                "status": "NOT_QUALIFIED",
+                "reason": "No second validated checkpoint or team-trained artifact is available. Same-model transformations are not independent votes."
+              },
+              {
+                "method": "Reverse-source and publication-history search",
+                "status": "NOT_REQUESTED",
+                "reason": "Private images are not sent to external search services without explicit consent."
+              },
+              {
+                "method": "Issuer-specific watermark verification",
+                "status": "NOT_IMPLEMENTED",
+                "reason": "Requires a supported issuer and verification method; missing watermark is not evidence of AI origin."
+              },
+              {
+                "method": "Visual content, shadows, anatomy and text plausibility",
+                "status": "HUMAN_REVIEW_REQUIRED",
+                "reason": "No validated visual-reasoning or geometry analyzer ran. Unusual content alone cannot attribute generation."
+              },
+              {
+                "method": "Universal real/fake probability",
+                "status": "UNSUPPORTED_CLAIM",
+                "reason": "No calibrated, source-matched origin probability or universal error rate is established."
+              },
+              {
+                "method": "ELA / noise / frequency / double-compression attribution",
+                "status": "NOT_QUALIFIED",
+                "reason": "Compression and processing can produce similar patterns in camera and generated files; no validated origin rule is deployed."
+              }
+            ],
+            "review_questions": [
+              "Can the provider supply a consented original/RAW file or a documented earlier copy?",
+              "Do signed actions, editable declarations and source records describe compatible histories?",
+              "Was the image resized, recompressed, screenshotted or exported before upload?",
+              "Does an independently evaluated detector cover this camera/generator/source domain?"
+            ],
+            "references": [
+              {
+                "reference_id": "R7",
+                "title": "IPTC NewsCodes: Digital Source Type",
+                "publisher": "IPTC",
+                "year": "accessed 2026-11-15",
+                "url": "https://cv.iptc.org/newscodes/digitalsourcetype/",
+                "scope": "Declared source types distinguish generative creation, generative editing, camera capture and computational capture; a vocabulary term is not independent verification."
+              },
+              {
+                "reference_id": "R1",
+                "title": "C2PA Explainer (v2.3)",
+                "publisher": "C2PA",
+                "year": "accessed 2026-11-15",
+                "url": "https://spec.c2pa.org/specifications/specifications/2.3/explainer/Explainer.html",
+                "scope": "Signed provenance, trust and the limits of claims about depicted events."
+              },
+              {
+                "reference_id": "R2",
+                "title": "Community Forensics: Using Thousands of Generators to Train Fake Image Detectors",
+                "publisher": "Park and Owens, CVPR",
+                "year": "2025",
+                "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.html",
+                "scope": "Reference detector research and generalization limits; paper metrics are not this app's measured accuracy."
+              },
+              {
+                "reference_id": "R3",
+                "title": "Towards Universal Fake Image Detectors That Generalize Across Generative Models",
+                "publisher": "Ojha, Li and Lee, CVPR",
+                "year": "2023",
+                "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Ojha_Towards_Universal_Fake_Image_Detectors_That_Generalize_Across_Generative_Models_CVPR_2023_paper.pdf",
+                "scope": "Detector domain shift and why a low detector response cannot certify a camera photograph."
+              },
+              {
+                "reference_id": "R4",
+                "title": "ExifTool application documentation",
+                "publisher": "Phil Harvey",
+                "year": "accessed 2026-11-15",
+                "url": "https://exiftool.org/exiftool_pod.html",
+                "scope": "Reading and writing metadata; metadata declarations are editable."
+              },
+              {
+                "reference_id": "R5",
+                "title": "Pillow image file formats and JPEG options",
+                "publisher": "Pillow maintainers",
+                "year": "accessed 2026-11-15",
+                "url": "https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html",
+                "scope": "Encoding options, JPEG quantization and image-container observations; no origin decision rule."
+              },
+              {
+                "reference_id": "R6",
+                "title": "Official Community Forensics implementation",
+                "publisher": "Jeongsoo Park / OwensLab",
+                "year": "pinned local revision",
+                "url": "https://github.com/JeongsooP/Community-Forensics",
+                "scope": "Exact model, native preprocessing and score direction; local manifest records revision and hashes."
+              }
+            ],
+            "example_scope": "Every example is hypothetical educational context, not an observed event in this image."
+          },
+          "verdict": {
+            "policy_id": "origin-verdict-v1",
+            "code": "INCONCLUSIVE",
+            "title": "Inconclusive \u2014 AI or camera origin is not established",
+            "explanation": "The completed checks cannot reliably determine whether this image was AI generated or camera captured. No validated model decision threshold is available.",
+            "color": "AMBER",
+            "finding_ids": [],
+            "reference_ids": [
+              "R1",
+              "R2",
+              "R3"
+            ],
+            "signer_trust": "UNASSESSED",
+            "model_decision": "NOT_CALIBRATED",
+            "limitations": [
+              "A signed or editable declaration is a statement about source history, not independent verification of every pixel or depicted event.",
+              "A low detector score, missing metadata, or successful integrity check does not prove the absence of AI."
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "software_passed": 32,
+  "software_failed": 0,
+  "semantic_risk": "A camera photograph can be given a valid but false signed AI declaration. The app accurately reports the declaration and untrusted signer; that must not be sold as ground-truth AI detection.",
+  "cleanup": "Probe evidence/cases/datasets deleted; disposable keys revoked."
+}

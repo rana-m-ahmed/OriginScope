@@ -1,0 +1,947 @@
+{
+  "checks": [
+    {
+      "name": "dataset_deleted",
+      "passed": true
+    },
+    {
+      "name": "dataset_deleted",
+      "passed": true
+    },
+    {
+      "name": "dataset_deleted",
+      "passed": true
+    },
+    {
+      "name": "dataset_deleted",
+      "passed": true
+    },
+    {
+      "name": "dataset_deleted",
+      "passed": true
+    },
+    {
+      "name": "dataset_deleted",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "image_capability_removed",
+      "passed": true
+    },
+    {
+      "name": "case_deleted",
+      "passed": true
+    },
+    {
+      "name": "case_deleted",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "old_capability_denied",
+      "passed": true
+    },
+    {
+      "name": "disposable_owner_revoked",
+      "passed": true
+    },
+    {
+      "name": "disposable_owner_revoked",
+      "passed": true
+    },
+    {
+      "name": "initial_isolated_probe_deleted",
+      "passed": true
+    }
+  ],
+  "passed": 235,
+  "failed": 0,
+  "scope": "Disposable campaign API cases, datasets, grants and owner keys only. Ignored local source/variant files and downloaded reports retained for reproducibility. Shared byte objects may remain under other legitimate grants; no whole-disk erasure claim."
+}

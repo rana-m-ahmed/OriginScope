@@ -1,0 +1,47 @@
+{
+  "backend_initial": {
+    "passed": 90,
+    "skipped": 4,
+    "seconds": 74.98,
+    "reason": "ORIGINSCOPE_TEST_REAL_ML not set"
+  },
+  "backend_final": {
+    "passed": 94,
+    "skipped": 0,
+    "seconds": 114.58,
+    "flags": {
+      "ORIGINSCOPE_TEST_REAL_ML": "1",
+      "ORIGINSCOPE_ENABLE_CF224": "1"
+    }
+  },
+  "browser_initial": {
+    "failed": 8,
+    "reason": "EXPECT_CF224 unset selected no-model expectations against model-enabled app"
+  },
+  "browser_final": {
+    "passed": 8,
+    "seconds": 42.3,
+    "flags": {
+      "EXPECT_CF224": "1"
+    },
+    "viewports": [
+      360,
+      768,
+      1024,
+      1440
+    ]
+  },
+  "checks": {
+    "ruff": "PASS",
+    "openapi_export": "PASS",
+    "typescript_contract_regeneration": "PASS",
+    "typecheck": "PASS",
+    "base_pip_check": "PASS",
+    "ml_pip_check": "PASS",
+    "production_build": "NOT_REPEATED_NO_PRODUCTION_CHANGES"
+  },
+  "warnings": [
+    "Starlette TestClient httpx deprecation",
+    "pytest-asyncio default fixture loop scope deprecation"
+  ]
+}

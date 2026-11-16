@@ -1,0 +1,1463 @@
+{
+  "scope": "Small development-only challenge. Variants are repeated observations of 16 parents. Thresholds are diagnostic only, not fitted or deployed.",
+  "plan_sha256": "284106328d37d25f3ba1dca28d6dc90428f30a65d5bb8a66b6d7ff9c6de048f6",
+  "prepared_sha256": "e50bef83325cbf1cca836f17a2d50342e2cf6ba216ae4a0e86a1bc1b5e452a52",
+  "model": {
+    "model_id": "commfor-224",
+    "status": "QUALIFIED_LOCAL_ASSET",
+    "source": "https://huggingface.co/OwensLab/commfor-model-224",
+    "reason": "CPU float32 implementation parity passed; no calibrated origin decision. Worker runtime required.",
+    "weights_sha256": "a6cc439d5a6d2dfadd60c77d27a2838ad55b34e601ecd30f46ad97266d6ac4e0",
+    "processor_sha256": "53e74b057e29a1c8f0adde1a0450e0bef20e4f9dcaac0625140a66acd93f03f2",
+    "score_direction": "higher_is_synthetic"
+  },
+  "conditions": [
+    {
+      "condition": "native_rgb_png",
+      "auroc": 0.828125,
+      "standardized_pauc_5pct": 0.7435897435897436,
+      "stratified_parent_bootstrap_auroc_95": [
+        0.608984375,
+        0.984375
+      ],
+      "ai_detected_at_diagnostic_0_5": 3,
+      "ai_missed_at_diagnostic_0_5": 5,
+      "camera_false_flags_at_diagnostic_0_5": 0,
+      "camera_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "camera_score_range": [
+        8.051207259995863e-05,
+        0.23414693772792816
+      ],
+      "ai_score_range": [
+        0.002362088765949011,
+        0.9391224384307861
+      ],
+      "mean_inference_seconds": 0.22131315621663816
+    },
+    {
+      "condition": "matched512_png",
+      "auroc": 0.84375,
+      "standardized_pauc_5pct": 0.7435897435897436,
+      "stratified_parent_bootstrap_auroc_95": [
+        0.625,
+        1.0
+      ],
+      "ai_detected_at_diagnostic_0_5": 3,
+      "ai_missed_at_diagnostic_0_5": 5,
+      "camera_false_flags_at_diagnostic_0_5": 0,
+      "camera_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "camera_score_range": [
+        0.00014289382670540363,
+        0.26817235350608826
+      ],
+      "ai_score_range": [
+        0.0026379581540822983,
+        0.9700430035591125
+      ],
+      "mean_inference_seconds": 0.186489156272728
+    },
+    {
+      "condition": "matched512_jpeg90",
+      "auroc": 0.625,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "stratified_parent_bootstrap_auroc_95": [
+        0.328125,
+        0.890625
+      ],
+      "ai_detected_at_diagnostic_0_5": 0,
+      "ai_missed_at_diagnostic_0_5": 8,
+      "camera_false_flags_at_diagnostic_0_5": 0,
+      "camera_fpr_wilson_95": [
+        0.0,
+        0.32440756488388023
+      ],
+      "camera_score_range": [
+        0.0003005481557920575,
+        0.2108418494462967
+      ],
+      "ai_score_range": [
+        0.00032568848109804094,
+        0.09439312666654587
+      ],
+      "mean_inference_seconds": 0.17126465622277465
+    },
+    {
+      "condition": "matched512_jpeg70",
+      "auroc": 0.671875,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "stratified_parent_bootstrap_auroc_95": [
+        0.375,
+        0.9375
+      ],
+      "ai_detected_at_diagnostic_0_5": 0,
+      "ai_missed_at_diagnostic_0_5": 8,
+      "camera_false_flags_at_diagnostic_0_5": 1,
+      "camera_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "camera_score_range": [
+        9.399187547387555e-05,
+        0.6216589212417603
+      ],
+      "ai_score_range": [
+        0.0001393745478708297,
+        0.012973267585039139
+      ],
+      "mean_inference_seconds": 0.16540138750860933
+    },
+    {
+      "condition": "matched256_jpeg70",
+      "auroc": 0.625,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "stratified_parent_bootstrap_auroc_95": [
+        0.343359375,
+        0.890625
+      ],
+      "ai_detected_at_diagnostic_0_5": 1,
+      "ai_missed_at_diagnostic_0_5": 7,
+      "camera_false_flags_at_diagnostic_0_5": 1,
+      "camera_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "camera_score_range": [
+        0.0010590405436232686,
+        0.9298767447471619
+      ],
+      "ai_score_range": [
+        0.002401099307462573,
+        0.7529118657112122
+      ],
+      "mean_inference_seconds": 0.17919144373445306
+    },
+    {
+      "condition": "matched512_webp80",
+      "auroc": 0.734375,
+      "standardized_pauc_5pct": 0.48717948717948717,
+      "stratified_parent_bootstrap_auroc_95": [
+        0.4375,
+        0.984375
+      ],
+      "ai_detected_at_diagnostic_0_5": 1,
+      "ai_missed_at_diagnostic_0_5": 7,
+      "camera_false_flags_at_diagnostic_0_5": 1,
+      "camera_fpr_wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "camera_score_range": [
+        0.00032524013658985496,
+        0.7485771179199219
+      ],
+      "ai_score_range": [
+        0.0023718466982245445,
+        0.5194627642631531
+      ],
+      "mean_inference_seconds": 0.21080982500279788
+    }
+  ],
+  "validation": {
+    "software_checks": {
+      "passed": 558,
+      "failed": 0
+    },
+    "adversarial_checks": {
+      "passed": 32,
+      "failed": 0
+    },
+    "recovery_checks": {
+      "passed": 6,
+      "failed": 0
+    },
+    "sklearn_version": "1.9.0",
+    "metric_crosscheck": [
+      {
+        "condition": "native_rgb_png",
+        "auroc_absolute_error": 0.0,
+        "pauc_absolute_error": 0.0
+      },
+      {
+        "condition": "matched512_png",
+        "auroc_absolute_error": 0.0,
+        "pauc_absolute_error": 0.0
+      },
+      {
+        "condition": "matched512_jpeg90",
+        "auroc_absolute_error": 0.0,
+        "pauc_absolute_error": 0.0
+      },
+      {
+        "condition": "matched512_jpeg70",
+        "auroc_absolute_error": 0.0,
+        "pauc_absolute_error": 0.0
+      },
+      {
+        "condition": "matched256_jpeg70",
+        "auroc_absolute_error": 0.0,
+        "pauc_absolute_error": 0.0
+      },
+      {
+        "condition": "matched512_webp80",
+        "auroc_absolute_error": 0.0,
+        "pauc_absolute_error": 0.0
+      }
+    ],
+    "max_absolute_metric_error": 0.0,
+    "preserved_vs_metadata_stripped_max_absolute_logit_delta": 0.0,
+    "normalized_verdicts": {
+      "INCONCLUSIVE": 96
+    },
+    "preserved_verdicts": {
+      "INCONCLUSIVE": 8,
+      "AI_GENERATION_DECLARED": 8
+    },
+    "regressions": {
+      "backend_initial": {
+        "passed": 90,
+        "skipped": 4,
+        "seconds": 74.98,
+        "reason": "ORIGINSCOPE_TEST_REAL_ML not set"
+      },
+      "backend_final": {
+        "passed": 94,
+        "skipped": 0,
+        "seconds": 114.58,
+        "flags": {
+          "ORIGINSCOPE_TEST_REAL_ML": "1",
+          "ORIGINSCOPE_ENABLE_CF224": "1"
+        }
+      },
+      "browser_initial": {
+        "failed": 8,
+        "reason": "EXPECT_CF224 unset selected no-model expectations against model-enabled app"
+      },
+      "browser_final": {
+        "passed": 8,
+        "seconds": 42.3,
+        "flags": {
+          "EXPECT_CF224": "1"
+        },
+        "viewports": [
+          360,
+          768,
+          1024,
+          1440
+        ]
+      },
+      "checks": {
+        "ruff": "PASS",
+        "openapi_export": "PASS",
+        "typescript_contract_regeneration": "PASS",
+        "typecheck": "PASS",
+        "base_pip_check": "PASS",
+        "ml_pip_check": "PASS",
+        "production_build": "NOT_REPEATED_NO_PRODUCTION_CHANGES"
+      },
+      "warnings": [
+        "Starlette TestClient httpx deprecation",
+        "pytest-asyncio default fixture loop scope deprecation"
+      ]
+    },
+    "cleanup": {
+      "passed": 235,
+      "failed": 0
+    },
+    "consumer_pdfs_token_exclusion": {
+      "passed": 13,
+      "failed": 0
+    }
+  },
+  "deep_sensitivity": [
+    {
+      "parent_id": "ai-astronaut",
+      "max_absolute_logit_delta": 2.552435651421547,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "10419d3dac672f0ec70c56eb56e69f63ebb8e953c663ff7ed2c37be0e6938931",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": 2.736081600189209,
+          "sigmoid_score": 0.9391224384307861,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "667a0aac7879e9c9d35f2f3eaa072b2c04ed4c1d68eb9f6b634a4b20dd92056a",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": 2.0875377655029297,
+          "sigmoid_score": 0.8896859884262085,
+          "latency_seconds": 0.21452290005981922,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.6485438346862793
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "57a4cb060d01bdac1e86bb9178c51778ae96ad62009ce9b1f1fd15c1e31c5574",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": 0.18364594876766205,
+          "sigmoid_score": 0.5457829236984253,
+          "latency_seconds": 0.22985380003228784,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -2.552435651421547
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "8cb6268def4c6fc79315c2d1aa4120d2958437eb9e395341d5c1d3e0d2fa468b",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 940,
+            "height": 940,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": 2.6863410472869873,
+          "sigmoid_score": 0.9362158179283142,
+          "latency_seconds": 0.18059299979358912,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.04974055290222168
+        }
+      ]
+    },
+    {
+      "parent_id": "ai-camera",
+      "max_absolute_logit_delta": 4.6827651262283325,
+      "diagnostic_0_5_flip_views": 3,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "592302d8d9f6181177c1c39c686dec6f463e9df534816b8ef4044e0d2fbc5121",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": 1.2071510553359985,
+          "sigmoid_score": 0.7697944641113281,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "3ae933330d642c562a0ddae914236b9d3fe4e2f76c82bed030d08045cfccbafd",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -2.781848907470703,
+          "sigmoid_score": 0.05831294506788254,
+          "latency_seconds": 0.22571310005150735,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -3.9889999628067017
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "4e3239f6b9a76fb855d694c6f4c13258b7c9be8779bec1803b565ffcc677e77f",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -3.4315364360809326,
+          "sigmoid_score": 0.03132427856326103,
+          "latency_seconds": 0.20539160002954304,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -4.638687491416931
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "2843652d08375bda70c2d7572675e645b4f06b05c32ff6366a21c4fe0fc17d3e",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 940,
+            "height": 940,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -3.475614070892334,
+          "sigmoid_score": 0.030014105141162872,
+          "latency_seconds": 0.2025281998794526,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -4.6827651262283325
+        }
+      ]
+    },
+    {
+      "parent_id": "ai-chelsea",
+      "max_absolute_logit_delta": 0.7759013175964355,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "9f3352d5edb184db2524d3c6167690e9a0684a42bbb7db4af5dac48373861ba9",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -6.045844078063965,
+          "sigmoid_score": 0.002362088765949011,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "42ef7f7219bba2bdba5d9a5fe4423cc86517cfdacb5c4055d1b528db7c39c31e",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -6.193336486816406,
+          "sigmoid_score": 0.0020388334523886442,
+          "latency_seconds": 0.22476610005833209,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.1474924087524414
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "98335497f460ff1459296555db74c14c49606ad260c63bd9eb05e4ecfd8302c6",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -6.8217453956604,
+          "sigmoid_score": 0.0010886307572945952,
+          "latency_seconds": 0.18995999987237155,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.7759013175964355
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "9a2bfd72e5cb00b3e2dd03778786a891b9e0247efc69f407683b09e981719570",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 940,
+            "height": 940,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -6.430527687072754,
+          "sigmoid_score": 0.001609007129445672,
+          "latency_seconds": 0.20372399990446866,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.38468360900878906
+        }
+      ]
+    },
+    {
+      "parent_id": "ai-clock",
+      "max_absolute_logit_delta": 7.946187496185303,
+      "diagnostic_0_5_flip_views": 3,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "6f5b8008524becffc71b82bddb3547643f53f6ef4a773d5acdf16d5f869e63e8",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": 1.8743185997009277,
+          "sigmoid_score": 0.8669571280479431,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "5473a28946cea4dade435ac0f9a40c9777abdbcab484ee80342c2e9e95042f76",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -5.268844127655029,
+          "sigmoid_score": 0.0051231770776212215,
+          "latency_seconds": 0.17781230015680194,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -7.143162727355957
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "a44288973ee780ddb6c58ba9f614435db197996e0e65facd1b40ccb6ddf184ec",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -6.071868896484375,
+          "sigmoid_score": 0.002301548607647419,
+          "latency_seconds": 0.2021358001511544,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -7.946187496185303
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "7d10d344f5c8d83b8baf42accf37ac6ca984e483e853583327280c2f7b9497a7",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 940,
+            "height": 940,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -5.540504455566406,
+          "sigmoid_score": 0.003909204620867968,
+          "latency_seconds": 0.1754392001312226,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -7.414823055267334
+        }
+      ]
+    },
+    {
+      "parent_id": "ai-coffee",
+      "max_absolute_logit_delta": 2.3540531992912292,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "13cd4a3ab4433d3547fc3ada8ec6924030f8afd201b6b782cb2d480e7edaf396",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -0.8894892334938049,
+          "sigmoid_score": 0.2912152409553528,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "f4a36d23d0780ea42f528cd03322227f462626bb1d82a89addddd644b44048a0",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -1.9921931028366089,
+          "sigmoid_score": 0.12002504616975784,
+          "latency_seconds": 0.19331769994460046,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -1.102703869342804
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "3410bffdf2c7701fb97180945b2d0eaea4b3d377a8d9c4689f7d438da0d20055",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -3.243542432785034,
+          "sigmoid_score": 0.037559624761343,
+          "latency_seconds": 0.1969628999941051,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -2.3540531992912292
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "2a322c24d876d3d95d3249a6e15ade45c06a923e9d93aded3815e3cecb5fcb14",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 940,
+            "height": 940,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -1.9155631065368652,
+          "sigmoid_score": 0.1283571571111679,
+          "latency_seconds": 0.19248030008748174,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -1.0260738730430603
+        }
+      ]
+    },
+    {
+      "parent_id": "ai-eagle",
+      "max_absolute_logit_delta": 1.1378965377807617,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "0b53e79dd3bf1a493b109d92c44a7c87cdcadc35fa3a0de0a9db8dc4ae8140a1",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -3.3792848587036133,
+          "sigmoid_score": 0.03294917196035385,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "b0294cb3535d54d9003e46bff2bf295f363b94e3a639b5204ebf40c3ba9dec4c",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -3.5445337295532227,
+          "sigmoid_score": 0.02807132713496685,
+          "latency_seconds": 0.19661030010320246,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.16524887084960938
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "4f32a5f9a6d712269ec40953746a59caa292b5d81e15e61e05a77acba4b26dd8",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -4.517181396484375,
+          "sigmoid_score": 0.010801805183291435,
+          "latency_seconds": 0.20966509985737503,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -1.1378965377807617
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "84221e2ff492490881563e92cbf4caaede81e3a7ed44e125633d8d487eb6cabf",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 940,
+            "height": 940,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -3.408372402191162,
+          "sigmoid_score": 0.03203482925891876,
+          "latency_seconds": 0.2037230001296848,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.029087543487548828
+        }
+      ]
+    },
+    {
+      "parent_id": "ai-grass",
+      "max_absolute_logit_delta": 1.0208253860473633,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "9b0bae58dc0223f5517cf58fa86432a8c770ba4d451b005bbb132e41384899db",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -5.139871597290039,
+          "sigmoid_score": 0.005824320483952761,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "bbff6e96a05c1ce8240e4f4a8fe86e86879723ba783157f75c0abb0508152738",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -6.020403861999512,
+          "sigmoid_score": 0.002422804245725274,
+          "latency_seconds": 0.19124690000899136,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.8805322647094727
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "69527fbb0890f0a2956fe8d9f6672c54a3055fe559a80a160e7f2faa1b610582",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -6.076476097106934,
+          "sigmoid_score": 0.0022909934632480145,
+          "latency_seconds": 0.20816340018063784,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.9366044998168945
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "8367b3b5a8b93dc550a3760cd933aab84d39cf1afafb95522ea21c265a3bc052",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 940,
+            "height": 940,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -6.160696983337402,
+          "sigmoid_score": 0.002106335712596774,
+          "latency_seconds": 0.19393750000745058,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -1.0208253860473633
+        }
+      ]
+    },
+    {
+      "parent_id": "ai-rocket",
+      "max_absolute_logit_delta": 7.459647297859192,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "5d26386291042bfee3fc52de20926a991fe73f804090726693bf8f80fafb2e13",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -1.6102198362350464,
+          "sigmoid_score": 0.16655810177326202,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "de6faa313ef6461751305cd9972b5c27842d581ef07ff65c0ca3a1f53420f078",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -2.863215684890747,
+          "sigmoid_score": 0.05400218442082405,
+          "latency_seconds": 0.18754910002462566,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -1.2529958486557007
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "08212530b9868434eae50af6386a74164f089c4da6205c8621c04d9b554e0dce",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1254,
+            "height": 1254,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -9.069867134094238,
+          "sigmoid_score": 0.00011506859300425276,
+          "latency_seconds": 0.2028342999983579,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -7.459647297859192
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "ad718238e20f86a1a3c6d45e87380aa971db1a0c232dd7d1134317a0291106a5",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 940,
+            "height": 940,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -6.307003498077393,
+          "sigmoid_score": 0.0018201699713245034,
+          "latency_seconds": 0.21343340002931654,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -4.696783661842346
+        }
+      ]
+    },
+    {
+      "parent_id": "camera-astronaut",
+      "max_absolute_logit_delta": 4.304505348205566,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "48d3711f1f40fbbd45b2e3720cf1c084b3b873e02bf292da08a312ca67cf2939",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -2.7210888862609863,
+          "sigmoid_score": 0.06174035742878914,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "30f863b18e6b37a132c03c424135321975ad63f47356466f785c2030a0ad9993",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 512,
+            "height": 512,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -4.4621381759643555,
+          "sigmoid_score": 0.0114060677587986,
+          "latency_seconds": 0.15851340000517666,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -1.7410492897033691
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "2e1ebd1c28cd3982fa197335cbc842f387b950ac64f65327dd12f51c330533a3",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 512,
+            "height": 512,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -7.025594234466553,
+          "sigmoid_score": 0.0008880498935468495,
+          "latency_seconds": 0.18251539999619126,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -4.304505348205566
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "6c985a29d9c3efae86c47bc4b129470b43fd3ea269b30d70ae6734f9bfda220c",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 384,
+            "height": 384,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -6.3045806884765625,
+          "sigmoid_score": 0.0018245773389935493,
+          "latency_seconds": 0.18633109983056784,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -3.583491802215576
+        }
+      ]
+    },
+    {
+      "parent_id": "camera-camera",
+      "max_absolute_logit_delta": 1.27482271194458,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "fe10d880ba2653ffab56ce84355c6161a98deb9bda56417f60eb1879ac6f6753",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -6.492703437805176,
+          "sigmoid_score": 0.001512159244157374,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "a630f4f10a9bae146f21248ab487ac5a7462cdeb9b7654f42f4d3560815d5290",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 512,
+            "height": 512,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -6.947649955749512,
+          "sigmoid_score": 0.0009599681943655014,
+          "latency_seconds": 0.16871140012517571,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.45494651794433594
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "d8bcca58d2d5cf3b9811be2e927f98717fcaf932eee4063fbd0d79864c83bf07",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 512,
+            "height": 512,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -7.767526149749756,
+          "sigmoid_score": 0.00042307996773160994,
+          "latency_seconds": 0.1546900002285838,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -1.27482271194458
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "7c045588b73198f76b13a82b4619396625ea87680f8d2a255fc9cd884b63b61d",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 384,
+            "height": 384,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -7.441454887390137,
+          "sigmoid_score": 0.0005860876990482211,
+          "latency_seconds": 0.15317880013026297,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.9487514495849609
+        }
+      ]
+    },
+    {
+      "parent_id": "camera-chelsea",
+      "max_absolute_logit_delta": 0.8734884262084961,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "adbb6c59da5251983dfca65bd3d055e3d2cb9d49f85af5d473852a9033e42f24",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -8.887097358703613,
+          "sigmoid_score": 0.00013814102567266673,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "65dd6e75a3ebc4b85cec873e354b5279aa9505b382443192e99f9efda35df7a9",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 451,
+            "height": 300,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -8.82081127166748,
+          "sigmoid_score": 0.0001476067554904148,
+          "latency_seconds": 0.20229699998162687,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 0.06628608703613281
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "1bba7da6026f87734cc8918f657e8e18a9f16521182e03cd53ebb52ff02fed88",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 451,
+            "height": 300,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -9.76058578491211,
+          "sigmoid_score": 5.7677494623931125e-05,
+          "latency_seconds": 0.18292019981890917,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.8734884262084961
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "a97e11c476c4c2d5c304009365421ab04b91345b912b2be1102409a189c8b923",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 338,
+            "height": 225,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -8.695939064025879,
+          "sigmoid_score": 0.00016723571752663702,
+          "latency_seconds": 0.17915640003047884,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 0.19115829467773438
+        }
+      ]
+    },
+    {
+      "parent_id": "camera-clock",
+      "max_absolute_logit_delta": 1.5324929654598236,
+      "diagnostic_0_5_flip_views": 2,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "b7a2275ae553d14a780ff07fd4832fc558032529ac582c4d15c59f879b8d3bb7",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -1.1850415468215942,
+          "sigmoid_score": 0.23414693772792816,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "cced056a794473430e6477422a03519732d69bb7e226c2b7785aadccc1c04a8d",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 400,
+            "height": 300,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": 0.2690834701061249,
+          "sigmoid_score": 0.5668678879737854,
+          "latency_seconds": 0.17269130004569888,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 1.4541250169277191
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "44cd68f567d360ce6e32657e2d3ea7f70b98d86ca17ef209c0efc7c6efde1a0a",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 400,
+            "height": 300,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -1.1580026149749756,
+          "sigmoid_score": 0.23903042078018188,
+          "latency_seconds": 0.17410929990001023,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 0.027038931846618652
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "504ea45b5e7cc5e4b280e6e8ee390fe31e9a36b786ab33a883d4bf89be939fc5",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 300,
+            "height": 225,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": 0.34745141863822937,
+          "sigmoid_score": 0.5859994292259216,
+          "latency_seconds": 0.20905669988133013,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 1.5324929654598236
+        }
+      ]
+    },
+    {
+      "parent_id": "camera-coffee",
+      "max_absolute_logit_delta": 2.542327880859375,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "bc7c679e93a04b35aef5c5d644f0293d6aac8df7ccbba06f1d5bdddc0285050b",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -4.638457298278809,
+          "sigmoid_score": 0.009579944424331188,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "a0ad2ae27b7836c538e38a9453b18726c229850eedb913295f01408cd1e4c52d",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 600,
+            "height": 400,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -5.037095069885254,
+          "sigmoid_score": 0.006450699642300606,
+          "latency_seconds": 0.1762250999454409,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.3986377716064453
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "603c9570a7044568ef70d560256b3af48d24834f8cbe10da919eb9383d0e4bfe",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 600,
+            "height": 400,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -7.180785179138184,
+          "sigmoid_score": 0.0007604912389069796,
+          "latency_seconds": 0.16976069984957576,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -2.542327880859375
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "cef24fdecc3d0ed65eace472f59dbab63d27d72bbec4961f389411a092e888d2",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 450,
+            "height": 300,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -5.644387245178223,
+          "sigmoid_score": 0.0035248466301709414,
+          "latency_seconds": 0.17740809987299144,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -1.005929946899414
+        }
+      ]
+    },
+    {
+      "parent_id": "camera-eagle",
+      "max_absolute_logit_delta": 0.2630949020385742,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "9450cba4559fa2c01dc18f54db28ffd202d43936087893547afa9431d29176f7",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -4.28785514831543,
+          "sigmoid_score": 0.013548274524509907,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "e914cc85837a1d9e93d3529c96e80cbceea81779bb56e28274691f7509fe353f",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1826,
+            "height": 2019,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -4.376913070678711,
+          "sigmoid_score": 0.012408185750246048,
+          "latency_seconds": 0.2428916001226753,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.08905792236328125
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "7642bdd7b8ec641451b431579570d61461c6db4428d254b79b9f535d6b3309bb",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1826,
+            "height": 2019,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -4.516015529632568,
+          "sigmoid_score": 0.010814270004630089,
+          "latency_seconds": 0.2381790999788791,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.22816038131713867
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "16d7d64183e6517ad8ba81843544f236b02aff12118f8067005309b15e1e4d85",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 1370,
+            "height": 1514,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -4.550950050354004,
+          "sigmoid_score": 0.010446880012750626,
+          "latency_seconds": 0.21554909995757043,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.2630949020385742
+        }
+      ]
+    },
+    {
+      "parent_id": "camera-grass",
+      "max_absolute_logit_delta": 0.14876604080200195,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "fd9c7159fab57641cc1f06f590cae3cea0540eec8df7345e99927404334b8774",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -8.044702529907227,
+          "sigmoid_score": 0.0003206939436495304,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "e81cf7b6eef7cc9a40e31b6573facb132dd03783c7b9280dd380036df6358a84",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 512,
+            "height": 512,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -8.076406478881836,
+          "sigmoid_score": 0.000310689298203215,
+          "latency_seconds": 0.20454719988629222,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.031703948974609375
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "3c426467ea71ad2d89d9160f4a7b27ca0a2e97ad037762fbd15c14f87ec34a38",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 512,
+            "height": 512,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -7.999844551086426,
+          "sigmoid_score": 0.0003354022337589413,
+          "latency_seconds": 0.19527109991759062,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 0.04485797882080078
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "335f095ec7fdece6906ddd1186db3bd4b47dbeff6393d075a8c95f42a6bff22f",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 384,
+            "height": 384,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -7.895936489105225,
+          "sigmoid_score": 0.0003721145913004875,
+          "latency_seconds": 0.21193019999191165,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 0.14876604080200195
+        }
+      ]
+    },
+    {
+      "parent_id": "camera-rocket",
+      "max_absolute_logit_delta": 2.309640884399414,
+      "diagnostic_0_5_flip_views": 0,
+      "rows": [
+        {
+          "transform_id": "original",
+          "derived_sha256": "5f73974a1b73af2eaf2d9a60014fc167c0e41d4a13a34ca9bb138126991caf7f",
+          "parameters": {
+            "operation": "unchanged original"
+          },
+          "raw_logit": -9.427022933959961,
+          "sigmoid_score": 8.051207259995863e-05,
+          "raw_logit_delta": 0.0
+        },
+        {
+          "transform_id": "jpeg_q90",
+          "derived_sha256": "84e8aab798f5f045e718e7e94723b1299c9a20ebd41fdc8851c998e2022ccb16",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 640,
+            "height": 427,
+            "scale": 1.0,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -9.238214492797852,
+          "sigmoid_score": 9.724162373458967e-05,
+          "latency_seconds": 0.16705820010975003,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 0.18880844116210938
+        },
+        {
+          "transform_id": "jpeg_q70",
+          "derived_sha256": "c2ea03650026cb2f8aea7d8d8e163d0c99a045b47562c883eda2c9b545f170d0",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 640,
+            "height": 427,
+            "scale": 1.0,
+            "jpeg_quality": 70,
+            "subsampling": "4:4:4",
+            "resize_filter": null
+          },
+          "raw_logit": -9.741817474365234,
+          "sigmoid_score": 5.877016155864112e-05,
+          "latency_seconds": 0.1550807999446988,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": -0.31479454040527344
+        },
+        {
+          "transform_id": "resize75_jpeg90",
+          "derived_sha256": "d05fe6af18e83e6fc8483475d72459fe44cc5a4af96e071a16531945643de339",
+          "parameters": {
+            "operation": "RGB conversion without EXIF transpose; optional resize then JPEG encode",
+            "width": 480,
+            "height": 320,
+            "scale": 0.75,
+            "jpeg_quality": 90,
+            "subsampling": "4:4:4",
+            "resize_filter": "LANCZOS"
+          },
+          "raw_logit": -7.117382049560547,
+          "sigmoid_score": 0.0008102298597805202,
+          "latency_seconds": 0.15583870001137257,
+          "device": "cpu",
+          "precision": "float32",
+          "raw_logit_delta": 2.309640884399414
+        }
+      ]
+    }
+  ]
+}

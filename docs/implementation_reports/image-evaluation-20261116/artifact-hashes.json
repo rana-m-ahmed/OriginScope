@@ -1,0 +1,21 @@
+{
+  "adversarial-results.json": "cfbee17bc0182b6069069532984ae72bd1f6884dceb04426d3f408276a3053c4",
+  "cleanup-results.json": "525b8ee01db04ab31be853d149d38d8c0276d1f83d3dccf8aa8a979ab6fbc126",
+  "diagnostic-thresholds.json": "f80e8991a6aa528db1bdf77b6e20b788a4caca1415325bf8aa96445a775fd0b1",
+  "EVALUATION.md": "4c17a2f54ff45e606ef6308d655f7d1cd2f3cc15161f430820e36ceded69bfb7",
+  "EVALUATION.pdf": "59a8636f855ba6c62a4ebe1c1e7f257a30c08f7320dbff0a10108172426caea2",
+  "frozen-plan.json": "284106328d37d25f3ba1dca28d6dc90428f30a65d5bb8a66b6d7ff9c6de048f6",
+  "observations.json": "6efaf298324fc7df38587a8ff833463128b5f3dc06a566cc8299c45db9313238",
+  "recovery-results.json": "eba5bd70bd8c9e992aeedd91ff17a552f016c465483373409b891504e3d96221",
+  "regression-results.json": "6a92d398ecc6aa5be0f459c06cd66bc0cbe333563e87e976b0a80d408ef0cf10",
+  "scores.csv": "c1b32e1bd67ba54e224454d824f64c216083e9e82cf65dd523d1e3decf4ab753",
+  "software-checks.json": "481da9ecf412c69f9c69633a7be6c4d920683fbe242a5db0b839dfb80ba504a0",
+  "source-ledger.json": "1239688d43ff5e7a68ca3642f0643a4d78f7b363c43703d4fccb85e375c7948b",
+  "summary.json": "9771c19e414482240f6e01bed92b582a6432f417d0f8bf9cc0b236445d6a14ab",
+  "benchmarks/matched256_jpeg70.json": "8b00c30ee73e6add82406182f04b23005df10fba2da2738c1b05de60f78143e6",
+  "benchmarks/matched512_jpeg70.json": "63a4d6d9d772837135736f0e877ac3c4328a98b2d9380dfa873179dac6c8581a",
+  "benchmarks/matched512_jpeg90.json": "03276411fd02389c57f94ab3faebe5eab51c2c65620e075063a729c25f2b7138",
+  "benchmarks/matched512_png.json": "6769a3acc7fe40ddef25b3865256e30e1b1264418eaae588f401afa06d286277",
+  "benchmarks/matched512_webp80.json": "5fde819c9f6df54422a7c3631696ade63f630efccf6237690785aa42eddbf99c",
+  "benchmarks/native_rgb_png.json": "007ff52b6e300831ab46f6c2ad5a05f15a97ccc96c5baa236502385fae69045e"
+}
