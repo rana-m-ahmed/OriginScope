@@ -2,6 +2,38 @@
 
 REFERENCES = [
     {
+        "reference_id": "R8",
+        "title": "Fake or JPEG? Revealing Common Biases in Generated Image Detection Datasets",
+        "publisher": "Grommelt et al.",
+        "year": "2024, arXiv v2",
+        "url": "https://arxiv.org/abs/2403.17608v2",
+        "scope": "Codec and size confounds in detector evaluation; no validated origin threshold for this report's measurements.",
+    },
+    {
+        "reference_id": "R9",
+        "title": "Bridging the Gap Between Ideal and Real-world Evaluation",
+        "publisher": "Li et al., ICCV",
+        "year": "2025",
+        "url": "https://arxiv.org/abs/2509.09172v1",
+        "scope": "Real-world transmission and re-digitization evaluation; not this application's measured error rate.",
+    },
+    {
+        "reference_id": "R10",
+        "title": "Camera Fingerprint implementation and method notes",
+        "publisher": "Binghamton University DDE laboratory",
+        "year": "accessed 2026-11-16",
+        "url": "https://dde.binghamton.edu/download/camera_fingerprint/",
+        "scope": "Camera attribution needs reference fingerprints and removal of non-unique processing artifacts. The report's simple residual is not PRNU; no upstream implementation is used.",
+    },
+    {
+        "reference_id": "R13",
+        "title": "FIPS PUB 180-4: Secure Hash Standard",
+        "publisher": "NIST",
+        "year": "2015",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+        "scope": "SHA-256 message digests detect byte changes; they do not establish image origin.",
+    },
+    {
         "reference_id": "R7",
         "title": "IPTC NewsCodes: Digital Source Type",
         "publisher": "IPTC",

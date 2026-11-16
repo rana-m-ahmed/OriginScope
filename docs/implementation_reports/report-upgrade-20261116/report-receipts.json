@@ -1,0 +1,122 @@
+{
+  "ai-astronaut": {
+    "sha256": "7f0a24065fe599b0116894c21a33c3e3c0c0953ca864169e7fb3a89d9068bfaf",
+    "size": 585535,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "ai-astronaut__matched512_jpeg90": {
+    "sha256": "6ed64679fb5f2413c3e3ec04feddcde47323f7d23e7c19abb8f99c40ad20472c",
+    "size": 580185,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "ai-camera": {
+    "sha256": "ff445260bb20f16e592d508537bdb15c62bb55c24840518df679a58123f264c8",
+    "size": 451782,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "ai-chelsea": {
+    "sha256": "1f388c9c2b6c342c2d00c36732ba43376373a474b7b880cd5e2e882c8b4d9226",
+    "size": 795469,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "ai-clock": {
+    "sha256": "64deb7ee64b74b630cc4d0d859b3321f9357e60fb63e17af1f0d48848042cdc4",
+    "size": 340423,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "ai-coffee": {
+    "sha256": "8edddd1c9326e026a19e8924dbdf82061b19bd233fbdea68466ffbbfe382dfaf",
+    "size": 771864,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "ai-eagle": {
+    "sha256": "c6a1d39f2d4cfcababf7838ff877d7bdbbb1e779e10e415e04f4b3f3855eaeff",
+    "size": 705376,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "ai-grass": {
+    "sha256": "84c6bc62ef21aacee2069bdf33956aba572beba02242954a9d98056b58d93232",
+    "size": 428662,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "ai-rocket": {
+    "sha256": "18ed0cd30e8619f41e590d99cf83c6d49e33121ab780926fd4e9a88b4c665a04",
+    "size": 462659,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-astronaut": {
+    "sha256": "db702cba1af96ad5116f093496f830a7d00681cfc0ef27d39afcabf93f499104",
+    "size": 690450,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-astronaut__matched512_jpeg70": {
+    "sha256": "e329e9b6d2e2ee4f4d1b1d89646878c9ed85bae7d5994c0f95fad2b4af1e712c",
+    "size": 675625,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-camera": {
+    "sha256": "4cdd2f7570928dcb163b83ca86f5e8a9594ffbde3d0716a2ffb85e4775a8caac",
+    "size": 308609,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-chelsea": {
+    "sha256": "1ea51aff10f33c3e4186aaea9ef9e40b9cc3f84c5ecbd33fef225ff8ea00f1c3",
+    "size": 742900,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-clock": {
+    "sha256": "8b110b3e19a069af0ddf5b82c4d930707d287f4e2529da41b5acb2c6ac79abad",
+    "size": 146871,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-coffee": {
+    "sha256": "403d78b93c1af3fc6f04438b9688b37b3293793ff5588637045e41a1ff00c845",
+    "size": 781698,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-eagle": {
+    "sha256": "53381778a1693fdc251af9fc57b6595620c9d08e8bc0a60d7287d1c5059ce4ce",
+    "size": 323462,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-grass": {
+    "sha256": "fa9d13b41a9c07e52a2d6a8e57beffebdad8f6671847bb822f6dbed9e5c06c04",
+    "size": 415484,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "camera-rocket": {
+    "sha256": "40454bb831112459aeb88e26baa824c6a5ce3522b74cd27eb8c1d62d63fa27ed",
+    "size": 476893,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "false-signed-camera": {
+    "sha256": "f8292ab9bd65a9577a1dac5eeedf09db8417f41b11e42f8d0078f98c3811a2c8",
+    "size": 708105,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  },
+  "tiny-transport-only": {
+    "sha256": "e83ef0795f4464a0b15d68eb863a271a186277b13656352530a3aaf11e659b0c",
+    "size": 57900,
+    "pages": 7,
+    "retention": "Image-bearing PDF retained under ignored local .data; not committed"
+  }
+}

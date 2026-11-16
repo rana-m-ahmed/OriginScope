@@ -3,6 +3,14 @@
 **READY_PRIVATE_DEMO on the tested local machine; the complete product/public release remains incomplete.**
 Development runs locally in `.venv` / `.venv-ml`. Docker is not required.
 
+Latest engineering/report revision: [REPORT_AND_FORENSIC_UPGRADE_RECEIPT_20261116.md](REPORT_AND_FORENSIC_UPGRADE_RECEIPT_20261116.md).
+Full real-model backend **107 passed**; browser **8 passed**; isolated measurement/report QA **120/120 passed**,
+with twenty seven-page reports and new diagnostics on 96 retained processing variants. Added native local-detail,
+grid and deliberate re-encode context, versioned 4:2:0 Deep probes, prominent signer trust and shared reference
+validation. Fixed textured-preview PDF overflow and an orphaned metadata footnote. These improve diagnostic/report
+robustness, not independently established classification accuracy. Camera fingerprinting/localization and operational
+binary detection remain unqualified. Primary research and method decisions are in FORENSIC_RESEARCH_AND_REPORT_REVIEW_20261116.md.
+
 Latest detector challenge: [image-evaluation-20261116/EVALUATION.md](image-evaluation-20261116/EVALUATION.md)
 and its four-page PDF. Eight freshly generated images plus eight documented camera photographs, six processing
 conditions, 112 analyses and six real CF-224 benchmark runs completed. Main checks 558/558; adversarial checks

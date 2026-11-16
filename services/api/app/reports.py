@@ -11,6 +11,7 @@ from uuid import uuid4
 from .analysis import authorize_analysis, get_analysis
 from .contracts import ReportInfo
 from .errors import DomainError
+from .report_validation import validate_links
 
 
 def create_report(
@@ -31,6 +32,17 @@ def create_report(
         raise DomainError(409, "UNRESOLVED_VERDICT", "The verdict does not resolve to completed findings.")
     if any(not c.finding_ids or not set(c.finding_ids) <= ids for c in analysis.assessment.claims):
         raise DomainError(409, "UNRESOLVED_CLAIM", "A report claim does not resolve to completed evidence.")
+    if analysis.assessment.review:
+        try:
+            validate_links(
+                analysis.model_dump(), analysis.assessment.review.model_dump(), require_references=True
+            )
+        except ValueError as exc:
+            raise DomainError(
+                409,
+                "REPORT_EVIDENCE_LINK_INVALID",
+                "A report explanation does not resolve to its evidence and references.",
+            ) from exc
     with database.transaction() as db:
         authorize_analysis(db, analysis_id, token)
         case_context = None
@@ -126,8 +138,8 @@ def create_report(
             }
         snapshot = json.dumps(
             {
-                "schema_version": "report-v3",
-                "reader_policy": "visual-reader-v1",
+                "schema_version": "report-v4",
+                "reader_policy": "visual-reader-v2",
                 "display_image": display_image,
                 "report_id": report_id,
                 "version": version,

@@ -187,13 +187,16 @@ class Worker:
             if config.get("inference_runtime", INFERENCE_RUNTIME) != INFERENCE_RUNTIME:
                 return "ERROR", "MODEL_RUNTIME_POLICY_CHANGED", None
         if name == "technical":
+            recipe = config.get("technical_recipe", "bounded-raster-v1")
+            if recipe not in ("bounded-raster-v1", "bounded-raster-v2"):
+                return "ERROR", "TECHNICAL_RECIPE_UNSUPPORTED", None
             path = self.store.original(evidence["sha256"])
             with path.open("rb") as handle:
                 if hashlib.file_digest(handle, "sha256").hexdigest() != evidence["sha256"]:
                     return "ERROR", "CHECKSUM_MISMATCH", None
             value = json.loads(
                 run_bounded(
-                    [sys.executable, "-m", "services.worker.forensics.technical", str(path)], timeout=20
+                    [sys.executable, "-m", "services.worker.forensics.technical", str(path), recipe], timeout=20
                 )
             )
             return (
@@ -206,7 +209,7 @@ class Worker:
                     channel="technical",
                     claim_type="FILE_STRUCTURAL",
                     method_id="bounded-raster-diagnostics",
-                    method_version="v1",
+                    method_version="v2" if recipe == "bounded-raster-v2" else "v1",
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),
@@ -251,6 +254,7 @@ class Worker:
                 self.store.root / "quarantine",
                 json.loads(row[0])["value"],
                 check_cancel,
+                recipe_id=config.get("stability_recipe", "jpeg90-jpeg70-resize75-v1"),
             )
             return (
                 "COMPLETED",
@@ -262,7 +266,7 @@ class Worker:
                     channel="diagnostics",
                     claim_type="PROCESSING_SENSITIVITY",
                     method_id="cf224-processing-stability",
-                    method_version="v1",
+                    method_version="v2" if value["recipe_id"] == "jpeg420-90-70-resize75-v2" else "v1",
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),

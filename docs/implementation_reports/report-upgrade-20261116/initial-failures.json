@@ -1,0 +1,16 @@
+{
+  "initial_attempt": "Aborted after ten completed reports; affected evidence was deleted in finally",
+  "failures": [
+    {
+      "image": "camera-chelsea",
+      "issue": "Metadata footnote overflow produced a 147-character extra page",
+      "fix": "Removed redundant trailing metadata footnote"
+    },
+    {
+      "image": "ai-chelsea",
+      "issue": "PARSER_OUTPUT_LIMIT exceeded 4 MiB report output budget",
+      "fix": "Bound display raster embedding to 144 dpi without changing analysis pixels or originals"
+    }
+  ],
+  "test_harness_correction": "The first textured-raster regression assumed ReportLab Image.filename retained a BytesIO; changed the assertion to render a PDF and measure actual output bytes. Targeted spatial tests then passed 13/13."
+}

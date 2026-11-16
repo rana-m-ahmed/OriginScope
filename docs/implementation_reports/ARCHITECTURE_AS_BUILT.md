@@ -1,5 +1,20 @@
 # Architecture as built
 
+## Latest forensic/report continuation, 2026-11-16
+
+New quick-v4 intents freeze bounded-raster-v2, extending the technical child with `forensics/spatial.py`:
+a native, eight-pixel-aligned center crop (maximum 256px), sixteen local-detail RMS cells, grid-difference statistics
+and explicit Q90 4:2:0 recompression error. These are context only, with no origin thresholds or localization claim.
+Old bounded-raster-v1 intents remain supported. Deep now freezes jpeg420-90-70-resize75-v2; its predecessor
+still executes 4:4:4 when named by an older run. The pinned model adapter/weights/preprocessing did not change.
+
+Report-v4/visual-reader-v2 adds prominent signer trust, native-pixel context and response-range interpretation.
+`report_validation.py` shares finding/reference/claim/conclusion/verdict checks across snapshot creation,
+rendering and offline verification, enforcing references for every new panel while preserving legacy bundles.
+`visuals.py` bounds embedded display pictures to 144 dpi to stay inside the existing PDF subprocess budget.
+Originals and analysis pixels never change. See REPORT_AND_FORENSIC_UPGRADE_RECEIPT_20261116.md for executed
+107-test real-model regression, twenty consumer reports and the research/qualification limits.
+
 This is a modular monolith with a separate worker process. The web app is deliberately basic.
 The current product slice is Quick Check, not the full v3 roadmap.
 

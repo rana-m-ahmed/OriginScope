@@ -11,10 +11,16 @@ from PIL import Image
 
 from services.worker.processes import ProcessFailure
 
-RECIPE_ID = "jpeg90-jpeg70-resize75-v1"
+RECIPE_ID = "jpeg420-90-70-resize75-v2"
+LEGACY_RECIPE_ID = "jpeg90-jpeg70-resize75-v1"
 
 
-def inspect_stability(path: Path, adapter, temporary_root: Path, baseline: dict, check_cancel) -> dict:
+def inspect_stability(
+    path: Path, adapter, temporary_root: Path, baseline: dict, check_cancel, recipe_id=RECIPE_ID
+) -> dict:
+    if recipe_id not in (RECIPE_ID, LEGACY_RECIPE_ID):
+        raise ProcessFailure("STABILITY_RECIPE_UNSUPPORTED")
+    subsampling = 2 if recipe_id == RECIPE_ID else 0
     started = time.perf_counter()
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     with Image.open(path) as image:
@@ -48,7 +54,7 @@ def inspect_stability(path: Path, adapter, temporary_root: Path, baseline: dict,
                     Image.Resampling.LANCZOS,
                 )
             )
-            view.save(derived, format="JPEG", quality=quality, subsampling=0, optimize=False)
+            view.save(derived, format="JPEG", quality=quality, subsampling=subsampling, optimize=False)
             if derived.stat().st_size > 20 * 1024 * 1024:
                 raise ProcessFailure("DEEP_DERIVATIVE_BYTE_LIMIT")
             result = asdict(adapter.predict(derived))
@@ -62,7 +68,7 @@ def inspect_stability(path: Path, adapter, temporary_root: Path, baseline: dict,
                         "height": view.height,
                         "scale": scale,
                         "jpeg_quality": quality,
-                        "subsampling": "4:4:4",
+                        "subsampling": "4:2:0" if subsampling == 2 else "4:4:4",
                         "resize_filter": "LANCZOS" if scale != 1 else None,
                     },
                     **result,
@@ -74,7 +80,7 @@ def inspect_stability(path: Path, adapter, temporary_root: Path, baseline: dict,
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ProcessFailure("CHECKSUM_MISMATCH")
     return {
-        "recipe_id": RECIPE_ID,
+        "recipe_id": recipe_id,
         "parent_sha256": digest,
         "unique_source_images": 1,
         "repeated_views": len(rows),

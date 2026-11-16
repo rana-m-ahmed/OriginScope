@@ -2,6 +2,16 @@
 
 ## Real-image/model evaluation, 2026-11-16 (latest)
 
+Subsequent research/report continuation: native pixel-detail/grid/re-encode context and 4:2:0 Deep probes added,
+with legacy recipe execution preserved and no model adapter/checkpoint changes. Shared panel/reference/claim/
+conclusion/verdict validation and cover signer-trust summary implemented. Fixed a textured-image PDF output-limit
+failure by bounding embedded display rasters, and removed an orphaned metadata footnote. Corrected one test-only
+ReportLab property assumption. Final opt-in real-model backend 107 passed (115.66s); model-enabled browser eight
+passed (56.4s); twenty seven-page reports and 96 repeated processing measurements passed 120 isolated checks.
+Twelve earlier immutable bundles verified. Ruff/contracts/typecheck/build/dependency checks passed. Refreshed
+the private launcher with empty queues; user keys retained. See REPORT_AND_FORENSIC_UPGRADE_RECEIPT_20261116.md
+and FORENSIC_RESEARCH_AND_REPORT_REVIEW_20261116.md. No new independent accuracy, training or threshold claim.
+
 Executed a frozen 16-parent challenge: eight first valid generated outputs and eight documented camera photos,
 six normalized processing conditions plus preserved sources. Real CF-224: six benchmark runs, 112 analyses,
 16 Deep analyses. Checks: 558 main, 32 adversarial, six killed-claimant/replacement-model recovery, 235 cleanup;

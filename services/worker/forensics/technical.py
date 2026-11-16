@@ -10,6 +10,8 @@ from pathlib import Path
 from PIL import Image, ImageStat, JpegImagePlugin
 from PIL import __version__ as pillow_version
 
+from .spatial import inspect_spatial
+
 RECIPE = {
     "id": "bounded-raster-v1",
     "sample_max_edge": 256,
@@ -20,7 +22,9 @@ RECIPE = {
 }
 
 
-def inspect_technical(path: Path) -> dict:
+def inspect_technical(path: Path, recipe="bounded-raster-v2") -> dict:
+    if recipe not in ("bounded-raster-v1", "bounded-raster-v2"):
+        raise ValueError("UNKNOWN_TECHNICAL_RECIPE")
     Image.MAX_IMAGE_PIXELS = 30_000_000
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
@@ -43,7 +47,7 @@ def inspect_technical(path: Path) -> dict:
                 "jpeg_quantization_tables": None,
                 "jpeg_chroma_sampling": None,
                 "pillow_version": pillow_version,
-                "recipe": RECIPE,
+                "recipe": {**RECIPE, "id": recipe},
             }
             if image.format == "JPEG":
                 tables = getattr(image, "quantization", {}) or {}
@@ -88,8 +92,14 @@ def inspect_technical(path: Path) -> dict:
                 "near_black_fraction": sum(v <= 2 for v in pixels) / len(pixels),
                 "near_white_fraction": sum(v >= 253 for v in pixels) / len(pixels),
             }
+            if recipe == "bounded-raster-v2":
+                data["spatial_diagnostics"] = inspect_spatial(image)
     return data
 
 
 if __name__ == "__main__":
-    print(json.dumps(inspect_technical(Path(sys.argv[1]))))
+    print(
+        json.dumps(
+            inspect_technical(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "bounded-raster-v2")
+        )
+    )

@@ -23,10 +23,11 @@ from reportlab.platypus import (
 )
 
 from services.api.app.interpretation import review as build_review
+from services.api.app.report_validation import validate_links
 from services.api.app.verdict import verdict as build_verdict
 
 from .reader import PALETTE, flags, picture
-from .visuals import Bars, raster
+from .visuals import Bars, DetailGrid, raster
 
 
 def render_pdf(snapshot, snapshot_sha):
@@ -148,14 +149,21 @@ def render_pdf(snapshot, snapshot_sha):
 
     analysis = snapshot["analysis"]
     review = snapshot.get("review") or build_review(analysis["findings"], analysis["stages"])
-    found = {f["finding_id"] for f in analysis["findings"]}
-    if any(not set(panel["finding_ids"]) <= found for panel in review["panels"]):
-        raise ValueError("UNRESOLVED_REPORT_PANEL")
+    validate_links(analysis, review, require_references=snapshot.get("schema_version") == "report-v4")
     values = {f["claim_type"]: f["value"] for f in analysis["findings"]}
     technical = next(
         (f["value"] for f in analysis["findings"] if f["method_id"] == "bounded-raster-diagnostics"), {}
     )
     stats = technical.get("sample_statistics", {})
+    spatial = technical.get("spatial_diagnostics")
+    technical_label = next(
+        (
+            f"F{i}"
+            for i, f in enumerate(analysis["findings"], 1)
+            if f["method_id"] == "bounded-raster-diagnostics"
+        ),
+        "Unavailable",
+    )
     image = picture(snapshot)
     alerts = flags(analysis, review)
     red = [f for f in alerts if f["color"] == "RED"]
@@ -210,6 +218,17 @@ def render_pdf(snapshot, snapshot_sha):
     )
     summary_rows.append(
         [
+            "Declaration trust",
+            "Trusted under local policy"
+            if prov.get("trust") == "TRUSTED_UNDER_POLICY"
+            else "Signer NOT trusted"
+            if prov.get("trust") == "UNTRUSTED"
+            else "No trust established",
+            "A valid signature connects a statement to this file; it does not make the statement true. [R1]",
+        ]
+    )
+    summary_rows.append(
+        [
             "AI declarations",
             "Signed declaration found"
             if red
@@ -228,23 +247,9 @@ def render_pdf(snapshot, snapshot_sha):
     )
     table(summary_rows, [105, 130, 270])
     add("How the colors work", "h2")
-    table(
-        [
-            ["Flag", "Meaning"],
-            [
-                "RED — AI use declared",
-                "A valid signed record declares generative AI use. Scope and signer trust still matter.",
-            ],
-            ["AMBER — review needed", "An unverified declaration, experimental clue or unanswered question."],
-            [
-                "GREEN — check passed",
-                "Only the named technical check passed; green never certifies a real photograph.",
-            ],
-            [
-                "BLUE / GRAY — context or unavailable",
-                "A measurement to understand, or a test that could not answer the question.",
-            ],
-        ]
+    add(
+        "RED — a valid signed record declares AI use; check signer trust. AMBER — review needed or an experimental clue. GREEN — only the named check passed. BLUE — descriptive context. GRAY — unavailable. No color certifies a real photograph.",
+        "small",
     )
     add("This is an evidence review, not a certificate of image authenticity.", "small")
 
@@ -340,7 +345,6 @@ def render_pdf(snapshot, snapshot_sha):
         table(
             [["Selected declaration", "Recorded text"], *[[k, str(v)] for k, v in list(metadata.items())[:6]]]
         )
-        add("Up to six fields shown here; all allowed fields remain in report.json.", "small")
 
     story.append(PageBreak())
     add("02 / CONTRAST & DETAIL", "eyebrow")
@@ -463,7 +467,14 @@ def render_pdf(snapshot, snapshot_sha):
             )
         )
         add(
-            "These are actual detector reruns on copies made from the original. JPEG reruns use 4:4:4 color sampling; the resized copy uses Lanczos resizing. Longer bars mean a higher synthetic-like response, not a greater verified chance of AI. [R2, R5, R6]"
+            "These are actual detector reruns on copies made from the original. JPEG reruns use "
+            + ", ".join(sorted({r["parameters"]["subsampling"] for r in sensitivity["rows"][1:]}))
+            + " color sampling; the resized copy uses Lanczos resizing. Longer bars mean a higher synthetic-like response, not a greater verified chance of AI. [R2, R5, R6]"
+        )
+        scores = [r["sigmoid_score"] for r in sensitivity["rows"]]
+        add(
+            f"Observed response range: {min(scores):.4g} to {max(scores):.4g} across one original and three derived copies. Compression changes color/detail information; a response change does not identify the original source. [R2, R5, R6]",
+            "small",
         )
         add(
             "What to take away: this shows sensitivity to processing. A changing score is not proof of AI, and a stable score is not proof of camera capture. All views come from one image."
@@ -478,7 +489,81 @@ def render_pdf(snapshot, snapshot_sha):
         )
 
     story.append(PageBreak())
-    add("04 / YOUR NEXT STEP", "eyebrow")
+    if spatial:
+        add("04 / PIXEL & PROCESSING TRACES", "eyebrow")
+        add("What do the pixel traces show?", "h1")
+        region = spatial["region"]
+        add(
+            f"Measured from {technical_label}: an unchanged {region['width']} × {region['height']} pixel center region, starting at encoded pixel ({region['x']}, {region['y']}). No resizing was applied. These tests describe processing and detail; they do not classify origin. [R5, R8, R10]"
+        )
+        if spatial["status"] == "COMPLETED":
+            add("Local detail across sixteen areas", "h2")
+            table(
+                [
+                    [
+                        DetailGrid(spatial["cells"]),
+                        [
+                            p(
+                                "Each cell measures how strongly a pixel differs from its four neighbors (root mean square). Darker blue means more local detail within this region, not suspicious or AI-generated pixels."
+                            ),
+                            p(
+                                "Edges, hair, fabric, sharpening, noise and compression all contribute. This is not a camera sensor fingerprint or a tampering map. [R10]",
+                                "small",
+                            ),
+                        ],
+                    ]
+                ],
+                [235, 270],
+            )
+            block = spatial["block_grid"]
+
+            def number(value):
+                return f"{value:.3g}" if value is not None else "Undefined: zero baseline"
+
+            table(
+                [
+                    ["Measurement", "This region", "What it tells you"],
+                    [
+                        "Local-detail RMS",
+                        number(spatial["residual_rms"]) + " levels",
+                        "Strength of local differences. Smooth and detailed regions occur in both origins.",
+                    ],
+                    [
+                        "8-pixel grid ratio, horizontal / vertical",
+                        number(block["horizontal"]["ratio"]) + " / " + number(block["vertical"]["ratio"]),
+                        "Difference across an 8-pixel grid divided by differences elsewhere. Ratios are descriptive, not evidence of AI or a compression count.",
+                    ],
+                    [
+                        "Extra JPEG Q90 error",
+                        number(spatial["recompression"]["luminance_mae"]) + " levels MAE",
+                        "Average gray-level change caused by one deliberate re-encode. This is not error-level tampering detection.",
+                    ],
+                ],
+                [140, 100, 265],
+            )
+            add("Alternative viewpoint", "h2")
+            add(
+                "A photographed brick wall can produce repeating grid edges. A camera's denoising can reduce local detail; a generated scene can contain abundant detail. Similar traces can arise through different histories. [R8, R10]"
+            )
+            add(
+                "Hypothetical example: exporting a genuine photo twice through an editor changes its compression error without changing where the scene came from.",
+                "small",
+            )
+        else:
+            card(
+                "GRAY",
+                "Pixel-context measurements unavailable",
+                [
+                    "This image is too small: the recipe needs at least 16 pixels in both dimensions. No zero measurement or clean result has been substituted."
+                ],
+            )
+        add(
+            "Region only: this cannot inspect other parts of the picture. The grid uses encoded orientation, which can differ from the rotated display preview. Exact sample counts, units, quantization tables and recipes are retained in report.json.",
+            "small",
+        )
+        story.append(PageBreak())
+
+    add("05 / YOUR NEXT STEP" if spatial else "04 / YOUR NEXT STEP", "eyebrow")
     add("What should you do with this result?", "h1")
     card(
         "AMBER",
@@ -502,7 +587,7 @@ def render_pdf(snapshot, snapshot_sha):
                         "container": "File type and dimensions",
                         "metadata": "Camera and software tags",
                         "c2pa": "Signed image history",
-                        "technical": "Brightness, contrast and detail",
+                        "technical": "Image structure, detail and processing context",
                         "cf224": "AI detector",
                         "stability": "Detector response after processing",
                     }.get(s["name"], s["name"].replace("_", " ")),
@@ -530,7 +615,7 @@ def render_pdf(snapshot, snapshot_sha):
     add(snapshot["privacy"], "small")
 
     story.append(PageBreak())
-    add("05 / SOURCES & RECEIPT", "eyebrow")
+    add("06 / SOURCES & RECEIPT" if spatial else "05 / SOURCES & RECEIPT", "eyebrow")
     add("Where the explanations come from", "h1")
     add("References and method scope", "h2")
     add(

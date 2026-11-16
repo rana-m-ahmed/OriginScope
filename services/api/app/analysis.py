@@ -16,10 +16,10 @@ from .verdict import verdict
 
 STAGES = ("integrity", "container", "metadata", "c2pa", "technical", "cf224")
 CONFIG = {
-    "pipeline": "quick-v3",
+    "pipeline": "quick-v4",
     "policy": "evidence-separation-v1",
     "stages": STAGES,
-    "technical_recipe": "bounded-raster-v1",
+    "technical_recipe": "bounded-raster-v2",
 }
 CONFIG_SHA = hashlib.sha256(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest()
 
@@ -80,7 +80,7 @@ def create_analysis(
             "verdict_policy": VERDICT_POLICY,
             "inference_runtime": INFERENCE_RUNTIME,
             "stages": list(STAGES) + (["stability"] if mode == "deep" else []),
-            "stability_recipe": "jpeg90-jpeg70-resize75-v1" if mode == "deep" else None,
+            "stability_recipe": "jpeg420-90-70-resize75-v2" if mode == "deep" else None,
         }
         config_hash = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
         db.execute(

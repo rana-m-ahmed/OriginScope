@@ -5,7 +5,7 @@ from copy import deepcopy
 from .references import REFERENCES
 from .source_types import generative_declaration
 
-POLICY_ID = "human-evidence-review-v1"
+POLICY_ID = "human-evidence-review-v2"
 
 BLIND_SPOTS = [
     {
@@ -46,7 +46,7 @@ BLIND_SPOTS = [
     {
         "method": "ELA / noise / frequency / double-compression attribution",
         "status": "NOT_QUALIFIED",
-        "reason": "Compression and processing can produce similar patterns in camera and generated files; no validated origin rule is deployed.",
+        "reason": "Bounded residual, grid and re-encode measurements may describe processing where requested; they are not PRNU, double-compression attribution or a validated origin rule.",
     },
 ]
 
@@ -66,6 +66,7 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
         if kind == "BYTE_INTEGRITY":
             panel = {
                 "title": "Original-file integrity",
+                "reference_ids": ["R13"],
                 "weight": "STRONG_WITHIN_SCOPE",
                 "scope": "Identity of bytes since upload, not capture history",
                 "meaning": "The stored bytes agree with the SHA-256 receipt taken at intake. This supports the application's handling of this file.",
@@ -136,7 +137,7 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
                 "title": "CF-224 statistical response",
                 "weight": "EXPERIMENTAL_SIGNAL",
                 "scope": "This checkpoint's response to this input and processor",
-                "reference_ids": ["R2", "R3", "R6"],
+                "reference_ids": ["R2", "R3", "R6", "R8", "R9"],
                 "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
                 "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. A logit is the model response before scaling; sigmoid maps it monotonically onto 0 to 1. Higher values are more synthetic-like for this model. Neither value is a calibrated probability that the image is AI generated.",
                 "alternative_view": "Unseen generators may evade a detector, and genuine images from unfamiliar sources or processing pipelines may trigger a response. No validated decision threshold is applied here.",
@@ -148,7 +149,7 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
                 "title": "Sensitivity to controlled processing",
                 "weight": "EXPERIMENTAL_DIAGNOSTIC",
                 "scope": "Same model, one original, repeated transformed views",
-                "reference_ids": ["R2", "R5", "R6"],
+                "reference_ids": ["R2", "R5", "R6", "R8", "R9"],
                 "meaning": "The model was rerun on explicitly derived JPEG/resized copies. The table shows how its continuous output changes; transformed copies are repeated measurements of one image.",
                 "alternative_view": "Sensitivity can occur for both generated and camera images. Stable output also cannot establish authenticity, and these views are not independent detector votes.",
                 "example": "Hypothetical example: a social-media JPEG conversion shifts the model score without changing what the scene depicts.",
@@ -170,6 +171,28 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
                     f"The intake receipt records {value.get('media_type')} with encoded dimensions {value.get('width')} x {value.get('height')}. These describe the accepted representation, not its origin."
                 )
         panels.append({**common, **panel})
+        if (
+            spatial := value.get("spatial_diagnostics")
+            if f["method_id"] == "bounded-raster-diagnostics"
+            else None
+        ):
+            panels.append(
+                {
+                    **common,
+                    "label": common["label"] + " / pixels",
+                    "title": "Native pixel and processing context",
+                    "scope": "One bounded native center region, not the entire picture",
+                    "reference_ids": ["R5", "R8", "R10"],
+                    "meaning": (
+                        f"A native {spatial['region']['width']} x {spatial['region']['height']} pixel region was measured without resizing. Residual RMS is {spatial.get('residual_rms')}; it describes local pixel detail, not a physical sensor fingerprint. Grid differences and deliberate JPEG re-encoding error remain descriptive."
+                        if spatial["status"] == "COMPLETED"
+                        else "The native region is too small for the pixel-context recipe; no measurements or clean result were substituted."
+                    ),
+                    "alternative_view": "Edges, fabrics, sharpening, denoising and compression change these measurements in both camera and generated images. A visually smooth area is not evidence that camera noise is absent.",
+                    "example": "Hypothetical example: a photographed brick wall has repeating edges that raise an eight-pixel grid statistic without any AI involvement.",
+                    "next_step": "Request an earlier original and documented processing history. Camera attribution additionally requires trusted same-device reference images and a validated matching protocol.",
+                }
+            )
     covered = {stage["name"] for stage in stages if stage["status"] == "COMPLETED"}
     missing = [
         {"method": s["name"], "status": s["status"], "reason": s.get("reason_code") or "No completed finding"}

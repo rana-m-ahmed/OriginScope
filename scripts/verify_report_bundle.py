@@ -6,6 +6,8 @@ import json
 import zipfile
 from pathlib import Path
 
+from services.api.app.report_validation import validate_links
+
 
 def verify(path: Path) -> dict:
     with zipfile.ZipFile(path) as archive:
@@ -29,6 +31,12 @@ def verify(path: Path) -> dict:
         if (snapshot["report_id"], snapshot["version"]) != (receipt["report_id"], receipt["version"]):
             raise ValueError("Report identity mismatch")
         findings = {f["finding_id"] for f in snapshot["analysis"]["findings"]}
+        if snapshot.get("review"):
+            validate_links(
+                snapshot["analysis"],
+                snapshot["review"],
+                require_references=snapshot.get("schema_version") == "report-v4",
+            )
         if verdict := snapshot["analysis"]["assessment"].get("verdict"):
             if not set(verdict["finding_ids"]) <= findings:
                 raise ValueError("Unresolved verdict finding references")
