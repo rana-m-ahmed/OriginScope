@@ -3,6 +3,11 @@
 **READY_PRIVATE_DEMO on the tested local machine; the complete product/public release remains incomplete.**
 Development runs locally in `.venv` / `.venv-ml`. Docker is not required.
 
+Latest frontend delivery is recorded in [FRONTEND_EXPERIENCE_RECEIPT_20261117.md](FRONTEND_EXPERIENCE_RECEIPT_20261117.md).
+Landing, guided inspection, cases, reports, evaluation and help have responsive browser flows.
+Local cookie sessions support reload recovery, CSRF protection and cross-tab lock. The full real-model backend
+regression passed 118 tests. The receipt records final browser execution and UX evaluation.
+
 Latest engineering/report revision: [REPORT_AND_FORENSIC_UPGRADE_RECEIPT_20261116.md](REPORT_AND_FORENSIC_UPGRADE_RECEIPT_20261116.md).
 Full real-model backend **107 passed**; browser **8 passed**; isolated measurement/report QA **120/120 passed**,
 with twenty seven-page reports and new diagnostics on 96 retained processing variants. Added native local-detail,

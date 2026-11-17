@@ -1,0 +1,206 @@
+{
+  "recorded_at_utc": "2026-11-17T14:01:57.342623+00:00",
+  "scope": "Local frontend workflows and session security. Detector evaluation retains its separate challenge scope.",
+  "backend": {
+    "passed": 118,
+    "warnings": 1,
+    "real_model": true,
+    "duration_seconds": 146.26
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-11-17T13:58:42.835Z",
+      "duration": 168102.66400000002,
+      "expected": 20,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "workflows": [
+      {
+        "viewport": "360px",
+        "workflow": "keyboard navigation, help, invalid input and missing page recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "keyboard navigation, help, invalid input and missing page recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "keyboard navigation, help, invalid input and missing page recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "keyboard navigation, help, invalid input and missing page recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "a committed upload with a lost response retries the same intent",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "a committed upload with a lost response retries the same intent",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "a committed upload with a lost response retries the same intent",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "a committed upload with a lost response retries the same intent",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "landing to inspection, readable findings, verified report and confirmed deletion",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "landing to inspection, readable findings, verified report and confirmed deletion",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "landing to inspection, readable findings, verified report and confirmed deletion",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "landing to inspection, readable findings, verified report and confirmed deletion",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "save a temporary inspection, restore after reload and lock every open tab",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "save a temporary inspection, restore after reload and lock every open tab",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "save a temporary inspection, restore after reload and lock every open tab",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "save a temporary inspection, restore after reload and lock every open tab",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "private case \u2192 note revision \u2192 verdict report \u2192 benchmark \u2192 reload recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "private case \u2192 note revision \u2192 verdict report \u2192 benchmark \u2192 reload recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "private case \u2192 note revision \u2192 verdict report \u2192 benchmark \u2192 reload recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "private case \u2192 note revision \u2192 verdict report \u2192 benchmark \u2192 reload recovery",
+        "status": "passed"
+      }
+    ],
+    "qualified_model_enabled": true,
+    "axe_tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "automated_accessibility_violations": 0
+  },
+  "proxy": {
+    "scope": "Transport/decoder fixture only. No origin label or detector accuracy claim.",
+    "checks": [
+      {
+        "name": "large_valid_upload",
+        "passed": true,
+        "bytes": 12589062
+      },
+      {
+        "name": "proxied_original_integrity",
+        "passed": true
+      },
+      {
+        "name": "oversized_input_refused",
+        "passed": true
+      },
+      {
+        "name": "probe_deleted",
+        "passed": true
+      }
+    ]
+  },
+  "other_checks": [
+    "ruff",
+    "OpenAPI export",
+    "generated TypeScript contracts",
+    "TypeScript typecheck",
+    "Next production build",
+    "pip check in both environments",
+    "npm audit zero vulnerabilities"
+  ],
+  "source_hash_format": "SHA-256 of UTF-8 source bytes with CRLF normalized to LF",
+  "source_hashes": {
+    "apps/web/app/analyze/page.tsx": "479ba2d386e29a683ee04f89b9213e386de33f4807a4081619a2b8b232b09887",
+    "apps/web/app/benchmarks/page.tsx": "d85db1ebc82be2403c3992a979f54abbd7b6eded99200051baf07ee4b8b740cf",
+    "apps/web/app/error.tsx": "f03a705ea77d723d7e9b987ef8941567efa61359c755bec05106b5520fb70de4",
+    "apps/web/app/guide/page.tsx": "f120de439a88561f24f092ce1d0913f9bc46f3e85e8d784c3ba887e4673feede",
+    "apps/web/app/layout.tsx": "5d0fd663264229ab7f60456458c8baf4760b69af402280a0d9d8936a11c9c29e",
+    "apps/web/app/not-found.tsx": "1f750a511be910903d4f552b5ea892321d7b3e3dbd449ffe101c27a0ab31599f",
+    "apps/web/app/page.tsx": "51f7132b9fde715f10292592adb85db33bdb8a8fe6c8aa35718e1c805873bba2",
+    "apps/web/app/styles.css": "21c433ef97704aeacd2cec1dbd2632bffc402f3ea904db4ca2a97e05d5dca7de",
+    "apps/web/app/workspace/page.tsx": "08d22d373098c7b4753fe354d2b3ce458c0548c8a4c85fb56d1947470d18ff7b",
+    "apps/web/components/analysis-view.tsx": "ad96f28e920957cb9bcd22e385041657d30d3e36cb308956063a225acca89ce7",
+    "apps/web/components/api.ts": "32a93240624ac507070a2de3e8f43ea36543e9d1186e91b9db84ea4ae908f7c6",
+    "apps/web/components/benchmark-manager.tsx": "7c777a74f1fd02602039329eeeed7bd9513c6c8c10e27294e21960f0ef2c3cdf",
+    "apps/web/components/case-analysis.tsx": "567a7893fce204dd3388ea36863d2415b61899d33e6c46a48ca2df038bc3ffa5",
+    "apps/web/components/case-image-controls.tsx": "be90261dc86b0dff1f03ad6d7bed2f9b861beee5851cbdc5be02880eb3a8bf1e",
+    "apps/web/components/case-manager.tsx": "a720f6b6203269db450f94fd42a0b0caa01e14cc9fe85c4045ce8721666c7e7f",
+    "apps/web/components/confirm-action.tsx": "8bf89a09dc30e93f41818ffed76f26e86050919f9f8a37492558fc01847c98b2",
+    "apps/web/components/inspection-session.tsx": "bb733840de6871f370b5a5e50731b5dafad4875eca712af4e875dcaeed2212bc",
+    "apps/web/components/private-workspace.tsx": "94e881330fe059cdc0de3f4d6ac20374714c16480052c2adcafc52700664f25f",
+    "apps/web/components/report-controls.tsx": "cc5f82f999437d463024e7a7c1ba0ba4c9be628c4632fbaa1c187b14605c308b",
+    "apps/web/components/save-to-case.tsx": "cc380b505385acd7a383acc7355be5ce69cf18760fb898fd26f55047bd96d458",
+    "apps/web/components/service-status.tsx": "be0a0c7a079c2f27eff060bf1905cf8b352381044b7f5c2e8874717ee3a1cf87",
+    "apps/web/components/site-navigation.tsx": "35fd6e46505904eb1e0678ea303791d6ca8f4a8353989321212bc83a4dcc4990",
+    "apps/web/components/verdict-card.tsx": "dacf99bb9269d1bde56568e25c5abcaff11dfd4a614dd4a98a0c23bff7c6850a",
+    "apps/web/components/workbench.tsx": "b33f0778e014fedbc94ef9bc9c0c6de5fe4fae15a18d75c1cc834410fe71eb8a",
+    "apps/web/components/workspace-session.tsx": "a3a1de0eeb77b5db293ebf98229e886bddb9b510585f122877c4a865f08c1117",
+    "apps/web/components/workspace-utils.ts": "19e0c33293fc956515888f5a0fdfad7c4dca4d0a31b91f94bfd219a0a635ec3f",
+    "apps/web/next.config.ts": "0e5b7a12e758664d5a66899a8722864fb34ffd1c14a74425de860eecfbf83251",
+    "apps/web/package-lock.json": "157c83f61785d400e66c5c05df5893258c6280bf2de6af84c3639a88eb76d944",
+    "apps/web/package.json": "a844b4e847490a71191cb7dcf264084a9dc3f4375774c77e1ff56e46f713e469",
+    "apps/web/playwright.config.ts": "90d03e1bcb81a0059ed30968efe5164035ee770d3f705fea6b13e7115176ac3a",
+    "apps/web/tests/experience.spec.ts": "2ba101f1e53d00e2ffd7d0c09c8f91b9aca85f63bc10b12ab14e3584441de5ab",
+    "apps/web/tests/quick-check.spec.ts": "991c0797df4c93836ebf7630b6e9ddd09938417ca49a6364162d6c8eaf7b7936",
+    "apps/web/tests/save-and-session.spec.ts": "354a9c8a80a209cb827e83da9dca43f02d88f00ddd2fa1d5938169e5b35eb4ae",
+    "apps/web/tests/workspace.spec.ts": "73610fd209153900e92f0de4f4ff9925219d8dc6992c0bec7c1c3b3dffdf44e8",
+    "packages/contracts/openapi.json": "a682160abdb4c042246c82c7832f1b7d879aa267ddb291d8b10fbf73dea6e3e0",
+    "packages/contracts/schema.d.ts": "e67c1622010082db05286b01c13692092df55812c4d511f9ca3379f1210ff02f",
+    "scripts/check_frontend_proxy.py": "b905bf77102c37eaf7455f6315431125e840508938f14c26fdd84f849c5670b5",
+    "services/api/app/main.py": "6f96d1b509d8731179941d4d8787f9b6a2a64282bf9cba2c289dbd2eba939003",
+    "services/api/app/migrations/008_browser_sessions.sql": "fc8c43e7735289e6ca61b2e3bee5026583ed470ad258680864982a6e0225acd1",
+    "services/api/app/owners.py": "4f21c6e1b9fe4f7d9cee4b359727c0b8c942c1001042aa69328b8441b79c3a7d",
+    "services/api/app/sessions.py": "75dca801674adc1a397cef4ab015f563efba9b69eef0b237d5f0f5db43323b6a",
+    "services/api/app/workspace_contracts.py": "cce522ba1a3e275fc0bec2c42d6ba83810ff84beede1edfb7ae89453edf7cd87"
+  }
+}

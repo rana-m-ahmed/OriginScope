@@ -144,7 +144,7 @@ export default function SaveToCase({
             I authorize this case to retain the image for this period.
           </label>
           <button disabled={busy || !consent}>
-            {busy ? "Saving?" : "Save image to case"}
+            {busy ? "Saving..." : "Save image to case"}
           </button>
           <p role="alert">{notice}</p>
         </form>

@@ -16,13 +16,11 @@ test("keyboard navigation, help, invalid input and missing page recovery", async
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await page.getByRole("link", { name: "Inspect", exact: true }).click();
-  await page
-    .getByLabel("Select an image")
-    .setInputFiles({
-      name: "unsupported.gif",
-      mimeType: "image/gif",
-      buffer: Buffer.from("GIF89a"),
-    });
+  await page.getByLabel("Select an image").setInputFiles({
+    name: "unsupported.gif",
+    mimeType: "image/gif",
+    buffer: Buffer.from("GIF89a"),
+  });
   await page.getByRole("button", { name: "Upload and inspect" }).click();
   await expect(
     page.getByText("Choose a JPEG, PNG or still WebP image.", { exact: true }),
@@ -91,6 +89,9 @@ test("a committed upload with a lost response retries the same intent", async ({
   await expect(
     page.getByText("You can retry here with the same image.", { exact: false }),
   ).toBeVisible();
+  await page.getByRole("link", { name: "Guide", exact: true }).click();
+  await page.getByRole("link", { name: "Inspect", exact: true }).click();
+  await expect(page.getByText("retry.png", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Upload and inspect" }).click();
   await expect(
     page.getByRole("heading", { name: "Your image", exact: true }),

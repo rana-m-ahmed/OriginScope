@@ -61,9 +61,16 @@ test("save a temporary inspection, restore after reload and lock every open tab"
       )
       .check();
     await page.getByRole("button", { name: "Save image to case" }).click();
-    await page.getByRole("link", { name: "Open case", exact: true }).click();
-    caseId = new URL(page.url()).searchParams.get("case") || "";
+    const caseLink = page.getByRole("link", { name: "Open case", exact: true });
+    await expect(caseLink).toBeVisible();
+    caseId =
+      new URL(
+        (await caseLink.getAttribute("href"))!,
+        page.url(),
+      ).searchParams.get("case") || "";
     expect(caseId).toBeTruthy();
+    await caseLink.click();
+    await expect(page).toHaveURL(new RegExp(`/workspace\\?case=${caseId}`));
     await page.reload();
     await expect(
       page.getByRole("heading", {

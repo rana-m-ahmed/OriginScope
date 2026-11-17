@@ -35,6 +35,9 @@ export default function ConfirmAction({
         ref={dialog}
         aria-label={title}
         onClose={() => trigger.current?.focus()}
+        onCancel={(event) => {
+          if (busy) event.preventDefault();
+        }}
       >
         <h2>{title}</h2>
         <div>{children}</div>

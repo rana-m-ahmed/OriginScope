@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
 import { api, apiUrl, auth } from "./api";
 import { message, unwrap, verifiedDownload } from "./workspace-utils";
@@ -11,20 +11,23 @@ import { useInspection } from "./inspection-session";
 
 type Receipt = components["schemas"]["UploadReceipt"];
 export default function Workbench() {
-  const { evidence, analysis, setEvidence, setAnalysis } = useInspection();
+  const {
+    evidence,
+    analysis,
+    setEvidence,
+    setAnalysis,
+    file,
+    setFile,
+    deep,
+    setDeep,
+    busy,
+    setBusy,
+    intent,
+    analysisKey,
+  } = useInspection();
   const [preview, setPreview] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
-  const [file, setFile] = useState<File | null>(null);
-  const [deep, setDeep] = useState(false);
   const [retry, setRetry] = useState(0);
-  const intent = useRef<{
-    file: File;
-    token: string;
-    uploadKey: string;
-    analysisKey: string;
-  } | null>(null);
-  const analysisKey = useRef("");
   const pending = !!analysis && ["QUEUED", "RUNNING"].includes(analysis.status);
   useEffect(() => {
     if (!evidence) return;
@@ -208,11 +211,11 @@ export default function Workbench() {
             aria-describedby="image-help"
           />
           <p id="image-help" className="muted">
-            JPEG, PNG or still WebP ? up to 20 MiB and 30 megapixels
+            JPEG, PNG or still WebP. Up to 20 MiB and 30 megapixels.
           </p>
           {file && (
             <p className="selected-file">
-              {file.name} ?{" "}
+              {file.name} &middot;{" "}
               {(file.size / 1024).toLocaleString(undefined, {
                 maximumFractionDigits: 1,
               })}{" "}
@@ -259,7 +262,7 @@ export default function Workbench() {
             tab.
           </p>
           <button disabled={busy || !file}>
-            {busy ? "Uploading and validating?" : "Upload and inspect"}
+            {busy ? "Uploading and validating..." : "Upload and inspect"}
           </button>
         </form>
       )}
@@ -278,7 +281,7 @@ export default function Workbench() {
               />
             )}
             <p>
-              {evidence.width} ? {evidence.height} ?{" "}
+              {evidence.width} &times; {evidence.height} &middot;{" "}
               {evidence.media_type.replace("image/", "").toUpperCase()}
             </p>
             <p className="muted">
@@ -300,7 +303,7 @@ export default function Workbench() {
               onConfirm={remove}
             >
               <p>
-                This removes this image?s temporary access and its analyses and
+                This removes temporary access to this image and its analyses and
                 reports. Save or download what you need first. Other live
                 retention grants can preserve the image for their owners.
               </p>

@@ -1,10 +1,10 @@
 # OriginScope
 
-An evidence-first image investigation workbench. This kickoff implements a working private Quick Check:
+An evidence-first image investigation workbench with guided inspection, private cases, readable reports and a development evaluation lab:
 original upload → SHA-256 receipt → protected sanitized preview → durable worker → independent findings →
 real CF-224 CPU inference when qualified → JSON export → deletion.
 
-**This is an evolving backend milestone, not the completed product.** Metadata/Content Credentials and versioned
+The local application includes a landing page and complete browser flows for the implemented backend capabilities. Metadata/Content Credentials and versioned
 PDF/JSON/ZIP reports, private case APIs, bounded Deep diagnostics and development-only Benchmark Lab APIs are implemented. No calibrated AI probability,
 universal authenticity verdict, forensic certification or independent accuracy claim is provided.
 
@@ -112,21 +112,31 @@ npm.cmd --prefix apps/web run start
 | Model protocol and official adapter | `services/worker/inference/` |
 | Canonical API types | `services/api/app/contracts.py` |
 | Generated OpenAPI and TS | `packages/contracts/` |
-| Basic functional UI | `apps/web/components/workbench.tsx` |
+| Frontend routes and navigation | `apps/web/app/`, `apps/web/components/site-navigation.tsx` |
+| Inspection and readable findings | `apps/web/components/workbench.tsx`, `analysis-view.tsx` |
+| Local browser sessions | `services/api/app/sessions.py`, `apps/web/components/workspace-session.tsx` |
 | Product context | `docs/ORIGINSCOPE_MASTER_PROJECT_PLAN_V3.md` |
 | Current truth and next tranche | `docs/implementation_reports/FINAL_RELEASE_READINESS.md` |
 
 Read [AGENTS.md](AGENTS.md) for concise change boundaries. Avoid scanning upstream ML source for ordinary API edits.
 The supplied plan references an older starter and archives that are absent here; no historical experiments were recovered.
 
-Private cases and Benchmark Lab are available at http://127.0.0.1:3000/workspace alongside Quick Check.
+Start at http://127.0.0.1:3000. Guided inspection is at `/analyze`, private cases at `/workspace`,
+development evaluation at `/benchmarks`, and methods/privacy help at `/guide`.
 Create an owner locally with `.venv\Scripts\python.exe -m scripts.create_owner`; the ignored `.data/private-owner.json`
 contains its secret key. See [the private workspace receipt](docs/implementation_reports/PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md)
 for retention, revocation, API usage, sample reports and verification. Do not use an owner key as an upload key.
 
 The local setup now includes `.data/private-owner.json` on this machine. Paste its key into the workspace form;
-it remains only in tab memory. Fresh checkouts still need the create-owner command. Reload/lock requires the key
-again, while saved cases, note revisions, analysis/report history and benchmark runs remain on the server until deleted.
+the form exchanges it for an opaque HttpOnly, SameSite Strict browser session and clears the input.
+Fresh checkouts still need the create-owner command. Sessions survive reload, expire after thirty idle minutes
+or eight hours, and honor source-key expiry and revocation. Lock ends the session and clears open application tabs.
+Saved cases, note revisions, analysis/report history and benchmark runs remain on the server until deleted.
+Temporary inspection credentials stay in application memory across internal navigation. Reload loses temporary
+access, so save the image to a case for later retrieval. The browser warns before leaving a temporary inspection.
+
+The frontend plan and executed UX checks are recorded in
+[FRONTEND_EXPERIENCE_RECEIPT_20261117.md](docs/implementation_reports/FRONTEND_EXPERIENCE_RECEIPT_20261117.md).
 New workflows, verdict semantics and runtime hardening are recorded in
 [VERDICT_WORKSPACE_RUNTIME_RECEIPT.md](docs/implementation_reports/VERDICT_WORKSPACE_RUNTIME_RECEIPT.md).
 

@@ -16,7 +16,7 @@ export default function PrivateWorkspace({
   if (loading)
     return (
       <section className="panel" role="status">
-        Restoring your workspace?
+        Restoring your workspace...
       </section>
     );
   if (!session)
@@ -59,7 +59,7 @@ export default function PrivateWorkspace({
             you finish on a shared computer.
           </p>
           <button disabled={busy || !key.trim()}>
-            {busy ? "Unlocking?" : "Open workspace"}
+            {busy ? "Unlocking..." : "Open workspace"}
           </button>
         </form>
         <p role="alert">{notice || error}</p>

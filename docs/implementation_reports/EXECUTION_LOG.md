@@ -186,3 +186,6 @@ and QA cleanup passed; verdict cover visually checked and inconclusive browser P
 Prepared ignored `.data/private-owner.json` for local access without printing/committing the key. No new training,
 calibration dataset, independent detector accuracy, public deployment or complete OS sandbox claim. Full receipt:
 VERDICT_WORKSPACE_RUNTIME_RECEIPT.md. Existing immutable samples preserved.
+# Frontend continuation, 2026-11-17
+
+Completed the planned mixed-audience frontend with landing, guided inspection, private cases, evaluation and help routes. Added local cookie sessions, CSRF/Origin checks, reload recovery, cross-tab lock, retained internal-navigation retry state, progressive findings, explicit retention and destructive-action confirmation. Production build, generated contracts, Ruff and dependency checks passed. Full opt-in real-model backend regression passed 118 tests. Final real-service browser run passed 20 workflows at four widths in 168.10 seconds, including embedded accessibility assertions. A 12.6 MB proxy probe passed upload/hash/limit/deletion checks. See FRONTEND_EXPERIENCE_RECEIPT_20261117.md and frontend-experience-verification.json for scope, decisions, limitations and source hashes.

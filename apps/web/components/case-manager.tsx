@@ -390,7 +390,8 @@ function CaseDetail({
           </button>
         </div>
         <p>
-          Case revision {data.version} · {data.evidence.length} live images
+          Case revision {data.version} · {data.evidence.length} live{" "}
+          {data.evidence.length === 1 ? "image" : "images"}
         </p>
         <p role="status">{notice}</p>
         <nav className="section-nav" aria-label="Case sections">

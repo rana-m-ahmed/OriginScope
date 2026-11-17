@@ -70,39 +70,42 @@ export default function AnalysisView({ analysis }: { analysis: Analysis }) {
         </ul>
       </details>
       {!pending && review && (
-        <div className="finding-grid">
-          {review.panels.map((panel) => (
-            <article className="finding-card" key={panel.label}>
-              <span className="muted">{panel.label}</span>
-              <h3>{panel.title}</h3>
-              <p>{panel.meaning}</p>
-              <details>
-                <summary>Alternative explanation and next step</summary>
-                <p>{panel.alternative_view}</p>
-                <p>{panel.example}</p>
-                <p>{panel.next_step}</p>
-                <p className="muted">Evidence scope ? {panel.scope}</p>
-              </details>
-              <p className="source-links">
-                {panel.reference_ids.map((id) => {
-                  const source = review.references.find(
-                    (value) => value.reference_id === id,
-                  );
-                  return source ? (
-                    <a
-                      key={id}
-                      href={source.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {id} ? {source.publisher}
-                    </a>
-                  ) : null;
-                })}
-              </p>
-            </article>
-          ))}
-        </div>
+        <details>
+          <summary>Explore completed findings</summary>
+          <div className="finding-grid">
+            {review.panels.map((panel) => (
+              <article className="finding-card" key={panel.label}>
+                <span className="muted">{panel.label}</span>
+                <h3>{panel.title}</h3>
+                <p>{panel.meaning}</p>
+                <details>
+                  <summary>Alternative explanation and next step</summary>
+                  <p>{panel.alternative_view}</p>
+                  <p>{panel.example}</p>
+                  <p>{panel.next_step}</p>
+                  <p className="muted">Evidence scope &mdash; {panel.scope}</p>
+                </details>
+                <p className="source-links">
+                  {panel.reference_ids.map((id) => {
+                    const source = review.references.find(
+                      (value) => value.reference_id === id,
+                    );
+                    return source ? (
+                      <a
+                        key={id}
+                        href={source.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {id} &middot; {source.publisher}
+                      </a>
+                    ) : null;
+                  })}
+                </p>
+              </article>
+            ))}
+          </div>
+        </details>
       )}
       <details>
         <summary>Evidence statements and technical records</summary>

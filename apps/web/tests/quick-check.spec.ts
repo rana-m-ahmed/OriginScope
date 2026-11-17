@@ -31,6 +31,9 @@ test("landing to inspection, readable findings, verified report and confirmed de
     /^(Complete|Partially complete)$/,
     { timeout: 45000 },
   );
+  await analysis
+    .getByText("Explore completed findings", { exact: true })
+    .click();
   await expect(
     analysis.getByRole("heading", {
       name: "Original-file integrity",

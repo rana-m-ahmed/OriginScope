@@ -1,5 +1,21 @@
 # Architecture as built
 
+## Frontend experience and local sessions, 2026-11-17
+
+The App Router provides landing, guided inspection, private cases, evaluation and methods/privacy routes.
+Shared in-memory inspection state preserves the file, request identity and receipt across internal navigation.
+Case selection uses a nonsecret UUID in the URL. Findings and report creation use progressive disclosure,
+and all existing case, retention, notes, report and evaluation operations have browser entry points.
+
+`sessions.py` and migration 008 exchange an existing local owner key for a revocable opaque cookie session.
+Only its hash is stored server-side. The cookie is HttpOnly and SameSite Strict for loopback HTTP.
+Mutations require a permitted Origin and a session-bound CSRF token. Sessions expire after thirty idle minutes
+or eight hours, bounded by owner-key expiry, and recheck revocation on every request. The client stores CSRF
+only in memory and broadcasts lock to other application tabs. Bearer API clients remain supported.
+The same-origin Next.js proxy has a 21 MiB buffer and the API retains its 20 MiB admission limit.
+
+See FRONTEND_EXPERIENCE_RECEIPT_20261117.md for final workflow, accessibility and regression verification.
+
 ## Latest forensic/report continuation, 2026-11-16
 
 New quick-v4 intents freeze bounded-raster-v2, extending the technical child with `forensics/spatial.py`:
@@ -15,8 +31,8 @@ rendering and offline verification, enforcing references for every new panel whi
 Originals and analysis pixels never change. See REPORT_AND_FORENSIC_UPGRADE_RECEIPT_20261116.md for executed
 107-test real-model regression, twenty consumer reports and the research/qualification limits.
 
-This is a modular monolith with a separate worker process. The web app is deliberately basic.
-The current product slice is Quick Check, not the full v3 roadmap.
+This is a modular monolith with a separate worker process. The web app uses a functional responsive baseline.
+Implemented browser capabilities include inspection, cases, reports and private development evaluation.
 
 ```mermaid
 flowchart LR
