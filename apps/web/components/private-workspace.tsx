@@ -1,20 +1,111 @@
 "use client";
-import { useRef, useState } from "react";
-import type { components } from "../../../packages/contracts/schema";
-import { api, auth } from "./api";
-import { message, unwrap } from "./workspace-utils";
+import { useState } from "react";
+import { useWorkspaceSession } from "./workspace-session";
 import CaseManager from "./case-manager";
+import { message } from "./workspace-utils";
 
-export default function PrivateWorkspace() {
-  const [input, setInput] = useState("");
-  const [session, setSession] = useState<{ token: string; owner: components["schemas"]["OwnerInfo"] } | null>(null);
-  const [busy, setBusy] = useState(false); const [error, setError] = useState(""); const epoch = useRef(0);
-  async function connect(event: React.FormEvent) {
-    event.preventDefault(); const current = ++epoch.current; setBusy(true); setError("");
-    try { const owner = unwrap(await api.GET("/v1/owner", { headers: auth(input.trim()) })); if (current === epoch.current) { setSession({ token: input.trim(), owner }); setInput(""); } }
-    catch (e) { if (current === epoch.current) setError(message(e)); }
-    finally { if (current === epoch.current) setBusy(false); }
-  }
-  if (!session) return <section className="panel"><h2>Open your private workspace</h2><p>Create a local owner key using the setup instructions in README. Paste that key here; it is never saved in browser storage or placed in a URL.</p><form onSubmit={connect}><label htmlFor="owner-key">Workspace key</label><input id="owner-key" type="password" autoComplete="off" value={input} onChange={e => setInput(e.target.value)} required disabled={busy} /><button disabled={busy || !input.trim()}>Open workspace</button></form><p role="alert">{error}</p></section>;
-  return <><section className="panel row"><div><h2>{session.owner.label}</h2><p>Key expires {new Date(session.owner.key_expires_at * 1000).toLocaleString()}.</p></div><button className="secondary" onClick={() => { epoch.current++; setSession(null); setInput(""); setBusy(false); }}>Lock workspace</button></section><CaseManager token={session.token} /></>;
+export default function PrivateWorkspace({
+  view = "cases",
+}: {
+  view?: "cases" | "benchmarks";
+}) {
+  const { session, loading, error, unlock, lock } = useWorkspaceSession();
+  const [key, setKey] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  if (loading)
+    return (
+      <section className="panel" role="status">
+        Restoring your workspace?
+      </section>
+    );
+  if (!session)
+    return (
+      <section className="panel unlock-panel">
+        <p className="eyebrow">Your private workspace</p>
+        <h2>Pick up where you left off.</h2>
+        <p>
+          Enter the workspace key supplied by your local administrator. Your
+          cases and reports will be available after unlocking.
+        </p>
+        <form
+          onSubmit={async (event) => {
+            event.preventDefault();
+            setBusy(true);
+            setNotice("");
+            try {
+              await unlock(key.trim());
+              setKey("");
+            } catch (error) {
+              setNotice(message(error));
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          <label htmlFor="owner-key">Workspace key</label>
+          <input
+            id="owner-key"
+            type="password"
+            autoComplete="off"
+            value={key}
+            onChange={(event) => setKey(event.target.value)}
+            required
+            disabled={busy}
+            aria-describedby="unlock-help"
+          />
+          <p id="unlock-help" className="muted">
+            This browser can restore your workspace after reload. Lock it when
+            you finish on a shared computer.
+          </p>
+          <button disabled={busy || !key.trim()}>
+            {busy ? "Unlocking?" : "Open workspace"}
+          </button>
+        </form>
+        <p role="alert">{notice || error}</p>
+        <details>
+          <summary>First time here?</summary>
+          <p>
+            The local administrator creates a key with{" "}
+            <code>python -m scripts.create_owner</code>. Ask them for your key,
+            then paste it above.
+          </p>
+        </details>
+      </section>
+    );
+  return (
+    <>
+      <section className="workspace-identity row">
+        <div>
+          <h2>{session.owner.label}</h2>
+          <p className="muted">
+            Session available until{" "}
+            {new Date(session.expires_at * 1000).toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+            . Inactivity can require another unlock.
+          </p>
+        </div>
+        <button
+          className="secondary"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            try {
+              await lock();
+            } catch (error) {
+              setNotice(message(error));
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          Lock workspace
+        </button>
+        <p role="alert">{notice}</p>
+      </section>
+      <CaseManager token="" mode={view} />
+    </>
+  );
 }

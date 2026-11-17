@@ -21,11 +21,17 @@ def create_owner(database, label: str, *, days: int = 30) -> tuple[OwnerInfo, st
 
 
 def owner_for_token(db, token: str):
-    return db.execute(
+    row = db.execute(
         "SELECT o.owner_id,o.label,k.expires_at AS key_expires_at FROM owners o JOIN owner_keys k USING(owner_id) "
         "WHERE k.token_hash=? AND k.revoked=0 AND k.expires_at>?",
         (token_digest(token), time.time()),
     ).fetchone()
+    if row:
+        return row
+    from .sessions import owner_for_session
+
+    session = owner_for_session(db, token)
+    return {key: session[key] for key in ("owner_id", "label", "key_expires_at")} if session else None
 
 
 def authenticate(database, token: str) -> OwnerInfo:

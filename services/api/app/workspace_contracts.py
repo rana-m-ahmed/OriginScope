@@ -11,6 +11,12 @@ class OwnerInfo(BaseModel):
     key_expires_at: float
 
 
+class SessionInfo(BaseModel):
+    owner: OwnerInfo
+    expires_at: float
+    csrf_token: str
+
+
 class CaseCreate(BaseModel):
     title: str = Field(min_length=1, max_length=160)
     description: str = Field(default="", max_length=2000)

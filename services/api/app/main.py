@@ -34,7 +34,11 @@ from .model_registry import qualification
 from .reports import create_report, report_artifact, report_info
 
 
-def bearer(authorization: str | None = Header(default=None)) -> str:
+def bearer(request: Request, authorization: str | None = Header(default=None)) -> str:
+    if authorization is None and request.cookies.get("originscope_session"):
+        from .sessions import validate_cookie
+
+        return validate_cookie(request)[0]
     if not authorization or not re.fullmatch(r"Bearer [A-Za-z0-9_-]{32,128}", authorization):
         raise DomainError(401, "AUTH_REQUIRED", "A valid evidence access token is required.")
     return authorization[7:]
@@ -65,6 +69,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         responses={401: {"model": Problem}, 404: {"model": Problem}, 422: {"model": Problem}},
     )
     app.state.database, app.state.store, app.state.settings = database, store, settings
+    from .sessions import router as session_router
+
+    app.include_router(session_router(database))
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
@@ -166,14 +173,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def upload(request: Request, key: str | None = Depends(idempotency)):
         # Raw binary streaming avoids accepting an unbounded multipart spool before our byte cap.
         token = (
-            bearer(request.headers.get("authorization"))
+            bearer(request, request.headers.get("authorization"))
             if request.headers.get("authorization")
             else secrets.token_urlsafe(32)
         )
         with database.connect() as db:
             from .evidence import token_digest
 
-            if db.execute("SELECT 1 FROM owner_keys WHERE token_hash=?", (token_digest(token),)).fetchone():
+            if db.execute(
+                "SELECT 1 FROM owner_keys WHERE token_hash=? UNION ALL SELECT 1 FROM workspace_sessions WHERE session_hash=?",
+                (token_digest(token), token_digest(token)),
+            ).fetchone():
                 raise DomainError(
                     400,
                     "TOKEN_SCOPE_MISMATCH",
