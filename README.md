@@ -8,6 +8,11 @@ The local application includes a landing page and complete browser flows for the
 PDF/JSON/ZIP reports, private case APIs, bounded Deep diagnostics and development-only Benchmark Lab APIs are implemented. No calibrated AI probability,
 universal authenticity verdict, forensic certification or independent accuracy claim is provided.
 
+The interface uses an obsidian-and-bronze theme, locally served fonts and original optical artwork.
+The landing page includes interactive 3D with motion controls and mobile/reduced-motion fallbacks.
+Design sources and executed verification are recorded in
+[the cinematic UI receipt](docs/implementation_reports/CINEMATIC_UI_RECEIPT_20261117.md).
+
 ## Start the already-installed local build
 
 From the repository root in PowerShell:

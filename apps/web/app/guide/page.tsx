@@ -3,7 +3,6 @@ export default function Page() {
   return (
     <div className="reading-page">
       <div className="page-heading">
-        <p className="eyebrow">A guide to your findings</p>
         <h1>Know what the evidence supports.</h1>
         <p className="intro">
           Use the findings together with the original source and the image’s

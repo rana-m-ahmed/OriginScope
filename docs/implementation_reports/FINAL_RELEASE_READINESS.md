@@ -3,6 +3,10 @@
 **READY_PRIVATE_DEMO on the tested local machine; the complete product/public release remains incomplete.**
 Development runs locally in `.venv` / `.venv-ml`. Docker is not required.
 
+The cinematic website enhancement is recorded in [CINEMATIC_UI_RECEIPT_20261117.md](CINEMATIC_UI_RECEIPT_20261117.md).
+Landing and working screens now share an obsidian/bronze visual system, local fonts and responsive layouts.
+The optical hero has bounded WebGL rendering, motion controls and static fallbacks.
+
 Latest frontend delivery is recorded in [FRONTEND_EXPERIENCE_RECEIPT_20261117.md](FRONTEND_EXPERIENCE_RECEIPT_20261117.md).
 Landing, guided inspection, cases, reports, evaluation and help have responsive browser flows.
 Local cookie sessions support reload recovery, CSRF protection and cross-tab lock. The full real-model backend

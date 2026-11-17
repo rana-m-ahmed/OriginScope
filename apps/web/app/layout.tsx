@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./styles.css";
 import SiteNavigation from "../components/site-navigation";
 import { WorkspaceSessionProvider } from "../components/workspace-session";
@@ -26,9 +28,14 @@ export default function Layout({
               {children}
             </main>
             <footer className="site-footer">
-              <strong>OriginScope</strong>
-              <span>Image evidence, explained clearly.</span>
-              <Link href="/guide#privacy">Privacy and retention</Link>
+              <div>
+                <strong>OriginScope</strong>
+                <p>Image evidence, explained clearly.</p>
+              </div>
+              <div className="footer-links">
+                <Link href="/guide">Methods and guidance</Link>
+                <Link href="/guide#privacy">Privacy and retention</Link>
+              </div>
             </footer>
           </InspectionProvider>
         </WorkspaceSessionProvider>

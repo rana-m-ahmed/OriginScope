@@ -1,113 +1,212 @@
 import Link from "next/link";
+import LandingMotion from "../components/landing-motion";
+import HeroArtwork from "../components/hero-artwork";
+import EvidencePerspectives from "../components/evidence-perspectives";
+
 export default function Page() {
   return (
-    <>
-      <section className="hero">
-        <div>
-          <p className="eyebrow">Your image investigation workspace</p>
-          <h1>
+    <LandingMotion>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <h1 id="hero-title">
             Look closer.
-            <br />
-            Understand the evidence.
+            <span>
+              Understand the <em>evidence.</em>
+            </span>
           </h1>
-          <p className="intro">
-            Explore an image’s history, inspect its technical clues and take
-            away a report you can actually read.
+          <p className="hero-description">
+            An image has more to tell. Explore its history, examine the details,
+            and leave with a clearer understanding.
           </p>
-          <div className="actions">
+          <div className="actions hero-actions">
             <Link className="button" href="/analyze">
-              Inspect an image <span aria-hidden="true">→</span>
+              Inspect an image <span aria-hidden="true">&#8599;</span>
             </Link>
             <Link className="text-link" href="/workspace">
               Open your workspace
             </Link>
           </div>
-          <p className="muted">Private local analysis · JPEG, PNG and WebP</p>
-        </div>
-        <div
-          className="report-example"
-          aria-label="Example of how findings are explained"
-        >
-          <div className="row">
-            <span>What the evidence says</span>
-            <span className="status-chip">Example</span>
-          </div>
-          <h2>A clearer picture of what you know.</h2>
-          <dl className="example-findings">
-            <div>
-              <dt>Image history</dt>
-              <dd>Read declarations and check signer trust.</dd>
-            </div>
-            <div>
-              <dt>Processing clues</dt>
-              <dd>Explore compression and pixel detail.</dd>
-            </div>
-            <div>
-              <dt>Your next step</dt>
-              <dd>Understand which evidence to request.</dd>
-            </div>
-          </dl>
-          <p>Each finding comes with its meaning, limits and sources.</p>
-        </div>
-      </section>
-      <section className="section-block">
-        <div className="section-heading">
-          <p className="eyebrow">From file to understanding</p>
-          <h2>A simple path through a complex question.</h2>
-        </div>
-        <div className="feature-grid">
-          <article>
-            <h3>Bring your image</h3>
-            <p>
-              Select a file and choose a Quick Check or a deeper processing
-              inspection. The original gets a verifiable fingerprint.
-            </p>
-          </article>
-          <article>
-            <h3>Read the findings</h3>
-            <p>
-              See signed history, editable information and model responses with
-              an explanation of what each supports.
-            </p>
-          </article>
-          <article>
-            <h3>Keep the investigation</h3>
-            <p>
-              Generate a readable report, or save evidence and reviewer notes in
-              a private case.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section className="split-section section-block">
-        <div>
-          <p className="eyebrow">Built for careful decisions</p>
-          <h2>Useful findings. Honest uncertainty.</h2>
-        </div>
-        <div>
-          <p>
-            Some images have a signed declaration. Others leave the origin
-            unresolved. OriginScope explains those outcomes and the trust behind
-            them.
+          <p className="hero-footnote">
+            Private local analysis. Your original stays intact.
           </p>
+        </div>
+        <HeroArtwork />
+      </section>
+      <section
+        className="evidence-section"
+        aria-labelledby="evidence-title"
+        data-reveal
+      >
+        <div className="editorial-heading">
+          <h2 id="evidence-title">
+            There is more
+            <br />
+            beneath the <em>surface.</em>
+          </h2>
           <p>
-            Experimental detector responses and compression measurements need
-            context. “Inconclusive” is a result you can investigate further.
+            Follow the image from its original bytes to the clues within.
+            Understand each piece of evidence in context.
           </p>
+        </div>
+        <EvidencePerspectives />
+      </section>
+      <section
+        className="process-section"
+        aria-labelledby="process-title"
+        data-reveal
+      >
+        <div className="editorial-heading">
+          <h2 id="process-title">
+            From a question
+            <br />
+            to a clearer <em>picture.</em>
+          </h2>
           <Link className="text-link" href="/guide">
-            Understand the methods →
+            Explore the methods <span aria-hidden="true">&#8599;</span>
           </Link>
         </div>
-      </section>
-      <section className="cta-panel">
-        <div>
-          <h2>Start with one image.</h2>
-          <p>Follow the evidence, then decide what to do next.</p>
+        <div className="process-grid">
+          <article>
+            <div className="process-symbol symbol-file" aria-hidden="true" />
+            <h3>Bring the image.</h3>
+            <p>
+              Choose a Quick Check or a deeper inspection. Preserve the original
+              and establish its fingerprint.
+            </p>
+          </article>
+          <article>
+            <div className="process-symbol symbol-focus" aria-hidden="true" />
+            <h3>Follow the findings.</h3>
+            <p>
+              Read the history and processing clues, with an explanation of what
+              each result supports.
+            </p>
+          </article>
+          <article>
+            <div className="process-symbol symbol-report" aria-hidden="true" />
+            <h3>Take the evidence.</h3>
+            <p>
+              Download a readable report with visual context, references and
+              clear next steps.
+            </p>
+          </article>
         </div>
+      </section>
+      <section
+        className="report-section"
+        aria-labelledby="report-title"
+        data-reveal
+      >
+        <div className="report-section-copy">
+          <h2 id="report-title">
+            Made to be read.
+            <br />
+            <em>And understood.</em>
+          </h2>
+          <p>
+            A verdict is the beginning of the explanation. Your report connects
+            the findings to their meaning, with visual context, sources and
+            alternative viewpoints.
+          </p>
+          <p className="muted">
+            When the evidence leaves origin unresolved, the report makes that
+            uncertainty clear.
+          </p>
+          <Link className="text-link" href="/guide">
+            How to read your findings <span aria-hidden="true">&#8599;</span>
+          </Link>
+        </div>
+        <div
+          className="report-composition"
+          aria-label="Illustrative report layout"
+        >
+          <div className="report-shadow-sheet" aria-hidden="true" />
+          <article className="report-sheet">
+            <div className="report-sheet-brand">
+              OriginScope <span>Image investigation</span>
+            </div>
+            <p className="report-example-label">Illustrative report</p>
+            <h3>
+              The evidence,
+              <br />
+              <em>explained.</em>
+            </h3>
+            <div className="report-sheet-verdict">
+              <strong>Origin unresolved</strong>
+              <p>
+                Example outcome. The available evidence leaves questions for
+                further review.
+              </p>
+            </div>
+            <dl>
+              <div>
+                <dt>What was found</dt>
+                <dd>Findings linked to completed checks.</dd>
+              </div>
+              <div>
+                <dt>What it means</dt>
+                <dd>Interpretation, context and limits.</dd>
+              </div>
+              <div>
+                <dt>Where to look next</dt>
+                <dd>References and supporting viewpoints.</dd>
+              </div>
+            </dl>
+            <div className="report-sheet-footer">
+              A clear record of what the evidence supports.
+            </div>
+          </article>
+        </div>
+      </section>
+      <section
+        className="case-section"
+        aria-labelledby="case-title"
+        data-reveal
+      >
+        <div>
+          <h2 id="case-title">
+            Keep the whole
+            <br />
+            <em>investigation.</em>
+          </h2>
+          <p>
+            Bring images, reviewer notes and report revisions together in a
+            private case. Return when the next piece of evidence arrives.
+          </p>
+          <Link className="text-link" href="/workspace">
+            Open your cases <span aria-hidden="true">&#8599;</span>
+          </Link>
+        </div>
+        <div className="case-outline">
+          <div>
+            <h3>Images and originals</h3>
+            <p>Evidence with explicit retention.</p>
+          </div>
+          <div>
+            <h3>Your observations</h3>
+            <p>Versioned notes with reviewer context.</p>
+          </div>
+          <div>
+            <h3>A record to return to</h3>
+            <p>Analysis, reports and case history.</p>
+          </div>
+        </div>
+      </section>
+      <section
+        className="closing-section"
+        aria-labelledby="closing-title"
+        data-reveal
+      >
+        <p>Every image is worth a closer look.</p>
+        <h2 id="closing-title">
+          Start with
+          <br />
+          <em>one image.</em>
+        </h2>
         <Link className="button" href="/analyze">
-          Start an inspection
+          Start an inspection <span aria-hidden="true">&#8599;</span>
         </Link>
       </section>
-    </>
+    </LandingMotion>
   );
 }

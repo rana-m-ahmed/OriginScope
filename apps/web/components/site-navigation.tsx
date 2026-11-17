@@ -12,7 +12,8 @@ export default function SiteNavigation() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" href="/">
+        <Link className="brand" href="/" aria-label="OriginScope home">
+          <span className="brand-mark" aria-hidden="true" />
           Origin<span>Scope</span>
         </Link>
         <nav aria-label="Main navigation">

@@ -1,5 +1,14 @@
 # Architecture as built
 
+## Cinematic frontend, 2026-11-17
+
+The shared CSS theme uses obsidian, ivory and bronze with locally served Instrument fonts.
+The landing page composes original optical artwork, an isolated lazy Three.js scene, selectable evidence
+perspectives and native reveal animations. `hero-artwork.tsx` owns responsive/reduced-motion/failure selection,
+while `optical-scene.ts` owns disposable WebGL resources and bounded rendering. Three.js loads after the poster
+only for motion-enabled screens at least 768px wide. Working routes use the same tokens and restrained motion.
+See CINEMATIC_UI_RECEIPT_20261117.md and cinematic-ui-verification.json for design sources and verification.
+
 ## Frontend experience and local sessions, 2026-11-17
 
 The App Router provides landing, guided inspection, private cases, evaluation and methods/privacy routes.
