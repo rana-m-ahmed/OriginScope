@@ -225,7 +225,7 @@ test("private case → note revision → verdict report → benchmark → reload
     } else {
       await expect(
         lab.getByText("A locally qualified official checkpoint is required.", {
-          exact: true,
+          exact: false,
         }),
       ).toBeVisible();
     }

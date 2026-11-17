@@ -1,14 +1,16 @@
 import { expect, test } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import fs from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 
 const root = path.resolve(__dirname, "../../..");
-const python = path.join(
+const localPython = path.join(
   root,
   ".venv",
   process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
 );
+const python = fs.existsSync(localPython) ? localPython : "python";
 const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
   "base64",
