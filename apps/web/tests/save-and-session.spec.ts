@@ -81,19 +81,30 @@ test("save a temporary inspection, restore after reload and lock every open tab"
       }),
     ).toBeVisible();
     await expect(page.getByLabel("Workspace key")).toHaveCount(0);
+    if (info.project.use.viewport!.width <= 900) {
+      const chooser = page.getByRole("button", {
+        name: "Choose or create a case",
+      });
+      await expect(chooser).toHaveAttribute("aria-expanded", "false");
+      await expect(page.getByLabel("Search cases")).toBeHidden();
+      await chooser.click();
+      await expect(page.getByLabel("Search cases")).toBeVisible();
+      await chooser.click();
+      await expect(page.getByLabel("Search cases")).toBeHidden();
+    }
     const selected = page.getByRole("region", {
       name: "Selected case",
       exact: true,
     });
     await selected.getByRole("button", { name: "Notes", exact: true }).click();
     await page
-      .getByLabel("Unverified human note", { exact: true })
+      .getByLabel("Reviewer note", { exact: true })
       .fill("Draft survives switching tasks");
     await selected.getByRole("button", { name: "Images", exact: true }).click();
     await selected.getByRole("button", { name: "Notes", exact: true }).click();
-    await expect(
-      page.getByLabel("Unverified human note", { exact: true }),
-    ).toHaveValue("Draft survives switching tasks");
+    await expect(page.getByLabel("Reviewer note", { exact: true })).toHaveValue(
+      "Draft survives switching tasks",
+    );
     expect(
       (
         await new AxeBuilder({ page })

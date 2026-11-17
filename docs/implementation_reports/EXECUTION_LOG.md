@@ -193,3 +193,7 @@ Completed the planned mixed-audience frontend with landing, guided inspection, p
 # Cinematic frontend enhancement, 2026-11-17
 
 Implemented the selected obsidian/bronze visual system, self-hosted Instrument fonts, original optical artwork, an isolated Three.js assembly, motion controls, reduced-motion/mobile/WebGL fallbacks and responsive editorial landing sections. Updated all working routes through shared tokens and retained their typed workflows. Added browser checks for evidence perspectives, motion controls, offscreen suspension, context loss, fallback and cleanup. Backend regression passed 114 tests with four opt-in skips. Production build, Ruff, contracts and dependency checks passed. See CINEMATIC_UI_RECEIPT_20261117.md and cinematic-ui-verification.json for final browser totals, source hashes, artwork prompt and design research.
+
+# Identity and UX refinement, 2026-11-17
+
+Added the original Optical O identity and exports, shortened the landing page, introduced method-specific illustrations and an existing owned sample report, simplified report downloads and verification detail, added validated drag-and-drop, and made mobile case navigation compact. Explicit motion-off choice survives navigation and reload through a nonsecret preference. Final local browser verification passed 40 workflows in 260.81 seconds. Backend regression passed 114 tests with four opt-in skips. Build, type checking, Ruff, generated contracts and dependency checks passed. See UI_REFINEMENT_RECEIPT_20261117.md and ui-refinement-verification.json.

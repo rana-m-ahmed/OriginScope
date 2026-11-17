@@ -22,8 +22,7 @@ export default function PrivateWorkspace({
   if (!session)
     return (
       <section className="panel unlock-panel">
-        <p className="eyebrow">Your private workspace</p>
-        <h2>Pick up where you left off.</h2>
+        <h2>Open your workspace</h2>
         <p>
           Enter the workspace key supplied by your local administrator. Your
           cases and reports will be available after unlocking.
@@ -78,14 +77,17 @@ export default function PrivateWorkspace({
       <section className="workspace-identity row">
         <div>
           <h2>{session.owner.label}</h2>
-          <p className="muted">
-            Session available until{" "}
-            {new Date(session.expires_at * 1000).toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-            . Inactivity can require another unlock.
-          </p>
+          <details className="session-details">
+            <summary>Session details</summary>
+            <p className="muted">
+              Session available until{" "}
+              {new Date(session.expires_at * 1000).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+              . Inactivity can require another unlock.
+            </p>
+          </details>
         </div>
         <button
           className="secondary"

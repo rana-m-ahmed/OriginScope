@@ -21,7 +21,9 @@ test("keyboard navigation, help, invalid input and missing page recovery", async
     mimeType: "image/gif",
     buffer: Buffer.from("GIF89a"),
   });
-  await page.getByRole("button", { name: "Upload and inspect" }).click();
+  await expect(
+    page.getByRole("button", { name: "Upload and inspect" }),
+  ).toBeDisabled();
   await expect(
     page.getByText("Choose a JPEG, PNG or still WebP image.", { exact: true }),
   ).toBeVisible();

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
 import { api, apiUrl, auth } from "./api";
 import { message, unwrap, verifiedDownload } from "./workspace-utils";
@@ -10,6 +10,13 @@ import SaveToCase from "./save-to-case";
 import { useInspection } from "./inspection-session";
 
 type Receipt = components["schemas"]["UploadReceipt"];
+function fileError(file: File) {
+  if (file.size > 20 * 1024 * 1024)
+    return "Choose an image no larger than 20 MiB.";
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
+    return "Choose a JPEG, PNG or still WebP image.";
+  return "";
+}
 export default function Workbench() {
   const {
     evidence,
@@ -28,6 +35,29 @@ export default function Workbench() {
   const [preview, setPreview] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [retry, setRetry] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!picker.current) return;
+    if (!file) {
+      picker.current.value = "";
+      return;
+    }
+    const selection = new DataTransfer();
+    selection.items.add(file);
+    picker.current.files = selection.files;
+  }, [file]);
+  function selectFile(files: File[]) {
+    if (busy) return;
+    const error =
+      files.length > 1
+        ? "Choose one image at a time."
+        : files[0]
+          ? fileError(files[0])
+          : "";
+    setNotice(error);
+    setFile(error ? null : (files[0] ?? null));
+  }
   const pending = !!analysis && ["QUEUED", "RUNNING"].includes(analysis.status);
   useEffect(() => {
     if (!evidence) return;
@@ -127,12 +157,9 @@ export default function Workbench() {
   async function upload(event: React.FormEvent) {
     event.preventDefault();
     if (!file) return;
-    if (file.size > 20 * 1024 * 1024) {
-      setNotice("Choose an image no larger than 20 MiB.");
-      return;
-    }
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      setNotice("Choose a JPEG, PNG or still WebP image.");
+    const error = fileError(file);
+    if (error) {
+      setNotice(error);
       return;
     }
     if (intent.current?.file !== file)
@@ -196,20 +223,45 @@ export default function Workbench() {
         <li>Keep or export</li>
       </ol>
       {!evidence && (
-        <form onSubmit={upload} className="panel upload-panel">
-          <h2>Choose your image</h2>
-          <label htmlFor="image">Select an image</label>
-          <input
-            id="image"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            disabled={busy}
-            onChange={(event) => {
-              setFile(event.target.files?.[0] ?? null);
-              setNotice("");
+        <form onSubmit={upload} className="panel upload-panel" aria-busy={busy}>
+          <h2>Choose an image</h2>
+          <div
+            className={`upload-dropzone${dragging ? " is-dragging" : ""}`}
+            onDragOver={(event) => {
+              event.preventDefault();
+              event.dataTransfer.dropEffect = busy ? "none" : "copy";
+              if (!busy) setDragging(true);
             }}
-            aria-describedby="image-help"
-          />
+            onDragLeave={(event) => {
+              if (
+                !event.currentTarget.contains(
+                  event.relatedTarget as Node | null,
+                )
+              )
+                setDragging(false);
+            }}
+            onDrop={(event) => {
+              event.preventDefault();
+              setDragging(false);
+              if (!busy) selectFile(Array.from(event.dataTransfer.files));
+            }}
+          >
+            <p>Drop one image here or choose a file.</p>
+            <label htmlFor="image" className="sr-only">
+              Select an image
+            </label>
+            <input
+              ref={picker}
+              id="image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              disabled={busy}
+              onChange={(event) => {
+                selectFile(Array.from(event.target.files ?? []));
+              }}
+              aria-describedby="image-help"
+            />
+          </div>
           <p id="image-help" className="muted">
             JPEG, PNG or still WebP. Up to 20 MiB and 30 megapixels.
           </p>
@@ -257,9 +309,8 @@ export default function Workbench() {
             </label>
           </fieldset>
           <p className="muted">
-            Temporary access lasts 24 hours. Internal navigation keeps your
-            access in memory. Save to a case before reloading or closing this
-            tab.
+            Temporary access lasts 24 hours. Save to a case to keep access after
+            reloading or closing this tab.
           </p>
           <button disabled={busy || !file}>
             {busy ? "Uploading and validating..." : "Upload and inspect"}
@@ -361,7 +412,7 @@ export default function Workbench() {
                         evidence.access_token,
                         "analysis.json",
                       );
-                      setNotice("Analysis export SHA-256 verified.");
+                      setNotice("Analysis downloaded and verified.");
                     } catch (error) {
                       setNotice(message(error));
                     }

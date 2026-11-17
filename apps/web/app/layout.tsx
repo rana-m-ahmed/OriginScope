@@ -6,11 +6,19 @@ import "./styles.css";
 import SiteNavigation from "../components/site-navigation";
 import { WorkspaceSessionProvider } from "../components/workspace-session";
 import { InspectionProvider } from "../components/inspection-session";
+import Brand from "../components/brand";
 export const metadata: Metadata = {
   title: "OriginScope | Image evidence workbench",
   description:
     "Inspect image evidence, preserve original bytes and understand method limitations.",
   robots: { index: false, follow: false },
+  icons: {
+    icon: [
+      { url: "/brand/icon.svg", type: "image/svg+xml" },
+      { url: "/brand/icon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/brand/apple-touch-icon.png",
+  },
 };
 export default function Layout({
   children,
@@ -29,7 +37,9 @@ export default function Layout({
             </main>
             <footer className="site-footer">
               <div>
-                <strong>OriginScope</strong>
+                <Link className="brand" href="/" aria-label="OriginScope home">
+                  <Brand />
+                </Link>
                 <p>Image evidence, explained clearly.</p>
               </div>
               <div className="footer-links">

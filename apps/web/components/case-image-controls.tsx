@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { api, apiUrl, auth } from "./api";
 import { message, unwrap, verifiedDownload } from "./workspace-utils";
+import DownloadFeedback from "./download-feedback";
 
 export default function CaseImageControls({
   caseId,
@@ -17,6 +18,7 @@ export default function CaseImageControls({
   const [show, setShow] = useState(false);
   const [url, setUrl] = useState("");
   const [notice, setNotice] = useState("");
+  const [digest, setDigest] = useState("");
   const [busy, setBusy] = useState(false);
   const [days, setDays] = useState(1);
   const [consent, setConsent] = useState(false);
@@ -72,10 +74,15 @@ export default function CaseImageControls({
           disabled={busy}
           onClick={async () => {
             setBusy(true);
+            setDigest("");
             try {
-              setNotice(
-                `Original SHA-256 verified: ${await verifiedDownload(`/v1/evidence/${evidenceId}/content`, token, "original-image")}`,
+              const hash = await verifiedDownload(
+                `/v1/evidence/${evidenceId}/content`,
+                token,
+                "original-image",
               );
+              setDigest(hash);
+              setNotice("Original downloaded and verified.");
             } catch (e) {
               setNotice(message(e));
             } finally {
@@ -104,6 +111,7 @@ export default function CaseImageControls({
             e.preventDefault();
             if (!consent) return;
             setBusy(true);
+            setDigest("");
             try {
               unwrap(
                 await api.POST("/v1/cases/{case_id}/evidence", {
@@ -145,7 +153,7 @@ export default function CaseImageControls({
           <button disabled={busy || !consent}>Update case retention</button>
         </form>
       </details>
-      <p role="status">{notice}</p>
+      <DownloadFeedback message={notice} sha256={digest} />
     </>
   );
 }

@@ -1,5 +1,14 @@
 # Architecture as built
 
+## Identity and interaction refinement, 2026-11-17
+
+`brand.tsx` supplies the Optical O identity, with exported assets in `apps/web/public/brand/`.
+The landing uses distinct method illustrations and a static owned QA PDF sample. File selection and drop handling
+share validation in the workbench. `download-feedback.tsx` provides concise verification feedback with optional
+digest detail. Export controls keep PDF primary, and selected mobile cases use a compact sidebar disclosure.
+The nonsecret `originscope.motion` preference stores only an explicit motion-off setting. Credentials retain their
+existing cookie/in-memory boundaries. See UI_REFINEMENT_RECEIPT_20261117.md for executed verification and scope.
+
 ## Cinematic frontend, 2026-11-17
 
 The shared CSS theme uses obsidian, ivory and bronze with locally served Instrument fonts.

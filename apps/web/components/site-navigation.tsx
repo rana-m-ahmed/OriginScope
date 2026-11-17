@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Brand from "./brand";
 const links = [
   ["/analyze", "Inspect"],
   ["/workspace", "Cases"],
@@ -13,8 +14,7 @@ export default function SiteNavigation() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="OriginScope home">
-          <span className="brand-mark" aria-hidden="true" />
-          Origin<span>Scope</span>
+          <Brand />
         </Link>
         <nav aria-label="Main navigation">
           {links.map(([href, label]) => (

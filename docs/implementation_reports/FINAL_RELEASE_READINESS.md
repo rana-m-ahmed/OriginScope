@@ -3,6 +3,10 @@
 **READY_PRIVATE_DEMO on the tested local machine; the complete product/public release remains incomplete.**
 Development runs locally in `.venv` / `.venv-ml`. Docker is not required.
 
+The latest identity and UX refinement is recorded in [UI_REFINEMENT_RECEIPT_20261117.md](UI_REFINEMENT_RECEIPT_20261117.md).
+It adds the Optical O logo, shorter landing copy, distinct method illustrations, an owned sample report,
+drag-and-drop validation, focused export controls, persistent motion-off preference and compact mobile cases.
+
 The cinematic website enhancement is recorded in [CINEMATIC_UI_RECEIPT_20261117.md](CINEMATIC_UI_RECEIPT_20261117.md).
 Landing and working screens now share an obsidian/bronze visual system, local fonts and responsive layouts.
 The optical hero has bounded WebGL rendering, motion controls and static fallbacks.

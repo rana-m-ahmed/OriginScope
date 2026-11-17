@@ -7,6 +7,7 @@ import CaseAnalysis from "./case-analysis";
 import BenchmarkManager from "./benchmark-manager";
 import CaseImageControls from "./case-image-controls";
 import ConfirmAction from "./confirm-action";
+import DownloadFeedback from "./download-feedback";
 
 type Case = components["schemas"]["CaseInfo"];
 type Summary = components["schemas"]["CaseSummary"];
@@ -21,8 +22,13 @@ export default function CaseManager({
   mode?: "cases" | "benchmarks";
 }) {
   const [search, setSearch] = useState("");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerButton = useRef<HTMLButtonElement>(null);
   function choose(id: string) {
     setSelected(id);
+    setPickerOpen(false);
+    if (id && matchMedia("(max-width: 900px)").matches)
+      requestAnimationFrame(() => pickerButton.current?.focus());
     const url = new URL(window.location.href);
     if (id) url.searchParams.set("case", id);
     else url.searchParams.delete("case");
@@ -133,56 +139,72 @@ export default function CaseManager({
         </>
       ) : (
         <div className="case-layout">
-          <aside className="panel case-sidebar">
-            <h2>Cases</h2>
-            <label htmlFor="case-search">Search cases</label>
-            <input
-              id="case-search"
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-            <ul className="case-list">
-              {items
-                .filter((item) =>
-                  item.title.toLowerCase().includes(search.toLowerCase()),
-                )
-                .map((item) => (
-                  <li key={item.case_id}>
-                    <button
-                      className="case-link"
-                      aria-current={
-                        selected === item.case_id ? "page" : undefined
-                      }
-                      onClick={() => choose(item.case_id)}
-                    >
-                      {item.title}
-                      <small>
-                        Updated{" "}
-                        {new Date(item.updated_at * 1000).toLocaleDateString()}
-                      </small>
-                    </button>
-                  </li>
-                ))}
-            </ul>
-            {search &&
-              !items.some((item) =>
-                item.title.toLowerCase().includes(search.toLowerCase()),
-              ) && <p>No cases match your search.</p>}
-            <form onSubmit={create}>
-              <h3>Create a case</h3>
-              <label htmlFor="case-title">New case title</label>
+          <aside
+            className={`panel case-sidebar${selected ? " has-selection" : ""}${pickerOpen ? " is-open" : ""}`}
+          >
+            <button
+              ref={pickerButton}
+              className="secondary case-picker-toggle"
+              type="button"
+              aria-expanded={pickerOpen || !selected}
+              aria-controls="case-picker-content"
+              onClick={() => setPickerOpen(!pickerOpen)}
+            >
+              Choose or create a case
+            </button>
+            <div id="case-picker-content" className="case-picker-content">
+              <h2>Cases</h2>
+              <label htmlFor="case-search">Search cases</label>
               <input
-                id="case-title"
-                maxLength={160}
-                value={title}
-                onChange={(event) => setTitle(event.target.value)}
-                required
-                disabled={busy}
+                id="case-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
               />
-              <button disabled={busy || !title.trim()}>Create case</button>
-            </form>
-            <p role="alert">{error}</p>
+              <ul className="case-list">
+                {items
+                  .filter((item) =>
+                    item.title.toLowerCase().includes(search.toLowerCase()),
+                  )
+                  .map((item) => (
+                    <li key={item.case_id}>
+                      <button
+                        className="case-link"
+                        aria-current={
+                          selected === item.case_id ? "page" : undefined
+                        }
+                        onClick={() => choose(item.case_id)}
+                      >
+                        {item.title}
+                        <small>
+                          Updated{" "}
+                          {new Date(
+                            item.updated_at * 1000,
+                          ).toLocaleDateString()}
+                        </small>
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+              {search &&
+                !items.some((item) =>
+                  item.title.toLowerCase().includes(search.toLowerCase()),
+                ) && <p>No cases match your search.</p>}
+              <form onSubmit={create}>
+                <h3>Create a case</h3>
+                <label htmlFor="case-title">New case title</label>
+                <input
+                  id="case-title"
+                  maxLength={160}
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  required
+                  disabled={busy}
+                />
+                <button disabled={busy || !title.trim()}>Create case</button>
+              </form>
+              <p role="alert">{error}</p>
+            </div>
           </aside>
           <div>
             {selected ? (
@@ -200,7 +222,7 @@ export default function CaseManager({
               />
             ) : (
               <section className="panel empty-state">
-                <h2>Give your investigation a home.</h2>
+                <h2>Open or create a case</h2>
                 <p>
                   Create a case to keep images, reviewer notes and report
                   revisions together. Select an existing case to continue.
@@ -230,6 +252,7 @@ function CaseDetail({
   const [data, setData] = useState<Case | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [digest, setDigest] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [days, setDays] = useState(1);
   const [consent, setConsent] = useState(false);
@@ -296,6 +319,7 @@ function CaseDetail({
   async function action(work: () => Promise<void>) {
     setBusy(true);
     setNotice("");
+    setDigest("");
     try {
       await work();
     } catch (e) {
@@ -390,10 +414,10 @@ function CaseDetail({
           </button>
         </div>
         <p>
-          Case revision {data.version} · {data.evidence.length} live{" "}
+          {data.evidence.length}{" "}
           {data.evidence.length === 1 ? "image" : "images"}
         </p>
-        <p role="status">{notice}</p>
+        <DownloadFeedback message={notice} sha256={digest} />
         <nav className="section-nav" aria-label="Case sections">
           {[
             ["images", "Images"],
@@ -568,7 +592,11 @@ function CaseDetail({
           ))}
         </section>
         <section hidden={view !== "notes"} aria-label="Case notes">
-          <h3>Human notes</h3>
+          <h3>Reviewer notes</h3>
+          <p className="muted">
+            Reviewer observations are unverified statements, separate from
+            automated findings.
+          </p>
           <form onSubmit={addNote}>
             <label htmlFor="note-scope">Note applies to</label>
             <select
@@ -583,7 +611,7 @@ function CaseDetail({
                 </option>
               ))}
             </select>
-            <label htmlFor="case-note">Unverified human note</label>
+            <label htmlFor="case-note">Reviewer note</label>
             <textarea
               id="case-note"
               maxLength={4000}
@@ -592,7 +620,7 @@ function CaseDetail({
               required
               disabled={busy}
             />
-            <button disabled={busy || !note.trim()}>Add human note</button>
+            <button disabled={busy || !note.trim()}>Add note</button>
           </form>
           {data.notes.map((value) => (
             <NoteEditor
@@ -605,6 +633,7 @@ function CaseDetail({
           ))}
         </section>
         <section hidden={view !== "history"} aria-label="Case history">
+          <p className="muted">Case revision {data.version}</p>
           <details open>
             <summary>Analysis and report history (latest 100)</summary>
             <button
@@ -641,7 +670,8 @@ function CaseDetail({
                             token,
                             "case-report.pdf",
                           );
-                          setNotice(`Report SHA-256 verified: ${hash}`);
+                          setDigest(hash);
+                          setNotice("Report downloaded and verified.");
                         })
                       }
                     >
@@ -807,13 +837,14 @@ function NoteEditor({
   return (
     <article className="evidence-item">
       <p>{note.text}</p>
-      <small>Human statement · revision {note.revision}</small>
+      <small>Reviewer note · revision {note.revision}</small>
       <details>
         <summary>Revise note or read history</summary>
         <p>
-          Save checks the revision you loaded; concurrent edits are rejected.
+          If someone updates this note first, reload it before saving your
+          changes.
         </p>
-        <label htmlFor={`revise-${note.note_id}`}>Revised human note</label>
+        <label htmlFor={`revise-${note.note_id}`}>Revised reviewer note</label>
         <textarea
           id={`revise-${note.note_id}`}
           value={text}

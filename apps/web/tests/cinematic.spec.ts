@@ -17,13 +17,13 @@ test("reduced motion keeps the complete landing usable and evidence views select
   await page.getByRole("button", { name: "Its history", exact: true }).click();
   await expect(
     page.getByRole("heading", {
-      name: "A declaration deserves a closer look.",
+      name: "Signed image history",
     }),
   ).toBeVisible();
   await page.getByRole("button", { name: "The details", exact: true }).click();
   await expect(
     page.getByRole("heading", {
-      name: "Look at what processing leaves behind.",
+      name: "Processing clues",
     }),
   ).toBeVisible();
   expect(
@@ -34,7 +34,7 @@ test("reduced motion keeps the complete landing usable and evidence views select
     ).violations,
   ).toEqual([]);
   await page
-    .getByRole("heading", { name: "Start with one image." })
+    .getByRole("heading", { name: "Saved investigations." })
     .scrollIntoViewIfNeeded();
   expect(
     await page.evaluate(
@@ -68,11 +68,12 @@ test("optical scene responds to motion controls and sleeps offscreen", async ({
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(art).toHaveAttribute("data-scene-state", "poster");
   await page.getByRole("button", { name: "Motion off" }).click();
+  await art.scrollIntoViewIfNeeded();
   await expect(art).toHaveAttribute("data-scene-state", "ready", {
     timeout: 30000,
   });
   await page
-    .getByRole("heading", { name: "Keep the whole investigation." })
+    .getByRole("heading", { name: "Saved investigations." })
     .scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
   const frames = await page
@@ -94,6 +95,38 @@ test("optical scene responds to motion controls and sleeps offscreen", async ({
   );
   await page.getByRole("link", { name: "Guide", exact: true }).click();
   await expect(page.locator("canvas")).toHaveCount(0);
+});
+
+test("motion choice survives navigation and reload with usable branding and sample PDF", async ({
+  page,
+  request,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Motion on" }).click();
+  await page.getByRole("link", { name: "Guide", exact: true }).click();
+  await page
+    .locator("header")
+    .getByRole("link", { name: "OriginScope home" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Motion off" }),
+  ).toHaveAttribute("aria-pressed", "false");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Motion off" })).toBeVisible();
+  await expect(page.locator("canvas")).toHaveCount(0);
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([
+    "originscope.motion",
+  ]);
+  await expect(page.locator("header .brand-symbol")).toBeVisible();
+  const sample = await request.get("/samples/example-report.pdf");
+  expect(sample.status()).toBe(200);
+  expect((await sample.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await expect(
+    page.getByRole("link", { name: "View sample report", exact: false }),
+  ).toHaveAttribute("href", "/samples/example-report.pdf");
+  const icon = await request.get("/brand/icon-32.png");
+  expect(icon.status()).toBe(200);
 });
 
 test("unavailable WebGL retains artwork and inspection entry", async ({

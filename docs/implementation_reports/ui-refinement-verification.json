@@ -1,0 +1,364 @@
+{
+  "recorded_at_utc": "2026-11-17T16:12:34.223402+00:00",
+  "scope": "Optical O identity, content and frontend interaction refinement with real local services.",
+  "browser": {
+    "stats": {
+      "startTime": "2026-11-17T16:06:03.166Z",
+      "duration": 260808.83000000002,
+      "expected": 40,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "workflows": [
+      {
+        "viewport": "360px",
+        "workflow": "reduced motion keeps the complete landing usable and evidence views selectable",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "reduced motion keeps the complete landing usable and evidence views selectable",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "reduced motion keeps the complete landing usable and evidence views selectable",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "reduced motion keeps the complete landing usable and evidence views selectable",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "optical scene responds to motion controls and sleeps offscreen",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "optical scene responds to motion controls and sleeps offscreen",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "optical scene responds to motion controls and sleeps offscreen",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "optical scene responds to motion controls and sleeps offscreen",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "motion choice survives navigation and reload with usable branding and sample PDF",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "motion choice survives navigation and reload with usable branding and sample PDF",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "motion choice survives navigation and reload with usable branding and sample PDF",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "motion choice survives navigation and reload with usable branding and sample PDF",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "unavailable WebGL retains artwork and inspection entry",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "unavailable WebGL retains artwork and inspection entry",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "unavailable WebGL retains artwork and inspection entry",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "unavailable WebGL retains artwork and inspection entry",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "keyboard navigation, help, invalid input and missing page recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "keyboard navigation, help, invalid input and missing page recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "keyboard navigation, help, invalid input and missing page recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "keyboard navigation, help, invalid input and missing page recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "a committed upload with a lost response retries the same intent",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "a committed upload with a lost response retries the same intent",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "a committed upload with a lost response retries the same intent",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "a committed upload with a lost response retries the same intent",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "landing to inspection, readable findings, verified report and confirmed deletion",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "landing to inspection, readable findings, verified report and confirmed deletion",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "landing to inspection, readable findings, verified report and confirmed deletion",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "landing to inspection, readable findings, verified report and confirmed deletion",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "save a temporary inspection, restore after reload and lock every open tab",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "save a temporary inspection, restore after reload and lock every open tab",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "save a temporary inspection, restore after reload and lock every open tab",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "save a temporary inspection, restore after reload and lock every open tab",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "drop rejects invalid selections and ignores replacement while uploading",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "drop rejects invalid selections and ignores replacement while uploading",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "drop rejects invalid selections and ignores replacement while uploading",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "drop rejects invalid selections and ignores replacement while uploading",
+        "status": "passed"
+      },
+      {
+        "viewport": "360px",
+        "workflow": "private case \u2192 note revision \u2192 verdict report \u2192 benchmark \u2192 reload recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "768px",
+        "workflow": "private case \u2192 note revision \u2192 verdict report \u2192 benchmark \u2192 reload recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "1024px",
+        "workflow": "private case \u2192 note revision \u2192 verdict report \u2192 benchmark \u2192 reload recovery",
+        "status": "passed"
+      },
+      {
+        "viewport": "1440px",
+        "workflow": "private case \u2192 note revision \u2192 verdict report \u2192 benchmark \u2192 reload recovery",
+        "status": "passed"
+      }
+    ],
+    "qualified_model_enabled": true,
+    "axe_tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "axe_violations": 0
+  },
+  "backend": {
+    "passed": 114,
+    "opt_in_skipped": 4,
+    "warnings": 1,
+    "duration_seconds": 102.35
+  },
+  "visual_checks": [
+    {
+      "width": 360,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "errors": []
+    }
+  ],
+  "npm_vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "sample_source": "docs/implementation_reports/sample-consumer-report/report.pdf",
+  "assets": {
+    "apps/web/public/brand/apple-touch-icon.png": {
+      "bytes": 7306,
+      "sha256": "2b6af17a334a8cf315ff6341aef6099ee991b0289eb95ca18b4460636b9d39d1"
+    },
+    "apps/web/public/brand/FONT-LICENSE.txt": {
+      "bytes": 4538,
+      "sha256": "c27a3c53c3beed7f5c26853afa15991478ff7145d3754a36b0382f84e10c0d03"
+    },
+    "apps/web/public/brand/icon-32.png": {
+      "bytes": 1238,
+      "sha256": "c5cf71173ef1dbe8ba45b0f8a9ce9ab11d93a3ad3a2805a968f53d4504457975"
+    },
+    "apps/web/public/brand/icon-512.png": {
+      "bytes": 27286,
+      "sha256": "dd1c1d58ecd6d69643a94ace2867252061d561ea4c7aa84fe50825f116dad1d4"
+    },
+    "apps/web/public/brand/icon.svg": {
+      "bytes": 374,
+      "sha256": "3297fce4025c1315211c1055563c53480e71f6b3ea590214e8ab0daae6c3e316"
+    },
+    "apps/web/public/brand/mark-dark.svg": {
+      "bytes": 322,
+      "sha256": "225c805c233ec17acf094d3f9b7335ca31e778858abdce4e9a196b3cc96dea91"
+    },
+    "apps/web/public/brand/mark-light.svg": {
+      "bytes": 322,
+      "sha256": "51bdcf100b8e01e780601e7baaa114811788ef3d4454ad543fec9210807035ee"
+    },
+    "apps/web/public/brand/mark.svg": {
+      "bytes": 322,
+      "sha256": "f96c70813ea4bf89505f99253f2bff2c981e7b1bf27ed520fb3efd8c557e787b"
+    },
+    "apps/web/public/brand/wordmark-dark.svg": {
+      "bytes": 13972,
+      "sha256": "6ffb02ca84719034ccf0e8175892a52e5bf3b0098a39fb69aca17e76a6a819ca"
+    },
+    "apps/web/public/brand/wordmark.svg": {
+      "bytes": 13972,
+      "sha256": "741c9f3ef65e0c0cb6ca5d691124a31116b4ff5bf218de6d10c5b8694155939a"
+    },
+    "apps/web/public/samples/example-report.pdf": {
+      "bytes": 452168,
+      "sha256": "4b5048b5f7462f251b8b29e76908040bc7923ec42ea5c59c7a12a17d58017ecd"
+    },
+    "apps/web/public/samples/report-cover.webp": {
+      "bytes": 52616,
+      "sha256": "eb800251960a47f2c04582b40c97f709d65aa768acf9a79545c823cc384f050e"
+    }
+  },
+  "other_checks": [
+    "Production build",
+    "TypeScript",
+    "Ruff",
+    "OpenAPI export",
+    "Generated TS contracts",
+    "pip check"
+  ],
+  "source_hash_format": "SHA-256 of source bytes normalized from CRLF to LF",
+  "source_hashes": {
+    "apps/web/app/analyze/page.tsx": "071a3e1cbbd2ffaecbc3c892942dece91bcc91b1a8e3dfd1befb8aa2715b0dc7",
+    "apps/web/app/benchmarks/page.tsx": "bdb5951a66951c872e2e67c43ad58025720adcc0892072a97a18a631ec904cfe",
+    "apps/web/app/error.tsx": "f03a705ea77d723d7e9b987ef8941567efa61359c755bec05106b5520fb70de4",
+    "apps/web/app/guide/page.tsx": "b8b656528b63a0574934ca208605334cf3ecc00f8095ff5c22f4dfd0da034ebd",
+    "apps/web/app/layout.tsx": "d19c162c72c42917bdd7a09d0d5fe11a071b7fea8ae8d98d0201c0d879ae044a",
+    "apps/web/app/not-found.tsx": "1f750a511be910903d4f552b5ea892321d7b3e3dbd449ffe101c27a0ab31599f",
+    "apps/web/app/page.tsx": "1d5b841f4084859f0d2d5dbb1770f319bc7f8083a9cf87f71b98e616a669e681",
+    "apps/web/app/styles.css": "a6b0d4eb62861a8337e92a92631023d69e1c92033d73c068ecdb80e68daac6da",
+    "apps/web/app/workspace/page.tsx": "82f627b36d3ff0a263ad5c43482619b0fe9116b53def1b1e8fca0f6c6287431f",
+    "apps/web/components/analysis-view.tsx": "ad96f28e920957cb9bcd22e385041657d30d3e36cb308956063a225acca89ce7",
+    "apps/web/components/api.ts": "32a93240624ac507070a2de3e8f43ea36543e9d1186e91b9db84ea4ae908f7c6",
+    "apps/web/components/benchmark-manager.tsx": "7c777a74f1fd02602039329eeeed7bd9513c6c8c10e27294e21960f0ef2c3cdf",
+    "apps/web/components/brand.tsx": "ec6b128a842853008d7810c5e0a7404873f8a1e320a46cb1a5e19108b47f8120",
+    "apps/web/components/case-analysis.tsx": "567a7893fce204dd3388ea36863d2415b61899d33e6c46a48ca2df038bc3ffa5",
+    "apps/web/components/case-image-controls.tsx": "c75b6fe82619517b899d903c7f4bd6f6ec67689c44a5bccbcc117865070791b8",
+    "apps/web/components/case-manager.tsx": "d73577b47c2ca270681c3790c6a2b55e2e579c586501bc4971cfd855ad22a802",
+    "apps/web/components/confirm-action.tsx": "8bf89a09dc30e93f41818ffed76f26e86050919f9f8a37492558fc01847c98b2",
+    "apps/web/components/download-feedback.tsx": "97f36696528df81a1a250f45862a80879bcd81f3e12ed8bfc3ea5618743e5f04",
+    "apps/web/components/evidence-perspectives.tsx": "48fb17f264bba3e0c00f7da959cd733eed4d79b2503712c7a0ab7ec5443778c5",
+    "apps/web/components/hero-artwork.tsx": "214906e74edf2850dad7b0cf356d81dc55ef420a42777273e01e8bb167763161",
+    "apps/web/components/inspection-session.tsx": "bb733840de6871f370b5a5e50731b5dafad4875eca712af4e875dcaeed2212bc",
+    "apps/web/components/landing-motion.tsx": "e05ee2823540df84b9fd3a0223fe1d00289c1ddc24f6d0ec7974c56b160f3a29",
+    "apps/web/components/optical-scene.ts": "4e3b21112a6de02835c48f483135f84f9c5dd7f50f52cf48a3270bfbae01d3a0",
+    "apps/web/components/private-workspace.tsx": "887fbc13a76b6193a5d7096fa3903f618ec5b721004583057d896b26e86b68e9",
+    "apps/web/components/report-controls.tsx": "6653cd24f5d428ddb22b32d5d5a42da03d849acdfcdaf20838eb57deb26305a3",
+    "apps/web/components/save-to-case.tsx": "cc380b505385acd7a383acc7355be5ce69cf18760fb898fd26f55047bd96d458",
+    "apps/web/components/service-status.tsx": "be0a0c7a079c2f27eff060bf1905cf8b352381044b7f5c2e8874717ee3a1cf87",
+    "apps/web/components/site-navigation.tsx": "a8c06bd5e7bdbdbbd2162640aa6c6130adf61e0727403f93a15625944f6a708c",
+    "apps/web/components/verdict-card.tsx": "dacf99bb9269d1bde56568e25c5abcaff11dfd4a614dd4a98a0c23bff7c6850a",
+    "apps/web/components/workbench.tsx": "2a6e513deb97f114b4ca60289218a21896302c073e029be4c3668eb5773cdf3c",
+    "apps/web/components/workspace-session.tsx": "a3a1de0eeb77b5db293ebf98229e886bddb9b510585f122877c4a865f08c1117",
+    "apps/web/components/workspace-utils.ts": "19e0c33293fc956515888f5a0fdfad7c4dca4d0a31b91f94bfd219a0a635ec3f",
+    "apps/web/next.config.ts": "0e5b7a12e758664d5a66899a8722864fb34ffd1c14a74425de860eecfbf83251",
+    "apps/web/package-lock.json": "a92f8f61dc05e483658c9079f66fa9ad74f47b84015ba83e391335595585b539",
+    "apps/web/package.json": "26a5de312a119b0cbc7d4c72a3bd74c6767a1100f245b5cdce3ad567fc49a29d",
+    "apps/web/playwright.config.ts": "90d03e1bcb81a0059ed30968efe5164035ee770d3f705fea6b13e7115176ac3a",
+    "apps/web/tests/cinematic.spec.ts": "8e9298dc6b9f67fb4aff0907d5476dba63a0b380963d8722ed2a35ad99b23c6c",
+    "apps/web/tests/experience.spec.ts": "dccad97742f56283ac081eeab26fd1b37e2b8de79bc2284be1e08e86445592e6",
+    "apps/web/tests/quick-check.spec.ts": "a9e93457f1c34dd1b38430f9b45dc703b85c3f3189fa2b43b9ae607b02a02fa9",
+    "apps/web/tests/save-and-session.spec.ts": "b903f193090469921e338f5232edcf094df2d3c1b1fee9eb45eb118a684de247",
+    "apps/web/tests/upload-drop.spec.ts": "7c7c7db496ebd2786c0d7cc3240ff653356d635e4f498747173012a5d59cd740",
+    "apps/web/tests/workspace.spec.ts": "16eff0a4e951bbcf1bc98bbc5ba09255f286499e197d609effead099e47cc86d"
+  }
+}

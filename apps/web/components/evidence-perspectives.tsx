@@ -1,24 +1,20 @@
 "use client";
-
 import { useId, useState } from "react";
 const perspectives = [
   {
     title: "The original",
-    heading: "Every investigation starts with the file.",
-    text: "Keep the original intact. Its fingerprint gives you a reference for the exact bytes you received, while a separate preview makes it safe to explore.",
-    detail: "Original bytes and a verifiable file fingerprint",
+    heading: "File integrity",
+    text: "The original is preserved and given a SHA-256 fingerprint. You can verify that the file you download matches the bytes you uploaded.",
   },
   {
     title: "Its history",
-    heading: "A declaration deserves a closer look.",
-    text: "Examine signed image history, what it declares and whether its signer is trusted. Camera and software metadata add context to the story.",
-    detail: "Signed declarations, signer trust and editable metadata",
+    heading: "Signed image history",
+    text: "We examine what an attached record declares, whether its signature and file binding are valid, and whether the signer is trusted. Editable camera and software metadata provide further context.",
   },
   {
     title: "The details",
-    heading: "Look at what processing leaves behind.",
-    text: "Explore pixel detail, compression and controlled processing experiments. Each finding explains what it supports, its limits and the questions that remain.",
-    detail: "Processing context with clear limits and references",
+    heading: "Processing clues",
+    text: "Pixel detail, compression and controlled resizing experiments show how the image responds to processing. The findings explain the measurements, their limits and alternative interpretations.",
   },
 ];
 export default function EvidencePerspectives() {
@@ -27,19 +23,52 @@ export default function EvidencePerspectives() {
   const view = perspectives[selected];
   return (
     <div className="perspectives">
-      <div
-        className={`perspective-art perspective-art-${selected}`}
-        aria-hidden="true"
-      >
-        <img
-          src="/art/optical-assembly.webp"
-          alt=""
-          width="1536"
-          height="1024"
-          loading="lazy"
-        />
-        <div className="detail-window" />
-        <div className="perspective-caption">{view.detail}</div>
+      <div className="perspective-art" aria-hidden="true">
+        <div className="evidence-diagram" key={selected}>
+          {selected === 0 && (
+            <div className="file-illustration">
+              <div className="file-outline">
+                <div className="file-fold" />
+                <span>Original image</span>
+                <div className="file-lines" />
+              </div>
+              <div className="fingerprint-line">
+                <span>SHA-256 fingerprint</span>
+                <div className="fingerprint-bars">
+                  {Array.from({ length: 24 }, (_, i) => (
+                    <i key={i} style={{ height: 12 + ((i * 13) % 26) }} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+          {selected === 1 && (
+            <div className="history-illustration">
+              <div className="credential-outline">
+                <div className="credential-seal" />
+                <span>Signed record</span>
+              </div>
+              <div className="history-checks">
+                <span>Signature and file binding</span>
+                <span>Signer trust</span>
+              </div>
+            </div>
+          )}
+          {selected === 2 && (
+            <div className="processing-illustration">
+              <div className="pixel-study">
+                {Array.from({ length: 36 }, (_, i) => (
+                  <i key={i} style={{ opacity: 0.18 + ((i * 7) % 11) / 15 }} />
+                ))}
+              </div>
+              <div className="processing-steps">
+                <span>Pixel detail</span>
+                <span>Recompression</span>
+                <span>Resizing</span>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
       <div className="perspective-content">
         <div
@@ -64,8 +93,10 @@ export default function EvidencePerspectives() {
           aria-live="polite"
           aria-atomic="true"
         >
-          <h3>{view.heading}</h3>
-          <p>{view.text}</p>
+          <div className="perspective-transition" key={selected}>
+            <h3>{view.heading}</h3>
+            <p>{view.text}</p>
+          </div>
         </div>
       </div>
     </div>

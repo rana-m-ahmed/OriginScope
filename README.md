@@ -13,6 +13,9 @@ The landing page includes interactive 3D with motion controls and mobile/reduced
 Design sources and executed verification are recorded in
 [the cinematic UI receipt](docs/implementation_reports/CINEMATIC_UI_RECEIPT_20261117.md).
 
+The latest [identity and UX refinement](docs/implementation_reports/UI_REFINEMENT_RECEIPT_20261117.md)
+adds the Optical O logo, a real sample-report preview, clearer upload/export controls and compact mobile case navigation.
+
 ## Start the already-installed local build
 
 From the repository root in PowerShell:

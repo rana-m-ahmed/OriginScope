@@ -56,13 +56,46 @@ test("landing to inspection, readable findings, verified report and confirmed de
   const downloaded = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download analysis JSON" }).click();
   expect((await downloaded).suggestedFilename()).toBe("analysis.json");
-  await page.getByRole("button", { name: "Generate readable report" }).click();
-  await expect(
-    page.getByRole("button", { name: "Download readable PDF" }),
-  ).toBeVisible({ timeout: 45000 });
+  await page.getByRole("button", { name: "Generate report" }).click();
+  await expect(page.getByRole("button", { name: "Download PDF" })).toBeVisible({
+    timeout: 45000,
+  });
   const pdf = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download readable PDF" }).click();
+  await page.getByRole("button", { name: "Download PDF" }).click();
   expect((await pdf).suggestedFilename()).toBe("originscope-report.pdf");
+  const report = page.getByRole("region", { name: "Readable forensic report" });
+  await expect(
+    report.getByRole("button", { name: "Download report JSON" }),
+  ).toBeHidden();
+  await report.getByText("Other export formats", { exact: true }).click();
+  await page.route("**/api/v1/reports/*/json", (route) =>
+    route.fulfill({
+      status: 200,
+      body: "{}",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Artifact-SHA256": "0".repeat(64),
+      },
+    }),
+  );
+  await report.getByRole("button", { name: "Download report JSON" }).click();
+  await expect(report.getByRole("status")).toHaveText(
+    "Report checksum mismatch.",
+  );
+  await page.unroute("**/api/v1/reports/*/json");
+  const json = page.waitForEvent("download");
+  await report.getByRole("button", { name: "Download report JSON" }).click();
+  expect((await json).suggestedFilename()).toBe("report.json");
+  await expect(report.getByRole("status")).toHaveText(
+    "Report downloaded and verified.",
+  );
+  await report.getByText("Verification details", { exact: true }).click();
+  await expect(report.locator(".hash")).toHaveText(/^[a-f0-9]{64}$/);
+  const bundle = page.waitForEvent("download");
+  await report
+    .getByRole("button", { name: "Download reviewer bundle" })
+    .click();
+  expect((await bundle).suggestedFilename()).toBe("reviewer-bundle.zip");
   await page.screenshot({
     path: `../../.data/frontend-experience/inspection-${info.project.name}.png`,
     fullPage: true,

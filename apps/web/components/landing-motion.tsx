@@ -19,7 +19,13 @@ export default function LandingMotion({
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     function sync() {
-      setEnabled(!preference.matches);
+      let optedOut = false;
+      try {
+        optedOut = localStorage.getItem("originscope.motion") === "off";
+      } catch {
+        /* A blocked preference store uses the system setting. */
+      }
+      setEnabled(!preference.matches && !optedOut);
       setAvailable(true);
     }
     sync();
@@ -64,7 +70,16 @@ export default function LandingMotion({
           <button
             className="motion-toggle secondary"
             aria-pressed={enabled}
-            onClick={() => setEnabled(!enabled)}
+            onClick={() => {
+              const next = !enabled;
+              setEnabled(next);
+              try {
+                if (next) localStorage.removeItem("originscope.motion");
+                else localStorage.setItem("originscope.motion", "off");
+              } catch {
+                /* Motion can still be controlled for this visit. */
+              }
+            }}
           >
             Motion {enabled ? "on" : "off"}
           </button>

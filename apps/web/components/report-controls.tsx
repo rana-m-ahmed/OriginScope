@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
 import { api, apiUrl, auth } from "./api";
+import DownloadFeedback from "./download-feedback";
 
 type Report = components["schemas"]["ReportInfo"];
 export default function ReportControls({
@@ -16,6 +17,7 @@ export default function ReportControls({
   const [report, setReport] = useState<Report | null>(null);
   const [note, setNote] = useState("");
   const [message, setMessage] = useState("");
+  const [digest, setDigest] = useState("");
   const [busy, setBusy] = useState(false);
   const [includeNotes, setIncludeNotes] = useState(false);
   const intent = useRef({ signature: "", key: "" });
@@ -55,6 +57,7 @@ export default function ReportControls({
   async function generate() {
     setBusy(true);
     setMessage("");
+    setDigest("");
     const body = {
       analysis_id: analysisId,
       reviewer_note: note,
@@ -85,6 +88,7 @@ export default function ReportControls({
   }
   async function download(kind: "pdf" | "bundle" | "json") {
     if (!report) return;
+    setDigest("");
     try {
       const response = await fetch(
         `${apiUrl}/v1/reports/${report.report_id}/${kind}`,
@@ -111,7 +115,8 @@ export default function ReportControls({
             : "reviewer-bundle.zip";
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setMessage(`Report download SHA-256 verified: ${hash}`);
+      setDigest(hash);
+      setMessage("Report downloaded and verified.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Download failed.");
     }
@@ -119,11 +124,10 @@ export default function ReportControls({
   const queued = report && ["QUEUED", "RUNNING"].includes(report.status);
   return (
     <section className="panel" aria-label="Readable forensic report">
-      <h2>Readable forensic report</h2>
+      <h2>Your report</h2>
       <p>
-        Your report includes the image preview, color-coded findings, contrast
-        and detail charts, compression comparisons, plain-language explanations,
-        and sources. Visible image content will be included in the download.
+        Download the findings, visual comparisons and references as a PDF. The
+        report includes a preview of your image.
       </p>
       {caseId && (
         <label className="check">
@@ -132,40 +136,59 @@ export default function ReportControls({
             checked={includeNotes}
             onChange={(event) => setIncludeNotes(event.target.checked)}
           />
-          Include this case’s applicable human notes in the frozen report
+          Include this case’s reviewer notes in the report
         </label>
       )}
-      <label htmlFor={`note-${analysisId}`}>
-        Reviewer note (optional, unverified statement)
-      </label>
+      <label htmlFor={`note-${analysisId}`}>Reviewer note (optional)</label>
       <textarea
         id={`note-${analysisId}`}
         maxLength={2000}
         value={note}
         onChange={(event) => setNote(event.target.value)}
         rows={3}
+        aria-describedby={`note-help-${analysisId}`}
       />
+      <p id={`note-help-${analysisId}`} className="muted">
+        Reviewer notes are unverified statements, separate from automated
+        findings.
+      </p>
       <div className="actions">
         <button onClick={generate} disabled={busy || !!queued}>
-          {queued ? "Generating report…" : "Generate readable report"}
+          {queued ? "Generating report…" : "Generate report"}
         </button>
       </div>
       {report && (
         <p aria-live="polite">
-          Report status: <strong>{report.status}</strong> · Revision{" "}
-          {report.version}
-          {report.reason_code && ` · ${report.reason_code}`}
+          {report.status === "READY"
+            ? "Report ready."
+            : report.status === "QUEUED"
+              ? "Report queued."
+              : report.status === "RUNNING"
+                ? "Preparing your report..."
+                : `Report ${report.status.toLowerCase()}.`}
         </p>
       )}
       {report?.status === "READY" && (
-        <div className="actions">
-          <button onClick={() => download("pdf")}>Download readable PDF</button>
-          <button className="secondary" onClick={() => download("bundle")}>
-            Download reviewer bundle
-          </button>
-          <button className="secondary" onClick={() => download("json")}>
-            Download report JSON
-          </button>
+        <div className="report-downloads">
+          <button onClick={() => download("pdf")}>Download PDF</button>
+          <details>
+            <summary>Other export formats</summary>
+            <div className="actions">
+              <button className="secondary" onClick={() => download("bundle")}>
+                Download reviewer bundle
+              </button>
+              <button className="secondary" onClick={() => download("json")}>
+                Download report JSON
+              </button>
+            </div>
+          </details>
+          <details>
+            <summary>Report details</summary>
+            <p>
+              Revision {report.version}
+              {report.reason_code && ` · ${report.reason_code}`}
+            </p>
+          </details>
         </div>
       )}
       {queued && message && (
@@ -179,9 +202,7 @@ export default function ReportControls({
           Retry report connection
         </button>
       )}
-      <p role="status" aria-live="polite" className="hash">
-        {message}
-      </p>
+      <DownloadFeedback message={message} sha256={digest} />
     </section>
   );
 }

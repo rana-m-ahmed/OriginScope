@@ -82,7 +82,7 @@ test("private case → note revision → verdict report → benchmark → reload
     await expect(
       selectedCase
         .getByRole("status")
-        .filter({ hasText: "Original SHA-256 verified:" }),
+        .filter({ hasText: "Original downloaded and verified." }),
     ).toBeVisible();
     await selectedCase
       .getByText("Change this image's case retention", { exact: true })
@@ -105,11 +105,9 @@ test("private case → note revision → verdict report → benchmark → reload
       .getByRole("button", { name: "Notes", exact: true })
       .click();
     await page
-      .getByLabel("Unverified human note", { exact: true })
+      .getByLabel("Reviewer note", { exact: true })
       .fill("Initial hypothesis — unverified.");
-    await page
-      .getByRole("button", { name: "Add human note", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Add note", exact: true }).click();
     await expect(
       selectedCase
         .locator("p")
@@ -119,7 +117,7 @@ test("private case → note revision → verdict report → benchmark → reload
       .getByText("Revise note or read history", { exact: true })
       .click();
     await page
-      .getByLabel("Revised human note", { exact: true })
+      .getByLabel("Revised reviewer note", { exact: true })
       .fill("Revised human hypothesis — unverified.");
     await page
       .getByRole("button", { name: "Save note revision", exact: true })
@@ -146,17 +144,17 @@ test("private case → note revision → verdict report → benchmark → reload
     ).toBeVisible();
     await analysis.getByLabel("Include this case", { exact: false }).check();
     await analysis
-      .getByRole("button", { name: "Generate readable report", exact: true })
+      .getByRole("button", { name: "Generate report", exact: true })
       .click();
     await expect(
       analysis.getByRole("button", {
-        name: "Download readable PDF",
+        name: "Download PDF",
         exact: true,
       }),
     ).toBeVisible({ timeout: 45000 });
     const download = page.waitForEvent("download");
     await analysis
-      .getByRole("button", { name: "Download readable PDF", exact: true })
+      .getByRole("button", { name: "Download PDF", exact: true })
       .click();
     const folder = path.join(root, ".data", "browser-workspace-qa");
     fs.mkdirSync(folder, { recursive: true });
