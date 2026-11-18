@@ -1,0 +1,39 @@
+{
+  "local_date": "2026-11-18",
+  "backend": {
+    "passed": 175,
+    "real_model_enabled": true,
+    "new_cases": 50
+  },
+  "browser": {
+    "startTime": "2026-11-18T04:22:06.224Z",
+    "duration": 110856.416,
+    "expected": 40,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "actual_model_campaign": {
+    "variants": 208,
+    "unique_reused_parents": 16,
+    "conditions": 13,
+    "deep_api_analyses": 16,
+    "verified_report_bundles": 2,
+    "scope": "Development stress observations only. No calibration or generalization claim."
+  },
+  "plan_sha256": "5707ebfb2299c6f269b2d1e6c923df52d16f3414eaecd5a8c8ef0904e96386d8",
+  "results_sha256": "e095e3d26896c52121d225063da1506d2cac534cd79a939dcf6d94028a8b4c1c",
+  "checks": {
+    "ruff": "passed",
+    "openapi_and_typescript_generation": "passed",
+    "typecheck": "passed",
+    "production_build": "passed",
+    "pip_check_both_environments": "passed",
+    "native_adapter_and_manifest": "unchanged",
+    "report_layout_and_frontend": "unchanged",
+    "local_user_records": "preserved"
+  },
+  "known_detector_failure": "At frozen test-only threshold 0.5, heavy/double JPEG: 0 of 8 generated images detected; small noise: 2 of 8 camera photos flagged. No production threshold applied.",
+  "local_results_raw_sha256": "0d5ed9814706592707dee45c441228ace2065fd81d0487e7940435d772e8382d",
+  "results_encoding": "UTF-8 with LF for repository consistency; local immutable output raw hash recorded separately"
+}

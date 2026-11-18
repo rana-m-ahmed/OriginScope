@@ -2,6 +2,14 @@
 
 REFERENCES = [
     {
+        "reference_id": "R14",
+        "title": "Two-dimensional discrete wavelet transform and Haar filter-bank documentation",
+        "publisher": "PyWavelets maintainers",
+        "year": "accessed 2026-11-18",
+        "url": "https://pywavelets.readthedocs.io/en/latest/ref/2d-dwt-and-idwt.html",
+        "scope": "Mathematical Haar transform reference only. Independent bounded implementation, no PyWavelets runtime dependency. Detail energy has no validated origin threshold.",
+    },
+    {
         "reference_id": "R8",
         "title": "Fake or JPEG? Revealing Common Biases in Generated Image Detection Datasets",
         "publisher": "Grommelt et al.",

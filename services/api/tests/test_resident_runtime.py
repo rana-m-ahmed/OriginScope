@@ -41,6 +41,8 @@ def test_native_hang_is_killed_with_a_hard_deadline():
         ("'garbage'", "MODEL_PROTOCOL_ERROR"),
         ("'x'*1000", "MODEL_OUTPUT_LIMIT"),
         ('\'{"ok":true,"request_id":999,"result":0}\'', "MODEL_PROTOCOL_ERROR"),
+        ('\'{"ok":true,"request_id":true,"result":0}\'', "MODEL_PROTOCOL_ERROR"),
+        ('\'{"ok":1,"request_id":1,"result":0}\'', "MODEL_EXECUTION_FAILED"),
     ],
 )
 def test_malformed_oversized_and_stale_responses_fail_closed(response, code):

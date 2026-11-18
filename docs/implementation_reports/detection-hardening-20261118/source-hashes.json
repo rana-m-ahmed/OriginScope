@@ -1,0 +1,23 @@
+{
+  "AGENTS.md": "816f1795dddfb492476f22d3d6fe9ef0afd9f30e60a97f63908d01bd66e59e77",
+  "README.md": "6899b88da8670f8d568ef16a90cfdae8418f7d6306b407c9d5c9e9248929426c",
+  "docs/implementation_reports/ARCHITECTURE_AS_BUILT.md": "3cb300f0ce2d7e2185882f1a511ccdfcbd2e353dc617dd58acc5bd3611457729",
+  "docs/implementation_reports/DETECTION_HARDENING_RECEIPT_20261118.md": "98ab7bae339a565910e0b5bf7029387fe9ebe6a13848a6627db7bc2f0a204aff",
+  "docs/implementation_reports/FINAL_RELEASE_READINESS.md": "8ecc6e213cad2773e9735a4897d57987bbb30a60bd34b2373b867d4f80bf563b",
+  "scripts/evaluate_detection_robustness.py": "25dcbc3220c692a69b1655fdc46a8508fc2ecbee011693a06bc7c57c3005eb0c",
+  "services/api/app/analysis.py": "a8f1eb3072c6679aef6492bf13d1b097f305fbbcd82d592c9218c3f9a1397e93",
+  "services/api/app/model_registry.py": "c874d984d12f59205e970f39fdfab6ce9c6a6ffbf6ec8a9c1fc0caa0cc990d8f",
+  "services/api/app/references.py": "ec0d9fc7bf4294c0510d69e3a3875fa13f60d1ab1a1af203a54f38869bc8fdd5",
+  "services/api/tests/test_detection_hardening.py": "14ab49659924301d9e73b9a02604e7b2f45c0652fecd886b82e2e5e6a3d892d9",
+  "services/api/tests/test_model.py": "68ccb49888adee48b0a3b89ebe2946c13b4deabec0af5b0ecce6e87d0fc347d6",
+  "services/api/tests/test_resident_runtime.py": "7ba5c5fe76c88c840c094dd7854e20f65d26b1141ec1640dff4c1d5281d8d24e",
+  "services/api/tests/test_spatial_context.py": "d4d177376d823ac639c1200db0608243d0ba599775fe5976b3a345023ab00a9f",
+  "services/worker/forensics/multiscale.py": "d92a49cd6cb913aafcf8b89a4e8312f894c166dde91f912c6e59ec37f3b0cd30",
+  "services/worker/forensics/stability.py": "3e0616272e55375f4525c456fe51f1ef2a75807c18e01595dd60dba24b2326e0",
+  "services/worker/forensics/technical.py": "3bb2f614491684c69956ed5515b4cf1545dfad3e5a8535f774e33edd40968353",
+  "services/worker/inference/input_policy.py": "209bafd166a47be1f76856d77de0893539a421e6d06cbc77ad2c0d54841b1232",
+  "services/worker/inference/isolated.py": "eb0abfcc53259f17e526b3ab5fb3b2953ac0f5fd44bd013e36660d2d2ba1dd67",
+  "services/worker/inference/resident.py": "da460ad85bcddc421c4987bce64d45683f40f8bf57f4d8f039fa557669af8aac",
+  "services/worker/inference/service.py": "6af2696f17aa1305a72c3609183cbdda0d9816d6febcaa3a6903423ce3cc229e",
+  "services/worker/pipeline.py": "2fbbc30a4652d1d9ee7ede06248266e729e35e1bccadcaef81d4a1737c0e0811"
+}

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 
@@ -21,9 +22,18 @@ def qualification(settings) -> dict | None:
     receipt = settings.data_dir / "models" / "commfor-224" / "qualification.json"
     try:
         data = json.loads(receipt.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return None
+        difference = data.get("max_abs_logit_difference")
+        if (
+            type(difference) not in (int, float)
+            or not math.isfinite(difference)
+            or not 0 <= difference <= 1e-5
+        ):
+            return None
         if data["manifest_sha256"] != hashlib.sha256(MANIFEST.read_bytes()).hexdigest():
             return None
-        if data["status"] != "PARITY_PASSED" or data["max_abs_logit_difference"] > 1e-5:
+        if data["status"] != "PARITY_PASSED":
             return None
         pinned = json.loads(MANIFEST.read_text(encoding="utf-8"))
         adapter = ROOT / pinned["adapter_path"]
@@ -32,5 +42,5 @@ def qualification(settings) -> dict | None:
         if not (settings.data_dir / "models" / "commfor-224" / "model.safetensors").is_file():
             return None
         return pinned
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, TypeError, OverflowError):
         return None

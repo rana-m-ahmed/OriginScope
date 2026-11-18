@@ -16,10 +16,10 @@ from .verdict import verdict
 
 STAGES = ("integrity", "container", "metadata", "c2pa", "technical", "cf224")
 CONFIG = {
-    "pipeline": "quick-v4",
+    "pipeline": "quick-v5",
     "policy": "evidence-separation-v1",
     "stages": STAGES,
-    "technical_recipe": "bounded-raster-v2",
+    "technical_recipe": "bounded-raster-v3",
 }
 CONFIG_SHA = hashlib.sha256(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest()
 

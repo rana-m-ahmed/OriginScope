@@ -65,7 +65,7 @@ def test_recipe_version_and_original_bytes_are_preserved(tmp_path):
     ramp().save(path)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     old = inspect_technical(path, "bounded-raster-v1")
-    new = inspect_technical(path)
+    new = inspect_technical(path, "bounded-raster-v2")
     assert "spatial_diagnostics" not in old
     assert old["sample_statistics"] == new["sample_statistics"]
     assert new["recipe"]["id"] == "bounded-raster-v2"

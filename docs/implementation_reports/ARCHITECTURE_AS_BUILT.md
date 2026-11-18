@@ -1,5 +1,15 @@
 # Architecture as built
 
+## Detection hardening and multiscale context, 2026-11-18
+
+New quick-v5 intents freeze bounded-raster-v3. `forensics/multiscale.py` adds three-level native
+Haar detail energy and the pinned model's geometric center-crop coverage, with no origin thresholds.
+Legacy technical recipes remain supported. `inference/input_policy.py` guards native resize allocation
+in parent and child. Model qualification, runtime identity, numeric output consistency and protocol
+types fail closed. Deep checks cancellation/deadline again after inference. Native adapter and verdict
+policy are unchanged. DETECTION_HARDENING_RECEIPT_20261118.md records research, measured failures
+and the expanded 208-variant/16-parent actual-checkpoint campaign. Detection generalization is unqualified.
+
 ## Compact reports and recovery, 2026-11-17
 
 New snapshots use `report-v5` and `compact-reader-v1`. `visual_report.py` dispatches the policy,

@@ -58,6 +58,9 @@ def inspect_stability(
             if derived.stat().st_size > 20 * 1024 * 1024:
                 raise ProcessFailure("DEEP_DERIVATIVE_BYTE_LIMIT")
             result = asdict(adapter.predict(derived))
+            check_cancel()
+            if time.perf_counter() - started > 45:
+                raise ProcessFailure("DEEP_TIME_BUDGET_EXCEEDED")
             rows.append(
                 {
                     "transform_id": name,

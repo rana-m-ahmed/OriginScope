@@ -10,6 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageStat, JpegImagePlugin
 from PIL import __version__ as pillow_version
 
+from .multiscale import inspect_multiscale, model_coverage
 from .spatial import inspect_spatial
 
 RECIPE = {
@@ -22,8 +23,8 @@ RECIPE = {
 }
 
 
-def inspect_technical(path: Path, recipe="bounded-raster-v2") -> dict:
-    if recipe not in ("bounded-raster-v1", "bounded-raster-v2"):
+def inspect_technical(path: Path, recipe="bounded-raster-v3") -> dict:
+    if recipe not in ("bounded-raster-v1", "bounded-raster-v2", "bounded-raster-v3"):
         raise ValueError("UNKNOWN_TECHNICAL_RECIPE")
     Image.MAX_IMAGE_PIXELS = 30_000_000
     with warnings.catch_warnings():
@@ -92,14 +93,17 @@ def inspect_technical(path: Path, recipe="bounded-raster-v2") -> dict:
                 "near_black_fraction": sum(v <= 2 for v in pixels) / len(pixels),
                 "near_white_fraction": sum(v >= 253 for v in pixels) / len(pixels),
             }
-            if recipe == "bounded-raster-v2":
+            if recipe in ("bounded-raster-v2", "bounded-raster-v3"):
                 data["spatial_diagnostics"] = inspect_spatial(image)
+            if recipe == "bounded-raster-v3":
+                data["multiscale_diagnostics"] = inspect_multiscale(image)
+                data["model_input_geometry"] = model_coverage(image.width, image.height)
     return data
 
 
 if __name__ == "__main__":
     print(
         json.dumps(
-            inspect_technical(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "bounded-raster-v2")
+            inspect_technical(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "bounded-raster-v3")
         )
     )

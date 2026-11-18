@@ -8,7 +8,10 @@ import threading
 from dataclasses import asdict
 from pathlib import Path
 
+from services.worker.processes import ProcessFailure
+
 from .cf224 import CF224
+from .input_policy import validate_input
 
 
 def main():
@@ -40,8 +43,9 @@ def main():
                 or path.stat().st_size > 20 * 1024 * 1024
             ):
                 raise ValueError("MODEL_INPUT_INVALID")
+            validate_input(path)
             result = {"request_id": body["request_id"], "ok": True, "result": asdict(adapter.predict(path))}
-        except (ValueError, OSError, KeyError, TypeError):
+        except (ValueError, OSError, KeyError, TypeError, ProcessFailure):
             result = {"request_id": body.get("request_id"), "ok": False}
         print(json.dumps(result, allow_nan=False), flush=True)
 

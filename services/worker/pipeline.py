@@ -188,7 +188,7 @@ class Worker:
                 return "ERROR", "MODEL_RUNTIME_POLICY_CHANGED", None
         if name == "technical":
             recipe = config.get("technical_recipe", "bounded-raster-v1")
-            if recipe not in ("bounded-raster-v1", "bounded-raster-v2"):
+            if recipe not in ("bounded-raster-v1", "bounded-raster-v2", "bounded-raster-v3"):
                 return "ERROR", "TECHNICAL_RECIPE_UNSUPPORTED", None
             path = self.store.original(evidence["sha256"])
             with path.open("rb") as handle:
@@ -209,7 +209,7 @@ class Worker:
                     channel="technical",
                     claim_type="FILE_STRUCTURAL",
                     method_id="bounded-raster-diagnostics",
-                    method_version="v2" if recipe == "bounded-raster-v2" else "v1",
+                    method_version=recipe.rsplit("-", 1)[1],
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),

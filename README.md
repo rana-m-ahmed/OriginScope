@@ -1,5 +1,9 @@
 # OriginScope
 
+Latest backend work: [detection hardening and stress evaluation](docs/implementation_reports/DETECTION_HARDENING_RECEIPT_20261118.md).
+Input resource bounds and model validation are stronger. The expanded real-model campaign also
+documents substantial compression/noise failures, so detector accuracy remains unqualified.
+
 Newly generated reports use a two-page visual summary with scoped evidence cards, image
 comparisons and plain-language camera/AI measurement context. The full technical record stays
 in JSON and the reviewer bundle. See the [report revision receipt](docs/implementation_reports/COMPACT_REPORT_RECEIPT_20261117.md).

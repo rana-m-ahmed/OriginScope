@@ -42,6 +42,8 @@ finding IDs and reference IDs. Examples must stay explicitly hypothetical. Stron
 strong only within its stated scope; never sum channels or label sigmoid as an origin probability.
 `technical.py` emits descriptive measurements without AI thresholds. `stability.py` is opt-in and bounded; four
 views are one image, not independent votes. Preserve the native CF orientation and immutable originals.
+`forensics/multiscale.py` owns versioned Haar detail context and geometric model crop coverage, never origin
+classification. `inference/input_policy.py` bounds native resized-raster allocation before the pinned adapter.
 The report renderer escapes all dynamic text before static flowable markup; never accept user HTML/image URLs.
 `reporting/visual_report.py` dispatches versioned consumer PDFs; `compact.py` owns the two-page consumer layout;
 `reader.py` owns scoped color flags, qualitative comparisons and embedded-image validation. `visuals.py` owns

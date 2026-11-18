@@ -128,9 +128,9 @@ class ResidentChannel:
                 self.process.stdin.write(request)
                 self.process.stdin.flush()
                 result = self.receive(self.request_timeout)
-                if result.get("request_id") != self.sequence:
+                if type(result.get("request_id")) is not int or result["request_id"] != self.sequence:
                     raise ProcessFailure("MODEL_PROTOCOL_ERROR")
-                if not result.get("ok"):
+                if result.get("ok") is not True:
                     raise ProcessFailure("MODEL_EXECUTION_FAILED")
                 return result["result"]
             except (OSError, KeyError, ValueError, ProcessFailure) as exc:

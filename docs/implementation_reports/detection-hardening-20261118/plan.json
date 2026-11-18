@@ -1,0 +1,116 @@
+{
+  "api_checks": "All sixteen original parents through Deep analysis; two PDF/JSON/ZIP exports; extreme-aspect input rejection; original immutability; cleanup.",
+  "conditions": [
+    "rgb_png",
+    "jpeg95_444",
+    "jpeg40_420",
+    "double_jpeg75_40",
+    "webp60",
+    "thumbnail64",
+    "blur12",
+    "unsharp",
+    "noise2",
+    "gamma12",
+    "grayscale",
+    "crop75",
+    "border64"
+  ],
+  "diagnostic_threshold": 0.5,
+  "frozen_at": "2026-11-18T04:14:25.777838+00:00",
+  "limits": [
+    "Previously inspected convenience samples",
+    "One AI tool family, version undisclosed",
+    "Camera training ancestry unverified",
+    "No independent generalization or calibration evidence",
+    "Haar measurements and crop coverage are context, never origin scores"
+  ],
+  "manifest_sha256": "315ad71c86aeec00f1302d0121691238c6d6b218f9bf950db255f8939b7b586e",
+  "normalization": "Encoded RGB center fit to 512x512 with Lanczos, then named transform. Metadata stripped. JPEG optimize/progressive False. Noise uses per-parent SHA256 seed. No EXIF transpose.",
+  "parent_count": 16,
+  "parents": [
+    {
+      "id": "camera-astronaut",
+      "label": 0,
+      "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+    },
+    {
+      "id": "camera-camera",
+      "label": 0,
+      "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a"
+    },
+    {
+      "id": "camera-chelsea",
+      "label": 0,
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+    },
+    {
+      "id": "camera-clock",
+      "label": 0,
+      "sha256": "f029226b28b642e80113d86622e9b215ee067a0966feaf5e60604a1e05733955"
+    },
+    {
+      "id": "camera-coffee",
+      "label": 0,
+      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
+    },
+    {
+      "id": "camera-eagle",
+      "label": 0,
+      "sha256": "928f1bbe7403b533265f56db3a6b07c835dfa8e2513f5c5075ca2f1960f6179e"
+    },
+    {
+      "id": "camera-grass",
+      "label": 0,
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89"
+    },
+    {
+      "id": "camera-rocket",
+      "label": 0,
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c"
+    },
+    {
+      "id": "ai-astronaut",
+      "label": 1,
+      "sha256": "b971f53c8ff5fe9ca40ca27b3146ef63df6576edeaf5c698da98571ff297e491"
+    },
+    {
+      "id": "ai-camera",
+      "label": 1,
+      "sha256": "e219df8c0fef6d9595de9a325790bacf0024ec371cfbbecbed1885b187d7a85a"
+    },
+    {
+      "id": "ai-chelsea",
+      "label": 1,
+      "sha256": "bf0a26360db66d932d611e973766d99faf97b9abc3e44b9df6de0ffc9e59f975"
+    },
+    {
+      "id": "ai-clock",
+      "label": 1,
+      "sha256": "717e83b562078e5b12e8d6739cea71b45c1b5384387b12a1c96829a11e46383c"
+    },
+    {
+      "id": "ai-coffee",
+      "label": 1,
+      "sha256": "ad08508e6c4f19fc63f581f8137895443cf17b5efeb2c127b3c3dc097fa63921"
+    },
+    {
+      "id": "ai-eagle",
+      "label": 1,
+      "sha256": "c6c7e1380512e2b36a416e9a0747d4146f596bd21cab63cb1515f199174cfab1"
+    },
+    {
+      "id": "ai-grass",
+      "label": 1,
+      "sha256": "bfacb7bc6265a1d23e2e5c62a283432277b93eeb0de15d15a6299a40e1f1bdd3"
+    },
+    {
+      "id": "ai-rocket",
+      "label": 1,
+      "sha256": "ea69d061adab21a9cc8ea024070019902aa7c5ad1af2c233a3d546285fe826dc"
+    }
+  ],
+  "prepared_sources_sha256": "e50bef83325cbf1cca836f17a2d50342e2cf6ba216ae4a0e86a1bc1b5e452a52",
+  "schema": "detection-stress-v1",
+  "scope": "Reused development parents: eight camera photos, eight tool-generated images, 208 dependent variants. Test-only threshold 0.5 is frozen, uncalibrated and never installed in production. No training or threshold fitting.",
+  "script_sha256": "25dcbc3220c692a69b1655fdc46a8508fc2ecbee011693a06bc7c57c3005eb0c"
+}

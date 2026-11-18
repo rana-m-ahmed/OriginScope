@@ -66,3 +66,29 @@ def test_corrupt_model_hash_is_rejected(tmp_path):
     weights.write_bytes(b"corrupt weights, never unpickle")
     with pytest.raises(ValueError, match="MODEL_CHECKSUM_MISMATCH"):
         CF224(weights)
+
+
+@pytest.mark.skipif(os.getenv("ORIGINSCOPE_TEST_REAL_ML") != "1", reason="Requires qualified model runtime")
+def test_extreme_aspect_input_is_typed_partial_without_native_allocation(app, client, monkeypatch):
+    monkeypatch.setenv("ORIGINSCOPE_ENABLE_CF224", "1")
+    source = Path(".data/models/commfor-224")
+    target = app.state.settings.data_dir / "models/commfor-224"
+    target.mkdir(parents=True)
+    os.link(source / "model.safetensors", target / "model.safetensors")
+    (target / "qualification.json").write_bytes((source / "qualification.json").read_bytes())
+    from .conftest import image_bytes
+
+    receipt = upload(client, image_bytes(size=(16000, 1))).json()
+    run = start(client, receipt)
+    worker = Worker(app.state.settings, app.state.database, app.state.store)
+    try:
+        assert worker.process_one()
+        result = client.get(f"/v1/analyses/{run['analysis_id']}", headers=authorization(receipt)).json()
+        assert result["status"] == "PARTIAL"
+        model = next(s for s in result["stages"] if s["name"] == "cf224")
+        assert model["status"] == "ERROR" and model["reason_code"] == "MODEL_RESIZE_BUDGET_EXCEEDED"
+        assert not any(f["claim_type"] == "MODEL_ORIGIN_SIGNAL" for f in result["findings"])
+        assert result["assessment"]["verdict"]["code"] == "INCONCLUSIVE"
+    finally:
+        if worker.cf224:
+            worker.cf224.close()
