@@ -1,6 +1,170 @@
 {
+  "AGENTS.md": {
+    "sha256": "c4deae7a1c68a24ee43d78b736d9c5b7ffbb07e8206653cffae962966d56400e",
+    "encoding": "UTF-8/LF"
+  },
+  "README.md": {
+    "sha256": "7fe06c6a28d4cc12205cb233b19772aadd976cfbcefb4d6086fb62b4f2867816",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/app/layout.tsx": {
+    "sha256": "21a6c307bc48cc7d15448940289d1b5738367cbfffe7cc91d8abe1ad885504f7",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/app/page.tsx": {
+    "sha256": "d8f22b20ffaa3c835e2ba72ed5154b787523ea4f1c260e4f108174bee90e79a9",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/app/reports/[reportId]/page.tsx": {
+    "sha256": "6f5159622c2f2fed6ad92970a6e3ddd7021f14abfd4f34cedc8695a7c85d4888",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/components/case-manager.tsx": {
+    "sha256": "6bd8900fbf84e169c28267f750adc805e0817ba9698ea9e281892bd57c0519db",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/components/report-access.tsx": {
+    "sha256": "11d0aa9663193385a7bbbe47280a7274910d9a34e092031717ec441d453c8d31",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/components/report-charts.tsx": {
+    "sha256": "0ec54833be97d7fa4ae02161488e3551faf6bb611e596d04806937e9515bc074",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/components/report-controls.tsx": {
+    "sha256": "04f7673ab9b4a997180eb8e120cb2c9c12d2f826a372504f643eb72918414850",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/components/report-viewer.css": {
+    "sha256": "535a919afa0ed139c11ab01b9f93a0d33c8b15c4f446afda11d1cb1fc79334d8",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/components/report-viewer.tsx": {
+    "sha256": "05cb76e644576d6666ec14476cc7f12d5c24f21a81ef6e10e3617bb25ab801e4",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/next.config.ts": {
+    "sha256": "aeb42542200bf4ea68e90d2f9b37b10c471d60b3f67b7857dd6479d30233086a",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/public/report-fonts/SourceSans3-Regular.ttf": {
+    "sha256": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f",
+    "encoding": "binary"
+  },
+  "apps/web/public/report-fonts/SourceSans3-Semibold.ttf": {
+    "sha256": "a3f4f8dcf343a8f24dc61951de93f3ba1558b15cd250ba24af8a40e957081b7d",
+    "encoding": "binary"
+  },
+  "apps/web/public/report-fonts/SourceSerif4-Semibold.ttf": {
+    "sha256": "36db62940cb5728b12b1802476dc7fcf4c6c519a7bdd476ba23a4e555fc4655f",
+    "encoding": "binary"
+  },
+  "apps/web/public/report-fonts/manifest.json": {
+    "sha256": "3e965e9a67d077ea166c766fc5d415bb24a9d595c1b7c368324e6017291b09d3",
+    "encoding": "UTF-8/LF"
+  },
   "apps/web/public/report-fonts/source-sans-LICENSE.md": {
     "sha256": "f9e57d28452ab6162c7fc0d248b5a5e81bf64676a6950d56b2e137c1253f79e8",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/public/report-fonts/source-serif-LICENSE.md": {
+    "sha256": "c21d7293d87b6d7ab1d0229a2f55b77f33a7613a6a4e66f6693d68d7d8d09464",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/public/samples/example-report.pdf": {
+    "sha256": "39d6353934cfc7f535b0482b2f08a3d530f72004336835686943a2d7bc1fe85c",
+    "encoding": "binary"
+  },
+  "apps/web/public/samples/report-cover.webp": {
+    "sha256": "ed9031945230e9a7553140a29db809ab6fc5367e1ebd0656e1607747598491c4",
+    "encoding": "binary"
+  },
+  "apps/web/tests/quick-check.spec.ts": {
+    "sha256": "bd92df0f7ab4b412ae7ff87c788b3c26de2011283e1537b9d92f9716276db7f3",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/tests/report-reader.spec.ts": {
+    "sha256": "bcff5f041c9cd1a348e7ac1f3cb5b1550d6a4e2b1ec3513a197090f4d599464d",
+    "encoding": "UTF-8/LF"
+  },
+  "apps/web/tests/workspace.spec.ts": {
+    "sha256": "5842973a32d0f073a270fa86a6226dca1ad6f0a9fb86de2839c2ebf83343b35e",
+    "encoding": "UTF-8/LF"
+  },
+  "docs/implementation_reports/ARCHITECTURE_AS_BUILT.md": {
+    "sha256": "db55b27658f7fb94da0d7dfe1273ed523da291b9b66df3e3dab336c2b03b48c3",
+    "encoding": "UTF-8/LF"
+  },
+  "docs/implementation_reports/FINAL_RELEASE_READINESS.md": {
+    "sha256": "9b0ed0465af448f3842587648d6adac9292f5b3d31dcfb10606c65f3af94af9a",
+    "encoding": "UTF-8/LF"
+  },
+  "docs/implementation_reports/REPORT_READER_RECEIPT_20261118.md": {
+    "sha256": "1c7d67719eeef7058bebbbb8ce97622362e5f84520f1dd6814e46a072f9783ef",
+    "encoding": "UTF-8/LF"
+  },
+  "docs/implementation_reports/REPORT_UX_DESIGN_PLAN_20261118.md": {
+    "sha256": "91d04df66787ce3a8bacef5d25859454b68c2305a62246be381f2b7f32595f71",
+    "encoding": "UTF-8/LF"
+  },
+  "packages/contracts/openapi.json": {
+    "sha256": "41a9c6bb5d476b8a2c0698627222f2b86bc116ed196b5159cb15d171f9cb7d11",
+    "encoding": "UTF-8/LF"
+  },
+  "packages/contracts/schema.d.ts": {
+    "sha256": "bf3ab4d36a13b1f97ee24727442cbcc445af9bd8d8694e5a376617ac88759afc",
+    "encoding": "UTF-8/LF"
+  },
+  "packages/report-theme/tokens.json": {
+    "sha256": "95e82ae0d2213cd2b3fd1c7b6da16550187463b93e5862d9749a2513c9a2baa6",
+    "encoding": "UTF-8/LF"
+  },
+  "scripts/review_investigation_reports.py": {
+    "sha256": "5c9ee98e4b4b038296de35308a9a1187dbbf5079701dea44b0ea2bdd69f3475a",
+    "encoding": "UTF-8/LF"
+  },
+  "scripts/verify_report_bundle.py": {
+    "sha256": "8bef482290d86cb70dd38a120e98893c25a6e9fe091744c584e1cf1cfbc750cb",
+    "encoding": "UTF-8/LF"
+  },
+  "services/api/app/contracts.py": {
+    "sha256": "87fb3ef816ab9da45b61f2dc057ab8d36d9e5177397b0681a4a72f71f1d37ff2",
+    "encoding": "UTF-8/LF"
+  },
+  "services/api/app/main.py": {
+    "sha256": "e21a65735963bb9db9e242adeade74e95d4a3e14dedaae4f7e060b6dc2854be5",
+    "encoding": "UTF-8/LF"
+  },
+  "services/api/app/report_document.py": {
+    "sha256": "481eee2143aa2291780b954366aa39c12621f6d0e1ff944d45fe88c1ad23e84a",
+    "encoding": "UTF-8/LF"
+  },
+  "services/api/app/reports.py": {
+    "sha256": "a864b2ab888b481271ce7522a6beb194a342579d185de4c76ee7a92fc0ef6256",
+    "encoding": "UTF-8/LF"
+  },
+  "services/api/tests/test_compact_reports.py": {
+    "sha256": "459e2d710a89c3101403bb7d7de1373c2f1cb52e573ab33241344b4295616c26",
+    "encoding": "UTF-8/LF"
+  },
+  "services/api/tests/test_reader_document.py": {
+    "sha256": "cde2bef496a5580bf82c65bb1e35d8a681f86d480b8f06f8f19cd416eea7dcd3",
+    "encoding": "UTF-8/LF"
+  },
+  "services/api/tests/test_reports.py": {
+    "sha256": "649a2afbb4a9c7f72abbe03ea01ac2ea22cf3fe87d9a769b1ece5a7188105865",
+    "encoding": "UTF-8/LF"
+  },
+  "services/api/tests/test_spatial_context.py": {
+    "sha256": "6af8f0f4503628a65077b977dccfe495f31d797d9378ccfc90440e5c1bfc0f5c",
+    "encoding": "UTF-8/LF"
+  },
+  "services/worker/reporting/editorial.py": {
+    "sha256": "46d2d2613e51b8aebcd28379a1ef9c23973d213e04a8bb3c074d64e43c5d4ac4",
+    "encoding": "UTF-8/LF"
+  },
+  "services/worker/reporting/visual_report.py": {
+    "sha256": "a5493b88a018b610ae639bcaf3e5f7078e48a85303792e5c17555fdcbe3e0337",
     "encoding": "UTF-8/LF"
   }
 }

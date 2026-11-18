@@ -53,5 +53,7 @@
   },
   "human_comprehension_study": "NOT_RUN",
   "pdf_ua_conformance": "NOT_CLAIMED",
-  "scope": "Report presentation and private viewer. Detector qualification and measured accuracy limits remain unchanged."
+  "scope": "Report presentation and private viewer. Detector qualification and measured accuracy limits remain unchanged.",
+  "implementation_commit": "556d29adfd9da7d42a7821c9e052f3240d41506d",
+  "verified_source_files": 42
 }
