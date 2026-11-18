@@ -126,8 +126,9 @@ export default function ReportControls({
     <section className="panel" aria-label="Readable forensic report">
       <h2>Your report</h2>
       <p>
-        Download the findings, visual comparisons and references as a PDF. The
-        report includes a preview of your image.
+        Download a two-page PDF with your image, findings, visual comparisons and
+        references. The reviewer bundle includes the complete technical record
+        and any included notes.
       </p>
       {caseId && (
         <label className="check">

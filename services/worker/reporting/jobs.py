@@ -6,6 +6,7 @@ import sys
 import time
 from uuid import uuid4
 
+from services.api.app.report_validation import render_request
 from services.worker.processes import ProcessFailure, run_bounded
 
 
@@ -18,10 +19,11 @@ def process_one(worker) -> bool:
         ).fetchall()
         for row in stale:
             db.execute(
-                "UPDATE reports SET status=?,reason_code=? WHERE report_id=?",
+                "UPDATE reports SET status=?,reason_code=?,lease_token=NULL,lease_until=NULL,finished_at=? WHERE report_id=?",
                 (
                     "ERROR" if row["attempts"] >= settings.max_attempts else "QUEUED",
                     "REPORT_RETRY_EXHAUSTED" if row["attempts"] >= settings.max_attempts else None,
+                    now if row["attempts"] >= settings.max_attempts else None,
                     row["report_id"],
                 ),
             )
@@ -37,17 +39,15 @@ def process_one(worker) -> bool:
         snapshot_bytes = bytes(row["snapshot"])
         if hashlib.sha256(snapshot_bytes).hexdigest() != row["snapshot_sha256"]:
             raise ProcessFailure("REPORT_SNAPSHOT_MISMATCH")
-        payload = json.dumps(
-            {"snapshot": json.loads(snapshot_bytes), "snapshot_sha256": row["snapshot_sha256"]}
-        ).encode()
-        if len(payload) > 2 * 1024 * 1024:
-            raise ProcessFailure("REPORT_INPUT_LIMIT")
+        payload = render_request(snapshot_bytes, row["snapshot_sha256"])
         pdf = run_bounded(
             [sys.executable, "-m", "services.worker.reporting.render"],
             stdin=payload,
             timeout=25,
             max_output=4 * 1024 * 1024,
         )
+        if not pdf.startswith(b"%PDF-") or not pdf.rstrip().endswith(b"%%EOF"):
+            raise ProcessFailure("REPORT_ARTIFACT_INVALID")
         pdf_sha, json_sha = hashlib.sha256(pdf).hexdigest(), hashlib.sha256(snapshot_bytes).hexdigest()
         receipt = json.dumps(
             {
@@ -66,8 +66,10 @@ def process_one(worker) -> bool:
         error = None
     except ProcessFailure as exc:
         error = exc.code
-    except (ValueError, OSError):
-        error = "REPORT_RENDER_FAILED"
+    except OSError:
+        error = "REPORT_PROCESS_UNAVAILABLE"
+    except ValueError as exc:
+        error = "REPORT_INPUT_LIMIT" if str(exc) == "REPORT_INPUT_LIMIT" else "REPORT_RENDER_FAILED"
     with database.transaction() as db:
         current = db.execute("SELECT * FROM reports WHERE report_id=?", (row["report_id"],)).fetchone()
         if (
@@ -78,18 +80,32 @@ def process_one(worker) -> bool:
         ):
             return True
         if error:
+            retry = (
+                error
+                in (
+                    "PARSER_TIMEOUT",
+                    "PARSER_FAILED",
+                    "REPORT_ARTIFACT_INVALID",
+                    "REPORT_PROCESS_UNAVAILABLE",
+                )
+                and current["attempts"] < settings.max_attempts
+            )
             db.execute(
-                "UPDATE reports SET status='ERROR',reason_code=?,finished_at=? WHERE report_id=?",
-                (error, time.time(), row["report_id"]),
+                "UPDATE reports SET status=?,reason_code=?,finished_at=?,lease_token=NULL,lease_until=NULL WHERE report_id=?",
+                ("QUEUED" if retry else "ERROR", error, None if retry else time.time(), row["report_id"]),
             )
         else:
             db.execute(
-                "UPDATE reports SET status='READY',pdf=?,json_artifact=?,receipt=?,pdf_sha256=?,json_sha256=?,finished_at=? "
+                "UPDATE reports SET status='READY',pdf=?,json_artifact=?,receipt=?,pdf_sha256=?,json_sha256=?,finished_at=?,lease_token=NULL,lease_until=NULL,reason_code=NULL "
                 "WHERE report_id=?",
                 (pdf, snapshot_bytes, receipt, pdf_sha, json_sha, time.time(), row["report_id"]),
             )
         db.execute(
             "INSERT INTO audit_events(object_id,action,at) VALUES (?,?,?)",
-            (row["report_id"], "REPORT_ERROR" if error else "REPORT_READY", time.time()),
+            (
+                row["report_id"],
+                "REPORT_RETRY" if error and retry else "REPORT_ERROR" if error else "REPORT_READY",
+                time.time(),
+            ),
         )
     return True

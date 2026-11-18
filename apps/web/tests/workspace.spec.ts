@@ -164,12 +164,12 @@ test("private case → note revision → verdict report → benchmark → reload
       python,
       [
         "-c",
-        "import sys; from pypdf import PdfReader; print(' '.join(p.extract_text() for p in PdfReader(sys.argv[1]).pages))",
+        "import sys; from pypdf import PdfReader; r = PdfReader(sys.argv[1]); assert len(r.pages) == 2; print(' '.join(p.extract_text() for p in r.pages))",
         pdf,
       ],
       { encoding: "utf8" },
     );
-    expect(text).toContain("VERDICT:");
+    expect(text).toContain("VERDICT /");
     expect(text).toContain("Revised human hypothesis");
     await page
       .getByRole("link", { name: "Evaluation lab", exact: true })

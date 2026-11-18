@@ -1,0 +1,90 @@
+{
+  "AGENTS.md": {
+    "sha256": "42f93c88f658da321ce0a7adfecf33252cbb6c81d56e9cb043141ff099ba8969",
+    "encoding": "UTF-8 with LF"
+  },
+  "README.md": {
+    "sha256": "11c24dc1a863c005107b305cb249671a15f2d49af49cc509a484ccb345ab5e5d",
+    "encoding": "UTF-8 with LF"
+  },
+  "apps/web/app/page.tsx": {
+    "sha256": "a85cdb0cf28c99c601597902ece5c974275a88e5874797be1ad80681beb6cd5e",
+    "encoding": "UTF-8 with LF"
+  },
+  "apps/web/components/report-controls.tsx": {
+    "sha256": "01830d0ceca97606513ae487faccf55d26e9f521047ca7a1f81cf75e9db411ed",
+    "encoding": "UTF-8 with LF"
+  },
+  "apps/web/public/samples/example-report.pdf": {
+    "sha256": "30e3dcb21676de38cbcceeaea67cbed819d7b53b5d1d9ee760fcf586aef6304d",
+    "encoding": "raw binary"
+  },
+  "apps/web/public/samples/report-cover.webp": {
+    "sha256": "877ba8110b272052cebbbc040ef7beb89a15eea4dc7c3990ef4d84b2f8b87a86",
+    "encoding": "raw binary"
+  },
+  "apps/web/tests/workspace.spec.ts": {
+    "sha256": "2c80ee84625e397ef914dbcadad3066ebda25e6efca14f584828b61c8f627f2c",
+    "encoding": "UTF-8 with LF"
+  },
+  "docs/implementation_reports/ARCHITECTURE_AS_BUILT.md": {
+    "sha256": "c36816635851f3647b6ef6d91c3919fdbe41b95e3930bc8983a6ea5d2025aa77",
+    "encoding": "UTF-8 with LF"
+  },
+  "docs/implementation_reports/COMPACT_REPORT_RECEIPT_20261117.md": {
+    "sha256": "6c75132c529f57888e0a12f4deb2f5ce7b9a7ce558ff0d7896bb329df091a0c9",
+    "encoding": "UTF-8 with LF"
+  },
+  "docs/implementation_reports/FINAL_RELEASE_READINESS.md": {
+    "sha256": "34eecbfff3b6a732e4b6fe6a1ad0cc5dd1b220a6f4a8cdbcbf48833443bc412e",
+    "encoding": "UTF-8 with LF"
+  },
+  "scripts/review_compact_reports.py": {
+    "sha256": "f79db0371817e6b425d7ca0d509fe56c12e17204dde356653ccb88d0a1c8343b",
+    "encoding": "UTF-8 with LF"
+  },
+  "scripts/verify_report_bundle.py": {
+    "sha256": "d67a3a1a9d06bdd89910f5023af073ca4ff2fe6e6e7c56db837a50c3f5183386",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/api/app/report_validation.py": {
+    "sha256": "7f9bdae733f0df4dd8e0f15326980343c768f4c524a2f35d21520912cfc637a3",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/api/app/reports.py": {
+    "sha256": "d13bb1a83e89708a247358cf32908dd37f29b40fd3dcc46f9ba766279936ef6f",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/api/tests/test_compact_reports.py": {
+    "sha256": "a11d6f9ba0564fe689dae67a4617ea7341f915f3f08b83610f8fdab5d1395c80",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/api/tests/test_reports.py": {
+    "sha256": "ad1ab4bb0c23661ecc7fa1c8ad3603f4c73b7938049cacc06f4303b271462ecb",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/api/tests/test_spatial_context.py": {
+    "sha256": "fee0dd0c709f253aae8762ce55543f88f40c8143cbccde3a7b4c2708317d4695",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/worker/reporting/compact.py": {
+    "sha256": "44827cc95ad620c0f87405e330db82d662ee86a230260c2cae96b4019ea78787",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/worker/reporting/jobs.py": {
+    "sha256": "5796d2e67def53a9cea1dbc2552be59736660d34f199f64870260d548a5e6ede",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/worker/reporting/reader.py": {
+    "sha256": "4256eefda6bba427e4ac43e8d1767dc5d8c7a0c1a17a1216a53ad3bf121887c0",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/worker/reporting/render.py": {
+    "sha256": "ab0d81c16665f9bb43d19f000436acf741d523ac830e81d54692d27bff8fb27d",
+    "encoding": "UTF-8 with LF"
+  },
+  "services/worker/reporting/visual_report.py": {
+    "sha256": "7e986ca32dd827f78cb49bf9576dfe7de0b24e152efe355c4f92e10ae2e9e03c",
+    "encoding": "UTF-8 with LF"
+  }
+}

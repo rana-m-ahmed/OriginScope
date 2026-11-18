@@ -3,6 +3,11 @@
 **READY_PRIVATE_DEMO on the tested local machine; the complete product/public release remains incomplete.**
 Development runs locally in `.venv` / `.venv-ml`. Docker is not required.
 
+Latest backend/report revision: [COMPACT_REPORT_RECEIPT_20261117.md](COMPACT_REPORT_RECEIPT_20261117.md).
+New reports use a two-page consumer layout and complete JSON/bundle records. Full real-model
+backend regression: **125 passed**. Report admission, bounded retries, stale-worker fencing and
+PDF output validation are covered. Numeric camera/AI reference bands remain unqualified.
+
 The latest identity and UX refinement is recorded in [UI_REFINEMENT_RECEIPT_20261117.md](UI_REFINEMENT_RECEIPT_20261117.md).
 It adds the Optical O logo, shorter landing copy, distinct method illustrations, an owned sample report,
 drag-and-drop validation, focused export controls, persistent motion-off preference and compact mobile cases.

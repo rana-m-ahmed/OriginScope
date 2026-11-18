@@ -35,7 +35,7 @@ def verify(path: Path) -> dict:
             validate_links(
                 snapshot["analysis"],
                 snapshot["review"],
-                require_references=snapshot.get("schema_version") == "report-v4",
+                require_references=snapshot.get("schema_version") in ("report-v4", "report-v5"),
             )
         if verdict := snapshot["analysis"]["assessment"].get("verdict"):
             if not set(verdict["finding_ids"]) <= findings:

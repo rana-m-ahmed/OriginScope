@@ -11,7 +11,7 @@ from uuid import uuid4
 from .analysis import authorize_analysis, get_analysis
 from .contracts import ReportInfo
 from .errors import DomainError
-from .report_validation import validate_links
+from .report_validation import render_request, validate_links
 
 
 def create_report(
@@ -115,31 +115,32 @@ def create_report(
             config["forensics"]["c2pa"].pop("settings", None)
         display_image = None
         preview = settings.data_dir / "previews" / f"{analysis.evidence_id}.jpg"
-        if not preview.is_file():
+        try:
+            with preview.open("rb") as source:
+                raw_preview = source.read(1024 * 1024 + 1)
+        except OSError as exc:
             raise DomainError(
                 409,
                 "REPORT_PREVIEW_UNAVAILABLE",
                 "The report picture preview is unavailable; no substitute picture will be used.",
+            ) from exc
+        expected_preview = db.execute(
+            "SELECT preview_sha256 FROM evidence WHERE evidence_id=?", (analysis.evidence_id,)
+        ).fetchone()[0]
+        if len(raw_preview) > 1024 * 1024 or hashlib.sha256(raw_preview).hexdigest() != expected_preview:
+            raise DomainError(
+                409, "REPORT_PREVIEW_INVALID", "The report preview failed its size or integrity check."
             )
-        if preview.is_file():
-            raw_preview = preview.read_bytes()
-            expected_preview = db.execute(
-                "SELECT preview_sha256 FROM evidence WHERE evidence_id=?", (analysis.evidence_id,)
-            ).fetchone()[0]
-            if len(raw_preview) > 1024 * 1024 or hashlib.sha256(raw_preview).hexdigest() != expected_preview:
-                raise DomainError(
-                    409, "REPORT_PREVIEW_INVALID", "The report preview failed its size or integrity check."
-                )
-            display_image = {
-                "encoding": "base64-jpeg",
-                "sha256": expected_preview,
-                "data": base64.b64encode(raw_preview).decode("ascii"),
-                "scope": "Sanitized display preview; not original analysis pixels.",
-            }
+        display_image = {
+            "encoding": "base64-jpeg",
+            "sha256": expected_preview,
+            "data": base64.b64encode(raw_preview).decode("ascii"),
+            "scope": "Sanitized display preview; not original analysis pixels.",
+        }
         snapshot = json.dumps(
             {
-                "schema_version": "report-v4",
-                "reader_policy": "visual-reader-v2",
+                "schema_version": "report-v5",
+                "reader_policy": "compact-reader-v1",
                 "display_image": display_image,
                 "report_id": report_id,
                 "version": version,
@@ -157,6 +158,14 @@ def create_report(
             ensure_ascii=False,
         ).encode()
         digest = hashlib.sha256(snapshot).hexdigest()
+        try:
+            render_request(snapshot, digest)
+        except ValueError as exc:
+            raise DomainError(
+                422,
+                "REPORT_INPUT_LIMIT",
+                "The report snapshot exceeds the bounded rendering budget. Reduce the included notes.",
+            ) from exc
         db.execute(
             "INSERT INTO reports(report_id,analysis_id,version,status,created_at,snapshot_sha256,snapshot,idempotency_key,case_id) "
             "VALUES (?,?,?,'QUEUED',?,?,?,?,?)",

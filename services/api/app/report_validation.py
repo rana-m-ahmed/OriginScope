@@ -1,5 +1,17 @@
 """Shared evidence-link validation at snapshot, renderer and offline bundle boundaries."""
 
+import json
+
+RENDER_INPUT_LIMIT = 2 * 1024 * 1024
+
+
+def render_request(snapshot: bytes, digest: str) -> bytes:
+    """Preserve canonical UTF-8 snapshot bytes without a second escaping expansion."""
+    payload = b'{"snapshot":' + snapshot + b',"snapshot_sha256":' + json.dumps(digest).encode() + b"}"
+    if len(payload) > RENDER_INPUT_LIMIT:
+        raise ValueError("REPORT_INPUT_LIMIT")
+    return payload
+
 
 def validate_links(analysis, review, *, require_references=False):
     findings = [f["finding_id"] for f in analysis["findings"]]

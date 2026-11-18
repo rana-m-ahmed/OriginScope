@@ -1,5 +1,14 @@
 # Architecture as built
 
+## Compact reports and recovery, 2026-11-17
+
+New snapshots use `report-v5` and `compact-reader-v1`. `visual_report.py` dispatches the policy,
+`compact.py` renders two fixed pages, and `reader.py` supplies finding/reference-linked qualitative
+camera/AI comparisons. Legacy snapshot policies preserve legacy rendering. Admission bounds the
+UTF-8 render envelope before queue insertion. The bounded child strictly validates PDF page count
+and passive content. Report jobs retry transient failures with fenced leases and bounded attempts.
+See COMPACT_REPORT_RECEIPT_20261117.md for layout, interpretation boundaries and execution evidence.
+
 ## Identity and interaction refinement, 2026-11-17
 
 `brand.tsx` supplies the Optical O identity, with exported assets in `apps/web/public/brand/`.

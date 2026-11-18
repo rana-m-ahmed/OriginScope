@@ -1,0 +1,173 @@
+{
+  "scope": "Presentation/regression QA on frozen prior development findings. No new accuracy evidence or fitted reference bands.",
+  "reports": [
+    {
+      "source": "ai-astronaut",
+      "pages": 2,
+      "pdf_sha256": "8688687af06aba5e850ccb1973c3185bb9d13a5e7189c89a4be91afe58add59e",
+      "snapshot_sha256": "8f21562ed76368af7848c345fa9029587fefede18b30f7c301eefe8ada169fc6",
+      "bytes": 506940,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "ai-astronaut__matched512_jpeg90",
+      "pages": 2,
+      "pdf_sha256": "277e44c817c90e45d747234a5b25100f0f33b668179c73371abf578c7f2c8a14",
+      "snapshot_sha256": "3ad9e0100c58a04aede4b1ab3a35a533c096c50469cda3a5c484ad9ef1458c99",
+      "bytes": 501675,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "ai-camera",
+      "pages": 2,
+      "pdf_sha256": "5eebc0cf79646193cca939bcb0c8bdacabb8d6c1fef6c696409c190cdf0fec0f",
+      "snapshot_sha256": "1ada373c47a9b2eb663317c46492cf20ea869c0b3887622b6e0a1dbf233405ed",
+      "bytes": 391679,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "ai-chelsea",
+      "pages": 2,
+      "pdf_sha256": "708f21594d70f0e2f4645fabc750d6b01b77870f2c508d41fbe659a7f472b0da",
+      "snapshot_sha256": "541decd7f77c372f236a2a84dc232ab364f921b6e12b13a3f3ef4c2dc663a24b",
+      "bytes": 692793,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "ai-clock",
+      "pages": 2,
+      "pdf_sha256": "7a5b568e03af85d27440ad24cefbfec306a6d2f4876a63e0b7b7af4835662f78",
+      "snapshot_sha256": "4c4215e8e79b1335fef307e5d013dc88c0def8052370642afd2ddcd4797a3f9b",
+      "bytes": 294831,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "ai-coffee",
+      "pages": 2,
+      "pdf_sha256": "e8885697770fce67b6ef0bfd87336773ed937d8bb9421eaf77d7da21957e20d1",
+      "snapshot_sha256": "718210fa262e2bb89d3edacaeffe8e4cbe84d531b4c6a1719ce71fe7a353ef14",
+      "bytes": 673698,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "ai-eagle",
+      "pages": 2,
+      "pdf_sha256": "ec44c3833a9754e768480c53a2e4cd88aab09079ec7668494ba3b56f875c02bc",
+      "snapshot_sha256": "63045d5c330485a1652aaaaa6525ce105550b0ca5da3904888cdc4134534f2d7",
+      "bytes": 615973,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "ai-grass",
+      "pages": 2,
+      "pdf_sha256": "71d1c66bc676095d0e72a7eafc69703e8d1e5cbc57ab94db08ab400aa873d7e0",
+      "snapshot_sha256": "c8c9a16787a2f4e398433d86f2945f21676e78266d4365da7e2c2f8901670e3e",
+      "bytes": 371148,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "ai-rocket",
+      "pages": 2,
+      "pdf_sha256": "ffadf6ddbf61b1c4213f327db26b36d4f52ae8666dbe5509d3042132a4c54371",
+      "snapshot_sha256": "9dc493f18f4d2e08d403551f7e62fa7f53a37bcce367ed654b4bc660fd0aa797",
+      "bytes": 405529,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "camera-astronaut",
+      "pages": 2,
+      "pdf_sha256": "00670e28d446c0dfb736fa38bff20b4a85b6911e1335bcd98a4d68326e9e132c",
+      "snapshot_sha256": "3f93c019e5c250b3c767ff264658a78856d29ea1f12cf140d58e8f6042c5cb91",
+      "bytes": 600795,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "camera-astronaut__matched512_jpeg70",
+      "pages": 2,
+      "pdf_sha256": "c203b6d89ed48042709ca0e25adc6f6c740fb094ea5455bcb40e310b4e8a3d48",
+      "snapshot_sha256": "8671a336f669c4977613d7aede746701988935b25e460af5b4176c00b647d031",
+      "bytes": 587693,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "camera-camera",
+      "pages": 2,
+      "pdf_sha256": "c9df946cdf4528df7c1e996d3a27bff67a53888b3e3222def008d6b8b7db363f",
+      "snapshot_sha256": "be2edbdca19dd60527872a78b36fd2912c49cf30aeb855218bde2cbb03cb42f1",
+      "bytes": 271365,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "camera-chelsea",
+      "pages": 2,
+      "pdf_sha256": "177f36de204c8b0715df3c4539271ff03158d463adc66fa80dd40f8a5a1204d3",
+      "snapshot_sha256": "e3ad3ae6f50681507d14a1576eac77ecfa908b6adef2231cce5831ee82b5d289",
+      "bytes": 708093,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "camera-clock",
+      "pages": 2,
+      "pdf_sha256": "4a4e0a86aff06688207bfd115b9f48582a7833853f7629445b74edb3f271756b",
+      "snapshot_sha256": "24838d357879a07bbfb85b746c3a342ef4512ae03947e0154e851c9d88390caa",
+      "bytes": 130680,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "camera-coffee",
+      "pages": 2,
+      "pdf_sha256": "437dedbcecf731ce8bc4c9e106249131c8d765e0682100cee23ea78429ebd366",
+      "snapshot_sha256": "236e541c350bccc56fdeb7dcc49470ad73314cc17e2f3a5958d1a966326ee3a3",
+      "bytes": 806238,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "camera-eagle",
+      "pages": 2,
+      "pdf_sha256": "8d8568492e48d154e75bd0ca6e1d73f58bd83368a28ee623bee487f9085222f9",
+      "snapshot_sha256": "4592750c80fbda0ff3053d6538f9cc07c734b9d70f9d431c0c2de0f9ea167310",
+      "bytes": 281692,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "camera-grass",
+      "pages": 2,
+      "pdf_sha256": "4afe50081bdcbc64841ee97cc2ceff2b85ef3839ca381f31e66ba4e0aaffc724",
+      "snapshot_sha256": "7d058d7ffa99216295c0fa9872f85c4b5646fdd32c8ffe0faf9847a3c1179a32",
+      "bytes": 360398,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "camera-rocket",
+      "pages": 2,
+      "pdf_sha256": "1843891a3b2beb740fbbd61dc8a31cf8274693415541f58a7e41f90b3ef3797d",
+      "snapshot_sha256": "c7451f490bbe04c86ac7ccdbfa8f0d57c9ce01a43639ddab419a780c5687db45",
+      "bytes": 483390,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "false-signed-camera",
+      "pages": 2,
+      "pdf_sha256": "01c65306a13c007fbd716fea1f0305ac68982c54ec1eb43dee841529c75db426",
+      "snapshot_sha256": "d3338a87b75cdb2c4dc78dbe3a6b21e4506fc632677ab1b75a48c098caa10176",
+      "bytes": 615355,
+      "verdict": "AI_GENERATION_DECLARED"
+    },
+    {
+      "source": "tiny-transport-only",
+      "pages": 2,
+      "pdf_sha256": "86867e04d36b4dc887053a0085db037d1d530f0614062f9ebd2a5a849feb4531",
+      "snapshot_sha256": "168524eed97e516f1f30d818c91284d7415380602ae24abe5012dc57ccc8cb61",
+      "bytes": 49971,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "source": "sample-consumer-report",
+      "pages": 2,
+      "pdf_sha256": "75f109824369c4b3f49a4eb144609859b2d80b916497b868c2c0d68197ef1fcd",
+      "snapshot_sha256": "6462dad61e47bdc282d9561725e1028131fd8d6052500958f307777cf02f56d4",
+      "bytes": 378934,
+      "verdict": null
+    }
+  ]
+}

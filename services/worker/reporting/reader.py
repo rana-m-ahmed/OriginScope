@@ -3,6 +3,7 @@
 import base64
 import hashlib
 import io
+import math
 
 from PIL import Image
 
@@ -65,3 +66,136 @@ def picture(snapshot):
             raise ValueError("REPORT_IMAGE_LIMIT")
         image.load()
         return image.convert("RGB")
+
+
+def measurement_cards(analysis):
+    """Display measurements with qualitative comparisons, never invented reference bands."""
+    findings = analysis["findings"]
+    technical = next((f["value"] for f in findings if f["method_id"] == "bounded-raster-diagnostics"), {})
+    stats = technical.get("sample_statistics", {})
+    spatial = technical.get("spatial_diagnostics") or {}
+    model = next((f["value"] for f in findings if f["claim_type"] == "MODEL_ORIGIN_SIGNAL"), {})
+    sensitivity = next((f["value"] for f in findings if f["claim_type"] == "PROCESSING_SENSITIVITY"), {})
+
+    def number(value):
+        return (
+            f"{value:.3g}"
+            if isinstance(value, (float, int)) and not isinstance(value, bool) and math.isfinite(value)
+            else "Unavailable"
+        )
+
+    def metric(
+        title, value, units, camera, ai, references, claim="FILE_STRUCTURAL", method=None, maximum=None
+    ):
+        labels = [
+            f"F{i}"
+            for i, f in enumerate(findings, 1)
+            if f["claim_type"] == claim and (not method or f["method_id"] == method)
+        ]
+        return {
+            "title": title,
+            "value": number(value),
+            "raw": value,
+            "units": units,
+            "camera": camera,
+            "ai": ai,
+            "references": references,
+            "findings": labels,
+            "maximum": maximum,
+        }
+
+    cards = [
+        metric(
+            "Brightness",
+            stats.get("luminance_mean_0_255"),
+            "0 black to 255 white",
+            "Scene and exposure set brightness.",
+            "Scene and editing set brightness.",
+            ["R5"],
+            method="bounded-raster-diagnostics",
+            maximum=255,
+        ),
+        metric(
+            "Contrast",
+            stats.get("luminance_stddev"),
+            "gray-level spread",
+            "Lighting and editing change contrast.",
+            "Generation and editing change contrast.",
+            ["R5", "R8"],
+            method="bounded-raster-diagnostics",
+            maximum=127.5,
+        ),
+        metric(
+            "Tonal variety",
+            stats.get("luminance_entropy_bits"),
+            "gray-tone variety, 0-8 bits",
+            "Smooth areas lower it; texture raises it.",
+            "Smooth and textured areas do the same.",
+            ["R5", "R8"],
+            method="bounded-raster-diagnostics",
+            maximum=8,
+        ),
+        metric(
+            "Local detail",
+            spatial.get("residual_rms"),
+            "local-difference strength, gray levels",
+            "Texture, noise and sharpening affect it.",
+            "Detail and processing also affect it.",
+            ["R10"],
+            method="bounded-raster-diagnostics",
+        ),
+        metric(
+            "8-pixel grid",
+            None,
+            "horizontal / vertical ratio",
+            "JPEG and repeating edges can form grids.",
+            "JPEG and repeating patterns can too.",
+            ["R5", "R8"],
+            method="bounded-raster-diagnostics",
+        ),
+        metric(
+            "JPEG Q90 change",
+            (spatial.get("recompression") or {}).get("luminance_mae"),
+            "average gray-level change",
+            "A lossy copy can change fine detail.",
+            "The same encoding can change detail.",
+            ["R5", "R8"],
+            method="bounded-raster-diagnostics",
+        ),
+        metric(
+            "Detector response",
+            model.get("sigmoid_score"),
+            "score / 1; uncalibrated",
+            "High and low responses can occur.",
+            "High and low responses can occur.",
+            ["R2", "R3"],
+            claim="MODEL_ORIGIN_SIGNAL",
+            maximum=1,
+        ),
+        metric(
+            "Deep response range",
+            None,
+            "one image, four processing views",
+            "Exports can shift the detector response.",
+            "Processing can also shift the response.",
+            ["R2", "R5"],
+            claim="PROCESSING_SENSITIVITY",
+        ),
+    ]
+    grid = spatial.get("block_grid")
+    if grid:
+        horizontal, vertical = grid["horizontal"]["ratio"], grid["vertical"]["ratio"]
+        cards[4]["value"] = (
+            (number(horizontal) if horizontal is not None else "Undefined")
+            + " / "
+            + (number(vertical) if vertical is not None else "Undefined")
+        )
+        cards[4]["units"] = "H / V; zero baseline is undefined"
+    scores = [r["sigmoid_score"] for r in sensitivity.get("rows", [])]
+    if scores:
+        cards[7]["value"] = number(min(scores)) + " to " + number(max(scores))
+    else:
+        requested = any(s["name"] == "stability" for s in analysis.get("stages", []))
+        cards[7]["units"] = "Deep check not completed" if requested else "Deep check not requested"
+    cards[3]["cells"] = spatial.get("cells", [])
+    return cards

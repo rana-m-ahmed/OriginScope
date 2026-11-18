@@ -43,8 +43,9 @@ strong only within its stated scope; never sum channels or label sigmoid as an o
 `technical.py` emits descriptive measurements without AI thresholds. `stability.py` is opt-in and bounded; four
 views are one image, not independent votes. Preserve the native CF orientation and immutable originals.
 The report renderer escapes all dynamic text before static flowable markup; never accept user HTML/image URLs.
-`reporting/visual_report.py` owns the consumer PDF; `reader.py` owns scoped color flags and embedded-image validation;
-`visuals.py` owns vector measurement charts. The thin `render.py` entry point runs in the bounded child process.
+`reporting/visual_report.py` dispatches versioned consumer PDFs; `compact.py` owns the two-page consumer layout;
+`reader.py` owns scoped color flags, qualitative comparisons and embedded-image validation. `visuals.py` owns
+legacy vector measurement charts. The thin `render.py` entry point validates output in the bounded child process.
 Only a hashed server-sanitized JPEG embedded in the immutable snapshot may be pictured. Never load image paths/URLs
 from report text. Contrast/entropy/compression are context, with no invented camera/AI bands or origin thresholds.
 Red currently means a valid signed generative declaration, amber means review, green means only its named check

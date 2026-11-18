@@ -1,0 +1,11 @@
+{
+  "pages": 2,
+  "analysis_status": "COMPLETED",
+  "bundle": {
+    "status": "BYTE_AND_REFERENCE_CHECKS_PASSED",
+    "report_id": "e2aec1f8-1b49-4fc9-95f3-76c47e0d418a",
+    "scope": "Checks internal consistency, not authenticity or a trusted signature on this receipt."
+  },
+  "pdf_sha256": "30e3dcb21676de38cbcceeaea67cbed819d7b53b5d1d9ee760fcf586aef6304d",
+  "scope": "Owned illustrative QA artwork; live qualified checkpoint and normal API/worker execution; no accuracy evidence."
+}

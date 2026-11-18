@@ -1,5 +1,9 @@
 # OriginScope
 
+Newly generated reports use a two-page visual summary with scoped evidence cards, image
+comparisons and plain-language camera/AI measurement context. The full technical record stays
+in JSON and the reviewer bundle. See the [report revision receipt](docs/implementation_reports/COMPACT_REPORT_RECEIPT_20261117.md).
+
 An evidence-first image investigation workbench with guided inspection, private cases, readable reports and a development evaluation lab:
 original upload → SHA-256 receipt → protected sanitized preview → durable worker → independent findings →
 real CF-224 CPU inference when qualified → JSON export → deletion.

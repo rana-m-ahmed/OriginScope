@@ -59,13 +59,17 @@ def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path)
         assert receipt["sha256"] in text
         assert ready["pdf_sha256"] not in text
         assert "not a certificate of image authenticity" in text
-        assert "Alternative viewpoint" in text and "Hypothetical example" in text
+        assert "Camera:" in text and "AI:" in text and "Hypothetical example" in text
         assert "References and method scope" in text
-        assert "How the colors work" in text
-        assert "Technical appendix" in text
-        assert text.index("What does this image tell us?") < text.index("Technical appendix")
-        assert "Your image compared with camera and AI images" in text
-        assert "No source-matched reference set admitted" in " ".join(text.split())
+        assert "Red = signed AI declaration" in text
+        assert len(PdfReader(io.BytesIO(archive.read("report.pdf"))).pages) == 2
+        assert text.index("What does this image tell us?") < text.index("How this image behaves")
+        assert "no validated camera/AI bands" in " ".join(text.split())
+        snapshot = json.loads(archive.read("report.json"))
+        assert snapshot["schema_version"] == "report-v5"
+        assert snapshot["reader_policy"] == "compact-reader-v1"
+        assert snapshot["review"]["references"]
+        assert all(f["method_configuration_sha256"] for f in snapshot["analysis"]["findings"])
         assert json.loads(archive.read("report.json"))["display_image"]["encoding"] == "base64-jpeg"
         assert any(page.images for page in PdfReader(io.BytesIO(archive.read("report.pdf"))).pages)
         assert "Value: {" not in text

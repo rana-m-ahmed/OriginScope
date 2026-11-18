@@ -31,6 +31,17 @@ from .visuals import Bars, DetailGrid, raster
 
 
 def render_pdf(snapshot, snapshot_sha):
+    policy = snapshot.get("reader_policy")
+    if policy == "compact-reader-v1":
+        from .compact import render_pdf as render_compact
+
+        return render_compact(snapshot, snapshot_sha)
+    if policy not in (None, "visual-reader-v1", "visual-reader-v2"):
+        raise ValueError("REPORT_READER_POLICY_UNSUPPORTED")
+    return render_legacy(snapshot, snapshot_sha)
+
+
+def render_legacy(snapshot, snapshot_sha):
     font = Path(reportlab.__file__).parent / "fonts/Vera.ttf"
     pdfmetrics.registerFont(TTFont("OriginScopeVera", str(font)))
     pdfmetrics.registerFont(TTFont("OriginScopeVeraBold", str(font.with_name("VeraBd.ttf"))))
