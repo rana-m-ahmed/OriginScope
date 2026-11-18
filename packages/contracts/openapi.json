@@ -1163,6 +1163,81 @@
         }
       }
     },
+    "/v1/reports/{report_id}/document": {
+      "get": {
+        "summary": "Read Report",
+        "operationId": "read_report_v1_reports__report_id__document_get",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportReadView"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
     "/v1/reports/{report_id}/{kind}": {
       "get": {
         "summary": "Download Report",
@@ -4938,6 +5013,429 @@
         ],
         "title": "Problem"
       },
+      "ReaderBand": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Y"
+          },
+          "diagonal": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Diagonal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "x",
+          "y",
+          "diagonal"
+        ],
+        "title": "ReaderBand"
+      },
+      "ReaderCoverage": {
+        "properties": {
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Width"
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Height"
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Y"
+          },
+          "crop_width": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Crop Width"
+          },
+          "crop_height": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Crop Height"
+          },
+          "fraction": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Fraction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "width",
+          "height",
+          "x",
+          "y",
+          "crop_width",
+          "crop_height",
+          "fraction"
+        ],
+        "title": "ReaderCoverage"
+      },
+      "ReaderDocument": {
+        "properties": {
+          "policy": {
+            "type": "string",
+            "const": "investigation-reader-v1",
+            "title": "Policy",
+            "default": "investigation-reader-v1"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "red",
+              "amber",
+              "neutral"
+            ],
+            "title": "Tone"
+          },
+          "trust": {
+            "type": "string",
+            "title": "Trust"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ReaderEvidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "exhibits": {
+            "items": {
+              "$ref": "#/components/schemas/ReaderExhibit"
+            },
+            "type": "array",
+            "title": "Exhibits"
+          },
+          "measurements": {
+            "items": {
+              "$ref": "#/components/schemas/ReaderMetric"
+            },
+            "type": "array",
+            "title": "Measurements"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "deep_requested": {
+            "type": "boolean",
+            "title": "Deep Requested"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "explanation",
+          "tone",
+          "trust",
+          "next_step",
+          "evidence",
+          "exhibits",
+          "measurements",
+          "limitations",
+          "references",
+          "notes",
+          "deep_requested"
+        ],
+        "title": "ReaderDocument"
+      },
+      "ReaderEvidence": {
+        "properties": {
+          "evidence_key": {
+            "type": "string",
+            "title": "Evidence Key"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "red",
+              "amber",
+              "green",
+              "neutral"
+            ],
+            "title": "Tone"
+          },
+          "observation": {
+            "type": "string",
+            "title": "Observation"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          },
+          "alternative": {
+            "type": "string",
+            "title": "Alternative"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          },
+          "reference_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reference Ids"
+          },
+          "methods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Methods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evidence_key",
+          "title",
+          "status",
+          "tone",
+          "observation",
+          "interpretation",
+          "alternative",
+          "finding_ids",
+          "reference_ids",
+          "methods"
+        ],
+        "title": "ReaderEvidence"
+      },
+      "ReaderExhibit": {
+        "properties": {
+          "exhibit_key": {
+            "type": "string",
+            "title": "Exhibit Key"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "processing",
+              "coverage",
+              "detail"
+            ],
+            "title": "Kind"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "caption": {
+            "type": "string",
+            "title": "Caption"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          },
+          "reference_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reference Ids"
+          },
+          "responses": {
+            "items": {
+              "$ref": "#/components/schemas/ReaderResponse"
+            },
+            "type": "array",
+            "title": "Responses"
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReaderCoverage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/ReaderBand"
+            },
+            "type": "array",
+            "title": "Bands"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exhibit_key",
+          "kind",
+          "title",
+          "caption",
+          "finding_ids",
+          "reference_ids"
+        ],
+        "title": "ReaderExhibit"
+      },
+      "ReaderImage": {
+        "properties": {
+          "encoding": {
+            "type": "string",
+            "const": "base64-jpeg",
+            "title": "Encoding"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "data": {
+            "type": "string",
+            "title": "Data"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          }
+        },
+        "type": "object",
+        "required": [
+          "encoding",
+          "sha256",
+          "data",
+          "scope"
+        ],
+        "title": "ReaderImage"
+      },
+      "ReaderMetric": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "units": {
+            "type": "string",
+            "title": "Units"
+          },
+          "camera": {
+            "type": "string",
+            "title": "Camera"
+          },
+          "generated": {
+            "type": "string",
+            "title": "Generated"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          },
+          "reference_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reference Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "value",
+          "units",
+          "camera",
+          "generated",
+          "finding_ids",
+          "reference_ids"
+        ],
+        "title": "ReaderMetric"
+      },
+      "ReaderResponse": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "score"
+        ],
+        "title": "ReaderResponse"
+      },
       "ReportInfo": {
         "properties": {
           "report_id": {
@@ -5025,6 +5523,47 @@
           "snapshot_sha256"
         ],
         "title": "ReportInfo"
+      },
+      "ReportReadView": {
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "title": "Report Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "created_at": {
+            "type": "number",
+            "title": "Created At"
+          },
+          "original_sha256": {
+            "type": "string",
+            "title": "Original Sha256"
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "title": "Snapshot Sha256"
+          },
+          "document": {
+            "$ref": "#/components/schemas/ReaderDocument"
+          },
+          "display_image": {
+            "$ref": "#/components/schemas/ReaderImage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report_id",
+          "version",
+          "created_at",
+          "original_sha256",
+          "snapshot_sha256",
+          "document",
+          "display_image"
+        ],
+        "title": "ReportReadView"
       },
       "ReportRequest": {
         "properties": {

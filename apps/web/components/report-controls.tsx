@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
 import { api, apiUrl, auth } from "./api";
 import DownloadFeedback from "./download-feedback";
+import { OpenReport } from "./report-access";
 
 type Report = components["schemas"]["ReportInfo"];
 export default function ReportControls({
@@ -126,9 +127,9 @@ export default function ReportControls({
     <section className="panel" aria-label="Readable forensic report">
       <h2>Your report</h2>
       <p>
-        Download a two-page PDF with your image, findings, visual comparisons and
-        references. The reviewer bundle includes the complete technical record
-        and any included notes.
+        Read the visual investigation or download its PDF. Evidence,
+        measurements and sources share the same saved revision. The reviewer
+        bundle includes the complete technical record.
       </p>
       {caseId && (
         <label className="check">
@@ -171,9 +172,10 @@ export default function ReportControls({
       )}
       {report?.status === "READY" && (
         <div className="report-downloads">
+          <OpenReport id={report.report_id} token={token} />
           <button onClick={() => download("pdf")}>Download PDF</button>
           <details>
-            <summary>Other export formats</summary>
+            <summary>Technical exports</summary>
             <div className="actions">
               <button className="secondary" onClick={() => download("bundle")}>
                 Download reviewer bundle

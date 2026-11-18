@@ -7,6 +7,7 @@ import SiteNavigation from "../components/site-navigation";
 import { WorkspaceSessionProvider } from "../components/workspace-session";
 import { InspectionProvider } from "../components/inspection-session";
 import Brand from "../components/brand";
+import { ReportAccessProvider } from "../components/report-access";
 export const metadata: Metadata = {
   title: "OriginScope | Image evidence workbench",
   description:
@@ -31,22 +32,28 @@ export default function Layout({
         </a>
         <WorkspaceSessionProvider>
           <InspectionProvider>
-            <SiteNavigation />
-            <main id="main" tabIndex={-1}>
-              {children}
-            </main>
-            <footer className="site-footer">
-              <div>
-                <Link className="brand" href="/" aria-label="OriginScope home">
-                  <Brand />
-                </Link>
-                <p>Image evidence, explained clearly.</p>
-              </div>
-              <div className="footer-links">
-                <Link href="/guide">Methods and guidance</Link>
-                <Link href="/guide#privacy">Privacy and retention</Link>
-              </div>
-            </footer>
+            <ReportAccessProvider>
+              <SiteNavigation />
+              <main id="main" tabIndex={-1}>
+                {children}
+              </main>
+              <footer className="site-footer">
+                <div>
+                  <Link
+                    className="brand"
+                    href="/"
+                    aria-label="OriginScope home"
+                  >
+                    <Brand />
+                  </Link>
+                  <p>Image evidence, explained clearly.</p>
+                </div>
+                <div className="footer-links">
+                  <Link href="/guide">Methods and guidance</Link>
+                  <Link href="/guide#privacy">Privacy and retention</Link>
+                </div>
+              </footer>
+            </ReportAccessProvider>
           </InspectionProvider>
         </WorkspaceSessionProvider>
       </body>

@@ -1,5 +1,17 @@
 # Architecture as built
 
+## Shared visual reader and flowing PDF, 2026-11-18
+
+New report-v6 snapshots freeze investigation-reader-v1 documents. `report_document.py` projects
+completed findings into typed evidence, exhibits, measurements and sources without inference or
+image processing in API routes. The authorized READY-only `/v1/reports/{report_id}/document` endpoint
+and bounded PDF renderer validate the stored projection against its snapshot. `editorial.py` renders
+the new flowing format; `visual_report.py` preserves legacy policy dispatch. Three-file bundles remain
+compatible. The web `/reports/[reportId]` route adds a responsive HTML reader with zoom, evidence dialogs,
+source guides and checksum-verified exports. In-memory grants and existing cookie sessions preserve
+authorization boundaries. Shared theme tokens and pinned local Adobe fonts serve both formats.
+See REPORT_READER_RECEIPT_20261118.md for execution and human-validation limits.
+
 ## Detection hardening and multiscale context, 2026-11-18
 
 New quick-v5 intents freeze bounded-raster-v3. `forensics/multiscale.py` adds three-level native

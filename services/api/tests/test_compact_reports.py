@@ -106,6 +106,9 @@ def test_long_notes_stay_in_json_with_two_page_pdf(client, app):
     snapshot["reviewer_note"] = "Requester viewpoint " + "review <script> text " * 90
     notes = [{"text": f"Note {i}: " + "\u754c" * 1900, "revision": 1} for i in range(50)]
     snapshot["case_context"] = {"title": "Long-notes layout QA", "notes": notes}
+    snapshot["schema_version"] = "report-v5"
+    snapshot["reader_policy"] = "compact-reader-v1"
+    snapshot.pop("reader_document", None)
     raw = json.dumps(snapshot, ensure_ascii=False).encode()
     pdf = render_pdf(snapshot, hashlib.sha256(raw).hexdigest())
     reader = PdfReader(io.BytesIO(pdf))

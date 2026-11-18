@@ -67,7 +67,7 @@ test("landing to inspection, readable findings, verified report and confirmed de
   await expect(
     report.getByRole("button", { name: "Download report JSON" }),
   ).toBeHidden();
-  await report.getByText("Other export formats", { exact: true }).click();
+  await report.getByText("Technical exports", { exact: true }).click();
   await page.route("**/api/v1/reports/*/json", (route) =>
     route.fulfill({
       status: 200,

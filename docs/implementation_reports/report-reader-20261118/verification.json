@@ -1,0 +1,57 @@
+{
+  "local_date": "2026-11-18",
+  "backend": {
+    "full_real_model_passed": 180,
+    "final_report_regression_passed": 31,
+    "final_frozen_finding_mutation_check": "passed",
+    "warning": "Existing Starlette/httpx deprecation"
+  },
+  "browser": {
+    "startTime": "2026-11-18T05:23:28.911Z",
+    "duration": 149461.396,
+    "expected": 48,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "release_viewer_checks": {
+    "startTime": "2026-11-18T05:32:45.457Z",
+    "duration": 43341.382,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "rendered_frozen_reports": 22,
+  "page_counts": [
+    2,
+    3
+  ],
+  "live_export": {
+    "pages": 3,
+    "analysis_status": "COMPLETED",
+    "bundle": {
+      "status": "BYTE_AND_REFERENCE_CHECKS_PASSED",
+      "report_id": "729a1682-af36-4314-ad16-427396e7b390",
+      "scope": "Checks internal consistency, not authenticity or a trusted signature on this receipt."
+    },
+    "pdf_sha256": "39d6353934cfc7f535b0482b2f08a3d530f72004336835686943a2d7bc1fe85c",
+    "scope": "Owned illustrative QA artwork; live qualified checkpoint and normal API/worker execution; no accuracy evidence."
+  },
+  "sample_pdf_sha256": "39d6353934cfc7f535b0482b2f08a3d530f72004336835686943a2d7bc1fe85c",
+  "checks": {
+    "ruff": "passed",
+    "openapi_generation": "passed",
+    "typescript_contracts": "passed",
+    "typecheck": "passed",
+    "production_build": "passed",
+    "pip_check_both_environments": "passed",
+    "npm_audit_production": "zero vulnerabilities",
+    "automated_reader_accessibility": "passed",
+    "phone_desktop_visual_inspection": "completed",
+    "existing_local_user_records": "preserved"
+  },
+  "human_comprehension_study": "NOT_RUN",
+  "pdf_ua_conformance": "NOT_CLAIMED",
+  "scope": "Report presentation and private viewer. Detector qualification and measured accuracy limits remain unchanged."
+}

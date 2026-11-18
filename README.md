@@ -1,11 +1,15 @@
 # OriginScope
 
+Latest report experience: [visual investigation reader and editorial PDF](docs/implementation_reports/REPORT_READER_RECEIPT_20261118.md).
+New revisions share a frozen document across the interactive viewer and flowing PDF, with evidence
+inspection, preview zoom, source references and verified exports.
+
 Latest backend work: [detection hardening and stress evaluation](docs/implementation_reports/DETECTION_HARDENING_RECEIPT_20261118.md).
 Input resource bounds and model validation are stronger. The expanded real-model campaign also
 documents substantial compression/noise failures, so detector accuracy remains unqualified.
 
-Newly generated reports use a two-page visual summary with scoped evidence cards, image
-comparisons and plain-language camera/AI measurement context. The full technical record stays
+Newly generated reports use an editorial visual investigation with scoped evidence rows, measured
+exhibits and plain-language camera/AI context. The full technical record stays
 in JSON and the reviewer bundle. See the [report revision receipt](docs/implementation_reports/COMPACT_REPORT_RECEIPT_20261117.md).
 
 An evidence-first image investigation workbench with guided inspection, private cases, readable reports and a development evaluation lab:

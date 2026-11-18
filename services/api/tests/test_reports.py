@@ -56,18 +56,18 @@ def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path)
             assert hashlib.sha256(payload).hexdigest() == entry["sha256"]
             assert len(payload) == entry["size"]
         text = "\n".join(p.extract_text() for p in PdfReader(io.BytesIO(archive.read("report.pdf"))).pages)
-        assert receipt["sha256"] in text
+        assert receipt["sha256"][:12] in text
         assert ready["pdf_sha256"] not in text
-        assert "not a certificate of image authenticity" in text
-        assert "Camera:" in text and "AI:" in text and "Hypothetical example" in text
-        assert "References and method scope" in text
-        assert "Red = signed AI declaration" in text
-        assert len(PdfReader(io.BytesIO(archive.read("report.pdf"))).pages) == 2
-        assert text.index("What does this image tell us?") < text.index("How this image behaves")
-        assert "no validated camera/AI bands" in " ".join(text.split())
+        assert "does not establish" in text
+        assert "Camera photographs and generated images can share these values" in text
+        assert "Sources used in this report" in text
+        assert 2 <= len(PdfReader(io.BytesIO(archive.read("report.pdf"))).pages) <= 4
+        assert text.index("What supports this result") < text.index("Evidence and supporting observations")
+        assert "no validated camera/AI decision boundary" in " ".join(text.split())
         snapshot = json.loads(archive.read("report.json"))
-        assert snapshot["schema_version"] == "report-v5"
-        assert snapshot["reader_policy"] == "compact-reader-v1"
+        assert snapshot["schema_version"] == "report-v6"
+        assert snapshot["reader_policy"] == "investigation-reader-v1"
+        assert snapshot["reader_document"]["policy"] == "investigation-reader-v1"
         assert snapshot["review"]["references"]
         assert all(f["method_configuration_sha256"] for f in snapshot["analysis"]["findings"])
         assert json.loads(archive.read("report.json"))["display_image"]["encoding"] == "base64-jpeg"
@@ -139,7 +139,7 @@ def test_reviewer_note_is_unverified_and_idempotency_protected(client, app):
     assert worker.process_one()
     downloaded = client.get(f"/v1/reports/{first.json()['report_id']}/pdf", headers=authorization(receipt))
     text = "\n".join(p.extract_text() for p in PdfReader(io.BytesIO(downloaded.content)).pages)
-    assert "Human reviewer note (unverified statement)" in text
+    assert "Reviewer notes / unverified" in text
     assert body["reviewer_note"] in text
 
 

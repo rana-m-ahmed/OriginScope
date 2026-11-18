@@ -3,6 +3,11 @@
 **READY_PRIVATE_DEMO on the tested local machine; the complete product/public release remains incomplete.**
 Development runs locally in `.venv` / `.venv-ml`. Docker is not required.
 
+Latest report delivery: [REPORT_READER_RECEIPT_20261118.md](REPORT_READER_RECEIPT_20261118.md).
+New revisions have a shared typed HTML reader and editorial PDF. Local full real-model backend
+regression passed **180 tests**, and **22 frozen reports** rendered at two or three pages.
+Human comprehension testing remains outstanding; detector generalization remains unqualified.
+
 Current detection assessment: engineering hardening and the expanded actual-checkpoint evaluation
 are recorded in [DETECTION_HARDENING_RECEIPT_20261118.md](DETECTION_HARDENING_RECEIPT_20261118.md).
 All 208 dependent variants and sixteen API Deep analyses executed. The campaign exposes weak

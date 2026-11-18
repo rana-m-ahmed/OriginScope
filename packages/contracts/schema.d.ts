@@ -245,6 +245,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/reports/{report_id}/document": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Report */
+        get: operations["read_report_v1_reports__report_id__document_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/reports/{report_id}/{kind}": {
         parameters: {
             query?: never;
@@ -1216,6 +1233,157 @@ export interface components {
              */
             retryable: boolean;
         };
+        /** ReaderBand */
+        ReaderBand: {
+            /** Label */
+            label: string;
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+            /** Diagonal */
+            diagonal: number;
+        };
+        /** ReaderCoverage */
+        ReaderCoverage: {
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+            /** Crop Width */
+            crop_width: number;
+            /** Crop Height */
+            crop_height: number;
+            /** Fraction */
+            fraction: number;
+        };
+        /** ReaderDocument */
+        ReaderDocument: {
+            /**
+             * Policy
+             * @default investigation-reader-v1
+             * @constant
+             */
+            policy: "investigation-reader-v1";
+            /** Title */
+            title: string;
+            /** Explanation */
+            explanation: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "red" | "amber" | "neutral";
+            /** Trust */
+            trust: string;
+            /** Next Step */
+            next_step: string;
+            /** Evidence */
+            evidence: components["schemas"]["ReaderEvidence"][];
+            /** Exhibits */
+            exhibits: components["schemas"]["ReaderExhibit"][];
+            /** Measurements */
+            measurements: components["schemas"]["ReaderMetric"][];
+            /** Limitations */
+            limitations: string[];
+            /** References */
+            references: components["schemas"]["SourceReference"][];
+            /** Notes */
+            notes: string[];
+            /** Deep Requested */
+            deep_requested: boolean;
+        };
+        /** ReaderEvidence */
+        ReaderEvidence: {
+            /** Evidence Key */
+            evidence_key: string;
+            /** Title */
+            title: string;
+            /** Status */
+            status: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "red" | "amber" | "green" | "neutral";
+            /** Observation */
+            observation: string;
+            /** Interpretation */
+            interpretation: string;
+            /** Alternative */
+            alternative: string;
+            /** Finding Ids */
+            finding_ids: string[];
+            /** Reference Ids */
+            reference_ids: string[];
+            /** Methods */
+            methods: string[];
+        };
+        /** ReaderExhibit */
+        ReaderExhibit: {
+            /** Exhibit Key */
+            exhibit_key: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "processing" | "coverage" | "detail";
+            /** Title */
+            title: string;
+            /** Caption */
+            caption: string;
+            /** Finding Ids */
+            finding_ids: string[];
+            /** Reference Ids */
+            reference_ids: string[];
+            /** Responses */
+            responses?: components["schemas"]["ReaderResponse"][];
+            coverage?: components["schemas"]["ReaderCoverage"] | null;
+            /** Bands */
+            bands?: components["schemas"]["ReaderBand"][];
+        };
+        /** ReaderImage */
+        ReaderImage: {
+            /**
+             * Encoding
+             * @constant
+             */
+            encoding: "base64-jpeg";
+            /** Sha256 */
+            sha256: string;
+            /** Data */
+            data: string;
+            /** Scope */
+            scope: string;
+        };
+        /** ReaderMetric */
+        ReaderMetric: {
+            /** Title */
+            title: string;
+            /** Value */
+            value: string;
+            /** Units */
+            units: string;
+            /** Camera */
+            camera: string;
+            /** Generated */
+            generated: string;
+            /** Finding Ids */
+            finding_ids: string[];
+            /** Reference Ids */
+            reference_ids: string[];
+        };
+        /** ReaderResponse */
+        ReaderResponse: {
+            /** Label */
+            label: string;
+            /** Score */
+            score: number;
+        };
         /** ReportInfo */
         ReportInfo: {
             /** Report Id */
@@ -1241,6 +1409,21 @@ export interface components {
             json_sha256?: string | null;
             /** Reason Code */
             reason_code?: string | null;
+        };
+        /** ReportReadView */
+        ReportReadView: {
+            /** Report Id */
+            report_id: string;
+            /** Version */
+            version: number;
+            /** Created At */
+            created_at: number;
+            /** Original Sha256 */
+            original_sha256: string;
+            /** Snapshot Sha256 */
+            snapshot_sha256: string;
+            document: components["schemas"]["ReaderDocument"];
+            display_image: components["schemas"]["ReaderImage"];
         };
         /** ReportRequest */
         ReportRequest: {
@@ -2151,6 +2334,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReportInfo"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    read_report_v1_reports__report_id__document_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportReadView"];
                 };
             };
             /** @description Unauthorized */

@@ -8,6 +8,7 @@ import BenchmarkManager from "./benchmark-manager";
 import CaseImageControls from "./case-image-controls";
 import ConfirmAction from "./confirm-action";
 import DownloadFeedback from "./download-feedback";
+import { OpenReport } from "./report-access";
 
 type Case = components["schemas"]["CaseInfo"];
 type Summary = components["schemas"]["CaseSummary"];
@@ -661,22 +662,27 @@ function CaseDetail({
                 <li key={report.report_id}>
                   Report revision {report.version}: {report.status}{" "}
                   {report.status === "READY" && (
-                    <button
-                      className="secondary"
-                      onClick={() =>
-                        action(async () => {
-                          const hash = await verifiedDownload(
-                            `/v1/reports/${report.report_id}/pdf`,
-                            token,
-                            "case-report.pdf",
-                          );
-                          setDigest(hash);
-                          setNotice("Report downloaded and verified.");
-                        })
-                      }
-                    >
-                      Download saved PDF
-                    </button>
+                    <>
+                      <OpenReport id={report.report_id} token={token}>
+                        Open saved report
+                      </OpenReport>{" "}
+                      <button
+                        className="secondary"
+                        onClick={() =>
+                          action(async () => {
+                            const hash = await verifiedDownload(
+                              `/v1/reports/${report.report_id}/pdf`,
+                              token,
+                              "case-report.pdf",
+                            );
+                            setDigest(hash);
+                            setNotice("Report downloaded and verified.");
+                          })
+                        }
+                      >
+                        Download saved PDF
+                      </button>
+                    </>
                   )}
                 </li>
               ))}

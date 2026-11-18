@@ -164,13 +164,20 @@ test("private case → note revision → verdict report → benchmark → reload
       python,
       [
         "-c",
-        "import sys; from pypdf import PdfReader; r = PdfReader(sys.argv[1]); assert len(r.pages) == 2; print(' '.join(p.extract_text() for p in r.pages))",
+        "import sys; from pypdf import PdfReader; r = PdfReader(sys.argv[1]); assert 2 <= len(r.pages) <= 5; print(' '.join(p.extract_text() for p in r.pages))",
         pdf,
       ],
       { encoding: "utf8" },
     );
-    expect(text).toContain("VERDICT /");
+    expect(text).toContain("What supports this result");
     expect(text).toContain("Revised human hypothesis");
+    const returnToCase = page.url();
+    await page.getByRole("link", { name: "Open visual report", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Origin unresolved" })).toBeVisible();
+    await expect(page.locator(".reader-notes")).toContainText("Revised human hypothesis");
+    await page.reload();
+    await expect(page.locator(".reader-notes")).toContainText("Revised human hypothesis");
+    await page.goto(returnToCase);
     await page
       .getByRole("link", { name: "Evaluation lab", exact: true })
       .click();

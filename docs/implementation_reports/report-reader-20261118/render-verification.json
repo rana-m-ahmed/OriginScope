@@ -1,0 +1,159 @@
+{
+  "scope": "Presentation QA on frozen development findings. No new accuracy evidence.",
+  "reports": [
+    {
+      "source": "ai-astronaut",
+      "pages": 3,
+      "pdf_sha256": "fbff735a9dc8041d199c251f563ec0977822444dd2c725080574c07db984a8e2",
+      "snapshot_sha256": "eb84ce4b83065e2c8f12aebcaa403fe0ae3a5862ed04eba67cc379b2a003edba",
+      "bytes": 525908
+    },
+    {
+      "source": "ai-astronaut__matched512_jpeg90",
+      "pages": 3,
+      "pdf_sha256": "2094b1716f4c51eb7824a3a5bf8b5a03a3c6e8239096a5c90e62f2bcba18cde1",
+      "snapshot_sha256": "21ee90dc860c1fded36ee942fcb26f6942bb9c35b3f5d3f84dc00195d77babfc",
+      "bytes": 510400
+    },
+    {
+      "source": "ai-camera",
+      "pages": 3,
+      "pdf_sha256": "234fe548c8c97fe057d6d0350b0a9aaf5e5c0dcf5f01fbe8ec181ae450d78ae2",
+      "snapshot_sha256": "3fbe38054da06eb6296b2fe203364607e9f71a0a8f88c400fe2434b516aa2c4d",
+      "bytes": 392476
+    },
+    {
+      "source": "ai-chelsea",
+      "pages": 3,
+      "pdf_sha256": "976a41fd38b921c8a14e265f2ce2fe526d0adb4f46098985af77ef4dc114b7a8",
+      "snapshot_sha256": "f77db7f9b533f746a2a9266e1e9ca3f432badca3a77013a3f511807d59cbe222",
+      "bytes": 724539
+    },
+    {
+      "source": "ai-clock",
+      "pages": 3,
+      "pdf_sha256": "bb05add43ae2bfb55b5cf3fc696f8d11d645fed18e3c585444c502a05c7b81fa",
+      "snapshot_sha256": "600546a74eb47d28f6086da695e0376ab1ae9c948a26a91ad841fa6ccee36e5c",
+      "bytes": 289063
+    },
+    {
+      "source": "ai-coffee",
+      "pages": 3,
+      "pdf_sha256": "b0fc181e32ccd38c1fb4118400872bf66e63586b826d1ddfbdceb8ee78f9fb89",
+      "snapshot_sha256": "1dbed59b8a339bb0b8123df530640f6fe1c763ad4974a03757e783e2da00744b",
+      "bytes": 695053
+    },
+    {
+      "source": "ai-eagle",
+      "pages": 3,
+      "pdf_sha256": "537bd50a7465cb7f4abad1b540059a8f979394cf05f99f5f794ab4f9d996ed52",
+      "snapshot_sha256": "7d3520f980d2ec7e3290cbbebd755a53e3811198a868e2ccd0bff850b9f77ddf",
+      "bytes": 609958
+    },
+    {
+      "source": "ai-grass",
+      "pages": 3,
+      "pdf_sha256": "db27e7250ec2f51ff376b5134fb0344421d7b230177eced4f165b307321f1256",
+      "snapshot_sha256": "942222fcf58c87faa3c1778affd74d2de1a3bf839b5bea7402343e51fa58e98c",
+      "bytes": 376279
+    },
+    {
+      "source": "ai-rocket",
+      "pages": 3,
+      "pdf_sha256": "30222fc4a1fb10bb4655aee12ce351069d457975c55af2ceeaf4db21e434d4f8",
+      "snapshot_sha256": "c9f630cb806a7a96136ca1b604701d4acc5879ad36eb626763b3c8b828237613",
+      "bytes": 390838
+    },
+    {
+      "source": "camera-astronaut",
+      "pages": 3,
+      "pdf_sha256": "0079c639bb66bc8bb6c18199260d4b8ceb3523dc9bba1e3ec16bc15f51d68f97",
+      "snapshot_sha256": "f91ee67a5efa4f1e4e8c6fc3f143b1cf6fcdf14cb7bc19a77584cd7ce9861727",
+      "bytes": 587846
+    },
+    {
+      "source": "camera-astronaut__matched512_jpeg70",
+      "pages": 3,
+      "pdf_sha256": "ab9f03d42a404591d2b50967543caaff05fd2212e842ba52aac166b79b05a8ab",
+      "snapshot_sha256": "3483b1c5872230dbd2dce9a31b2031d1dca8059bfa5036ab9965a63e7c7d5d88",
+      "bytes": 564727
+    },
+    {
+      "source": "camera-camera",
+      "pages": 3,
+      "pdf_sha256": "75532176d19b3045d8f22124a707f50939c1a84b36f058eb8c86262348d58864",
+      "snapshot_sha256": "7790ac382f3298ddd6084e967f4e4417e0080810ea0330c261d82983f096790c",
+      "bytes": 254787
+    },
+    {
+      "source": "camera-chelsea",
+      "pages": 3,
+      "pdf_sha256": "d244034c0b14b3feaff61d21f6be3617385cbf2ef5d1f7bd794271cc13845633",
+      "snapshot_sha256": "62a25e35a7dd9bbd6bdcc1c2711b85baa0d108d33d8ed650a35c2eca8bb616f9",
+      "bytes": 420562
+    },
+    {
+      "source": "camera-clock",
+      "pages": 3,
+      "pdf_sha256": "7638be750d84fca44a2bafe3cb4fab169fb73f2ecdcc830d4441a5ead0faac9f",
+      "snapshot_sha256": "60e6833353ff50029e56ec66e222aa9b8504485bc1e187cd5d224543bc659af3",
+      "bytes": 89249
+    },
+    {
+      "source": "camera-coffee",
+      "pages": 3,
+      "pdf_sha256": "5f4402184d951256e6f526d94c8d691e87456c67c866859d0210cbdd29fbdd15",
+      "snapshot_sha256": "100e95c52c0a3e260caaa14ec63988992c006c630a4f822d6f45a81bcf1021e1",
+      "bytes": 737447
+    },
+    {
+      "source": "camera-eagle",
+      "pages": 3,
+      "pdf_sha256": "8b36b05d8e11895061610e0cccf40148ba6194449b600a81206a95af6bfa3262",
+      "snapshot_sha256": "53c2d2a3d200cb9d37b6292c89925c2cce41ad9c239fc417b0e73552542735dd",
+      "bytes": 269218
+    },
+    {
+      "source": "camera-grass",
+      "pages": 3,
+      "pdf_sha256": "02867bda649d4a3a01974c2f074dd8fe91fbdc50af92a556ec2bb10241e4ada6",
+      "snapshot_sha256": "c92c4263c376ff92adf2007978a40f840bd913cd3ff19b4a0292b44a0515444b",
+      "bytes": 362885
+    },
+    {
+      "source": "camera-rocket",
+      "pages": 3,
+      "pdf_sha256": "46849347fc719ee2cda251a95df94a3e620b7ff71a8b3f3e65a096460b29620f",
+      "snapshot_sha256": "005e1761ab6a27913053130624efa73cabdc3fa58aada0e4015cd1b9da06e08b",
+      "bytes": 477166
+    },
+    {
+      "source": "false-signed-camera",
+      "pages": 3,
+      "pdf_sha256": "78c38dcd2f5ea1d2e745e3f8b2b9f06a7c8fb15fe7be2212a3d0a848869886f5",
+      "snapshot_sha256": "036dd0fd170ee4c4dc469153d6ffea88b44b99fa7405a90479b99704cc069d9f",
+      "bytes": 620835
+    },
+    {
+      "source": "tiny-transport-only",
+      "pages": 2,
+      "pdf_sha256": "a0bdd236f31dc0792423564f78614a77622afe335ab87ee39c4f2abfbbe52144",
+      "snapshot_sha256": "93c39d922ccb0b7b24c6a695326ce603daf8834871bbf0f9cbd182f4b34067e0",
+      "bytes": 48129
+    },
+    {
+      "source": "sample-consumer-report",
+      "pages": 3,
+      "pdf_sha256": "de3a729a9744f634d0bd3aeea18a4c51850b6d4df8ce364860d53f78248224c0",
+      "snapshot_sha256": "4c3cb67f72a24642869deb7081fda07564e9d71158a3501eb1e08b5d78b09d46",
+      "bytes": 307232
+    },
+    {
+      "source": "editorial-live-qa",
+      "pages": 3,
+      "pdf_sha256": "ae1a3dec89aa65de4ddbb26f453297691bcb886bf615e81061909ecdf222d1df",
+      "snapshot_sha256": "4f779cf57b9e54525ad7c3f7c2a0f6e4f0e7e188499031c68a4d6abb4c092487",
+      "bytes": 183311
+    }
+  ]
+}

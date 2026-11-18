@@ -9,8 +9,9 @@ import zipfile
 from uuid import uuid4
 
 from .analysis import authorize_analysis, get_analysis
-from .contracts import ReportInfo
+from .contracts import ReportInfo, ReportReadView
 from .errors import DomainError
+from .report_document import build_document, snapshot_document
 from .report_validation import render_request, validate_links
 
 
@@ -137,26 +138,24 @@ def create_report(
             "data": base64.b64encode(raw_preview).decode("ascii"),
             "scope": "Sanitized display preview; not original analysis pixels.",
         }
-        snapshot = json.dumps(
-            {
-                "schema_version": "report-v5",
-                "reader_policy": "compact-reader-v1",
-                "display_image": display_image,
-                "report_id": report_id,
-                "version": version,
-                "created_at": created,
-                "analysis": analysis.model_dump(),
-                "review": analysis.assessment.review.model_dump() if analysis.assessment.review else None,
-                "reviewer_note": reviewer_note,
-                "case_id": case_id,
-                "include_case_notes": include_case_notes,
-                "case_context": case_context,
-                "configuration": config,
-                "privacy": "This report includes a sanitized picture preview. Raw originals, access tokens and GPS metadata tags are excluded. Picture content and optional human notes may still contain personal information.",
-            },
-            sort_keys=True,
-            ensure_ascii=False,
-        ).encode()
+        content = {
+            "schema_version": "report-v6",
+            "reader_policy": "investigation-reader-v1",
+            "display_image": display_image,
+            "report_id": report_id,
+            "version": version,
+            "created_at": created,
+            "analysis": analysis.model_dump(),
+            "review": analysis.assessment.review.model_dump() if analysis.assessment.review else None,
+            "reviewer_note": reviewer_note,
+            "case_id": case_id,
+            "include_case_notes": include_case_notes,
+            "case_context": case_context,
+            "configuration": config,
+            "privacy": "This report includes a sanitized picture preview. Raw originals, access tokens and GPS metadata tags are excluded. Picture content and optional human notes may still contain personal information.",
+        }
+        content["reader_document"] = build_document(content).model_dump()
+        snapshot = json.dumps(content, sort_keys=True, ensure_ascii=False).encode()
         digest = hashlib.sha256(snapshot).hexdigest()
         try:
             render_request(snapshot, digest)
@@ -200,6 +199,32 @@ def authorized_report(db, report_id: str, token: str, *, artifacts: bool = False
 def report_info(database, report_id: str, token: str) -> ReportInfo:
     with database.connect() as db:
         return ReportInfo(**dict(authorized_report(db, report_id, token)))
+
+
+def report_document(database, report_id: str, token: str) -> ReportReadView:
+    raw, _, _ = report_artifact(database, report_id, token, "json")
+    snapshot = json.loads(raw)
+    if snapshot.get("reader_policy") != "investigation-reader-v1":
+        raise DomainError(
+            409,
+            "LEGACY_REPORT_FORMAT",
+            "This revision keeps its original PDF. Generate a new report for the interactive reader.",
+        )
+    try:
+        document = snapshot_document(snapshot)
+    except ValueError as exc:
+        raise DomainError(
+            409, "REPORT_DOCUMENT_INVALID", "The report document failed its evidence check."
+        ) from exc
+    return ReportReadView(
+        report_id=report_id,
+        version=snapshot["version"],
+        created_at=snapshot["created_at"],
+        original_sha256=snapshot["analysis"]["original_sha256"],
+        snapshot_sha256=hashlib.sha256(raw).hexdigest(),
+        document=document,
+        display_image=snapshot["display_image"],
+    )
 
 
 def report_artifact(database, report_id: str, token: str, kind: str) -> tuple[bytes, str, str]:

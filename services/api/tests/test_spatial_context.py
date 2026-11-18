@@ -172,11 +172,11 @@ def test_native_context_appears_in_real_queued_report(client, app):
     assert response.status_code == 200
     pages = PdfReader(io.BytesIO(response.content)).pages
     text = " ".join(" ".join(p.extract_text().split()) for p in pages)
-    assert len(pages) == 2
+    assert 2 <= len(pages) <= 4
     assert "Local detail" in text and "JPEG Q90 change" in text and "8-pixel grid" in text
-    assert "not a camera sensor fingerprint or a tampering map" in text
+    assert "no validated camera/AI decision boundary" in text
     assert "Undefined: zero baseline" not in text  # linear ramp has defined baselines
-    assert "Declaration trust" in text
+    assert "Signer trust not assessed" in text
     assert all(not page.get("/Annots") for page in pages)
 
 

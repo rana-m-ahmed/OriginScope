@@ -24,6 +24,7 @@ from .contracts import (
     ModelCard,
     Problem,
     ReportInfo,
+    ReportReadView,
     ReportRequest,
     UploadReceipt,
 )
@@ -31,7 +32,7 @@ from .database import Database
 from .errors import DomainError
 from .evidence import EvidenceStore, authorize, public_evidence
 from .model_registry import qualification
-from .reports import create_report, report_artifact, report_info
+from .reports import create_report, report_artifact, report_document, report_info
 
 
 def bearer(request: Request, authorization: str | None = Header(default=None)) -> str:
@@ -326,6 +327,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/v1/reports/{report_id}", response_model=ReportInfo)
     def get_report(report_id: str, token: str = Depends(bearer)):
         return report_info(database, report_id, token)
+
+    @app.get("/v1/reports/{report_id}/document", response_model=ReportReadView)
+    def read_report(report_id: str, token: str = Depends(bearer)):
+        return report_document(database, report_id, token)
 
     @app.get("/v1/reports/{report_id}/{kind}")
     def download_report(

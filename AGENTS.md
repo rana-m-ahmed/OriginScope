@@ -48,6 +48,11 @@ The report renderer escapes all dynamic text before static flowable markup; neve
 `reporting/visual_report.py` dispatches versioned consumer PDFs; `compact.py` owns the two-page consumer layout;
 `reader.py` owns scoped color flags, qualitative comparisons and embedded-image validation. `visuals.py` owns
 legacy vector measurement charts. The thin `render.py` entry point validates output in the bounded child process.
+`report_document.py` freezes the shared reader projection; `editorial.py` owns investigation-reader-v1 PDFs.
+The web report reader consumes the typed READY-only document endpoint. Keep its grants in memory, verify
+picture hashes, and clear private content on lock/expiry. Shared theme tokens and pinned fonts serve both formats.
+Keep published reader projections reproducible. Version new copy/selection semantics instead of invalidating
+stored documents when changing the builder or its measurement catalog.
 Only a hashed server-sanitized JPEG embedded in the immutable snapshot may be pictured. Never load image paths/URLs
 from report text. Contrast/entropy/compression are context, with no invented camera/AI bands or origin thresholds.
 Red currently means a valid signed generative declaration, amber means review, green means only its named check

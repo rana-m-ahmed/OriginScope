@@ -201,3 +201,93 @@ class ReportInfo(BaseModel):
     pdf_sha256: str | None = None
     json_sha256: str | None = None
     reason_code: str | None = None
+
+
+class ReaderEvidence(BaseModel):
+    evidence_key: str
+    title: str
+    status: str
+    tone: Literal["red", "amber", "green", "neutral"]
+    observation: str
+    interpretation: str
+    alternative: str
+    finding_ids: list[str]
+    reference_ids: list[str]
+    methods: list[str]
+
+
+class ReaderMetric(BaseModel):
+    title: str
+    value: str
+    units: str
+    camera: str
+    generated: str
+    finding_ids: list[str]
+    reference_ids: list[str]
+
+
+class ReaderResponse(BaseModel):
+    label: str
+    score: float = Field(ge=0, le=1, allow_inf_nan=False)
+
+
+class ReaderBand(BaseModel):
+    label: str
+    x: float = Field(ge=0, allow_inf_nan=False)
+    y: float = Field(ge=0, allow_inf_nan=False)
+    diagonal: float = Field(ge=0, allow_inf_nan=False)
+
+
+class ReaderCoverage(BaseModel):
+    width: float = Field(gt=0, allow_inf_nan=False)
+    height: float = Field(gt=0, allow_inf_nan=False)
+    x: float = Field(ge=0, allow_inf_nan=False)
+    y: float = Field(ge=0, allow_inf_nan=False)
+    crop_width: float = Field(gt=0, allow_inf_nan=False)
+    crop_height: float = Field(gt=0, allow_inf_nan=False)
+    fraction: float = Field(gt=0, le=1, allow_inf_nan=False)
+
+
+class ReaderExhibit(BaseModel):
+    exhibit_key: str
+    kind: Literal["processing", "coverage", "detail"]
+    title: str
+    caption: str
+    finding_ids: list[str]
+    reference_ids: list[str]
+    responses: list[ReaderResponse] = Field(default_factory=list)
+    coverage: ReaderCoverage | None = None
+    bands: list[ReaderBand] = Field(default_factory=list)
+
+
+class ReaderDocument(BaseModel):
+    policy: Literal["investigation-reader-v1"] = "investigation-reader-v1"
+    title: str
+    explanation: str
+    tone: Literal["red", "amber", "neutral"]
+    trust: str
+    next_step: str
+    evidence: list[ReaderEvidence]
+    exhibits: list[ReaderExhibit]
+    measurements: list[ReaderMetric]
+    limitations: list[str]
+    references: list[SourceReference]
+    notes: list[str]
+    deep_requested: bool
+
+
+class ReaderImage(BaseModel):
+    encoding: Literal["base64-jpeg"]
+    sha256: str
+    data: str
+    scope: str
+
+
+class ReportReadView(BaseModel):
+    report_id: str
+    version: int
+    created_at: float
+    original_sha256: str
+    snapshot_sha256: str
+    document: ReaderDocument
+    display_image: ReaderImage

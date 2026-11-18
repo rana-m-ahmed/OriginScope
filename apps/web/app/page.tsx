@@ -96,7 +96,7 @@ export default function Page() {
             />
           </a>
           <figcaption>
-            Sample report with an illustrative QA image. Two pages.
+            Illustrative sample with a test credential. Three pages.
           </figcaption>
         </figure>
       </section>

@@ -35,8 +35,12 @@ def verify(path: Path) -> dict:
             validate_links(
                 snapshot["analysis"],
                 snapshot["review"],
-                require_references=snapshot.get("schema_version") in ("report-v4", "report-v5"),
+                require_references=snapshot.get("schema_version") in ("report-v4", "report-v5", "report-v6"),
             )
+        if snapshot.get("reader_document"):
+            from services.api.app.report_document import snapshot_document
+
+            snapshot_document(snapshot)
         if verdict := snapshot["analysis"]["assessment"].get("verdict"):
             if not set(verdict["finding_ids"]) <= findings:
                 raise ValueError("Unresolved verdict finding references")
