@@ -316,6 +316,9 @@
   padding: 20px;
   background: #f4f7fa;
 }
+.brief-chart .reader-chart {
+  min-width: 0;
+}
 .brief-chart .reader-chart-rows {
   margin-bottom: 0;
 }

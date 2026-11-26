@@ -209,3 +209,52 @@ def test_oriented_pair_projects_to_the_same_display_regions():
     assert second == pytest.approx({"x": 0.3, "y": 0.5, "width": 0.3, "height": 0.1})
     observation.pop("exif_orientation")
     assert preview_pair(observation) is None
+
+
+def test_brief_pdf_renders_coverage_exhibit_in_isolated_child_process(client, app):
+    import subprocess
+    import sys
+
+    _, _, _, snapshot = ready(client, app)
+    analysis = snapshot["analysis"]
+    technical = next(f for f in analysis["findings"] if f["method_id"] == "bounded-raster-diagnostics")
+    technical["value"]["model_input_geometry"] = {
+        "encoded_size": [640, 480],
+        "encoded_region": {"x": 80, "y": 0, "width": 480, "height": 480},
+        "geometric_area_fraction": 0.75,
+    }
+    cf224_stage = next(s for s in analysis["stages"] if s["name"] == "cf224")
+    cf224_stage["status"] = "COMPLETED"
+    cf224_stage["reason_code"] = None
+    analysis["findings"].append(
+        {
+            "finding_id": "00000000-0000-0000-0000-00000000cf24",
+            "analysis_id": analysis["analysis_id"],
+            "evidence_id": analysis["evidence_id"],
+            "channel": "statistical",
+            "claim_type": "MODEL_ORIGIN_SIGNAL",
+            "method_id": "commfor-224",
+            "method_version": "test-rev",
+            "input_original_sha256": analysis["original_sha256"],
+            "method_configuration_sha256": technical["method_configuration_sha256"],
+            "observed_at": technical["observed_at"],
+            "summary": "CF-224 test signal.",
+            "value": {"raw_logit": -2.0, "sigmoid_score": 0.1192029, "score_direction": "higher_is_synthetic"},
+            "limitations": ["Test fixture only."],
+        }
+    )
+    from services.api.app.interpretation import review
+
+    snapshot["review"] = review(analysis["findings"], analysis["stages"])
+    snapshot["reader_document"] = build_document(snapshot).model_dump()
+    assert any(ex["kind"] == "coverage" for ex in snapshot["reader_document"]["exhibits"])
+    raw = json.dumps(snapshot, ensure_ascii=False).encode()
+    payload = json.dumps({"snapshot": snapshot, "snapshot_sha256": hashlib.sha256(raw).hexdigest()}).encode()
+    completed = subprocess.run(
+        [sys.executable, "-m", "services.worker.reporting.render"],
+        input=payload,
+        capture_output=True,
+        check=True,
+    )
+    reader = PdfReader(io.BytesIO(completed.stdout))
+    assert "75%" in " ".join(p.extract_text() for p in reader.pages)

@@ -37,11 +37,12 @@ ASSESSMENT_NOTICE = "Automated assessment. It cannot prove how this image was ma
 
 
 class Exhibit(Flowable):
-    def __init__(self, item, revised=False, palette=None):
+    def __init__(self, item, revised=False, palette=None, serif="ReportSerif"):
         super().__init__()
         self.palette = palette or (REVISED_THEME if revised else THEME)
         self.item, self.width = item, WIDTH
         self.revised = revised
+        self.serif = serif
         self.height = 174 if item.kind == "processing" else 140 if item.kind == "detail" else 146
         if revised:
             if item.kind == "processing":
@@ -119,7 +120,7 @@ class Exhibit(Flowable):
                 stroke=1,
             )
             c.setFillColor(colors.HexColor(palette["ink"]))
-            c.setFont("ReportSerif", 27)
+            c.setFont(self.serif, 27)
             c.drawString(340, 72, f"{g.fraction:.0%}")
             c.setFont("ReportSans", 10)
             c.drawString(340, 53, "of the frame" if self.revised else "geometric frame area")

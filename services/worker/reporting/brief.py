@@ -197,7 +197,9 @@ def render_pdf(snapshot, snapshot_sha):
             story.extend(
                 [
                     Spacer(1, 8),
-                    KeepTogether([p(item.title, strong), p(item.caption, small), Exhibit(item, True, THEME)]),
+                    KeepTogether(
+                        [p(item.title, strong), p(item.caption, small), Exhibit(item, True, THEME, serif="BriefSerif")]
+                    ),
                 ]
             )
     if doc.measurements:
