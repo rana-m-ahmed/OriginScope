@@ -3,13 +3,18 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { components } from "../../../packages/contracts/schema";
 import theme from "../../../packages/report-theme/tokens.json";
+import fieldTheme from "../../../packages/report-theme/tokens-v3.json";
+import revisedTheme from "../../../packages/report-theme/tokens-v2.json";
 import { api, auth } from "./api";
 import { useReportAccess } from "./report-access";
 import { useWorkspaceSession } from "./workspace-session";
 import { verifiedDownload } from "./workspace-utils";
+import briefTheme from "../../../packages/report-theme/tokens-v4.json";
+import ReportBrief from "./report-brief";
 import ReportChart from "./report-charts";
 import Brand from "./brand";
 import "./report-viewer.css";
+import "./report-brief.css";
 type View = components["schemas"]["ReportReadView"];
 type Evidence = components["schemas"]["ReaderEvidence"];
 const hex = (buffer: ArrayBuffer) =>
@@ -179,11 +184,46 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
     }
   }
   const doc = view?.document;
+  const revised = doc && doc.policy !== "investigation-reader-v1";
+  const fieldbook = view?.presentation === "fieldbook";
+  const brief = view?.presentation === "brief";
+  const palette = brief
+    ? briefTheme
+    : fieldbook
+      ? fieldTheme
+      : revised
+        ? revisedTheme
+        : theme;
   const variables = Object.fromEntries(
-    Object.entries(theme).map(([key, value]) => [`--report-${key}`, value]),
+    Object.entries(palette).map(([key, value]) => [`--report-${key}`, value]),
   ) as React.CSSProperties;
+  const photo = view && (
+    <figure className="reader-photo">
+      <button
+        aria-label="Enlarge image preview"
+        onClick={() => {
+          setZoom(1);
+          zoomDialog.current?.showModal();
+        }}
+      >
+        <img
+          src={image}
+          alt="Sanitized preview of the image examined in this report"
+        />
+        <span>Enlarge preview</span>
+      </button>
+      <figcaption>
+        Sanitized display preview. Original bytes preserved.
+      </figcaption>
+    </figure>
+  );
   return (
-    <div className="investigation" style={variables}>
+    <div
+      className={`investigation${revised ? " investigation-revised" : ""}`}
+      data-reader-policy={doc?.policy}
+      data-presentation={view?.presentation}
+      style={variables}
+    >
       <div className="reader-toolbar">
         <Link href="/analyze">Back to inspection</Link>
         <div className="reader-export-actions">
@@ -224,21 +264,29 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
           </div>
         </section>
       )}
-      {view && doc && (
+      {view && brief && (
+        <ReportBrief
+          view={view}
+          image={image}
+          onEvidence={setSelected}
+          onZoom={() => {
+            setZoom(1);
+            zoomDialog.current?.showModal();
+          }}
+        />
+      )}
+      {view && doc && !brief && (
         <div className="reader-layout">
           <nav className="reader-nav" aria-label="Report sections">
-            {["overview", "evidence", "measurements", "sources"].map(
-              (id, i) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={active === id ? "location" : undefined}
-                >
-                  <span>0{i + 1}</span>
-                  {id[0].toUpperCase() + id.slice(1)}
-                </a>
-              ),
-            )}
+            {["overview", "evidence", "measurements", "sources"].map((id) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={active === id ? "location" : undefined}
+              >
+                {id[0].toUpperCase() + id.slice(1)}
+              </a>
+            ))}
             <small>Saved revision {view.version}</small>
           </nav>
           <article className="reader-paper">
@@ -246,7 +294,7 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
               <header className="reader-masthead">
                 <Brand />
                 <span>
-                  Image evidence report
+                  Image origin assessment
                   <br />
                   {new Date(view.created_at * 1000).toLocaleDateString(
                     "en-GB",
@@ -259,106 +307,106 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
                   )}
                 </span>
               </header>
-              <div className={`reader-result reader-tone-${doc.tone}`}>
-                <p className="reader-eyebrow">The finding</p>
-                <h1 id="reader-result">{doc.title}</h1>
-                <p>{doc.explanation}</p>
-                <p className="reader-trust">{doc.trust}</p>
+              <p className="reader-disclaimer">
+                Automated assessment. It cannot prove how this image was made.
+              </p>
+              <div className={fieldbook ? "folio-overview" : undefined}>
+                <div className={`reader-result reader-tone-${doc.tone}`}>
+                  <h1 id="reader-result">{doc.title}</h1>
+                  <p>{doc.explanation}</p>
+                  {doc.trust !== "Signer trust not assessed" && (
+                    <p className="reader-trust">{doc.trust}</p>
+                  )}
+                  <div className="reader-next">
+                    <strong>Next action</strong>
+                    <p>{doc.next_step}</p>
+                  </div>
+                </div>
+                {fieldbook && photo}
               </div>
-              <figure className="reader-photo">
-                <button
-                  aria-label="Enlarge image preview"
-                  onClick={() => {
-                    setZoom(1);
-                    zoomDialog.current?.showModal();
-                  }}
-                >
-                  <img
-                    src={image}
-                    alt="Sanitized preview of the image examined in this report"
-                  />
-                  <span>Enlarge preview</span>
-                </button>
-                <figcaption>
-                  Sanitized display preview. Original bytes preserved.
-                </figcaption>
-              </figure>
-              <h2>What supports this result</h2>
-              <div className="reader-evidence-list">
-                {doc.evidence.map((row, index) => (
-                  <button
-                    key={row.evidence_key}
-                    className="reader-evidence-row"
-                    onClick={() => setSelected(row)}
-                  >
-                    <span className="reader-row-number">0{index + 1}</span>
-                    <span>
-                      <strong>{row.title}</strong>
-                      <span className={`reader-status reader-tone-${row.tone}`}>
-                        {row.status}
-                      </span>
-                      <span>{row.interpretation}</span>
-                    </span>
-                    <span className="reader-row-open" aria-hidden="true">
-                      ↗
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <div className="reader-next">
-                <span className="reader-eyebrow">Next action</span>
-                <p>{doc.next_step}</p>
+              <div className="reader-summary-grid">
+                <div className="reader-summary-evidence">
+                  <h2>What we found</h2>
+                  <div className="reader-evidence-list">
+                    {doc.evidence.map((row) => (
+                      <button
+                        key={row.evidence_key}
+                        className="reader-evidence-row"
+                        onClick={() => setSelected(row)}
+                      >
+                        <span className="reader-row-copy">
+                          <strong>{row.title}</strong>
+                          <span
+                            className={`reader-status reader-tone-${row.tone}`}
+                          >
+                            {row.status}
+                          </span>
+                        </span>
+                        <span className="reader-row-open" aria-hidden="true">
+                          →
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {!fieldbook && photo}
               </div>
             </section>
             <section id="evidence">
-              <p className="reader-eyebrow">The visual evidence</p>
-              <h2>What the checks show</h2>
-              {doc.exhibits.map((exhibit, i) => (
-                <figure
-                  className="reader-exhibit"
-                  key={exhibit.exhibit_key}
-                  tabIndex={0}
-                >
-                  <div className="reader-exhibit-heading">
-                    <span>EXHIBIT {String(i + 1).padStart(2, "0")}</span>
-                    <h3>{exhibit.title}</h3>
-                  </div>
-                  <ReportChart exhibit={exhibit} />
-                  <figcaption>
-                    {exhibit.caption}{" "}
-                    <a href="#sources">{exhibit.reference_ids.join(", ")}</a>
-                  </figcaption>
-                  <details>
-                    <summary>Measured values and evidence</summary>
-                    <p>Completed finding: {exhibit.finding_ids.join(", ")}</p>
-                    {(exhibit.responses || []).map((row) => (
-                      <p key={row.label}>
-                        {row.label}: {row.score}
-                      </p>
-                    ))}
-                    {(exhibit.bands || []).map((row) => (
-                      <p key={row.label}>
-                        {row.label}: X {row.x.toPrecision(4)}, Y{" "}
-                        {row.y.toPrecision(4)}, diagonal{" "}
-                        {row.diagonal.toPrecision(4)}
-                      </p>
-                    ))}
-                    {exhibit.coverage && (
-                      <p>
-                        Encoded crop: x {exhibit.coverage.x.toFixed(1)}, y{" "}
-                        {exhibit.coverage.y.toFixed(1)}, width{" "}
-                        {exhibit.coverage.crop_width.toFixed(1)}, height{" "}
-                        {exhibit.coverage.crop_height.toFixed(1)} pixels.
-                      </p>
-                    )}
-                  </details>
-                </figure>
-              ))}
+              <h2>{doc.policy === "investigation-reader-v4" ? "Visual evidence" : "What stood out"}</h2>
+              {doc.exhibits
+                .filter((item) => !revised || item.kind !== "detail")
+                .map((exhibit) => (
+                  <figure
+                    className="reader-exhibit"
+                    key={exhibit.exhibit_key}
+                    tabIndex={0}
+                  >
+                    <div className="reader-exhibit-heading">
+                      <h3>{exhibit.title}</h3>
+                    </div>
+                    <ReportChart exhibit={exhibit} revised={revised} />
+                    <figcaption>
+                      {exhibit.caption}{" "}
+                      <a href="#sources">{exhibit.reference_ids.join(", ")}</a>
+                    </figcaption>
+                    <details>
+                      <summary>Measured values and evidence</summary>
+                      <p>Completed finding: {exhibit.finding_ids.join(", ")}</p>
+                      {(exhibit.responses || []).map((row) => (
+                        <p key={row.label}>
+                          {row.label}: {row.score}
+                        </p>
+                      ))}
+                      {(exhibit.regions || []).map((row) => (
+                        <p key={row.label}>
+                          {row.label}: {row.detail.toFixed(3)} luminance levels
+                          RMS
+                        </p>
+                      ))}
+                      {(exhibit.bands || []).map((row) => (
+                        <p key={row.label}>
+                          {row.label}: X {row.x.toPrecision(4)}, Y{" "}
+                          {row.y.toPrecision(4)}, diagonal{" "}
+                          {row.diagonal.toPrecision(4)}
+                        </p>
+                      ))}
+                      {exhibit.coverage && (
+                        <p>
+                          Encoded crop: x {exhibit.coverage.x.toFixed(1)}, y{" "}
+                          {exhibit.coverage.y.toFixed(1)}, width{" "}
+                          {exhibit.coverage.crop_width.toFixed(1)}, height{" "}
+                          {exhibit.coverage.crop_height.toFixed(1)} pixels.
+                        </p>
+                      )}
+                    </details>
+                  </figure>
+                ))}
               {!doc.exhibits.some((e) => e.kind === "processing") && (
                 <p className="reader-context">
                   {doc.deep_requested
-                    ? "The Deep processing check did not complete. No response chart was substituted."
-                    : "Deep processing check not requested. Four-view response comparisons require a completed Deep analysis."}
+                    ? "A detector comparison is unavailable for this report."
+                    : "Deep inspection adds a comparison of detector responses when the model is available."}
                 </p>
               )}
               {!doc.exhibits.length && (

@@ -1,4 +1,4 @@
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, SecretStr
 
@@ -15,10 +15,19 @@ class DatasetImage(BaseModel):
     source: str = Field(min_length=1, max_length=160)
     parent_id: str | None = Field(default=None, max_length=160)
     generator: str | None = Field(default=None, max_length=160)
+    related_parent_ids: list[Annotated[str, Field(min_length=1, max_length=160)]] = Field(default_factory=list, max_length=16)
+    declared_dhash64: str | None = Field(default=None, pattern="^[0-9a-f]{16}$")
     label: Literal[0, 1] | None = None
     role: Role
     evidence_id: str | None = Field(default=None, max_length=64)
     access_token: SecretStr | None = None
+
+
+class DatasetArchive(BaseModel):
+    release: str = Field(min_length=1, max_length=160)
+    manifest_sha256: str = Field(pattern="^[0-9a-f]{64}$")
+    acquisition: str = Field(min_length=1, max_length=500)
+    limitations: list[Annotated[str, Field(min_length=1, max_length=500)]] = Field(default_factory=list, max_length=16)
 
 
 class DatasetCreate(BaseModel):
@@ -32,6 +41,7 @@ class DatasetCreate(BaseModel):
     ancestry: Literal["UNVERIFIED", "DECLARED_REVIEWED"] = "UNVERIFIED"
     exposure: Literal["DEVELOPMENT_EXPOSED", "DECLARED_UNEXPOSED", "UNKNOWN"] = "UNKNOWN"
     retain_days: int = Field(ge=1, le=30)
+    archive: DatasetArchive | None = None
     images: list[DatasetImage] = Field(min_length=1, max_length=10000)
 
 

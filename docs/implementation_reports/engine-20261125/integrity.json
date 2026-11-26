@@ -1,0 +1,16 @@
+{
+  "sha256": "05eac36fc8441922e27a07f9fd6bcbb2f945bba690da12d28150800831f15ab9",
+  "tables": {
+    "reports": 6,
+    "analyses": 6,
+    "evidence": 6,
+    "cases": 0,
+    "schema_migrations": 8
+  },
+  "quick_check": "ok",
+  "foreign_key_issues": 0,
+  "replayed_snapshots": 6,
+  "ready_artifact_pairs_verified": 5,
+  "preexisting_error_snapshots": 1,
+  "original_blobs_verified": 3
+}

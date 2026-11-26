@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
 import { api, auth } from "./api";
 import { message, pending, unwrap } from "./workspace-utils";
+import { useEvidencePreview } from "./use-evidence-preview";
 import AnalysisView from "./analysis-view";
 import ReportControls from "./report-controls";
 
@@ -23,6 +24,8 @@ export default function CaseAnalysis({
   const [analysis, setAnalysis] = useState<
     components["schemas"]["Analysis"] | null
   >(null);
+  const active = analysis?.analysis_id === analysisId ? analysis : null;
+  const preview = useEvidencePreview(active?.evidence_id, token, undefined, active?.original_sha256);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -77,9 +80,10 @@ export default function CaseAnalysis({
         </button>
       )}
       <p role="status">{error || analysis?.status || "Loading analysis…"}</p>
-      {analysis && (
+      {active && analysis && (
         <>
-          <AnalysisView analysis={analysis} />
+          {preview?.error && <p role="status">{preview.error}</p>}
+          <AnalysisView analysis={analysis} preview={preview?.url} />
           {pending(analysis.status) ? (
             <button className="secondary" onClick={cancel}>
               Cancel analysis

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -9,11 +10,11 @@ test("reduced motion keeps the complete landing usable and evidence views select
   await expect(
     page.getByRole("button", { name: "Motion off" }),
   ).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator(".hero-artwork")).toHaveAttribute(
-    "data-scene-state",
-    "poster",
-  );
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".specimen-plate img")).toBeVisible();
+  const study = page.locator(".fingerprint-study");
+  const asset = await study.locator("img").getAttribute("src");
+  const bytes = await (await page.request.get(asset!)).body();
+  await expect(study.locator("code")).toHaveText(createHash("sha256").update(bytes).digest("hex"));
   await page.getByRole("button", { name: "Its history", exact: true }).click();
   await expect(
     page.getByRole("heading", {
@@ -26,6 +27,11 @@ test("reduced motion keeps the complete landing usable and evidence views select
       name: "Processing clues",
     }),
   ).toBeVisible();
+  await expect(page.locator(".hero-artwork")).toHaveAttribute(
+    "data-scene-state",
+    "poster",
+  );
+  await expect(page.locator("canvas")).toHaveCount(0);
   expect(
     (
       await new AxeBuilder({ page })
@@ -54,6 +60,7 @@ test("optical scene responds to motion controls and sleeps offscreen", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Motion on" })).toBeVisible();
+  await page.getByRole("button", { name: "The details", exact: true }).click();
   const art = page.locator(".hero-artwork");
   if (info.project.use.viewport!.width < 768) {
     await expect(art).toHaveAttribute("data-scene-state", "poster");
@@ -97,7 +104,7 @@ test("optical scene responds to motion controls and sleeps offscreen", async ({
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 
-test("motion choice survives navigation and reload with usable branding and sample PDF", async ({
+test("motion choice survives navigation and reload with usable branding and an explicitly labeled illustration", async ({
   page,
   request,
 }) => {
@@ -119,12 +126,15 @@ test("motion choice survives navigation and reload with usable branding and samp
     "originscope.motion",
   ]);
   await expect(page.locator("header .brand-symbol")).toBeVisible();
-  const sample = await request.get("/samples/example-report.pdf");
-  expect(sample.status()).toBe(200);
-  expect((await sample.body()).subarray(0, 5).toString()).toBe("%PDF-");
-  await expect(
-    page.getByRole("link", { name: "View sample report", exact: false }),
-  ).toHaveAttribute("href", "/samples/example-report.pdf");
+  await expect(page.locator(".specimen-plate")).toContainText("AI-generated illustration");
+  await expect(page.locator('a[href="/samples/example-report.pdf"]')).toHaveCount(0);
+  const zoom = page.getByRole("button", { name: "2× zoom" });
+  await zoom.focus();
+  await page.keyboard.press("Enter");
+  await expect(zoom).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Enter");
+  await expect(zoom).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("link", { name: "How to read a result" })).toHaveAttribute("href", "/guide#result");
   const icon = await request.get("/brand/icon-32.png");
   expect(icon.status()).toBe(200);
 });
@@ -143,6 +153,7 @@ test("unavailable WebGL retains artwork and inspection entry", async ({
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
+  await page.getByRole("button", { name: "The details", exact: true }).click();
   await expect(page.locator(".hero-artwork")).toHaveAttribute(
     "data-scene-state",
     info.project.use.viewport!.width < 768 ? "poster" : "unavailable",

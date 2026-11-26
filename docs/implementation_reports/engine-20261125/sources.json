@@ -1,0 +1,211 @@
+[
+  {
+    "name": "Canon_DIGITAL_IXUS_400.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Canon_DIGITAL_IXUS_400.jpg",
+    "sha256": "23c1ec51c075d6864862412d07b9d0f07e84237af68972c1d1293e4c28f73e4f",
+    "size": [
+      100,
+      75
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Canon_PowerShot_S40.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Canon_PowerShot_S40.jpg",
+    "sha256": "8a9d04b92d0de5836c59ede8ae421235488e4031e893e07b1fe7e4b78f6a9901",
+    "size": [
+      480,
+      360
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Fujifilm_FinePix6900ZOOM.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Fujifilm_FinePix6900ZOOM.jpg",
+    "sha256": "40afc753b4e83d72cfa1080ae7a10310e0fcbb9e4f6ebdf32c7b2f1553c83fe3",
+    "size": [
+      100,
+      75
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Fujifilm_FinePix_E500.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Fujifilm_FinePix_E500.jpg",
+    "sha256": "ffbee7b07bf267dc0fb52817f8866df647758f7d48ac93e7a73d1914fb4c74da",
+    "size": [
+      59,
+      100
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Kodak_CX7530.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Kodak_CX7530.jpg",
+    "sha256": "ac759931999a215ef78469a82bdfc382ccba96eb8d039ec9e81e53a9a419d35e",
+    "size": [
+      100,
+      78
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Konica_Minolta_DiMAGE_Z3.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Konica_Minolta_DiMAGE_Z3.jpg",
+    "sha256": "b1b914f47528384e6252fa7caabb489f123b88c81ebd62ecb8eacdf64c46fd5e",
+    "size": [
+      70,
+      100
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Nikon_COOLPIX_P1.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Nikon_COOLPIX_P1.jpg",
+    "sha256": "896b47424dc1c87154a50b40394ae887a0b0d7d830f38a9d969295995f27ef43",
+    "size": [
+      100,
+      75
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Olympus_C8080WZ.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Olympus_C8080WZ.jpg",
+    "sha256": "3495de26279d8d1e442177ba43cef855438e3b321481b9ee2ff513decb13ed9c",
+    "size": [
+      100,
+      72
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Panasonic_DMC-FZ30.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Panasonic_DMC-FZ30.jpg",
+    "sha256": "c092a4ade7ae7b63ac13d50c3dc9da51ce2fb465caf7d1b6193d4c53f59e8ad8",
+    "size": [
+      100,
+      75
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Pentax_K10D.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Pentax_K10D.jpg",
+    "sha256": "146601c9d406410abdaa832508ee4ccddbc7ad54530e81d57962c1b7728e2e6d",
+    "size": [
+      100,
+      72
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Reconyx_HC500_Hyperfire.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Reconyx_HC500_Hyperfire.jpg",
+    "sha256": "d7ba6bc532a225c955411cb96c733a45ee39403fa973312bded7732e6f8e4b3c",
+    "size": [
+      2048,
+      1536
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Ricoh_Caplio_RR330.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Ricoh_Caplio_RR330.jpg",
+    "sha256": "e920d750c491f3088eeb0f31fb4659164755af11e4bbbe269430f32c3ae10928",
+    "size": [
+      100,
+      75
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Samsung_Digimax_i50_MP3.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Samsung_Digimax_i50_MP3.jpg",
+    "sha256": "e61da5ee8d7ba1726bd0a887216ed5ae7ca38c97fcf7aac11b808e1c269e1722",
+    "size": [
+      100,
+      75
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "Sony_HDR-HC3.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Sony_HDR-HC3.jpg",
+    "sha256": "4f707d9b40d423a5246748bc1e05b66c4b87e30863f7a51ce18904a7ec43a39e",
+    "size": [
+      100,
+      64
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "WWL_(Polaroid)_ION230.jpg",
+    "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/WWL_(Polaroid)_ION230.jpg",
+    "sha256": "27532bdce8a2ad2afc1e392f4d24105867eec0b1ba126b01b3e398100daab664",
+    "size": [
+      75,
+      100
+    ],
+    "rights": "CC BY-SA 4.0, contributor collection",
+    "reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst"
+  },
+  {
+    "name": "clock_motion.png",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/clock_motion.png",
+    "sha256": "f029226b28b642e80113d86622e9b215ee067a0966feaf5e60604a1e05733955",
+    "size": [
+      400,
+      300
+    ],
+    "rights": "public domain",
+    "reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py"
+  },
+  {
+    "name": "horse.png",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/horse.png",
+    "sha256": "c7fb60789fe394c485f842291ea3b21e50d140f39d6dcb5fb9917cc178225455",
+    "size": [
+      400,
+      328
+    ],
+    "rights": "CC0",
+    "reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py"
+  },
+  {
+    "name": "cell.png",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/cell.png",
+    "sha256": "8d23a7fb81f7cc877cd09f330357fc7f595651306e84e17252f6e0a1b3f61515",
+    "size": [
+      550,
+      660
+    ],
+    "rights": "CC0",
+    "reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py"
+  },
+  {
+    "name": "microaneurysms.png",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/microaneurysms.png",
+    "sha256": "a1e1be59aa447f8ce082f7fa809997ab369a2b137cb6c4202abc647c7ccf6456",
+    "size": [
+      102,
+      102
+    ],
+    "rights": "CC0",
+    "reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py"
+  }
+]

@@ -675,6 +675,9 @@ export interface components {
             limitations: string[];
             review?: components["schemas"]["EvidenceReview"] | null;
             verdict?: components["schemas"]["OriginVerdict"] | null;
+            origin_summary?: components["schemas"]["OriginSummary"] | null;
+            /** Evidence Groups */
+            evidence_groups?: components["schemas"]["EvidenceGroup"][];
         };
         /** BenchmarkInfo */
         BenchmarkInfo: {
@@ -889,6 +892,17 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** DatasetArchive */
+        DatasetArchive: {
+            /** Release */
+            release: string;
+            /** Manifest Sha256 */
+            manifest_sha256: string;
+            /** Acquisition */
+            acquisition: string;
+            /** Limitations */
+            limitations?: string[];
+        };
         /** DatasetCreate */
         DatasetCreate: {
             /** Name */
@@ -924,6 +938,7 @@ export interface components {
             exposure: "DEVELOPMENT_EXPOSED" | "DECLARED_UNEXPOSED" | "UNKNOWN";
             /** Retain Days */
             retain_days: number;
+            archive?: components["schemas"]["DatasetArchive"] | null;
             /** Images */
             images: components["schemas"]["DatasetImage"][];
         };
@@ -944,6 +959,10 @@ export interface components {
             parent_id?: string | null;
             /** Generator */
             generator?: string | null;
+            /** Related Parent Ids */
+            related_parent_ids?: string[];
+            /** Declared Dhash64 */
+            declared_dhash64?: string | null;
             /** Label */
             label?: (0 | 1) | null;
             /**
@@ -1027,6 +1046,15 @@ export interface components {
             expires_at: number;
             /** Preview Sha256 */
             preview_sha256: string;
+        };
+        /** EvidenceGroup */
+        EvidenceGroup: {
+            /** Mechanism */
+            mechanism: string;
+            /** Dimensions */
+            dimensions: ("CONTENT_ORIGIN" | "ACQUISITION_PATH" | "MODIFICATION_HISTORY" | "PROVENANCE_INTEGRITY")[];
+            /** Finding Ids */
+            finding_ids: string[];
         };
         /** EvidenceReview */
         EvidenceReview: {
@@ -1132,7 +1160,7 @@ export interface components {
              * Status
              * @enum {string}
              */
-            status: "QUALIFIED_LOCAL_ASSET" | "BLOCKED_EXTERNAL_MODEL" | "NOT_TRAINED";
+            status: "QUALIFIED_LOCAL_ASSET" | "BLOCKED_EXTERNAL_MODEL" | "NOT_TRAINED" | "RESEARCH_UNQUALIFIED";
             /** Source */
             source: string | null;
             /** Reason */
@@ -1157,6 +1185,22 @@ export interface components {
             text: string;
             /** Expected Revision */
             expected_revision: number;
+        };
+        /** OriginSummary */
+        OriginSummary: {
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "LIKELY_AI_GENERATED" | "UNSURE" | "PENDING";
+            /** Title */
+            title: string;
+            /** Explanation */
+            explanation: string;
+            /** Next Step */
+            next_step: string;
+            /** Finding Ids */
+            finding_ids?: string[];
         };
         /** OriginVerdict */
         OriginVerdict: {
@@ -1244,6 +1288,17 @@ export interface components {
             /** Diagonal */
             diagonal: number;
         };
+        /** ReaderBox */
+        ReaderBox: {
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
+        };
         /** ReaderCoverage */
         ReaderCoverage: {
             /** Width */
@@ -1263,12 +1318,16 @@ export interface components {
         };
         /** ReaderDocument */
         ReaderDocument: {
+            /** Detector Status */
+            detector_status?: string | null;
+            /** Decision Policy */
+            decision_policy?: string | null;
             /**
              * Policy
              * @default investigation-reader-v1
-             * @constant
+             * @enum {string}
              */
-            policy: "investigation-reader-v1";
+            policy: "investigation-reader-v1" | "investigation-reader-v2" | "investigation-reader-v3" | "investigation-reader-v4" | "investigation-reader-v5";
             /** Title */
             title: string;
             /** Explanation */
@@ -1299,6 +1358,8 @@ export interface components {
         };
         /** ReaderEvidence */
         ReaderEvidence: {
+            /** Preview Pair */
+            preview_pair?: components["schemas"]["ReaderBox"][] | null;
             /** Evidence Key */
             evidence_key: string;
             /** Title */
@@ -1331,7 +1392,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "processing" | "coverage" | "detail";
+            kind: "processing" | "coverage" | "detail" | "regions";
             /** Title */
             title: string;
             /** Caption */
@@ -1345,6 +1406,8 @@ export interface components {
             coverage?: components["schemas"]["ReaderCoverage"] | null;
             /** Bands */
             bands?: components["schemas"]["ReaderBand"][];
+            /** Regions */
+            regions?: components["schemas"]["ReaderRegion"][] | null;
         };
         /** ReaderImage */
         ReaderImage: {
@@ -1376,6 +1439,13 @@ export interface components {
             finding_ids: string[];
             /** Reference Ids */
             reference_ids: string[];
+        };
+        /** ReaderRegion */
+        ReaderRegion: {
+            /** Label */
+            label: string;
+            /** Detail */
+            detail: number;
         };
         /** ReaderResponse */
         ReaderResponse: {
@@ -1412,6 +1482,8 @@ export interface components {
         };
         /** ReportReadView */
         ReportReadView: {
+            /** Presentation */
+            presentation?: ("fieldbook" | "brief") | null;
             /** Report Id */
             report_id: string;
             /** Version */
@@ -1473,7 +1545,7 @@ export interface components {
              * Status
              * @enum {string}
              */
-            status: "QUEUED" | "RUNNING" | "COMPLETED" | "UNSUPPORTED" | "ERROR" | "CANCELLED";
+            status: "QUEUED" | "RUNNING" | "COMPLETED" | "UNSUPPORTED" | "NOT_APPLICABLE" | "ERROR" | "CANCELLED";
             /** Reason Code */
             reason_code?: string | null;
             /** Started At */

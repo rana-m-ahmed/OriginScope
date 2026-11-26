@@ -1,0 +1,1322 @@
+{
+  "final-summary": {
+    "jpeg-coefficients-v3": {
+      "exact_phase_recovered": 15,
+      "eligible_shifted_crops": 18,
+      "wrong_accepted_crop_phases": 1,
+      "false_recovery": 17,
+      "negative_cases": 81,
+      "median_wall_seconds": 0.19218988699999784,
+      "max_rss_kib": 241060
+    },
+    "jpeg-coefficients-v4": {
+      "exact_phase_recovered": 2,
+      "eligible_shifted_crops": 18,
+      "wrong_accepted_crop_phases": 0,
+      "false_recovery": 0,
+      "negative_cases": 81,
+      "median_wall_seconds": 0.2506669830000021,
+      "max_rss_kib": 241060
+    },
+    "geometric-correspondence-v2": {
+      "localized_pairs": 24,
+      "true_pairs": 117,
+      "candidates": 53,
+      "pair_precision": 0.4528301886792453,
+      "image_precision": 0.9444444444444444,
+      "image_recall": 0.3148148148148148,
+      "localized_image_recall": 0.2222222222222222,
+      "pair_recall": 0.20512820512820512,
+      "median_min_pair_iou": 0.4697881515380068,
+      "negative_candidates": 4,
+      "negative_views": 18,
+      "duplicate_candidates": 0,
+      "median_wall_seconds": 0.3153315980000002,
+      "max_rss_kib": 304196,
+      "pair_recall_source_bootstrap_95": [
+        0.11965811965811966,
+        0.2905982905982906
+      ],
+      "pair_precision_source_bootstrap_95": [
+        0.19811320754716982,
+        1.0
+      ]
+    },
+    "geometric-correspondence-v3": {
+      "localized_pairs": 54,
+      "true_pairs": 117,
+      "candidates": 85,
+      "pair_precision": 0.6352941176470588,
+      "image_precision": 0.9666666666666667,
+      "image_recall": 0.5370370370370371,
+      "localized_image_recall": 0.49074074074074076,
+      "pair_recall": 0.46153846153846156,
+      "median_min_pair_iou": 0.6629400342484134,
+      "negative_candidates": 4,
+      "negative_views": 18,
+      "duplicate_candidates": 1,
+      "median_wall_seconds": 0.34158839149999665,
+      "max_rss_kib": 307720,
+      "pair_recall_source_bootstrap_95": [
+        0.358974358974359,
+        0.5555555555555556
+      ],
+      "pair_precision_source_bootstrap_95": [
+        0.37410071942446044,
+        0.9846153846153847
+      ]
+    }
+  },
+  "old-cohort-forensics": [
+    {
+      "parent": "coins",
+      "small_copy_candidate_pairs": 1,
+      "support_methods": [
+        "EXACT_NATIVE_LUMA_PATCHES"
+      ],
+      "jpeg_shift_assessment": "SHIFT_CANDIDATE",
+      "phase": [
+        5,
+        3
+      ],
+      "localized": 1,
+      "matched_pair_ious": [
+        0.7551020408163265
+      ],
+      "duplicate_candidates": 0
+    },
+    {
+      "parent": "gravel",
+      "small_copy_candidate_pairs": 1,
+      "support_methods": [
+        "EXACT_NATIVE_LUMA_PATCHES"
+      ],
+      "jpeg_shift_assessment": "SHIFT_CANDIDATE",
+      "phase": [
+        5,
+        3
+      ],
+      "localized": 1,
+      "matched_pair_ious": [
+        0.9529478458049887
+      ],
+      "duplicate_candidates": 0
+    },
+    {
+      "parent": "hubble_deep_field",
+      "small_copy_candidate_pairs": 1,
+      "support_methods": [
+        "GEOMETRIC_SIFT"
+      ],
+      "jpeg_shift_assessment": "INCONCLUSIVE",
+      "phase": null,
+      "localized": 1,
+      "matched_pair_ious": [
+        0.4076892752422109
+      ],
+      "duplicate_candidates": 0
+    },
+    {
+      "parent": "text",
+      "small_copy_candidate_pairs": 1,
+      "support_methods": [
+        "EXACT_NATIVE_LUMA_PATCHES"
+      ],
+      "jpeg_shift_assessment": "INCONCLUSIVE",
+      "phase": null,
+      "localized": 1,
+      "matched_pair_ious": [
+        0.8809523809523809
+      ],
+      "duplicate_candidates": 0
+    }
+  ],
+  "misses": [
+    {
+      "source": "astronaut.png",
+      "case": "crop_3_5",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            0
+          ],
+          "margin": 0.0012820991724492026,
+          "active_coefficients": 1388
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            0
+          ],
+          "margin": 0.0008994214582562499,
+          "active_coefficients": 1257
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.022652950889345103,
+          "active_coefficients": 1398
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.012257350272052409,
+          "active_coefficients": 1154
+        }
+      ],
+      "truth": [
+        5,
+        3
+      ]
+    },
+    {
+      "source": "astronaut.png",
+      "case": "crop_1_6",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            7
+          ],
+          "margin": 0.0010899246635778514,
+          "active_coefficients": 1381
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.0053313563355351645,
+          "active_coefficients": 731
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.023632320996080647,
+          "active_coefficients": 1398
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.012710452270712047,
+          "active_coefficients": 1154
+        }
+      ],
+      "truth": [
+        7,
+        2
+      ]
+    },
+    {
+      "source": "camera.png",
+      "case": "crop_3_5",
+      "reason": "INSUFFICIENT_ACTIVE_COEFFICIENTS",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": null,
+          "margin": null
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": null,
+          "margin": null
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": null,
+          "margin": null
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.02327461316801724,
+          "active_coefficients": 1773
+        }
+      ],
+      "truth": [
+        5,
+        3
+      ]
+    },
+    {
+      "source": "camera.png",
+      "case": "crop_1_6",
+      "reason": "INSUFFICIENT_ACTIVE_COEFFICIENTS",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": null,
+          "margin": null
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": null,
+          "margin": null
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": null,
+          "margin": null
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.022442388269649227,
+          "active_coefficients": 1766
+        }
+      ],
+      "truth": [
+        7,
+        2
+      ]
+    },
+    {
+      "source": "grass.png",
+      "case": "crop_3_5",
+      "reason": "PHASE_MINIMA_TOO_CLOSE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0013718154230065727,
+          "active_coefficients": 1904
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0035204491756253564,
+          "active_coefficients": 1903
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0038938830328537066,
+          "active_coefficients": 1937
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0018781977966235153,
+          "active_coefficients": 1941
+        }
+      ],
+      "truth": [
+        5,
+        3
+      ]
+    },
+    {
+      "source": "grass.png",
+      "case": "crop_1_6",
+      "reason": "PHASE_MINIMA_TOO_CLOSE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.00821984527487088,
+          "active_coefficients": 1911
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.0018381653377648743,
+          "active_coefficients": 1902
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.006039701976919887,
+          "active_coefficients": 1938
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.005134285051652643,
+          "active_coefficients": 1941
+        }
+      ],
+      "truth": [
+        7,
+        2
+      ]
+    },
+    {
+      "source": "chelsea.png",
+      "case": "crop_3_5",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.027534016196936822,
+          "active_coefficients": 1070
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.02516752773954567,
+          "active_coefficients": 457
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.025583353745650184,
+          "active_coefficients": 924
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.0038671096933607096,
+          "active_coefficients": 1159
+        }
+      ],
+      "truth": [
+        5,
+        3
+      ]
+    },
+    {
+      "source": "chelsea.png",
+      "case": "crop_1_6",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.0299102476900015,
+          "active_coefficients": 1045
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.026914924187373457,
+          "active_coefficients": 450
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.023832696944419862,
+          "active_coefficients": 943
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.0007163003052781947,
+          "active_coefficients": 1160
+        }
+      ],
+      "truth": [
+        7,
+        2
+      ]
+    },
+    {
+      "source": "coffee.png",
+      "case": "crop_3_5",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.007948043641275077,
+          "active_coefficients": 1207
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.03725867731948257,
+          "active_coefficients": 1309
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.01639104470561409,
+          "active_coefficients": 1805
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.026472920235670383,
+          "active_coefficients": 1751
+        }
+      ],
+      "truth": [
+        5,
+        3
+      ]
+    },
+    {
+      "source": "coffee.png",
+      "case": "crop_1_6",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            1,
+            0
+          ],
+          "margin": 0.008055907198929596,
+          "active_coefficients": 1169
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.0403244316017726,
+          "active_coefficients": 1302
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.012142312162153335,
+          "active_coefficients": 1791
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.025301149062629896,
+          "active_coefficients": 1748
+        }
+      ],
+      "truth": [
+        7,
+        2
+      ]
+    },
+    {
+      "source": "rocket.jpg",
+      "case": "crop_3_5",
+      "reason": "PHASE_MINIMA_TOO_CLOSE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.010915019498192735,
+          "active_coefficients": 599
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0027449802318429972,
+          "active_coefficients": 543
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0014771260938262754,
+          "active_coefficients": 1109
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0028370952213638,
+          "active_coefficients": 963
+        }
+      ],
+      "truth": [
+        5,
+        3
+      ]
+    },
+    {
+      "source": "rocket.jpg",
+      "case": "crop_1_6",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.014359565442618016,
+          "active_coefficients": 590
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            2,
+            4
+          ],
+          "margin": 0.0007877300440538582,
+          "active_coefficients": 1030
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.007512892301426988,
+          "active_coefficients": 1119
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            1,
+            0
+          ],
+          "margin": 0.00012010095730569104,
+          "active_coefficients": 1275
+        }
+      ],
+      "truth": [
+        7,
+        2
+      ]
+    },
+    {
+      "source": "Canon_40D.jpg",
+      "case": "crop_3_5",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.001731914765391085,
+          "active_coefficients": 1271
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            3,
+            1
+          ],
+          "margin": 0.0008090302927648008,
+          "active_coefficients": 1090
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0006605374201312797,
+          "active_coefficients": 866
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.0007877631349257619,
+          "active_coefficients": 804
+        }
+      ],
+      "truth": [
+        5,
+        3
+      ]
+    },
+    {
+      "source": "Canon_40D.jpg",
+      "case": "crop_1_6",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.001839690779141867,
+          "active_coefficients": 1318
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.0018081424644769695,
+          "active_coefficients": 1199
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.011733469602297542,
+          "active_coefficients": 859
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.000479144597974962,
+          "active_coefficients": 828
+        }
+      ],
+      "truth": [
+        7,
+        2
+      ]
+    },
+    {
+      "source": "Nikon_D70.jpg",
+      "case": "crop_3_5",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.014244753724706655,
+          "active_coefficients": 1263
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            5,
+            3
+          ],
+          "margin": 0.005047210859697032,
+          "active_coefficients": 918
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.007506751683535429,
+          "active_coefficients": 1365
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.0026238158481818596,
+          "active_coefficients": 1441
+        }
+      ],
+      "truth": [
+        5,
+        3
+      ]
+    },
+    {
+      "source": "Nikon_D70.jpg",
+      "case": "crop_1_6",
+      "reason": "WINDOW_PHASES_DISAGREE",
+      "windows": [
+        {
+          "bounds": [
+            0,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.014078842922449708,
+          "active_coefficients": 1263
+        },
+        {
+          "bounds": [
+            560,
+            0,
+            136,
+            136
+          ],
+          "phase": [
+            7,
+            2
+          ],
+          "margin": 0.0001524359858269264,
+          "active_coefficients": 931
+        },
+        {
+          "bounds": [
+            0,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            0,
+            0
+          ],
+          "margin": 0.0022967354172904186,
+          "active_coefficients": 1321
+        },
+        {
+          "bounds": [
+            560,
+            400,
+            136,
+            136
+          ],
+          "phase": [
+            1,
+            7
+          ],
+          "margin": 0.0002887137166747433,
+          "active_coefficients": 1369
+        }
+      ],
+      "truth": [
+        7,
+        2
+      ]
+    }
+  ],
+  "misleading_raw_control_phases": [
+    {
+      "source": "astronaut.png",
+      "case": "resize",
+      "phase": [
+        2,
+        2
+      ]
+    },
+    {
+      "source": "astronaut.png",
+      "case": "rotate_12",
+      "phase": [
+        4,
+        2
+      ]
+    },
+    {
+      "source": "astronaut.png",
+      "case": "triple_aligned",
+      "phase": [
+        2,
+        3
+      ]
+    },
+    {
+      "source": "camera.png",
+      "case": "resize",
+      "phase": [
+        5,
+        5
+      ]
+    },
+    {
+      "source": "grass.png",
+      "case": "resize",
+      "phase": [
+        6,
+        5
+      ]
+    },
+    {
+      "source": "grass.png",
+      "case": "rotate_12",
+      "phase": [
+        6,
+        1
+      ]
+    },
+    {
+      "source": "chelsea.png",
+      "case": "resize",
+      "phase": [
+        1,
+        7
+      ]
+    },
+    {
+      "source": "chelsea.png",
+      "case": "rotate_12",
+      "phase": [
+        7,
+        7
+      ]
+    },
+    {
+      "source": "coffee.png",
+      "case": "resize",
+      "phase": [
+        6,
+        0
+      ]
+    },
+    {
+      "source": "rocket.jpg",
+      "case": "aligned_55_90",
+      "phase": [
+        3,
+        5
+      ]
+    },
+    {
+      "source": "rocket.jpg",
+      "case": "aligned_90_55",
+      "phase": [
+        3,
+        5
+      ]
+    },
+    {
+      "source": "rocket.jpg",
+      "case": "resize",
+      "phase": [
+        3,
+        5
+      ]
+    },
+    {
+      "source": "rocket.jpg",
+      "case": "rotate_90",
+      "phase": [
+        5,
+        5
+      ]
+    },
+    {
+      "source": "rocket.jpg",
+      "case": "triple_aligned",
+      "phase": [
+        3,
+        5
+      ]
+    },
+    {
+      "source": "jolla.jpg",
+      "case": "resize",
+      "phase": [
+        7,
+        2
+      ]
+    },
+    {
+      "source": "jolla.jpg",
+      "case": "rotate_12",
+      "phase": [
+        6,
+        7
+      ]
+    },
+    {
+      "source": "Canon_40D.jpg",
+      "case": "resize",
+      "phase": [
+        1,
+        4
+      ]
+    }
+  ]
+}

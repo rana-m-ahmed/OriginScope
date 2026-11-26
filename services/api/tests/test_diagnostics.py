@@ -116,4 +116,5 @@ def test_real_deep_worker_produces_persisted_same_image_responses(app, client, m
     assert finding["value"]["unique_source_images"] == 1
     assert len(finding["value"]["rows"]) == 4
     assert all(r["derived_sha256"] for r in finding["value"]["rows"])
+    assert [r["status"] for r in finding["value"]["controlled_tests"]] == ["COMPLETED", "COMPLETED"]
     assert finding["value"]["model"]["weights_sha256"] != "0" * 64

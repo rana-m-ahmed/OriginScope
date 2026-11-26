@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "@fontsource-variable/instrument-sans";
+import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
+import "./theme.css";
 import "./styles.css";
 import SiteNavigation from "../components/site-navigation";
 import { WorkspaceSessionProvider } from "../components/workspace-session";
@@ -46,7 +48,6 @@ export default function Layout({
                   >
                     <Brand />
                   </Link>
-                  <p>Image evidence, explained clearly.</p>
                 </div>
                 <div className="footer-links">
                   <Link href="/guide">Methods and guidance</Link>

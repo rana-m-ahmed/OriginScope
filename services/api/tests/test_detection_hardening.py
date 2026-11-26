@@ -227,11 +227,17 @@ def test_stability_enforces_deadline_after_last_native_call(tmp_path, monkeypatc
 
     path = tmp_path / "original.png"
     Image.new("RGB", (32, 32)).save(path)
-    clock = iter([0, 0, 46])
-    monkeypatch.setattr(stability.time, "perf_counter", lambda: next(clock))
+    clock = [0]
+    monkeypatch.setattr(stability.time, "perf_counter", lambda: clock[0])
+
+    class DeadlineAdapter(FixtureOnlyAdapter):
+        def predict(self, derived):
+            clock[0] = 46
+            return super().predict(derived)
+
     with pytest.raises(ProcessFailure, match="DEEP_TIME_BUDGET_EXCEEDED"):
         stability.inspect_stability(
-            path, FixtureOnlyAdapter(), tmp_path, {"raw_logit": 0, "sigmoid_score": 0.5}, lambda: None
+            path, DeadlineAdapter(), tmp_path, {"raw_logit": 0, "sigmoid_score": 0.5}, lambda: None
         )
     assert list(tmp_path.iterdir()) == [path]
 
@@ -243,22 +249,27 @@ def test_stability_checks_cancellation_after_native_return(tmp_path):
 
     path = tmp_path / "original.png"
     Image.new("RGB", (32, 32)).save(path)
-    calls = []
+    predicted = []
+
+    class CancellingAdapter(FixtureOnlyAdapter):
+        def predict(self, derived):
+            predicted.append(derived)
+            return super().predict(derived)
 
     def cancel_after_inference():
-        calls.append(1)
-        if len(calls) == 2:
+        if predicted:
             raise ProcessFailure("CANCELLED")
 
     with pytest.raises(ProcessFailure, match="CANCELLED"):
         inspect_stability(
             path,
-            FixtureOnlyAdapter(),
+            CancellingAdapter(),
             tmp_path,
             {"raw_logit": 0, "sigmoid_score": 0.5},
             cancel_after_inference,
         )
     assert list(tmp_path.iterdir()) == [path]
+    assert len(predicted) == 1
 
 
 @pytest.mark.skipif(

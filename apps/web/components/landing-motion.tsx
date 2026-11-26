@@ -41,10 +41,10 @@ export default function LandingMotion({
           if (!entry.isIntersecting) continue;
           entry.target.animate(
             [
-              { opacity: 0, transform: "translateY(22px)" },
-              { opacity: 1, transform: "translateY(0)" },
+              { transform: "translateY(8px)" },
+              { transform: "translateY(0)" },
             ],
-            { duration: 700, easing: "cubic-bezier(.2,.7,.2,1)" },
+            { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" },
           );
           observer.unobserve(entry.target);
         }

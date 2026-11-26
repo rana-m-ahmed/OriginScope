@@ -1,0 +1,68 @@
+{
+  "jpeg-coefficients-v3": {
+    "exact_phase_recovered": 15,
+    "eligible_shifted_crops": 18,
+    "wrong_accepted_crop_phases": 1,
+    "false_recovery": 17,
+    "negative_cases": 81,
+    "median_wall_seconds": 0.2084444510001049,
+    "max_rss_kib": 218188
+  },
+  "jpeg-coefficients-v4": {
+    "exact_phase_recovered": 2,
+    "eligible_shifted_crops": 18,
+    "wrong_accepted_crop_phases": 0,
+    "false_recovery": 0,
+    "negative_cases": 81,
+    "median_wall_seconds": 0.30380159099968296,
+    "max_rss_kib": 218188
+  },
+  "geometric-correspondence-v2": {
+    "localized_pairs": 24,
+    "true_pairs": 117,
+    "candidates": 53,
+    "pair_precision": 0.4528301886792453,
+    "image_precision": 0.9444444444444444,
+    "image_recall": 0.3148148148148148,
+    "localized_image_recall": 0.2222222222222222,
+    "pair_recall": 0.20512820512820512,
+    "median_min_pair_iou": 0.4697881515380068,
+    "negative_candidates": 4,
+    "negative_views": 18,
+    "duplicate_candidates": 0,
+    "median_wall_seconds": 0.3533076005005569,
+    "max_rss_kib": 321020,
+    "pair_recall_source_bootstrap_95": [
+      0.11965811965811966,
+      0.2905982905982906
+    ],
+    "pair_precision_source_bootstrap_95": [
+      0.19811320754716982,
+      1.0
+    ]
+  },
+  "geometric-correspondence-v3": {
+    "localized_pairs": 54,
+    "true_pairs": 117,
+    "candidates": 85,
+    "pair_precision": 0.6352941176470588,
+    "image_precision": 0.9666666666666667,
+    "image_recall": 0.5370370370370371,
+    "localized_image_recall": 0.49074074074074076,
+    "pair_recall": 0.46153846153846156,
+    "median_min_pair_iou": 0.6629400342484134,
+    "negative_candidates": 4,
+    "negative_views": 18,
+    "duplicate_candidates": 1,
+    "median_wall_seconds": 0.3832717015002345,
+    "max_rss_kib": 325288,
+    "pair_recall_source_bootstrap_95": [
+      0.358974358974359,
+      0.5555555555555556
+    ],
+    "pair_precision_source_bootstrap_95": [
+      0.37410071942446044,
+      0.9846153846153847
+    ]
+  }
+}

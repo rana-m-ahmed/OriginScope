@@ -1,6 +1,8 @@
 """Deterministic reader projection. No inference, image decoding or new origin policy."""
 
 from .contracts import ReaderDocument
+from .origin_summary import summarize_origin
+from .report_findings import format_findings
 from .report_validation import validate_links
 from .verdict import verdict
 
@@ -9,8 +11,13 @@ def build_document(snapshot):
     from services.worker.reporting.reader import measurement_cards
 
     analysis = snapshot["analysis"]
+    policy = snapshot.get("reader_policy", "investigation-reader-v1")
+    revised = policy in ("investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4", "investigation-reader-v5")
     review = snapshot["review"]
-    validate_links(analysis, review, require_references=True)
+    validate_links(
+        analysis, review, require_references=True,
+        require_finding_identity=snapshot.get("schema_version") in ("report-v10", "report-v11"),
+    )
     findings = analysis["findings"]
     by_claim = {f["claim_type"]: f for f in findings}
     decision = analysis["assessment"].get("verdict") or verdict(findings, analysis["status"]).model_dump()
@@ -33,7 +40,7 @@ def build_document(snapshot):
     }.get((provenance or {}).get("value", {}).get("trust"), "Signer trust not assessed")
     evidence = []
 
-    def row(key, title, status, tone, observation, meaning, alternative, finding, refs):
+    def add_evidence(key, title, status, tone, observation, meaning, alternative, finding, refs):
         if finding:
             evidence.append(
                 {
@@ -63,7 +70,7 @@ def build_document(snapshot):
             if value.get("presence") == "ABSENT"
             else "Record needs review"
         )
-        row(
+        add_evidence(
             "source-record",
             "Signed source history",
             status,
@@ -86,7 +93,7 @@ def build_document(snapshot):
         )
     if metadata:
         ai = decision["code"] == "AI_USE_UNVERIFIED"
-        row(
+        add_evidence(
             "editable-tags",
             "Editable source tags",
             "AI use declared in a tag"
@@ -101,7 +108,7 @@ def build_document(snapshot):
             metadata,
             ["R4", "R7"],
         )
-    row(
+    add_evidence(
         "original-integrity",
         "Original-file handling",
         "Stored bytes match",
@@ -112,6 +119,35 @@ def build_document(snapshot):
         integrity,
         ["R13"],
     )
+
+    if measurement := by_claim.get("JPEG_COEFFICIENT_CONTEXT"):
+        explanation = "Coefficient distributions describe compression. Ordinary re-exports can produce similar patterns."
+        if measurement.get("method_version") == "jpeg-coefficients-v5":
+            grid = measurement["value"]["shifted_grid_assessment"]
+            if grid["phase"] is not None:
+                x, y = grid["phase"]
+                explanation = f"Possible earlier grid at ({x}, {y}) on a repeating 8-pixel grid. Absolute crop distance is unknown."
+            elif grid["status"] == "UNSUPPORTED":
+                explanation = "The image provided too little usable grid data. The earlier compression history is unknown."
+            else:
+                explanation = "An earlier JPEG grid could not be established. The number of saves is unknown."
+        add_evidence(
+            "jpeg-coefficients", "JPEG coefficient research", "Experimental measurements", "neutral",
+            f"Read encoded coefficients from {len(measurement['value']['regions'])} regions.",
+            explanation,
+            "The aligned and shifted-grid measurements do not determine the number of saves.",
+            measurement, ["R5", "R15"],
+        )
+    if correspondence := by_claim.get("REGION_CORRESPONDENCE"):
+        count = len(correspondence["value"]["region_pairs"])
+        add_evidence(
+            "correspondences", "Geometric correspondence research",
+            f"Candidate region pairs: {count}" if count else "No supported pair in this run", "neutral",
+            "Measured local-feature matches under a geometric transform.",
+            "Similar regions can occur naturally. Small and smooth edits can be missed.",
+            "Compare with the earliest copy. These matches cannot determine which area came first.",
+            correspondence, ["R16"],
+        )
 
     exhibits = []
     if sensitivity and sensitivity["value"].get("rows"):
@@ -139,7 +175,8 @@ def build_document(snapshot):
         )
     if technical:
         value = technical["value"]
-        if geometry := value.get("model_input_geometry"):
+        show_crop = policy not in ("investigation-reader-v4", "investigation-reader-v5") or "MODEL_ORIGIN_SIGNAL" in by_claim
+        if show_crop and (geometry := value.get("model_input_geometry")):
             region = geometry["encoded_region"]
             exhibits.append(
                 {
@@ -197,9 +234,35 @@ def build_document(snapshot):
                 "reference_ids": metric["references"],
             }
         )
-    limitations = ["Pixel measurements and detector responses have no validated camera/AI decision boundary."]
+    limitations = [
+        "Pixel details and detector responses are clues about the file. They cannot identify its origin."
+        if revised
+        else "Pixel measurements and detector responses have no validated camera/AI decision boundary."
+    ]
+    stage_titles = {
+        "integrity": "File integrity",
+        "container": "File type and size",
+        "metadata": "Editable file information",
+        "c2pa": "Signed history",
+        "technical": "Image detail",
+        "cf224": "Detector response",
+        "stability": "Detector processing comparison",
+        "jpeg_coefficients": "JPEG coefficient research",
+        "copy_move": "Geometric correspondence research",
+    }
     for stage in analysis["stages"]:
         if stage["status"] != "COMPLETED":
+            if revised:
+                label = stage_titles.get(stage["name"], "A requested check")
+                state = {
+                    "NOT_APPLICABLE": "not applicable",
+                    "UNSUPPORTED": "unavailable",
+                    "ERROR": "unsuccessful",
+                }.get(stage["status"], "incomplete") if stage["name"] in ("jpeg_coefficients", "copy_move") else (
+                    "unavailable" if stage["status"] == "UNSUPPORTED" else "incomplete"
+                )
+                limitations.append(f"{label} was {state} for this report.")
+                continue
             limitations.append(
                 stage["name"]
                 + ": "
@@ -211,18 +274,110 @@ def build_document(snapshot):
     notes = ([snapshot["reviewer_note"]] if snapshot.get("reviewer_note") else []) + [
         n["text"] for n in (snapshot.get("case_context") or {}).get("notes", [])
     ]
+    title = titles.get(decision["code"], decision["title"])
+    explanation = decision["explanation"]
+    next_step = (
+        "Request the earliest available original and corroborate the source record and processing history."
+    )
+    tone = "red" if decision["color"] == "RED" else "amber" if decision["color"] == "AMBER" else "neutral"
+    if revised:
+        summary = summarize_origin(
+            findings, analysis["status"], decision, analysis["stages"], legacy=policy == "investigation-reader-v2"
+        )
+        title, explanation, next_step = summary.title, summary.explanation, summary.next_step
+        tone = "red" if summary.state == "LIKELY_AI_GENERATED" else "amber"
+        for row in evidence:
+            if row["tone"] == "red":
+                row["tone"] = "amber" if tone == "amber" else "neutral"
+        for item in exhibits:
+            if item["kind"] == "processing":
+                item["title"] = "How processing changed the detector response"
+                item["caption"] = "Compared with the original. Every copy comes from the same image."
+                for control in sensitivity["value"].get("controlled_tests", []):
+                    if control["status"] == "COMPLETED":
+                        label = {"resize75_png": "Resize only", "webp_q60": "WebP 60"}.get(
+                            control["transform_id"]
+                        )
+                        if label:
+                            item["responses"].append({"label": label, "score": control["sigmoid_score"]})
+            elif item["kind"] == "coverage":
+                item["title"] = "The area the detector is designed to read"
+                item["caption"] = "The outline shows the center crop in the stored image orientation."
+        regional = (technical or {}).get("value", {}).get("native_region_diagnostics", {})
+        if regional.get("status") == "MEASURED":
+            windows = [
+                {"label": window["id"].replace("_", " ").capitalize(), "detail": window["residual_rms"]}
+                for window in regional["regions"]
+            ]
+            highest = max(windows, key=lambda window: window["detail"])
+            distinct = len({window["detail"] for window in windows}) > 1
+            observation = (
+                f"Most measured detail: {highest['label'].lower()}."
+                if distinct
+                else "The five areas had the same detail reading."
+            )
+            exhibits.insert(
+                0,
+                {
+                    "exhibit_key": "native-regions",
+                    "kind": "regions",
+                    "title": "How detail varies across this image",
+                    "caption": observation + " Texture, blur and compression can affect detail.",
+                    "finding_ids": [technical["finding_id"]],
+                    "reference_ids": ["R5", "R8"],
+                    "regions": windows,
+                },
+            )
+    if policy in ("investigation-reader-v4", "investigation-reader-v5"):
+        for row in evidence:
+            if row["evidence_key"] == "editable-tags" and row["status"] == "0 selected fields":
+                row["status"] = "No selected tags found"
+    detector_status = None
+    decision_policy = None
+    if policy == "investigation-reader-v5":
+        decision_policy = (
+            "AI detected requires a verified record from a trusted signer that explicitly declares AI creation. "
+            "Conflicting or insufficient source evidence leaves the verdict Unclear. The model and image checks provide context."
+        )
+        detector_stage = next((s for s in analysis["stages"] if s["name"] == "cf224"), {})
+        signal = by_claim.get("MODEL_ORIGIN_SIGNAL")
+        if signal:
+            if detector_stage.get("status") != "COMPLETED":
+                raise ValueError("REPORT_DETECTOR_STAGE_MISMATCH")
+            score = signal["value"]["sigmoid_score"]
+            if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 1:
+                raise ValueError("REPORT_DETECTOR_RESPONSE_INVALID")
+            detector_status = "Experimental response recorded"
+            add_evidence(
+                "detector",
+                "AI detector",
+                f"Model response {score:.6g} on a 0–1 scale",
+                "neutral",
+                "CF-224 measured the uploaded image. Higher responses indicate a stronger AI-generation signal from the model.",
+                "This score has no validated cutoff for deciding the origin of this image.",
+                "Image processing can change the response. Compare the signed source history.",
+                signal,
+                ["R2", "R6"],
+            )
+        else:
+            detector_status = {
+                "UNSUPPORTED": "Unavailable for this inspection",
+                "ERROR": "Check failed",
+                "CANCELLED": "Check cancelled",
+                "NOT_APPLICABLE": "Check does not apply",
+            }.get(detector_stage.get("status"), "No completed model result")
+        format_findings(evidence, by_claim)
     used = {r for item in evidence + exhibits + measured for r in item["reference_ids"]}
     document = ReaderDocument.model_validate(
         {
-            "title": titles.get(decision["code"], decision["title"]),
-            "explanation": decision["explanation"],
-            "tone": "red"
-            if decision["color"] == "RED"
-            else "amber"
-            if decision["color"] == "AMBER" or decision["code"] == "INCONCLUSIVE"
-            else "neutral",
+            "policy": policy,
+            "detector_status": detector_status,
+            "decision_policy": decision_policy,
+            "title": title,
+            "explanation": explanation,
+            "tone": "amber" if decision["code"] == "INCONCLUSIVE" else tone,
             "trust": trust,
-            "next_step": "Request the earliest available original and corroborate the source record and processing history.",
+            "next_step": next_step,
             "evidence": evidence,
             "exhibits": exhibits,
             "measurements": measured,

@@ -1,0 +1,6 @@
+# Optional CPU research methods for Deep inspection. License and limits are in the workbench receipt.
+jpeglib==1.0.2
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+setuptools==82.0.1
+wheel==0.46.3

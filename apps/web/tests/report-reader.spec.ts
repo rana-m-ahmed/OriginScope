@@ -47,7 +47,10 @@ test("visual report supports evidence inspection, accessible zoom, downloads and
     await open.click();
     await expect(page).toHaveURL(/\/reports\/[\w-]+$/);
     await expect(
-      page.getByRole("heading", { level: 1, name: "Origin unresolved" }),
+      page.getByRole("heading", {
+        level: 1,
+        name: "Unclear",
+      }),
     ).toBeVisible();
     const reader = page.locator(".investigation");
     await expect(reader.locator(".reader-photo img")).toBeVisible();
@@ -189,7 +192,10 @@ test("report reader refuses a corrupt picture and explains lost in-memory access
     await page.unroute("**/api/v1/reports/*/document");
     await page.getByRole("button", { name: "Retry connection" }).click();
     await expect(
-      page.getByRole("heading", { name: "Origin unresolved", level: 1 }),
+      page.getByRole("heading", {
+        name: "Unclear",
+        level: 1,
+      }),
     ).toBeVisible();
     await page.reload();
     await expect(

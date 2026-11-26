@@ -1,0 +1,99 @@
+{
+  "backend": {
+    "before": [
+      227,
+      6
+    ],
+    "after": [
+      231,
+      6
+    ],
+    "warning": "pre-existing Starlette test client deprecation"
+  },
+  "chromium": {
+    "passed": 48,
+    "production_build": true,
+    "viewports_px": [
+      360,
+      768,
+      1024,
+      1440
+    ]
+  },
+  "live_workflows": [
+    {
+      "fixture": "crop-phase",
+      "input_sha256": "89c58fb10f38b0ae58d5c895054c5666d7e77121907a5e4870600ff32b1ee041",
+      "model": "NOT_QUALIFIED",
+      "verdict": "Unclear",
+      "stage_statuses": {
+        "integrity": "COMPLETED",
+        "container": "COMPLETED",
+        "metadata": "COMPLETED",
+        "c2pa": "COMPLETED",
+        "technical": "COMPLETED",
+        "cf224": "UNSUPPORTED",
+        "jpeg_coefficients": "COMPLETED",
+        "copy_move": "COMPLETED",
+        "stability": "UNSUPPORTED"
+      },
+      "export_verification": "BYTE_AND_REFERENCE_CHECKS_PASSED"
+    },
+    {
+      "fixture": "small-copy",
+      "input_sha256": "4f259f04f4f9ad34544fcd3bd7a3eefcfef0fff5061619b432cef83e24317a53",
+      "model": "NOT_QUALIFIED",
+      "verdict": "Unclear",
+      "stage_statuses": {
+        "integrity": "COMPLETED",
+        "container": "COMPLETED",
+        "metadata": "COMPLETED",
+        "c2pa": "COMPLETED",
+        "technical": "COMPLETED",
+        "cf224": "UNSUPPORTED",
+        "jpeg_coefficients": "NOT_APPLICABLE",
+        "copy_move": "COMPLETED",
+        "stability": "UNSUPPORTED"
+      },
+      "export_verification": "BYTE_AND_REFERENCE_CHECKS_PASSED"
+    }
+  ],
+  "responsive_smoke": {
+    "viewports_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "result": "Four viewports, keyboard focus, live original-coordinate boxes, axe, timeline and report passed."
+  },
+  "fixture_pdfs": {
+    "pages_each": 2,
+    "format": "A4",
+    "crop_grid_text_verified": true
+  },
+  "machine": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74",
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.5.5",
+      "opencv-python-headless": "5.1.0.95",
+      "jpeglib": "1.0.2",
+      "pillow": "13.0.0"
+    },
+    "research_only_akaze_opencv": "4.12.0.88",
+    "benchmark_concurrent_children": 3
+  },
+  "method_freeze_validated": true,
+  "phase_and_orientation_smoke": "Live accepted grid matched its 8-by-8 diagram. EXIF 6 preview mapped to the encoded frame.",
+  "clean_preview": {
+    "frontend_port": 3000,
+    "api_port": 8155,
+    "upload_page_verified": true,
+    "separate_storage": true,
+    "readiness": "READY_PARTIAL",
+    "worker": "LIVE",
+    "model": "NOT_QUALIFIED"
+  }
+}

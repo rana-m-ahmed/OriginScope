@@ -36,7 +36,8 @@ def create_report(
     if analysis.assessment.review:
         try:
             validate_links(
-                analysis.model_dump(), analysis.assessment.review.model_dump(), require_references=True
+                analysis.model_dump(), analysis.assessment.review.model_dump(),
+                require_references=True, require_finding_identity=True,
             )
         except ValueError as exc:
             raise DomainError(
@@ -139,8 +140,8 @@ def create_report(
             "scope": "Sanitized display preview; not original analysis pixels.",
         }
         content = {
-            "schema_version": "report-v6",
-            "reader_policy": "investigation-reader-v1",
+            "schema_version": "report-v11",
+            "reader_policy": "investigation-reader-v5",
             "display_image": display_image,
             "report_id": report_id,
             "version": version,
@@ -204,7 +205,7 @@ def report_info(database, report_id: str, token: str) -> ReportInfo:
 def report_document(database, report_id: str, token: str) -> ReportReadView:
     raw, _, _ = report_artifact(database, report_id, token, "json")
     snapshot = json.loads(raw)
-    if snapshot.get("reader_policy") != "investigation-reader-v1":
+    if snapshot.get("reader_policy") not in ("investigation-reader-v1", "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4", "investigation-reader-v5"):
         raise DomainError(
             409,
             "LEGACY_REPORT_FORMAT",
@@ -217,6 +218,7 @@ def report_document(database, report_id: str, token: str) -> ReportReadView:
             409, "REPORT_DOCUMENT_INVALID", "The report document failed its evidence check."
         ) from exc
     return ReportReadView(
+        presentation={"report-v10": "fieldbook", "report-v11": "brief"}.get(snapshot.get("schema_version")),
         report_id=report_id,
         version=snapshot["version"],
         created_at=snapshot["created_at"],

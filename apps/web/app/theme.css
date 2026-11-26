@@ -1,0 +1,57 @@
+/* Semantic application palette. The report has a separate, always-light print palette. */
+:root {
+  color-scheme: light;
+  --bg: #f5f3eb;
+  --surface: #fffef9;
+  --text: #18221c;
+  --muted: #49564c;
+  --accent: #78401e;
+  --accent-hover: #542914;
+  --button-text: #fff;
+  --border: #c6cbc0;
+  --control-border: #687367;
+  --soft: #f3e9d8;
+  --well: #edece2;
+  --danger: #8f2d3a;
+  --danger-surface: #fae9ea;
+  --review: #795020;
+  --review-surface: #f7efe0;
+  --focus: #965122;
+  --art: #142019;
+  --art-text: #fff9e9;
+  --art-muted: #d4dbca;
+  --art-accent: #ffc17e;
+  --radius: 6px;
+  --radius-control: 4px;
+  --shadow: 0 1px 2px #1228240c, 0 12px 36px #12282409;
+  --space: clamp(16px, 3.7vw, 52px);
+  --panel-space: clamp(16px, 2.2vw, 32px);
+  --display: "Instrument Serif", Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --shell: 1360px;
+  --motion: 160ms;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #101713;
+    --surface: #1b2620;
+    --text: #fff9ec;
+    --muted: #c2cbbb;
+    --accent: #ffc282;
+    --accent-hover: #ffdab0;
+    --button-text: #21190e;
+    --border: #4b574b;
+    --control-border: #94a18f;
+    --soft: #373126;
+    --well: #131f18;
+    --danger: #ffb3be;
+    --danger-surface: #432a30;
+    --review: #f2cc90;
+    --review-surface: #392f24;
+    --focus: #ffba70;
+    --shadow: 0 1px 2px #0004, 0 12px 36px #0002;
+  }
+}

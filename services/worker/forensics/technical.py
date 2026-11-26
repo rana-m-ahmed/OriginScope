@@ -5,14 +5,22 @@ import json
 import math
 import sys
 import warnings
+from itertools import chain
 from pathlib import Path
 
 from PIL import Image, ImageStat, JpegImagePlugin
 from PIL import __version__ as pillow_version
 
 from .multiscale import inspect_multiscale, model_coverage
+from .regions import inspect_regions
 from .spatial import inspect_spatial
 
+# The direct helper is also used by historical evaluation scripts. Queued
+# analysis always passes its own frozen recipe explicitly.
+DEFAULT_RECIPE = "bounded-raster-v3"
+REGIONAL_RECIPE = "bounded-raster-v4"
+EXPOSURE_RECIPE = "bounded-raster-v5"
+RECIPES = ("bounded-raster-v1", "bounded-raster-v2", DEFAULT_RECIPE, REGIONAL_RECIPE, EXPOSURE_RECIPE)
 RECIPE = {
     "id": "bounded-raster-v1",
     "sample_max_edge": 256,
@@ -23,8 +31,8 @@ RECIPE = {
 }
 
 
-def inspect_technical(path: Path, recipe="bounded-raster-v3") -> dict:
-    if recipe not in ("bounded-raster-v1", "bounded-raster-v2", "bounded-raster-v3"):
+def inspect_technical(path: Path, recipe=DEFAULT_RECIPE) -> dict:
+    if recipe not in RECIPES:
         raise ValueError("UNKNOWN_TECHNICAL_RECIPE")
     Image.MAX_IMAGE_PIXELS = 30_000_000
     with warnings.catch_warnings():
@@ -64,46 +72,48 @@ def inspect_technical(path: Path, recipe="bounded-raster-v3") -> dict:
                     header = handle.read(33)
                 data["png_bit_depth"] = header[24]
                 data["png_color_type"] = header[25]
-            sample = image.convert("RGB")
+            if recipe in RECIPES[1:]:
+                data["spatial_diagnostics"] = inspect_spatial(image)
+            if recipe in RECIPES[2:]:
+                data["multiscale_diagnostics"] = inspect_multiscale(image)
+                data["model_input_geometry"] = model_coverage(image.width, image.height)
+            if recipe in (REGIONAL_RECIPE, EXPOSURE_RECIPE):
+                data["native_region_diagnostics"] = inspect_regions(image, exposure=recipe == EXPOSURE_RECIPE)
+            # Native measurements are finished. Thumbnail the loaded RGB image in place
+            # to avoid allocating a second full-size RGB raster.
+            sample = image if image.mode == "RGB" else image.convert("RGB")
             sample.thumbnail((256, 256), Image.Resampling.BILINEAR)
             gray = sample.convert("L")
             pixels = list(gray.get_flattened_data())
             width, height = gray.size
-            dx = [
+            dx = (
                 (pixels[y * width + x] - pixels[y * width + x - 1]) ** 2
                 for y in range(height)
                 for x in range(1, width)
-            ]
-            dy = [
+            )
+            dy = (
                 (pixels[y * width + x] - pixels[(y - 1) * width + x]) ** 2
                 for y in range(1, height)
                 for x in range(width)
-            ]
-            gradients = dx + dy
+            )
+            adjacent_pairs = height * (width - 1) + width * (height - 1)
+            statistics = ImageStat.Stat(gray)
             data["sample_statistics"] = {
                 "width": width,
                 "height": height,
                 "pixels": len(pixels),
-                "luminance_mean_0_255": ImageStat.Stat(gray).mean[0],
-                "luminance_stddev": ImageStat.Stat(gray).stddev[0],
+                "luminance_mean_0_255": statistics.mean[0],
+                "luminance_stddev": statistics.stddev[0],
                 "luminance_entropy_bits": gray.entropy(),
-                "mean_squared_adjacent_difference": math.fsum(gradients) / len(gradients)
-                if gradients
+                "mean_squared_adjacent_difference": math.fsum(chain(dx, dy)) / adjacent_pairs
+                if adjacent_pairs
                 else None,
                 "near_black_fraction": sum(v <= 2 for v in pixels) / len(pixels),
                 "near_white_fraction": sum(v >= 253 for v in pixels) / len(pixels),
             }
-            if recipe in ("bounded-raster-v2", "bounded-raster-v3"):
-                data["spatial_diagnostics"] = inspect_spatial(image)
-            if recipe == "bounded-raster-v3":
-                data["multiscale_diagnostics"] = inspect_multiscale(image)
-                data["model_input_geometry"] = model_coverage(image.width, image.height)
     return data
 
 
 if __name__ == "__main__":
-    print(
-        json.dumps(
-            inspect_technical(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "bounded-raster-v3")
-        )
-    )
+    requested_recipe = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_RECIPE
+    print(json.dumps(inspect_technical(Path(sys.argv[1]), requested_recipe)))

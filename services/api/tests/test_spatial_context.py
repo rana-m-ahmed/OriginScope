@@ -174,7 +174,7 @@ def test_native_context_appears_in_real_queued_report(client, app):
     text = " ".join(" ".join(p.extract_text().split()) for p in pages)
     assert 2 <= len(pages) <= 4
     assert "Local detail" in text and "JPEG Q90 change" in text and "8-pixel grid" in text
-    assert "no validated camera/AI decision boundary" in text
+    assert "They cannot identify its origin" in text
     assert "Undefined: zero baseline" not in text  # linear ramp has defined baselines
     assert "Signer trust not assessed" in text
     assert all(not page.get("/Annots") for page in pages)

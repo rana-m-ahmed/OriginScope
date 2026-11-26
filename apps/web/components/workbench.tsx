@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
-import { api, apiUrl, auth } from "./api";
+import { api, auth } from "./api";
 import { message, unwrap, verifiedDownload } from "./workspace-utils";
 import ReportControls from "./report-controls";
+import { useEvidencePreview } from "./use-evidence-preview";
 import AnalysisView from "./analysis-view";
 import ConfirmAction from "./confirm-action";
 import SaveToCase from "./save-to-case";
@@ -32,10 +33,31 @@ export default function Workbench() {
     intent,
     analysisKey,
   } = useInspection();
-  const [preview, setPreview] = useState<string | null>(null);
+  const preview = useEvidencePreview(evidence?.evidence_id, evidence?.access_token, evidence?.preview_sha256);
   const [notice, setNotice] = useState("");
   const [retry, setRetry] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [detectorStatus, setDetectorStatus] = useState("");
+  useEffect(() => {
+    if (evidence) return;
+    const controller = new AbortController();
+    async function loadDetectorStatus() {
+      let label = "Detector availability could not be checked.";
+      try {
+        const { data } = await api.GET("/v1/models", { signal: controller.signal });
+        const detector = data?.find((model) => model.model_id === "commfor-224");
+        if (detector?.status === "BLOCKED_EXTERNAL_MODEL")
+          label = "AI detector unavailable. File and source checks can still run.";
+        else if (detector?.status === "QUALIFIED_LOCAL_ASSET")
+          label = "AI detector configured. Its response is experimental.";
+      } catch {
+        // The upload and file checks can proceed independently of the registry.
+      }
+      if (!controller.signal.aborted) setDetectorStatus(label);
+    }
+    void loadDetectorStatus();
+    return () => controller.abort();
+  }, [evidence]);
   const picker = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!picker.current) return;
@@ -59,41 +81,6 @@ export default function Workbench() {
     setFile(error ? null : (files[0] ?? null));
   }
   const pending = !!analysis && ["QUEUED", "RUNNING"].includes(analysis.status);
-  useEffect(() => {
-    if (!evidence) return;
-    const controller = new AbortController();
-    let url = "";
-    async function load() {
-      try {
-        const response = await fetch(
-          `${apiUrl}/v1/evidence/${evidence!.evidence_id}/preview`,
-          { headers: auth(evidence!.access_token), signal: controller.signal },
-        );
-        if (!response.ok)
-          throw new Error(
-            "Preview unavailable. Your other findings may still be available.",
-          );
-        const bytes = await response.arrayBuffer();
-        const hash = Array.from(
-          new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
-          (n) => n.toString(16).padStart(2, "0"),
-        ).join("");
-        if (hash !== response.headers.get("X-Artifact-SHA256"))
-          throw new Error("The preview failed its integrity check.");
-        if (!controller.signal.aborted) {
-          url = URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" }));
-          setPreview(url);
-        }
-      } catch (error) {
-        if (!controller.signal.aborted) setNotice(message(error));
-      }
-    }
-    void load();
-    return () => {
-      controller.abort();
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [evidence]);
   useEffect(() => {
     if (!evidence) return;
     function warn(event: BeforeUnloadEvent) {
@@ -204,7 +191,7 @@ export default function Workbench() {
     if (result.error) throw new Error(message(result.error));
     setEvidence(null);
     setAnalysis(null);
-    setPreview(null);
+
     setFile(null);
     intent.current = null;
     analysisKey.current = "";
@@ -223,99 +210,126 @@ export default function Workbench() {
         <li>Keep or export</li>
       </ol>
       {!evidence && (
-        <form onSubmit={upload} className="panel upload-panel" aria-busy={busy}>
-          <h2>Choose an image</h2>
-          <div
-            className={`upload-dropzone${dragging ? " is-dragging" : ""}`}
-            onDragOver={(event) => {
-              event.preventDefault();
-              event.dataTransfer.dropEffect = busy ? "none" : "copy";
-              if (!busy) setDragging(true);
-            }}
-            onDragLeave={(event) => {
-              if (
-                !event.currentTarget.contains(
-                  event.relatedTarget as Node | null,
-                )
-              )
-                setDragging(false);
-            }}
-            onDrop={(event) => {
-              event.preventDefault();
-              setDragging(false);
-              if (!busy) selectFile(Array.from(event.dataTransfer.files));
-            }}
+        <div className="workspace-entry">
+          <form
+            onSubmit={upload}
+            className="panel upload-panel"
+            aria-busy={busy}
           >
-            <p>Drop one image here or choose a file.</p>
-            <label htmlFor="image" className="sr-only">
-              Select an image
-            </label>
-            <input
-              ref={picker}
-              id="image"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              disabled={busy}
-              onChange={(event) => {
-                selectFile(Array.from(event.target.files ?? []));
-              }}
-              aria-describedby="image-help"
-            />
-          </div>
-          <p id="image-help" className="muted">
-            JPEG, PNG or still WebP. Up to 20 MiB and 30 megapixels.
-          </p>
-          {file && (
-            <p className="selected-file">
-              {file.name} &middot;{" "}
-              {(file.size / 1024).toLocaleString(undefined, {
-                maximumFractionDigits: 1,
-              })}{" "}
-              KiB
+            <h2>Upload your image</h2>
+            <p className="detector-availability" aria-live="polite">
+              {detectorStatus || "Checking AI detector availability…"}
             </p>
-          )}
-          <fieldset>
-            <legend>Inspection depth</legend>
-            <label className="choice">
+            <div
+              className={`upload-dropzone${dragging ? " is-dragging" : ""}`}
+              onDragOver={(event) => {
+                event.preventDefault();
+                event.dataTransfer.dropEffect = busy ? "none" : "copy";
+                if (!busy) setDragging(true);
+              }}
+              onDragLeave={(event) => {
+                if (
+                  !event.currentTarget.contains(
+                    event.relatedTarget as Node | null,
+                  )
+                )
+                  setDragging(false);
+              }}
+              onDrop={(event) => {
+                event.preventDefault();
+                setDragging(false);
+                if (!busy) selectFile(Array.from(event.dataTransfer.files));
+              }}
+            >
+              <div className="picker-prompt" aria-hidden="true">
+                <span className="picker-frame"><i /></span>
+                <span><strong>{file ? "Choose another image" : "Choose an image"}</strong>
+                  <small>or drop your file here</small>
+                </span>
+              </div>
+              <label htmlFor="image" className="sr-only">
+                Select an image
+              </label>
               <input
-                type="radio"
-                name="depth"
-                checked={!deep}
-                onChange={() => setDeep(false)}
+                ref={picker}
+                id="image"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
                 disabled={busy}
+                onChange={(event) => {
+                  selectFile(Array.from(event.target.files ?? []));
+                }}
+                aria-describedby="image-help"
               />
-              <span>
-                <strong>Quick Check</strong>
-                <small>
-                  File information, signed history, technical context and model
-                  response.
-                </small>
-              </span>
-            </label>
-            <label className="choice">
-              <input
-                type="radio"
-                name="depth"
-                checked={deep}
-                onChange={() => setDeep(true)}
-                disabled={busy}
-              />
-              <span>
-                <strong>Deep inspection</strong>
-                <small>
-                  Add three JPEG and resizing reruns. Images up to 8 megapixels.
-                </small>
-              </span>
-            </label>
-          </fieldset>
-          <p className="muted">
-            Temporary access lasts 24 hours. Save to a case to keep access after
-            reloading or closing this tab.
-          </p>
-          <button disabled={busy || !file}>
-            {busy ? "Uploading and validating..." : "Upload and inspect"}
-          </button>
-        </form>
+            </div>
+            <p id="image-help" className="muted">
+              JPEG, PNG or still WebP. Up to 20 MiB and 30 megapixels.
+            </p>
+            {file && (
+              <p className="selected-file">
+                {file.name} &middot;{" "}
+                {(file.size / 1024).toLocaleString(undefined, {
+                  maximumFractionDigits: 1,
+                })}{" "}
+                KiB
+              </p>
+            )}
+            <fieldset className="upload-options">
+              <legend>Inspection depth</legend>
+              <label className="choice">
+                <input
+                  type="radio"
+                  name="depth"
+                  checked={!deep}
+                  onChange={() => setDeep(false)}
+                  disabled={busy}
+                />
+                <span>
+                  <strong>Quick Check</strong>
+                  <small>
+                    File details, signed history and a detector response when
+                    available.
+                  </small>
+                </span>
+              </label>
+              <label className="choice">
+                <input
+                  type="radio"
+                  name="depth"
+                  checked={deep}
+                  onChange={() => setDeep(true)}
+                  disabled={busy}
+                />
+                <span>
+                  <strong>Deep inspection</strong>
+                  <small>
+                    Explore JPEG coefficients and repeated regions. Compare detector responses when it is available. Up to 8 megapixels.
+                  </small>
+                </span>
+              </label>
+            </fieldset>
+            <button disabled={busy || !file}>
+              {busy ? "Uploading and validating..." : "Upload and inspect"}
+            </button>
+          </form>
+          <aside className="entry-context" aria-labelledby="inspection-context">
+            <h2 id="inspection-context">Before you upload</h2>
+            <ul>
+              <li>
+                Choose the earliest available copy. Sharing can remove source
+                records.
+              </li>
+              <li>
+                Temporary access lasts 24 hours. Save to a case before
+                reloading.
+              </li>
+              <li>
+                The checks can help explain the file and its history. They
+                cannot prove its origin.
+              </li>
+            </ul>
+          </aside>
+        </div>
       )}
       <p role="status" aria-live="polite" className="notice">
         {notice}
@@ -324,10 +338,11 @@ export default function Workbench() {
         <div className="inspection-layout">
           <aside className="panel image-receipt">
             <h2>Your image</h2>
-            {preview && (
+            {preview?.error && <p role="status">{preview.error}</p>}
+            {preview?.url && (
               <img
                 className="preview"
-                src={preview}
+                src={preview.url}
                 alt="Sanitized preview of uploaded evidence"
               />
             )}
@@ -362,7 +377,7 @@ export default function Workbench() {
           </aside>
           <section className="panel" aria-label="Analysis">
             {analysis ? (
-              <AnalysisView analysis={analysis} />
+              <AnalysisView analysis={analysis} preview={analysis.evidence_id === evidence.evidence_id && analysis.original_sha256 === evidence.sha256 ? preview?.url : undefined} />
             ) : (
               <>
                 <h2>Your image is ready for inspection</h2>

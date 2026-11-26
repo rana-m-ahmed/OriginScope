@@ -5,9 +5,19 @@ import os
 import queue
 import subprocess
 import threading
+import time
 import weakref
 
 from services.worker.processes import ProcessFailure
+
+
+def bounded_timeout(timeout, deadline):
+    if deadline is None:
+        return timeout
+    remaining = deadline - time.perf_counter()
+    if remaining <= 0:
+        raise ProcessFailure("MODEL_DEADLINE_EXCEEDED")
+    return min(timeout, remaining)
 
 
 def cleanup(process, threads):
@@ -42,7 +52,8 @@ class ResidentChannel:
         self.process, self.finalizer = None, None
         self.metadata = self.start()
 
-    def start(self):
+    def start(self, *, deadline=None):
+        bounded_timeout(self.startup_timeout, deadline)
         process = subprocess.Popen(
             self.command,
             stdin=subprocess.PIPE,
@@ -90,7 +101,7 @@ class ResidentChannel:
         self.process, self.responses, self.state = process, responses, state
         self.finalizer = weakref.finalize(self, cleanup, process, threads)
         try:
-            ready = self.receive(self.startup_timeout)
+            ready = self.receive(bounded_timeout(self.startup_timeout, deadline))
             if ready.get("ready") is not True:
                 raise ProcessFailure("MODEL_START_FAILED")
             return ready.get("model")
@@ -115,19 +126,21 @@ class ResidentChannel:
         except (ValueError, TypeError) as exc:
             raise ProcessFailure("MODEL_PROTOCOL_ERROR") from exc
 
-    def request(self, body):
+    def request(self, body, *, deadline=None):
         with self.lock:
+            bounded_timeout(self.request_timeout, deadline)
             if self.process is None or self.process.poll() is not None:
                 self.close()
-                self.metadata = self.start()
+                self.metadata = self.start(deadline=deadline)
             self.sequence += 1
             request = json.dumps({**body, "request_id": self.sequence}, allow_nan=False).encode() + b"\n"
             if len(request) > 4096:
                 raise ProcessFailure("MODEL_INPUT_LIMIT")
             try:
+                timeout = bounded_timeout(self.request_timeout, deadline)
                 self.process.stdin.write(request)
                 self.process.stdin.flush()
-                result = self.receive(self.request_timeout)
+                result = self.receive(timeout)
                 if type(result.get("request_id")) is not int or result["request_id"] != self.sequence:
                     raise ProcessFailure("MODEL_PROTOCOL_ERROR")
                 if result.get("ok") is not True:

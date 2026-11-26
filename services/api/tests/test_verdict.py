@@ -1,10 +1,42 @@
 import pytest
 
+from services.api.app.origin_summary import summarize_origin
 from services.api.app.verdict import verdict
 
 from .test_interpretation import finding
 
 PREFIX = "http://cv.iptc.org/newscodes/digitalsourcetype/"
+
+
+def test_origin_headline_requires_intact_trusted_creation_and_abstains_on_conflict():
+    created = declaration("trainedAlgorithmicMedia")
+    created["value"]["assertions"][0]["actions"][0]["action"] = "c2pa.created"
+    integrity = finding("BYTE_INTEGRITY", {}, identifier="integrity")
+
+    def result(items, status="COMPLETED"):
+        return summarize_origin(items, status, verdict(items, status).model_dump())
+
+    assert result([created, integrity]).title == "AI detected"
+    assert result([created, integrity]).finding_ids == ["signed"]
+    assert result([created]).state == "UNSURE"
+    assert result([created, integrity], "FAILED").state == "UNSURE"
+    capture = declaration("digitalCapture", identifier="capture")
+    assert result([created, capture, integrity]).state == "UNSURE"
+    assert result([capture, integrity]).title == "Unclear"
+    created["value"]["trust"] = "UNTRUSTED"
+    assert result([created, integrity]).state == "UNSURE"
+    score = finding("MODEL_ORIGIN_SIGNAL", {"sigmoid_score": 0}, identifier="score")
+    assert result([score, integrity]).state == "UNSURE"
+    assert "score" in result([score, integrity]).finding_ids
+    for stage_state, expected in [
+        ("UNSUPPORTED", "did not run"),
+        ("ERROR", "no completed AI detector result"),
+    ]:
+        stages = [{"name": "cf224", "status": stage_state}]
+        for items, headline in [([integrity], "Unclear"), ([declaration("digitalCapture"), integrity], "Unclear")]:
+            summary = summarize_origin(items, "PARTIAL", verdict(items).model_dump(), stages)
+            assert summary.title == headline
+            assert expected in summary.explanation
 
 
 def declaration(term, *, validation="VALID", trust="TRUSTED_UNDER_POLICY", identifier="signed"):

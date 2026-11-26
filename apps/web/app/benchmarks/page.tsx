@@ -3,7 +3,7 @@ export default function Page() {
   return (
     <>
       <div className="page-heading">
-        <h1>Put the model to the test.</h1>
+        <h1>Evaluation lab</h1>
         <p className="intro">
           Register datasets, inspect admission checks and run reproducible
           development evaluations.

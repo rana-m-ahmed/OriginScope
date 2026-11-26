@@ -2,8 +2,8 @@
 import Link from "next/link";
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <section className="panel empty-state">
-      <h1>This view needs another try.</h1>
+    <section className="panel route-state">
+      <h1>This view couldn’t load.</h1>
       <p>
         Your saved cases are available in the workspace. Retry this view or
         return to your investigations.

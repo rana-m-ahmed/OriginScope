@@ -102,6 +102,34 @@ def test_reader_cannot_change_interpretation_or_invent_evidence(client, app):
         render_pdf(altered, "0" * 64)
 
 
+def test_prior_reader_snapshot_preserves_its_projection_and_print_style(client, app):
+    _, _, _, snapshot = ready(client, app)
+    snapshot["schema_version"], snapshot["reader_policy"] = "report-v6", "investigation-reader-v1"
+    document = build_document(snapshot)
+    snapshot["reader_document"] = document.model_dump()
+    for exhibit in snapshot["reader_document"]["exhibits"]:
+        exhibit.pop("regions", None)
+    assert snapshot_document(snapshot) == document
+    reader = PdfReader(io.BytesIO(render_pdf(snapshot, "0" * 64)))
+    assert "What supports this result" in reader.pages[0].extract_text()
+    names = [
+        str(font.get_object().get("/BaseFont")) for font in reader.pages[0]["/Resources"]["/Font"].values()
+    ]
+    assert any("SourceSerif4" in name for name in names)
+
+
+def test_previous_plain_language_report_retains_its_original_headline(client, app):
+    _, _, _, snapshot = ready(client, app)
+    assert snapshot["reader_document"]["title"] == "Unclear"
+    assert "did not run" in snapshot["reader_document"]["explanation"]
+    assert all(e["kind"] != "coverage" for e in snapshot["reader_document"]["exhibits"])
+    snapshot["schema_version"], snapshot["reader_policy"] = "report-v7", "investigation-reader-v2"
+    snapshot["reader_document"] = build_document(snapshot).model_dump()
+    restored = snapshot_document(snapshot)
+    assert restored.title == "We aren’t sure about this one"
+    assert "did not run" not in restored.explanation
+
+
 def test_report_picture_has_real_placement_and_embedded_readable_fonts(client, app):
     receipt, _, base, snapshot = ready(client, app)
     pdf = client.get(base + "/pdf", headers=authorization(receipt)).content
@@ -119,7 +147,7 @@ def test_report_picture_has_real_placement_and_embedded_readable_fonts(client, a
         for page in reader.pages
         for font in page["/Resources"]["/Font"].values()
     ]
-    assert any("SourceSans3" in name for name in names) and any("SourceSerif4" in name for name in names)
+    assert any("SourceSans3" in name for name in names)
     assert all(not page.get("/Annots") for page in reader.pages)
     text = " ".join(page.extract_text() for page in reader.pages)
     assert snapshot["reader_document"]["title"] in text
@@ -139,3 +167,45 @@ def test_long_hostile_and_unsupported_script_notes_remain_explicit_and_complete(
     assert "unsupported by the PDF font" in text and "Note excerpts shown" in text
     assert len(snapshot["reader_document"]["notes"]) == 9
     assert not any(p.get("/Annots") for p in reader.pages)
+
+
+def test_archived_cf224_result_is_printed_without_turning_into_an_origin_decision():
+    from pathlib import Path
+
+    from services.api.app.interpretation import review
+    from services.api.app.verdict import verdict
+
+    archive = (
+        Path(__file__).resolve().parents[3] / "docs/implementation_reports/sample-consumer-report/report.json"
+    )
+    snapshot = json.loads(archive.read_bytes())
+    snapshot.update(schema_version="report-v11", reader_policy="investigation-reader-v5")
+    analysis = snapshot["analysis"]
+    analysis["assessment"]["verdict"] = verdict(analysis["findings"], analysis["status"]).model_dump()
+    snapshot["review"] = review(analysis["findings"], analysis["stages"])
+    signal = next(f for f in analysis["findings"] if f["claim_type"] == "MODEL_ORIGIN_SIGNAL")
+    score = f"{signal['value']['sigmoid_score']:.6g}"
+    document = build_document(snapshot)
+    assert document.title == "Unclear"
+    assert document.detector_status == "Experimental response recorded"
+    item = next(row for row in document.evidence if row.evidence_key == "detector")
+    assert item.finding_ids == [signal["finding_id"]]
+    assert score in item.status
+    snapshot["reader_document"] = document.model_dump()
+    page = PdfReader(io.BytesIO(render_pdf(snapshot, "0" * 64))).pages[0]
+    assert f"Model response {score}" in " ".join(page.extract_text().split())
+
+
+def test_oriented_pair_projects_to_the_same_display_regions():
+    from services.api.app.report_findings import preview_pair
+
+    observation = {
+        "exif_orientation": 6,
+        "shape": [800, 400],
+        "region_pairs": [{"region_a": [80, 40, 160, 80], "region_b": [400, 160, 80, 120]}],
+    }
+    first, second = preview_pair(observation)
+    assert first == pytest.approx({"x": 0.7, "y": 0.1, "width": 0.2, "height": 0.2})
+    assert second == pytest.approx({"x": 0.3, "y": 0.5, "width": 0.3, "height": 0.1})
+    observation.pop("exif_orientation")
+    assert preview_pair(observation) is None

@@ -3,7 +3,7 @@ export default function Page() {
   return (
     <>
       <div className="page-heading">
-        <h1>Your investigations.</h1>
+        <h1>Private cases</h1>
         <p className="intro">
           Keep images, notes and report revisions together in a case.
         </p>

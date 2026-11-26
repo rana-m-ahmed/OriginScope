@@ -8,6 +8,11 @@ test("drop rejects invalid selections and ignores replacement while uploading", 
 }) => {
   test.setTimeout(90000);
   await page.goto("/analyze");
+  const chooserEvent = page.waitForEvent("filechooser");
+  await page.locator(".upload-dropzone").click();
+  await (await chooserEvent).setFiles({ name: "chosen.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  await expect(page.locator(".selected-file")).toContainText("chosen.png");
+
   async function drop(
     files: { name: string; type: string; bytes?: string; size?: number }[],
   ) {

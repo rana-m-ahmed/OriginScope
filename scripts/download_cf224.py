@@ -3,6 +3,8 @@
 import hashlib
 import json
 import os
+import tempfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -20,9 +22,15 @@ def main():
                 print("Pinned checkpoint already present and verified.")
                 return
     url = f"https://huggingface.co/OwensLab/commfor-model-224/resolve/{manifest['weights_revision']}/model.safetensors"
-    temporary = folder / "download.partial"
+    temporary = None
     try:
-        with urllib.request.urlopen(url, timeout=60) as source, temporary.open("wb") as target:
+        with (
+            urllib.request.urlopen(url, timeout=60) as source,
+            tempfile.NamedTemporaryFile(
+                dir=folder, prefix="download-", suffix=".partial", delete=False
+            ) as target,
+        ):
+            temporary = Path(target.name)
             digest, size = hashlib.sha256(), 0
             while chunk := source.read(1024 * 1024):
                 size += len(chunk)
@@ -36,8 +44,21 @@ def main():
             raise ValueError("Official artifact hash differs from pinned manifest")
         os.replace(temporary, destination)
         print("Official checkpoint downloaded and SHA-256 verified.")
+    except urllib.error.HTTPError as error:
+        raise SystemExit(
+            f"Checkpoint acquisition failed: checkpoint server returned HTTP {error.code}."
+        ) from None
+    except urllib.error.URLError as error:
+        if str(error.reason).startswith("Tunnel connection failed: 403"):
+            raise SystemExit(
+                "Checkpoint acquisition failed: the workspace network proxy denied the HTTPS tunnel (HTTP 403)."
+            ) from None
+        raise SystemExit(
+            "Checkpoint acquisition failed: the official model host could not be reached."
+        ) from None
     finally:
-        temporary.unlink(missing_ok=True)
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

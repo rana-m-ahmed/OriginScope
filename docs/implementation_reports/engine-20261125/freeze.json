@@ -1,0 +1,20 @@
+{
+  "acceptance": "Keep hybrid only with added transformed pair recovery and no extra benign candidates. Keep corroborated grid only with improved exact shifted recovery and no additional false phase. Prior recipes retained if either gate fails.",
+  "parent_split": "Prior development and validation for selection. All new parents final; input screening by digest and thumbnail correlation > .93.",
+  "seed": 417,
+  "revision": "12ac68197aac2de2f47166f51bb8d4e56a06ce45",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "hashes": {
+    "scripts/forensic_experiments/holdout.py": "c4483548cb19c8a3cbea03940b950127f379cde2bcd449dba48caca9de06f9c7",
+    "scripts/forensic_experiments/compare.py": "a633eedbb68c7481f8e1a2257298378155937dc6e6f742a43b63ef01029b6bfa",
+    "scripts/forensic_experiments/dense.py": "e060a105def982418a3824acdd384df54434ee6ce8732404c9319943dc8a5d9b",
+    "services/worker/forensics/local_matches.py": "004451697d46fda3482050f7df6d4ecbb848ac135e8f705507622b6fc07bdaec",
+    "services/worker/forensics/engine_cpu.py": "c4041aac2ee4fc8b646f14c15715305c15362051a1eddd4187c987e27833cfb1",
+    "services/worker/forensics/grid_evidence.py": "2e69348c571384f750558d5c1bc7ea3fded4d6459ece72473ebbb8bf36230686",
+    "services/worker/forensics/deep_cpu.py": "b354116b572f41d4042d75bd0529329236cb39d960b0f7d08bc09f72d15d1bfa",
+    "services/worker/forensics/compression.py": "40385b81e535fc6974520c33968bf2c2dc7161487959908c7b05a0c3af5b68e4",
+    "services/worker/forensics/copy_move.py": "54d3893fdb02be34146b755f9ef1a3dff33518d1c41fa348fac388616e0d656c",
+    "scripts/evaluate_forensic_reliability.py": "5134bb077d29e8fb69980153e1b58d89999b267ef6d6d5d653ae20659764f919",
+    "docs/implementation_reports/engine-20261125/sources.json": "54c7e9841cb93e12d1736cb0426ff7995f3b616cc2b3e305268f7aadf769d429"
+  }
+}

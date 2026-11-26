@@ -1,0 +1,13 @@
+{
+  "paper": "#FFFFFF",
+  "surface": "#EDF0FD",
+  "ink": "#111829",
+  "muted": "#4A556B",
+  "accent": "#283EDA",
+  "red": "#8F2D3A",
+  "amber": "#795020",
+  "reviewSurface": "#F9F1E2",
+  "declarationSurface": "#F8ECEE",
+  "green": "#22564F",
+  "line": "#DCE0E9"
+}

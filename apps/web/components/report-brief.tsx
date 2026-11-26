@@ -1,0 +1,272 @@
+import type { components } from "../../../packages/contracts/schema";
+import ReportChart from "./report-charts";
+
+type View = components["schemas"]["ReportReadView"];
+type Evidence = components["schemas"]["ReaderEvidence"];
+
+export default function ReportBrief({
+  view,
+  image,
+  onZoom,
+  onEvidence,
+}: {
+  view: View;
+  image: string;
+  onZoom: () => void;
+  onEvidence: (item: Evidence) => void;
+}) {
+  const doc = view.document;
+  const detector = doc.evidence.find(
+    (item) => item.evidence_key === "detector",
+  );
+  const findings = doc.evidence.filter((item) => item !== detector);
+  const boxes = findings.find((item) => item.preview_pair)?.preview_pair;
+  const date = new Date(view.created_at * 1000).toLocaleDateString("en-GB", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  const exhibits = doc.exhibits.filter((e) => e.kind !== "detail");
+  return (
+    <article className="report-brief">
+      <header className="brief-mast reader-masthead" id="overview">
+        <div>
+          <strong>Image origin report</strong>
+          <span>
+            Revision {view.version} · {date} UTC
+          </span>
+        </div>
+        <p>Automated assessment. It cannot prove how this image was made.</p>
+      </header>
+      <section className="brief-lead" aria-labelledby="brief-verdict">
+        <div className="brief-result">
+          <div className="brief-result-label">
+            <span
+              className={
+                doc.tone === "red" ? "signal-declared" : "signal-unclear"
+              }
+            />
+            Overall verdict
+          </div>
+          <h1 id="brief-verdict">{doc.title}</h1>
+          <p>{doc.explanation}</p>
+          {doc.trust !== "Signer trust not assessed" && (
+            <p className="brief-trust">{doc.trust}</p>
+          )}
+          <div className="brief-next">
+            <strong>Next action</strong>
+            <span>{doc.next_step}</span>
+          </div>
+        </div>
+        <figure className="brief-plate reader-photo">
+          <button
+            type="button"
+            onClick={onZoom}
+            aria-label="Enlarge image preview"
+          >
+            <span className="brief-image-bound">
+              <img src={image} alt="Image examined in this report" />
+              {boxes?.map((b, i) => (
+                <i
+                  key={i}
+                  className="brief-box"
+                  aria-hidden="true"
+                  style={{
+                    left: b.x * 100 + "%",
+                    top: b.y * 100 + "%",
+                    width: b.width * 100 + "%",
+                    height: b.height * 100 + "%",
+                  }}
+                >
+                  <b>{i === 0 ? "A" : "B"}</b>
+                </i>
+              ))}
+            </span>
+          </button>
+          <figcaption>
+            <span>
+              {boxes
+                ? "A and B mark the first possible matching pair."
+                : "Image examined"}
+            </span>
+            <button
+              type="button"
+              onClick={onZoom}
+              aria-label="Open full preview"
+            >
+              Enlarge ↗
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <nav className="brief-index" aria-label="Report sections">
+        <a href="#evidence">Findings</a>
+        <a href="#detector">AI detector</a>
+        <a href="#measurements">Measurements</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <div className="brief-body">
+        <section id="evidence" className="brief-findings">
+          <h2>What we found</h2>
+          {findings.length ? (
+            findings.map((row) => (
+              <button
+                key={row.evidence_key}
+                type="button"
+                className="brief-finding reader-evidence-row"
+                onClick={() => onEvidence(row)}
+              >
+                <span className="brief-finding-content">
+                  <small>{row.title}</small>
+                  <strong>{row.status}</strong>
+                  <span>{row.interpretation}</span>
+                  {row.status === "Possible trace of an earlier JPEG save" && (
+                    <span>{row.observation}</span>
+                  )}
+                </span>
+                <span className="brief-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </button>
+            ))
+          ) : (
+            <p>This inspection returned no completed evidence checks.</p>
+          )}
+        </section>
+        <aside
+          className="brief-side"
+          id="detector"
+          aria-labelledby="brief-model"
+        >
+          <div className="brief-model">
+            <h2 id="brief-model">AI detector</h2>
+            <div className="brief-model-id">CF-224</div>
+            <strong>{detector?.status ?? doc.detector_status}</strong>
+            <p>
+              {detector
+                ? detector.interpretation
+                : "There is no model score for this image."}
+            </p>
+            {detector && (
+              <button type="button" onClick={() => onEvidence(detector)}>
+                Inspect model result ↗
+              </button>
+            )}
+          </div>
+          <div className="brief-policy">
+            <h3>How the verdict is decided</h3>
+            <p>{doc.decision_policy}</p>
+          </div>
+        </aside>
+      </div>
+      <section id="measurements" className="brief-section">
+        <h2>Image measurements</h2>
+        {exhibits.map((item) => (
+          <figure key={item.exhibit_key} className="brief-chart">
+            <figcaption>
+              <h3>{item.title}</h3>
+              <p>{item.caption}</p>
+            </figcaption>
+            <ReportChart exhibit={item} revised />
+          </figure>
+        ))}
+        {!!doc.measurements.length && (
+          <details>
+            <summary>Measurement values and units</summary>
+            <dl className="brief-values">
+              {doc.measurements.map((m) => (
+                <div key={m.title}>
+                  <dt>{m.title}</dt>
+                  <dd>
+                    {m.value} · {m.units}{" "}
+                    <a href="#sources">{m.reference_ids.join(", ")}</a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        )}
+        <details>
+          <summary>How can camera and AI images behave alike?</summary>
+          <p>
+            These are hypothetical explanations. A smooth sky can have little
+            texture in either kind of image. Fine detail can come from grass,
+            fabric or compression. There is no validated normal range here that
+            separates AI images from camera photographs.
+          </p>
+          {doc.measurements.map((m) => (
+            <div className="brief-comparison" key={m.title}>
+              <strong>{m.title}</strong>
+              <p>Camera · {m.camera}</p>
+              <p>Generated · {m.generated}</p>
+            </div>
+          ))}
+        </details>
+        <details>
+          <summary>Limits of this inspection</summary>
+          <ul>
+            {doc.limitations.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </details>
+        {!!doc.notes.length && (
+          <details className="reader-notes">
+            <summary>Reviewer notes</summary>
+            <p>These are unverified human observations.</p>
+            {doc.notes.map((note, i) => (
+              <p dir="auto" key={i}>
+                {note}
+              </p>
+            ))}
+          </details>
+        )}
+      </section>
+      <section id="sources" className="brief-section">
+        <h2>Sources and file record</h2>
+        <details>
+          <summary>
+            Sources used in this report ({doc.references.length})
+          </summary>
+          <ul>
+            {doc.references.map((ref) => (
+              <li key={ref.reference_id}>
+                {ref.reference_id} ·{" "}
+                {ref.url.startsWith("https://") ? (
+                  <a href={ref.url} target="_blank" rel="noreferrer">
+                    {ref.title}
+                  </a>
+                ) : (
+                  ref.title
+                )}
+                <p>
+                  {ref.publisher} · {ref.year}. {ref.scope}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <details>
+          <summary>Report identity and integrity</summary>
+          <dl className="brief-values">
+            <div>
+              <dt>Report</dt>
+              <dd>
+                {view.report_id} · Revision {view.version}
+              </dd>
+            </div>
+            <div>
+              <dt>Original file SHA-256</dt>
+              <dd>{view.original_sha256}</dd>
+            </div>
+            <div>
+              <dt>Saved report SHA-256</dt>
+              <dd>{view.snapshot_sha256}</dd>
+            </div>
+          </dl>
+        </details>
+      </section>
+    </article>
+  );
+}

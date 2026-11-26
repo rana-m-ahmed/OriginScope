@@ -58,16 +58,16 @@ def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path)
         text = "\n".join(p.extract_text() for p in PdfReader(io.BytesIO(archive.read("report.pdf"))).pages)
         assert receipt["sha256"][:12] in text
         assert ready["pdf_sha256"] not in text
-        assert "does not establish" in text
-        assert "Camera photographs and generated images can share these values" in text
+        assert "It cannot prove how this image was made" in text
+        assert "They cannot identify its origin" in " ".join(text.split())
         assert "Sources used in this report" in text
         assert 2 <= len(PdfReader(io.BytesIO(archive.read("report.pdf"))).pages) <= 4
-        assert text.index("What supports this result") < text.index("Evidence and supporting observations")
-        assert "no validated camera/AI decision boundary" in " ".join(text.split())
+        assert text.index("What we found") < text.index("Evidence and supporting observations")
+        assert text.index("Next action") < text.index("What we found")
         snapshot = json.loads(archive.read("report.json"))
-        assert snapshot["schema_version"] == "report-v6"
-        assert snapshot["reader_policy"] == "investigation-reader-v1"
-        assert snapshot["reader_document"]["policy"] == "investigation-reader-v1"
+        assert snapshot["schema_version"] == "report-v11"
+        assert snapshot["reader_policy"] == "investigation-reader-v5"
+        assert snapshot["reader_document"]["policy"] == "investigation-reader-v5"
         assert snapshot["review"]["references"]
         assert all(f["method_configuration_sha256"] for f in snapshot["analysis"]["findings"])
         assert json.loads(archive.read("report.json"))["display_image"]["encoding"] == "base64-jpeg"

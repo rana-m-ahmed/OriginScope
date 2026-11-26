@@ -1,46 +1,44 @@
 "use client";
 import { useId, useState } from "react";
+import HeroArtwork from "./hero-artwork";
 const perspectives = [
   {
     title: "The original",
     heading: "File integrity",
-    text: "The original is preserved and given a SHA-256 fingerprint. You can verify that the file you download matches the bytes you uploaded.",
+    text: "We keep your original intact. Its file fingerprint lets you verify that a downloaded copy matches the upload.",
   },
   {
     title: "Its history",
     heading: "Signed image history",
-    text: "We examine what an attached record declares, whether its signature and file binding are valid, and whether the signer is trusted. Editable camera and software metadata provide further context.",
+    text: "See what a signed record says, whether it matches the image and whether its signer is trusted. Camera and software tags are shown separately.",
   },
   {
     title: "The details",
     heading: "Processing clues",
-    text: "Pixel detail, compression and controlled resizing experiments show how the image responds to processing. The findings explain the measurements, their limits and alternative interpretations.",
+    text: "Compare detail across the frame. When the detector is available, Deep inspection can show how resizing and compression change its response.",
   },
 ];
-export default function EvidencePerspectives() {
+export default function EvidencePerspectives({
+  studyPath, fingerprint,
+}: {
+  studyPath: string;
+  fingerprint: string;
+}) {
   const [selected, setSelected] = useState(0);
   const id = useId();
   const view = perspectives[selected];
   return (
     <div className="perspectives">
-      <div className="perspective-art" aria-hidden="true">
+      <div className="perspective-art" aria-hidden={selected !== 0}>
         <div className="evidence-diagram" key={selected}>
           {selected === 0 && (
-            <div className="file-illustration">
-              <div className="file-outline">
-                <div className="file-fold" />
-                <span>Original image</span>
-                <div className="file-lines" />
-              </div>
-              <div className="fingerprint-line">
-                <span>SHA-256 fingerprint</span>
-                <div className="fingerprint-bars">
-                  {Array.from({ length: 24 }, (_, i) => (
-                    <i key={i} style={{ height: 12 + ((i * 13) % 26) }} />
-                  ))}
-                </div>
-              </div>
-            </div>
+            <figure className="fingerprint-study">
+              <img src={studyPath} alt="" loading="lazy" width="700" height="467" />
+              <figcaption>
+                <strong>Illustration file fingerprint</strong>
+                <code aria-label="SHA-256 fingerprint">{fingerprint}</code>
+              </figcaption>
+            </figure>
           )}
           {selected === 1 && (
             <div className="history-illustration">
@@ -54,20 +52,7 @@ export default function EvidencePerspectives() {
               </div>
             </div>
           )}
-          {selected === 2 && (
-            <div className="processing-illustration">
-              <div className="pixel-study">
-                {Array.from({ length: 36 }, (_, i) => (
-                  <i key={i} style={{ opacity: 0.18 + ((i * 7) % 11) / 15 }} />
-                ))}
-              </div>
-              <div className="processing-steps">
-                <span>Pixel detail</span>
-                <span>Recompression</span>
-                <span>Resizing</span>
-              </div>
-            </div>
-          )}
+          {selected === 2 && <HeroArtwork />}
         </div>
       </div>
       <div className="perspective-content">

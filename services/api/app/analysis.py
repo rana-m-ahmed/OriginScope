@@ -5,21 +5,29 @@ import json
 import time
 from uuid import uuid4
 
+from services.worker.forensics.container import RECIPE as CONTAINER_RECIPE
+from services.worker.forensics.deep_cpu import installed
+from services.worker.forensics.engine_cpu import METHODS
+from services.worker.forensics.stability import LINEAGE_RECIPE_ID
+from services.worker.forensics.technical import EXPOSURE_RECIPE
+
 from .contracts import Analysis, Assessment, Claim, EvidenceReview, Finding, ModelCard
 from .errors import DomainError
 from .evidence import authorize
 from .forensic_policy import snapshot as forensic_snapshot
-from .interpretation import review
+from .interpretation import evidence_groups, review
 from .model_registry import INFERENCE_RUNTIME, qualification
+from .origin_summary import summarize_origin
 from .verdict import POLICY_ID as VERDICT_POLICY
 from .verdict import verdict
 
 STAGES = ("integrity", "container", "metadata", "c2pa", "technical", "cf224")
 CONFIG = {
-    "pipeline": "quick-v5",
+    "pipeline": "quick-v7",
     "policy": "evidence-separation-v1",
     "stages": STAGES,
-    "technical_recipe": "bounded-raster-v3",
+    "technical_recipe": EXPOSURE_RECIPE,
+    "container_recipe": CONTAINER_RECIPE,
 }
 CONFIG_SHA = hashlib.sha256(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest()
 
@@ -43,6 +51,24 @@ def models(settings) -> list[ModelCard]:
             status="NOT_TRAINED",
             source=None,
             reason="No team-trained checkpoint or model card has been supplied.",
+        ),
+        ModelCard(
+            model_id="universal-fake-detect",
+            status="RESEARCH_UNQUALIFIED",
+            source="https://github.com/WisconsinAIVision/UniversalFakeDetect",
+            reason="Frozen-feature comparator. Requires a pinned runtime, rights review and a held-out test.",
+        ),
+        ModelCard(
+            model_id="editprint",
+            status="RESEARCH_UNQUALIFIED",
+            source="https://openaccess.thecvf.com/content/CVPR2026/papers/Wu_Editprint_General_Digital_Image_Forensics_via_Editing_Fingerprint_with_Self-Augmentation_CVPR_2026_paper.pdf",
+            reason="Research candidate. A compatible, rights-cleared reproducible checkpoint was not verified.",
+        ),
+        ModelCard(
+            model_id="raw-rgb-alignment",
+            status="RESEARCH_UNQUALIFIED",
+            source="https://openaccess.thecvf.com/content/CVPR2026/papers/Wu_Zero-shot_Detection_of_AI-Generated_Image_via_RAW-RGB_Alignment_CVPR_2026_paper.pdf",
+            reason="Research candidate. The required inputs and held-out performance have not been qualified.",
         ),
     ]
 
@@ -71,6 +97,10 @@ def create_analysis(
             raise DomainError(429, "QUEUE_FULL", "The local analysis queue is full. Retry later.", True)
         analysis_id = str(uuid4())
         pinned = qualification(settings)
+        diagnostics = {
+            name: {"recipe": recipe, "enabled": installed(package, release)}
+            for name, (package, release, recipe) in METHODS.items()
+        } if mode == "deep" else {}
         config = {
             **CONFIG,
             "model": pinned,
@@ -79,8 +109,9 @@ def create_analysis(
             "mode": mode,
             "verdict_policy": VERDICT_POLICY,
             "inference_runtime": INFERENCE_RUNTIME,
-            "stages": list(STAGES) + (["stability"] if mode == "deep" else []),
-            "stability_recipe": "jpeg420-90-70-resize75-v2" if mode == "deep" else None,
+            "stages": list(STAGES) + list(diagnostics) + (["stability"] if mode == "deep" else []),
+            "cpu_diagnostics": diagnostics,
+            "stability_recipe": LINEAGE_RECIPE_ID if mode == "deep" else None,
         }
         config_hash = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
         db.execute(
@@ -126,14 +157,17 @@ def get_analysis(database, analysis_id: str, token: str) -> Analysis:
         ]
     # Only completed observations become claims; blocked channels cannot become negative findings.
     claims = [Claim(text=f.summary, finding_ids=[f.finding_id]) for f in findings]
-    decision = verdict([f.model_dump() for f in findings], row["status"])
-    evidence_review = review([f.model_dump() for f in findings], stages)
+    observations = [f.model_dump() for f in findings]
+    decision = verdict(observations, row["status"])
+    evidence_review = review(observations, stages)
     evidence_review.update(
         headline=decision.title, conclusion=decision.explanation, conclusion_finding_ids=decision.finding_ids
     )
     assessment = Assessment(
         verdict=decision,
+        origin_summary=summarize_origin(observations, row["status"], decision.model_dump(), stages),
         claims=claims,
+        evidence_groups=evidence_groups(observations),
         limitations=[
             "Image origin remains unverified. Byte identity does not establish camera or scene authenticity.",
             "Unavailable evidence channels provide no positive or negative evidence of AI origin.",

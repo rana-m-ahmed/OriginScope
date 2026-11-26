@@ -1,0 +1,404 @@
+.investigation[data-presentation="brief"] {
+  --reader-font: ReportSans, "Instrument Sans Variable", sans-serif;
+  background: var(--report-paper);
+  color: var(--report-ink);
+  border: 1px solid var(--report-line);
+  border-radius: 0;
+  margin: 18px auto 40px;
+  max-width: 1100px;
+  padding: 14px clamp(15px, 4vw, 54px) 36px;
+  box-shadow: 0 14px 40px #142b4310;
+}
+[data-presentation="brief"] .reader-toolbar {
+  margin: 0;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--report-line);
+}
+[data-presentation="brief"] .reader-toolbar > a {
+  color: var(--report-muted);
+  font-size: 15px;
+}
+[data-presentation="brief"] .reader-export-actions > button {
+  border-radius: 7px;
+}
+.report-brief {
+  font: 17px/1.45 var(--reader-font);
+}
+.report-brief section,
+.report-brief aside {
+  scroll-margin-top: 18px;
+}
+.report-brief .brief-mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: var(--report-ink);
+  background: transparent;
+  padding: 21px 0 17px;
+  margin: 0;
+  border: 0;
+}
+.brief-mast div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  align-items: baseline;
+}
+.report-brief .brief-mast strong {
+  font: 600 20px/1.2 var(--reader-font);
+  letter-spacing: -0.025em;
+}
+.report-brief .brief-mast span,
+.report-brief .brief-mast p {
+  font: 400 14px/1.35 var(--reader-font);
+  color: var(--report-muted);
+  margin: 0;
+  text-align: left;
+}
+.report-brief .brief-mast p {
+  max-width: 33ch;
+}
+.brief-lead {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  background: var(--report-masthead);
+}
+.brief-result {
+  align-self: center;
+  padding: clamp(23px, 3.6vw, 48px);
+}
+.brief-result-label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #d6e8f5;
+  font-weight: 600;
+}
+.brief-result-label > span {
+  width: 12px;
+  height: 12px;
+  border: 3px solid #ffce78;
+  border-radius: 50%;
+}
+.brief-result-label .signal-declared {
+  border-color: #ff9aaa;
+  background: #ff9aaa;
+}
+.report-brief .brief-result h1 {
+  font:
+    600 clamp(50px, 6.2vw, 82px)/1.04 ReportSerif,
+    Georgia,
+    serif;
+  color: #fff;
+  margin: 12px 0 15px;
+  letter-spacing: -0.055em;
+}
+.report-brief .brief-result p {
+  color: #edf3f8;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.42;
+  margin: 0;
+  max-width: 45ch;
+}
+.report-brief .brief-result .brief-trust {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.brief-next {
+  margin-top: 25px;
+  padding-top: 14px;
+  border-top: 1px solid #577189;
+  color: #fff;
+  display: grid;
+  gap: 3px;
+  font-size: 16px;
+}
+.brief-next strong {
+  color: #b4d9ff;
+}
+.report-brief .brief-plate {
+  position: relative;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 16px;
+  background: #e8edf2;
+}
+.report-brief .brief-plate > button {
+  min-height: 160px;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #dbe3eb;
+  background-image: radial-gradient(#afbecb 0.8px, transparent 0.8px);
+  background-size: 8px 8px;
+}
+.investigation[data-presentation="brief"] .brief-plate > button:hover {
+  background-color: #dbe3eb;
+}
+.report-brief .brief-image-bound {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  inset: auto;
+}
+.report-brief .brief-image-bound img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 295px;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.report-brief .brief-box {
+  position: absolute;
+  display: block;
+  outline: 2px solid #fff;
+  box-shadow: inset 0 0 0 2px #173c63;
+}
+.brief-box b {
+  position: absolute;
+  bottom: 100%;
+  left: -2px;
+  background: #15334f;
+  color: white;
+  padding: 1px 4px;
+  font:
+    600 12px/1.1 ReportSans,
+    sans-serif;
+}
+.report-brief .brief-plate figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 -5px;
+  font-size: 14px;
+  color: var(--report-muted);
+}
+.report-brief .brief-plate figcaption button {
+  width: auto;
+  min-height: 32px;
+  background: none;
+  color: var(--report-accent);
+  border: 0;
+  padding: 3px 0;
+  border-radius: 0;
+}
+.investigation[data-presentation="brief"] .brief-plate figcaption button:hover {
+  color: var(--report-ink);
+  background: transparent;
+  text-decoration: underline;
+}
+.brief-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 24px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--report-line);
+}
+.brief-index a {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 0;
+}
+.brief-index a:hover {
+  text-decoration: underline;
+}
+.brief-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 54px);
+  margin: 35px 0;
+  align-items: start;
+}
+.report-brief h2 {
+  font:
+    600 clamp(27px, 3.1vw, 38px)/1.13 ReportSerif,
+    Georgia,
+    serif;
+  margin: 0 0 15px;
+  letter-spacing: -0.04em;
+}
+.report-brief h3 {
+  font: 600 19px/1.25 var(--reader-font);
+  color: var(--report-ink);
+  margin: 0 0 6px;
+}
+.report-brief .brief-finding {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  border: 0;
+  border-top: 1px solid var(--report-line);
+  border-radius: 0;
+  background: #fff;
+  color: var(--report-ink);
+  padding: 15px 5px 15px 0;
+  gap: 15px;
+}
+.investigation[data-presentation="brief"] .brief-finding:hover {
+  background: #f2f6fa;
+}
+.brief-finding-content {
+  display: grid;
+  gap: 3px;
+}
+.brief-finding-content small,
+.brief-model-id {
+  font: 600 14px/1.3 var(--reader-font);
+  color: var(--report-accent);
+}
+.report-brief .brief-finding-content strong {
+  font: 600 20px/1.3 var(--reader-font);
+}
+.brief-finding-content > span {
+  font: 400 16px/1.45 var(--reader-font);
+  color: var(--report-muted);
+}
+.brief-arrow {
+  color: var(--report-accent);
+  font: 400 20px/1 var(--reader-font);
+}
+.brief-side {
+  background: #edf3f9;
+  border-top: 3px solid var(--report-accent);
+}
+.brief-model,
+.brief-policy {
+  padding: 18px 22px;
+}
+.brief-policy {
+  border-top: 1px solid #c5d5e6;
+}
+.brief-model h2 {
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+.brief-model > strong {
+  display: block;
+  font-size: 20px;
+  margin: 13px 0 4px;
+}
+.report-brief .brief-side p,
+.report-brief .brief-chart p {
+  color: var(--report-muted);
+  margin: 5px 0 0;
+  font-size: 16px;
+}
+.brief-model button {
+  margin-top: 12px;
+}
+.investigation[data-presentation="brief"] .brief-model button:hover {
+  background: var(--report-masthead);
+}
+.brief-section {
+  margin: 32px 0;
+  padding-top: 23px;
+  border-top: 1px solid var(--report-line);
+}
+.report-brief .brief-chart {
+  margin: 12px 0 20px;
+  padding: 20px;
+  background: #f4f7fa;
+}
+.brief-chart .reader-chart-rows {
+  margin-bottom: 0;
+}
+.report-brief details {
+  border: 0;
+  border-top: 1px solid var(--report-line);
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+.report-brief summary {
+  min-height: 44px;
+  padding: 12px 2px;
+  color: var(--report-ink);
+  font: 600 17px/1.35 var(--reader-font);
+  cursor: pointer;
+}
+.brief-values {
+  margin: 0 0 15px;
+}
+.brief-values div,
+.brief-comparison {
+  padding: 7px 0;
+}
+.brief-values dt {
+  font-weight: 600;
+}
+.brief-values dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.brief-section details p,
+.brief-section li {
+  max-width: 76ch;
+}
+@media (max-width: 740px) {
+  .investigation[data-presentation="brief"] {
+    margin: 8px auto 25px;
+  }
+  .report-brief .brief-mast {
+    display: grid;
+    gap: 4px;
+    padding: 13px 0;
+  }
+  .report-brief .brief-mast p {
+    max-width: none;
+  }
+  .brief-lead,
+  .brief-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report-brief .brief-plate {
+    padding: 10px 14px;
+  }
+  .report-brief .brief-plate > button {
+    min-height: 100px;
+  }
+  .report-brief .brief-image-bound img {
+    max-height: 180px;
+  }
+  .brief-next {
+    margin-top: 15px;
+    padding-top: 10px;
+  }
+  .brief-index {
+    gap: 4px 15px;
+  }
+  .brief-body {
+    margin: 24px 0;
+  }
+  .brief-section {
+    margin-top: 24px;
+  }
+}
+@media print {
+  .brief-index,
+  .brief-plate figcaption button {
+    display: none;
+  }
+  .brief-result,
+  .brief-side,
+  .brief-plate {
+    print-color-adjust: exact;
+  }
+}

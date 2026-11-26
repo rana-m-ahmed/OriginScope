@@ -138,12 +138,11 @@ export default function BenchmarkManager({
     });
   }
   return (
-    <section className="panel" aria-label="Benchmark Lab">
+    <section className="panel benchmark-panel" aria-label="Benchmark Lab">
       <h2>Benchmark Lab</h2>
-      <p>
-        Development checks only. Rights, labels and ancestry are curator
-        declarations. Passing preflight does not certify independence or
-        accuracy.
+      <p className="scope">
+        Use this lab for development evaluation. Dataset checks review submitted
+        rights, labels and ancestry. They do not establish detector accuracy.
       </p>
       <p role="status">{notice}</p>
       <details>
@@ -225,33 +224,37 @@ export default function BenchmarkManager({
           <button disabled={busy || !manifest}>Import manifest</button>
         </form>
       </details>
-      <label htmlFor="dataset-choice">Open a dataset</label>
-      <select
-        id="dataset-choice"
-        value={selected}
-        disabled={busy}
-        onChange={(e) => {
-          setSelected(e.target.value);
-          setRunId("");
-          setHistory([]);
-          setSelection("");
-          setThreshold("");
-        }}
-      >
-        <option value="">Choose a dataset</option>
-        {datasets.map((value) => (
-          <option key={value.dataset_id} value={value.dataset_id}>
-            {value.name}
-          </option>
-        ))}
-      </select>
-      <button
-        className="secondary"
-        disabled={busy}
-        onClick={() => action(refresh)}
-      >
-        Refresh datasets
-      </button>
+      <div className="dataset-tools">
+        <div>
+          <label htmlFor="dataset-choice">Open a dataset</label>
+          <select
+            id="dataset-choice"
+            value={selected}
+            disabled={busy}
+            onChange={(e) => {
+              setSelected(e.target.value);
+              setRunId("");
+              setHistory([]);
+              setSelection("");
+              setThreshold("");
+            }}
+          >
+            <option value="">Choose a dataset</option>
+            {datasets.map((value) => (
+              <option key={value.dataset_id} value={value.dataset_id}>
+                {value.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button
+          className="secondary"
+          disabled={busy}
+          onClick={() => action(refresh)}
+        >
+          Refresh datasets
+        </button>
+      </div>
       {dataset && (
         <>
           <h3>{dataset.name}</h3>

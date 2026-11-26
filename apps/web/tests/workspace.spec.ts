@@ -140,7 +140,7 @@ test("private case → note revision → verdict report → benchmark → reload
       analysis.getByRole("status").filter({ hasText: /^(COMPLETED|PARTIAL)$/ }),
     ).toBeVisible({ timeout: 60000 });
     await expect(
-      analysis.getByRole("heading", { name: /Verdict: Inconclusive/ }),
+      analysis.getByRole("heading", { name: "Unclear" }),
     ).toBeVisible();
     await analysis.getByLabel("Include this case", { exact: false }).check();
     await analysis
@@ -169,11 +169,11 @@ test("private case → note revision → verdict report → benchmark → reload
       ],
       { encoding: "utf8" },
     );
-    expect(text).toContain("What supports this result");
+    expect(text).toContain("What we found");
     expect(text).toContain("Revised human hypothesis");
     const returnToCase = page.url();
     await page.getByRole("link", { name: "Open visual report", exact: true }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Origin unresolved" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Unclear" })).toBeVisible();
     await expect(page.locator(".reader-notes")).toContainText("Revised human hypothesis");
     await page.reload();
     await expect(page.locator(".reader-notes")).toContainText("Revised human hypothesis");
@@ -292,30 +292,30 @@ test("private case → note revision → verdict report → benchmark → reload
   } finally {
     try {
       const datasets = await request.get(
-        "http://127.0.0.1:8000/v1/benchmarks/datasets",
+        "/api/v1/benchmarks/datasets",
         { headers },
       );
       for (const value of await datasets.json())
         await request.delete(
-          `http://127.0.0.1:8000/v1/benchmarks/datasets/${value.dataset_id}`,
+          `/api/v1/benchmarks/datasets/${value.dataset_id}`,
           { headers },
         );
-      const cases = await request.get("http://127.0.0.1:8000/v1/cases", {
+      const cases = await request.get("/api/v1/cases", {
         headers,
       });
       for (const value of await cases.json()) {
         const detail = await (
-          await request.get(`http://127.0.0.1:8000/v1/cases/${value.case_id}`, {
+          await request.get(`/api/v1/cases/${value.case_id}`, {
             headers,
           })
         ).json();
         for (const image of detail.evidence)
           await request.delete(
-            `http://127.0.0.1:8000/v1/evidence/${image.evidence_id}`,
+            `/api/v1/evidence/${image.evidence_id}`,
             { headers },
           );
         await request.delete(
-          `http://127.0.0.1:8000/v1/cases/${value.case_id}`,
+          `/api/v1/cases/${value.case_id}`,
           { headers },
         );
       }

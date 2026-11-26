@@ -2,6 +2,7 @@
 
 import gc
 import sys
+import time
 
 import pytest
 
@@ -32,6 +33,19 @@ def test_native_hang_is_killed_with_a_hard_deadline():
     process = runtime.process
     with pytest.raises(ProcessFailure, match="MODEL_TIMEOUT"):
         runtime.request({"operation": "probe"})
+    assert process.poll() is not None
+
+
+def test_resident_honors_remaining_stage_budget():
+    runtime = ResidentChannel(
+        [sys.executable, "-u", "-c", "import time; print('{\"ready\":true}'); input(); time.sleep(20)"],
+        request_timeout=5,
+    )
+    process = runtime.process
+    started = time.perf_counter()
+    with pytest.raises(ProcessFailure, match="MODEL_TIMEOUT"):
+        runtime.request({"operation": "probe"}, deadline=started + 0.1)
+    assert time.perf_counter() - started < 3
     assert process.poll() is not None
 
 

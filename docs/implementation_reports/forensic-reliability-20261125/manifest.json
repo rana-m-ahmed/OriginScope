@@ -1,0 +1,194 @@
+{
+  "sources": [
+    {
+      "sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+      "rights": "CC0, CC0Textures, rectified crop",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        512,
+        512
+      ],
+      "filename": "brick.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/brick.png",
+      "split": "development"
+    },
+    {
+      "sha256": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+      "rights": "CC0, CC0Textures, rescaled crop",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        512,
+        512
+      ],
+      "filename": "gravel.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/gravel.png",
+      "split": "validation"
+    },
+    {
+      "sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+      "rights": "Brooklyn Museum, no known copyright restrictions, per source",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        384,
+        303
+      ],
+      "filename": "coins.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/coins.png",
+      "split": "validation"
+    },
+    {
+      "sha256": "bd84aa3a6e3c9887850d45d606c96b2e59433fbef50338570b63c319e668e6d1",
+      "rights": "Public domain, Wikimedia per source",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        448,
+        172
+      ],
+      "filename": "text.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/text.png",
+      "split": "validation"
+    },
+    {
+      "sha256": "38a07f36f27f095e818aea7b96d34202c05176d30253c66733f2e00379e9e0e6",
+      "rights": "CC0, Wikimedia fundus photograph per source",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        1411,
+        1411
+      ],
+      "filename": "retina.jpg",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/retina.jpg",
+      "split": "development"
+    },
+    {
+      "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+      "rights": "NASA public-domain photograph per source",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        1000,
+        872
+      ],
+      "filename": "hubble_deep_field.jpg",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/hubble_deep_field.jpg",
+      "split": "validation"
+    },
+    {
+      "filename": "astronaut.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/astronaut.png",
+      "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "rights": "NASA public-domain photo",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "final"
+    },
+    {
+      "filename": "camera.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/camera.png",
+      "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+      "rights": "CC0 by Lav Varshney",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "final"
+    },
+    {
+      "filename": "grass.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/grass.png",
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+      "rights": "CC0Textures Grass01, CC0",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "final"
+    },
+    {
+      "filename": "chelsea.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/chelsea.png",
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "rights": "CC0 by Stefan van der Walt",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        451,
+        300
+      ],
+      "split": "final"
+    },
+    {
+      "filename": "coffee.png",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/coffee.png",
+      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "rights": "CC0 by Rachel Michetti",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        600,
+        400
+      ],
+      "split": "final"
+    },
+    {
+      "filename": "rocket.jpg",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/rocket.jpg",
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+      "rights": "SpaceX public-domain photo per source",
+      "rights_reference": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.26.0/src/skimage/data/_fetchers.py",
+      "dimensions": [
+        640,
+        427
+      ],
+      "split": "final"
+    },
+    {
+      "filename": "jolla.jpg",
+      "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/mobile/jolla.jpg",
+      "sha256": "ee6bc1200cf8b1b26f5b60d8294d9617e8099f6dfdd7a4757a424f332360f5e3",
+      "rights": "Repository states CC BY-SA 4.0 for user contributions",
+      "rights_reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst",
+      "dimensions": [
+        3264,
+        2448
+      ],
+      "split": "final"
+    },
+    {
+      "filename": "Canon_40D.jpg",
+      "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Canon_40D.jpg",
+      "sha256": "6bfdabd4fc33d112283c147acccc574e770bbe6fbdbc3d4da968ba7b606ecc2f",
+      "rights": "Repository states CC BY-SA 4.0 for user contributions",
+      "rights_reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst",
+      "dimensions": [
+        100,
+        68
+      ],
+      "split": "final"
+    },
+    {
+      "filename": "Nikon_D70.jpg",
+      "url": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/jpg/Nikon_D70.jpg",
+      "sha256": "8e2a627b96ca71c20129161f46bda3d338407da99bd11b1055adb27af27d7ef5",
+      "rights": "Repository states CC BY-SA 4.0 for user contributions",
+      "rights_reference": "https://raw.githubusercontent.com/ianare/exif-samples/5332a9cf0220e9c6c93f88a187daa90808051e10/README.rst",
+      "dimensions": [
+        100,
+        66
+      ],
+      "split": "final"
+    }
+  ],
+  "frozen_implementation": {
+    "scripts/evaluate_forensic_reliability.py": "5134bb077d29e8fb69980153e1b58d89999b267ef6d6d5d653ae20659764f919",
+    "services/worker/forensics/copy_move.py": "54d3893fdb02be34146b755f9ef1a3dff33518d1c41fa348fac388616e0d656c",
+    "services/worker/forensics/compression.py": "40385b81e535fc6974520c33968bf2c2dc7161487959908c7b05a0c3af5b68e4",
+    "services/worker/forensics/deep_cpu.py": "b354116b572f41d4042d75bd0529329236cb39d960b0f7d08bc09f72d15d1bfa"
+  },
+  "evaluation_rule": "A one-to-one match requires both unordered support boxes to reach IoU 0.15. Prior block-grid phase is judged modulo 8 for specified crops.",
+  "baseline_jpeg_rule": "Descriptive raw central-window minimum, scored as a candidate only when nonzero. This is an audit comparator, not a previous product decision.",
+  "uncertainty": "Source-grouped bootstrap for copy-move metrics. Variants from one image are dependent.",
+  "scope": "Only the supplied bytes and controlled derivatives are tested. JPEG file format and EXIF do not certify source history."
+}

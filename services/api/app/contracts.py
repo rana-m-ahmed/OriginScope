@@ -5,7 +5,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 RunStatus = Literal["QUEUED", "RUNNING", "COMPLETED", "PARTIAL", "FAILED", "CANCELLED"]
-StageStatus = Literal["QUEUED", "RUNNING", "COMPLETED", "UNSUPPORTED", "ERROR", "CANCELLED"]
+StageStatus = Literal["QUEUED", "RUNNING", "COMPLETED", "UNSUPPORTED", "NOT_APPLICABLE", "ERROR", "CANCELLED"]
 
 
 class Problem(BaseModel):
@@ -130,6 +130,20 @@ class OriginVerdict(BaseModel):
     limitations: list[str]
 
 
+class OriginSummary(BaseModel):
+    state: Literal["LIKELY_AI_GENERATED", "UNSURE", "PENDING"]
+    title: str
+    explanation: str
+    next_step: str
+    finding_ids: list[str] = Field(default_factory=list)
+
+
+class EvidenceGroup(BaseModel):
+    mechanism: str
+    dimensions: list[Literal["CONTENT_ORIGIN", "ACQUISITION_PATH", "MODIFICATION_HISTORY", "PROVENANCE_INTEGRITY"]]
+    finding_ids: list[str]
+
+
 class Assessment(BaseModel):
     policy_id: str = "evidence-separation-v1"
     status: Literal["INSUFFICIENT_EVIDENCE"] = "INSUFFICIENT_EVIDENCE"
@@ -137,6 +151,8 @@ class Assessment(BaseModel):
     limitations: list[str]
     review: EvidenceReview | None = None
     verdict: OriginVerdict | None = None
+    origin_summary: OriginSummary | None = None
+    evidence_groups: list[EvidenceGroup] = Field(default_factory=list)
 
 
 class Analysis(BaseModel):
@@ -153,7 +169,7 @@ class Analysis(BaseModel):
 
 class ModelCard(BaseModel):
     model_id: str
-    status: Literal["QUALIFIED_LOCAL_ASSET", "BLOCKED_EXTERNAL_MODEL", "NOT_TRAINED"]
+    status: Literal["QUALIFIED_LOCAL_ASSET", "BLOCKED_EXTERNAL_MODEL", "NOT_TRAINED", "RESEARCH_UNQUALIFIED"]
     source: str | None
     reason: str
     weights_sha256: str | None = None
@@ -168,6 +184,15 @@ class Health(BaseModel):
     model: str
 
 
+class ProvenanceChecks(BaseModel):
+    signature: Literal["VALID", "INVALID", "UNKNOWN"]
+    asset_binding: Literal["VALID", "INVALID", "UNKNOWN"]
+    timestamp_trust: Literal["TRUSTED", "UNTRUSTED", "UNKNOWN"]
+    revocation: Literal["REVOKED", "VERIFIED_GOOD", "UNKNOWN"]
+    ingredient_review: Literal["NONE_RECORDED", "REVIEW_REQUIRED"]
+    action_coverage: Literal["COMPLETE", "INCOMPLETE"]
+
+
 class ProvenanceRecord(BaseModel):
     presence: Literal["ABSENT", "PRESENT", "UNKNOWN"]
     validation: Literal["VALID", "INVALID", "UNSUPPORTED", "ERROR", "NOT_APPLICABLE"]
@@ -179,6 +204,7 @@ class ProvenanceRecord(BaseModel):
     sdk_version: str
     policy_id: str
     anchors_sha256: str
+    checks: ProvenanceChecks | None = None
     remote_fetch: Literal[False] = False
     privacy: str = "Only assertion labels, digital-source types and action names are exposed; names, GPS and raw claims omitted."
 
@@ -203,7 +229,15 @@ class ReportInfo(BaseModel):
     reason_code: str | None = None
 
 
+class ReaderBox(BaseModel):
+    x: float = Field(ge=0, le=1, allow_inf_nan=False)
+    y: float = Field(ge=0, le=1, allow_inf_nan=False)
+    width: float = Field(gt=0, le=1, allow_inf_nan=False)
+    height: float = Field(gt=0, le=1, allow_inf_nan=False)
+
+
 class ReaderEvidence(BaseModel):
+    preview_pair: list[ReaderBox] | None = Field(default=None, min_length=2, max_length=2)
     evidence_key: str
     title: str
     status: str
@@ -238,6 +272,11 @@ class ReaderBand(BaseModel):
     diagonal: float = Field(ge=0, allow_inf_nan=False)
 
 
+class ReaderRegion(BaseModel):
+    label: str
+    detail: float = Field(ge=0, allow_inf_nan=False)
+
+
 class ReaderCoverage(BaseModel):
     width: float = Field(gt=0, allow_inf_nan=False)
     height: float = Field(gt=0, allow_inf_nan=False)
@@ -250,7 +289,7 @@ class ReaderCoverage(BaseModel):
 
 class ReaderExhibit(BaseModel):
     exhibit_key: str
-    kind: Literal["processing", "coverage", "detail"]
+    kind: Literal["processing", "coverage", "detail", "regions"]
     title: str
     caption: str
     finding_ids: list[str]
@@ -258,10 +297,13 @@ class ReaderExhibit(BaseModel):
     responses: list[ReaderResponse] = Field(default_factory=list)
     coverage: ReaderCoverage | None = None
     bands: list[ReaderBand] = Field(default_factory=list)
+    regions: list[ReaderRegion] | None = None
 
 
 class ReaderDocument(BaseModel):
-    policy: Literal["investigation-reader-v1"] = "investigation-reader-v1"
+    detector_status: str | None = None
+    decision_policy: str | None = None
+    policy: Literal["investigation-reader-v1", "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4", "investigation-reader-v5"] = "investigation-reader-v1"
     title: str
     explanation: str
     tone: Literal["red", "amber", "neutral"]
@@ -284,6 +326,7 @@ class ReaderImage(BaseModel):
 
 
 class ReportReadView(BaseModel):
+    presentation: Literal["fieldbook", "brief"] | None = None
     report_id: str
     version: int
     created_at: float

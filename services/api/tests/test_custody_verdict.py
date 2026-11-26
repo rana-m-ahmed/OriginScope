@@ -1,9 +1,11 @@
 """Real SDK/custody integration. Declarations in fixtures are intentionally illustrative, not ground truth."""
 
+import io
 from dataclasses import replace
 
 import pytest
 from fastapi.testclient import TestClient
+from pypdf import PdfReader
 
 from services.api.app.main import create_app
 from services.worker.pipeline import Worker
@@ -11,6 +13,7 @@ from services.worker.pipeline import Worker
 from .conftest import authorization, upload
 from .forensic_fixtures import signed_jpeg
 from .test_analysis import start
+from .test_reports import queue
 
 
 @pytest.mark.parametrize(
@@ -35,8 +38,17 @@ def test_corrupt_download_never_serves_bytes_as_verified(app, client, artifact, 
     assert bad.content != b"corrupted test bytes" and "X-Artifact-SHA256" not in bad.headers
 
 
-def test_real_signed_camera_record_produces_qualified_capture_verdict(app, tmp_path):
-    content, root = signed_jpeg(source_type="computationalCapture")
+@pytest.mark.parametrize(
+    "source_type, verdict_code, heading",
+    [
+        ("computationalCapture", "CAMERA_CAPTURE_DECLARED", "Unclear"),
+        ("trainedAlgorithmicMedia", "AI_GENERATION_DECLARED", "AI detected"),
+    ],
+)
+def test_real_trusted_source_record_sets_consistent_assessment_and_report(
+    app, tmp_path, source_type, verdict_code, heading
+):
+    content, root = signed_jpeg(source_type=source_type)
     anchors = tmp_path / "test-roots.pem"
     anchors.write_text(root)
     trusted_app = create_app(replace(app.state.settings, trust_anchors=anchors))
@@ -47,8 +59,21 @@ def test_real_signed_camera_record_produces_qualified_capture_verdict(app, tmp_p
         assert worker.process_one()
         result = client.get(f"/v1/analyses/{run['analysis_id']}", headers=authorization(receipt)).json()
         decision = result["assessment"]["verdict"]
-        assert decision["code"] == "CAMERA_CAPTURE_DECLARED"
+        assert decision["code"] == verdict_code
         assert decision["signer_trust"] == "TRUSTED_UNDER_POLICY"
-        assert "AI editing" in decision["explanation"]
+        if source_type == "computationalCapture":
+            assert "AI editing" in decision["explanation"]
         assert set(decision["finding_ids"]) <= {f["finding_id"] for f in result["findings"]}
         assert result["assessment"]["review"]["headline"] == decision["title"]
+        assert result["assessment"]["origin_summary"]["title"] == heading
+        report = queue(client, receipt, run)
+        assert worker.process_one()
+        response = client.get(f"/v1/reports/{report['report_id']}/document", headers=authorization(receipt))
+        assert response.status_code == 200
+        document = response.json()["document"]
+        assert document["title"] == heading
+        assert document["explanation"] == result["assessment"]["origin_summary"]["explanation"]
+        pdf = client.get(f"/v1/reports/{report['report_id']}/pdf", headers=authorization(receipt))
+        text = " ".join(PdfReader(io.BytesIO(pdf.content)).pages[0].extract_text().split())
+        assert heading in text
+        assert "The AI detector did not run on this image." in text

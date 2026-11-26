@@ -35,7 +35,8 @@ def verify(path: Path) -> dict:
             validate_links(
                 snapshot["analysis"],
                 snapshot["review"],
-                require_references=snapshot.get("schema_version") in ("report-v4", "report-v5", "report-v6"),
+                require_finding_identity=snapshot.get("schema_version") in ("report-v10", "report-v11"),
+                require_references=snapshot.get("schema_version") in ("report-v4", "report-v5", "report-v6", "report-v7", "report-v8", "report-v9", "report-v10", "report-v11"),
             )
         if snapshot.get("reader_document"):
             from services.api.app.report_document import snapshot_document

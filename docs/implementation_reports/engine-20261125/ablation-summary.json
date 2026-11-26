@@ -1,0 +1,422 @@
+{
+  "comparison-dense": [
+    {
+      "config": [
+        "rgb",
+        8,
+        false
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 0,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.022491667999986475
+    },
+    {
+      "config": [
+        "rgb",
+        16,
+        false
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 0,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.022329106999961823
+    },
+    {
+      "config": [
+        "zernike",
+        8,
+        false
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 0,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.018754217499974857
+    },
+    {
+      "config": [
+        "zernike",
+        8,
+        true
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 0,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.02314710399997466
+    },
+    {
+      "config": [
+        "zernike",
+        16,
+        false
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 0,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.04563870750001797
+    },
+    {
+      "config": [
+        "zernike",
+        16,
+        true
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 0,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.0534456299999988
+    },
+    {
+      "config": [
+        "dct",
+        8,
+        false
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 0,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.01718872150001971
+    },
+    {
+      "config": [
+        "dct",
+        16,
+        false
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 3,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.03427841149999722
+    }
+  ],
+  "comparison-sparse": [
+    {
+      "config": [
+        "sift",
+        0.73,
+        true,
+        900
+      ],
+      "images": 24,
+      "localized": 6,
+      "candidates": 6,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.15403297300002805
+    },
+    {
+      "config": [
+        "sift",
+        0.73,
+        true,
+        2400
+      ],
+      "images": 24,
+      "localized": 7,
+      "candidates": 8,
+      "duplicates": 1,
+      "pristine_candidates": 0,
+      "median_s": 0.22856339650002155
+    },
+    {
+      "config": [
+        "sift",
+        0.73,
+        false,
+        2400
+      ],
+      "images": 24,
+      "localized": 11,
+      "candidates": 12,
+      "duplicates": 1,
+      "pristine_candidates": 0,
+      "median_s": 0.22585746449999533
+    },
+    {
+      "config": [
+        "sift",
+        0.85,
+        true,
+        2400
+      ],
+      "images": 24,
+      "localized": 9,
+      "candidates": 10,
+      "duplicates": 1,
+      "pristine_candidates": 0,
+      "median_s": 0.22393974099998104
+    }
+  ],
+  "comparison-akaze": [
+    {
+      "config": [
+        "akaze",
+        0.73,
+        true,
+        2400
+      ],
+      "images": 24,
+      "localized": 0,
+      "candidates": 2,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.09989250300003505
+    }
+  ],
+  "ablation-extra": [
+    {
+      "config": [
+        "translation",
+        0.012,
+        false,
+        36,
+        2
+      ],
+      "images": 20,
+      "localized": 8,
+      "candidates": 22,
+      "duplicates": 0,
+      "pristine_candidates": 2,
+      "median_s": 0.27487178499995935
+    },
+    {
+      "config": [
+        "translation",
+        0.012,
+        false,
+        36,
+        4
+      ],
+      "images": 20,
+      "localized": 7,
+      "candidates": 16,
+      "duplicates": 0,
+      "pristine_candidates": 2,
+      "median_s": 0.2758425290001014
+    },
+    {
+      "config": [
+        "translation",
+        0.012,
+        false,
+        64,
+        2
+      ],
+      "images": 20,
+      "localized": 8,
+      "candidates": 24,
+      "duplicates": 0,
+      "pristine_candidates": 2,
+      "median_s": 0.27683671800002685
+    },
+    {
+      "config": [
+        "translation",
+        0.012,
+        true,
+        36,
+        2
+      ],
+      "images": 20,
+      "localized": 3,
+      "candidates": 10,
+      "duplicates": 0,
+      "pristine_candidates": 1,
+      "median_s": 0.24287928999990527
+    },
+    {
+      "config": [
+        "translation",
+        0.012,
+        true,
+        36,
+        4
+      ],
+      "images": 20,
+      "localized": 0,
+      "candidates": 6,
+      "duplicates": 0,
+      "pristine_candidates": 1,
+      "median_s": 0.2436791054999503
+    },
+    {
+      "config": [
+        "translation",
+        0.012,
+        true,
+        64,
+        2
+      ],
+      "images": 20,
+      "localized": 3,
+      "candidates": 9,
+      "duplicates": 0,
+      "pristine_candidates": 1,
+      "median_s": 0.24405749150002976
+    },
+    {
+      "config": [
+        "translation",
+        0.04,
+        false,
+        36,
+        2
+      ],
+      "images": 20,
+      "localized": 6,
+      "candidates": 19,
+      "duplicates": 1,
+      "pristine_candidates": 1,
+      "median_s": 0.22173424649997742
+    },
+    {
+      "config": [
+        "translation",
+        0.04,
+        false,
+        36,
+        4
+      ],
+      "images": 20,
+      "localized": 4,
+      "candidates": 12,
+      "duplicates": 0,
+      "pristine_candidates": 1,
+      "median_s": 0.2221040394999818
+    },
+    {
+      "config": [
+        "translation",
+        0.04,
+        false,
+        64,
+        2
+      ],
+      "images": 20,
+      "localized": 6,
+      "candidates": 19,
+      "duplicates": 1,
+      "pristine_candidates": 2,
+      "median_s": 0.2224477490000254
+    },
+    {
+      "config": [
+        "translation",
+        0.04,
+        true,
+        36,
+        2
+      ],
+      "images": 20,
+      "localized": 3,
+      "candidates": 10,
+      "duplicates": 0,
+      "pristine_candidates": 1,
+      "median_s": 0.18688878299997214
+    },
+    {
+      "config": [
+        "translation",
+        0.04,
+        true,
+        36,
+        4
+      ],
+      "images": 20,
+      "localized": 0,
+      "candidates": 6,
+      "duplicates": 0,
+      "pristine_candidates": 1,
+      "median_s": 0.18719234249999772
+    },
+    {
+      "config": [
+        "translation",
+        0.04,
+        true,
+        64,
+        2
+      ],
+      "images": 20,
+      "localized": 3,
+      "candidates": 9,
+      "duplicates": 0,
+      "pristine_candidates": 1,
+      "median_s": 0.1874144265001405
+    },
+    {
+      "config": [
+        "local_warp"
+      ],
+      "images": 20,
+      "localized": 10,
+      "candidates": 12,
+      "duplicates": 2,
+      "pristine_candidates": 0,
+      "median_s": 0.2953751645000011
+    },
+    {
+      "config": [
+        "dense_full",
+        8
+      ],
+      "images": 20,
+      "localized": 0,
+      "candidates": 0,
+      "duplicates": 0,
+      "pristine_candidates": 0,
+      "median_s": 0.095414670499963
+    },
+    {
+      "config": [
+        "union_before_suppression"
+      ],
+      "images": 20,
+      "localized": 10,
+      "candidates": 12,
+      "duplicates": 2,
+      "pristine_candidates": 0,
+      "median_s": 0.09543876600002932
+    },
+    {
+      "config": [
+        "union_after_suppression"
+      ],
+      "images": 20,
+      "localized": 10,
+      "candidates": 12,
+      "duplicates": 2,
+      "pristine_candidates": 0,
+      "median_s": 0.09547444949998862
+    }
+  ],
+  "added_patch_centers_within_annotated_sides": {
+    "(True, True)": 9,
+    "(False, True)": 11
+  },
+  "one_sided_95_upper_false_phase_parent_battery": 0.14586850331224344,
+  "copy_control_parent_wilson95": [
+    0.009351994062300362,
+    0.24638731166898786
+  ],
+  "false_phase_parent_wilson95": [
+    0,
+    0.16817922405261626
+  ]
+}

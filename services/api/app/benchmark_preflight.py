@@ -5,6 +5,30 @@ from collections import Counter, defaultdict
 from .benchmark_contracts import DatasetPreflight, PreflightIssue
 
 
+def cross_role_hash_screen(images):
+    """Optional curator-provided dHash screening, using four bands for Hamming distance at most 3."""
+    buckets = defaultdict(lambda: defaultdict(set))
+    comparisons = 0
+    for image in images:
+        if not (fingerprint := image.get("declared_dhash64")):
+            continue
+        digest = int(fingerprint, 16)
+        role = image["role"]
+        for index in range(4):
+            band = buckets[index, (digest >> (index * 16)) & 0xFFFF]
+            for other_role, values in band.items():
+                if other_role == role:
+                    continue
+                for other in values:
+                    comparisons += 1
+                    if comparisons > 100_000:
+                        return "INCOMPLETE"
+                    if (digest ^ other).bit_count() <= 3:
+                        return "POTENTIAL_DUPLICATE"
+            band[role].add(digest)
+    return "NO_MATCH"
+
+
 def preflight(manifest: dict) -> DatasetPreflight:
     images = manifest["images"]
     issues = []
@@ -26,6 +50,8 @@ def preflight(manifest: dict) -> DatasetPreflight:
         by_group["parent:" + image["parent_id"] if image.get("parent_id") else "hash:" + image["sha256"]].add(
             image["role"]
         )
+        for parent in image.get("related_parent_ids", []):
+            by_group["parent:" + parent].add(image["role"])
         label_formats[image["label"]].add(image["format"])
     if any(len(group) > 1 for group in by_hash.values()):
         issue(
@@ -38,6 +64,11 @@ def preflight(manifest: dict) -> DatasetPreflight:
         len(roles) > 1 for roles in by_group.values()
     ):
         issue("CROSS_ROLE_LEAKAGE", "Exact bytes or declared source/parent groups cross data roles.")
+    hash_screen = cross_role_hash_screen(images)
+    if hash_screen == "POTENTIAL_DUPLICATE":
+        issue("CROSS_ROLE_PERCEPTUAL_MATCH", "Declared visual fingerprints are very similar across roles. Inspect their ancestry.")
+    elif hash_screen == "INCOMPLETE":
+        issue("INCOMPLETE_PERCEPTUAL_SCREEN", "The bounded visual fingerprint screen was incomplete.", "WARNING")
     if any(i["role"] in ("TRAIN", "CALIBRATION", "LOCKED_COMPARATIVE", "FINAL_CONFIRMATION") for i in images):
         issue(
             "ROLE_NOT_SUPPORTED",

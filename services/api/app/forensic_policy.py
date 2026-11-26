@@ -7,6 +7,7 @@ from pathlib import Path
 
 def snapshot(settings) -> dict:
     from services.worker.forensics.metadata import POLICY, tool_info
+    from services.worker.forensics.provenance import PROFILE
     from services.worker.processes import ProcessFailure
 
     try:
@@ -16,7 +17,7 @@ def snapshot(settings) -> dict:
             "policy": POLICY,
             "version": tool["version"] if tool else None,
             "executable_sha256": tool["executable_sha256"] if tool else None,
-            "adapter_id": "exiftool-allowlist-v1",
+            "adapter_id": "exiftool-allowlist-v2",
         }
     except (OSError, ValueError, ProcessFailure):
         metadata = {"enabled": False, "reason": "EXIFTOOL_CONFIGURATION_ERROR", "policy": POLICY}
@@ -34,7 +35,7 @@ def snapshot(settings) -> dict:
         "c2pa": {
             "enabled": sdk_version is not None,
             "sdk_version": sdk_version,
-            "adapter_id": "c2pa-reader-v1",
+            "adapter_id": PROFILE,
             "policy_id": "explicit-local-anchors-v1",
             "anchors_sha256": trust_hash,
             "settings": {

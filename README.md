@@ -1,5 +1,14 @@
 # OriginScope
 
+Latest workbench implementation: [bounded JPEG and geometric correspondence research](docs/implementation_reports/FORENSIC_WORKBENCH_20261125.md).
+Deep inspection runs these experimental CPU methods when their optional pinned dependencies are installed.
+Install them in the environment used by both API and worker with `python -m pip install -r requirements.forensics.txt`.
+The workbench reports skipped or unavailable checks explicitly.
+
+Latest forensic work: [native-region measurements and controlled CF-224 probes](docs/implementation_reports/FORENSIC_PROCESSING_CONTROLS_20261124.md).
+New analyses record regional detail and block-phase measurements. Deep inspection adds a matched lossless resize
+and a WebP control when a qualified model is available. Both additions are available in the JSON evidence.
+
 Latest report experience: [visual investigation reader and editorial PDF](docs/implementation_reports/REPORT_READER_RECEIPT_20261118.md).
 New revisions share a frozen document across the interactive viewer and flowing PDF, with evidence
 inspection, preview zoom, source references and verified exports.
@@ -20,13 +29,9 @@ The local application includes a landing page and complete browser flows for the
 PDF/JSON/ZIP reports, private case APIs, bounded Deep diagnostics and development-only Benchmark Lab APIs are implemented. No calibrated AI probability,
 universal authenticity verdict, forensic certification or independent accuracy claim is provided.
 
-The interface uses an obsidian-and-bronze theme, locally served fonts and original optical artwork.
-The landing page includes interactive 3D with motion controls and mobile/reduced-motion fallbacks.
-Design sources and executed verification are recorded in
-[the cinematic UI receipt](docs/implementation_reports/CINEMATIC_UI_RECEIPT_20261117.md).
-
-The latest [identity and UX refinement](docs/implementation_reports/UI_REFINEMENT_RECEIPT_20261117.md)
-adds the Optical O logo, a real sample-report preview, clearer upload/export controls and compact mobile case navigation.
+The interface uses deep green, warm paper, copper accents and locally served fonts. The landing page includes
+an interactive image study and optional 3D illustration with reduced-motion and mobile fallbacks. The [UI and report
+redesign receipt](docs/implementation_reports/PRODUCT_UI_REDESIGN_20261124.md) records the design and verification.
 
 ## Start the already-installed local build
 
@@ -101,6 +106,9 @@ Qualification requires exact tested versions and local hashes. Different hardwar
 GPU, mixed precision and optimization are not qualified. Locally the existing global CPU PyTorch was reused through
 a project ML environment with system-site packages; this bootstrap shortcut is recorded in the execution receipt.
 The clean environment instructions above are provided but have not been replayed from scratch on a separate machine.
+
+If the API uses a different local port, set `ORIGINSCOPE_API_PORT` before starting the web development server
+or building the production frontend. Its default is `8000`.
 
 To start services manually use three terminals. Set `ORIGINSCOPE_ENABLE_CF224=1` in API and worker terminals
 only after qualification; both need the same absolute `ORIGINSCOPE_DATA` if it is overridden.

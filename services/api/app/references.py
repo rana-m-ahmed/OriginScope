@@ -2,6 +2,22 @@
 
 REFERENCES = [
     {
+        "reference_id": "R15",
+        "title": "Image Forgery Localization via Block-Grained Analysis of JPEG Artifacts",
+        "publisher": "Bianchi and Piva, IEEE Transactions on Information Forensics and Security",
+        "year": "2012",
+        "url": "https://doi.org/10.1109/TIFS.2012.2187516",
+        "scope": "Compression-history research context. OriginScope reports experimental coefficients and ideal gap counts.",
+    },
+    {
+        "reference_id": "R16",
+        "title": "An Evaluation of Popular Copy-Move Forgery Detection Approaches",
+        "publisher": "Christlein et al., IEEE Transactions on Information Forensics and Security",
+        "year": "2012",
+        "url": "https://doi.org/10.1109/TIFS.2012.2218597",
+        "scope": "Same-image feature correspondence and geometric verification. OriginScope's implementation is an experimental pilot.",
+    },
+    {
         "reference_id": "R14",
         "title": "Two-dimensional discrete wavelet transform and Haar filter-bank documentation",
         "publisher": "PyWavelets maintainers",

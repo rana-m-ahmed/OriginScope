@@ -3467,6 +3467,23 @@
                 "type": "null"
               }
             ]
+          },
+          "origin_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OriginSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_groups": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceGroup"
+            },
+            "type": "array",
+            "title": "Evidence Groups"
           }
         },
         "type": "object",
@@ -4106,6 +4123,44 @@
         ],
         "title": "CoverageGap"
       },
+      "DatasetArchive": {
+        "properties": {
+          "release": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Release"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Manifest Sha256"
+          },
+          "acquisition": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Acquisition"
+          },
+          "limitations": {
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "release",
+          "manifest_sha256",
+          "acquisition"
+        ],
+        "title": "DatasetArchive"
+      },
       "DatasetCreate": {
         "properties": {
           "name": {
@@ -4168,6 +4223,16 @@
             "maximum": 30.0,
             "minimum": 1.0,
             "title": "Retain Days"
+          },
+          "archive": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DatasetArchive"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "images": {
             "items": {
@@ -4242,6 +4307,28 @@
               }
             ],
             "title": "Generator"
+          },
+          "related_parent_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 160,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Related Parent Ids"
+          },
+          "declared_dhash64": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Declared Dhash64"
           },
           "label": {
             "anyOf": [
@@ -4464,6 +4551,41 @@
           "preview_sha256"
         ],
         "title": "Evidence"
+      },
+      "EvidenceGroup": {
+        "properties": {
+          "mechanism": {
+            "type": "string",
+            "title": "Mechanism"
+          },
+          "dimensions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "CONTENT_ORIGIN",
+                "ACQUISITION_PATH",
+                "MODIFICATION_HISTORY",
+                "PROVENANCE_INTEGRITY"
+              ]
+            },
+            "type": "array",
+            "title": "Dimensions"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mechanism",
+          "dimensions",
+          "finding_ids"
+        ],
+        "title": "EvidenceGroup"
       },
       "EvidenceReview": {
         "properties": {
@@ -4738,7 +4860,8 @@
             "enum": [
               "QUALIFIED_LOCAL_ASSET",
               "BLOCKED_EXTERNAL_MODEL",
-              "NOT_TRAINED"
+              "NOT_TRAINED",
+              "RESEARCH_UNQUALIFIED"
             ],
             "title": "Status"
           },
@@ -4847,6 +4970,46 @@
           "expected_revision"
         ],
         "title": "NoteRevision"
+      },
+      "OriginSummary": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "LIKELY_AI_GENERATED",
+              "UNSURE",
+              "PENDING"
+            ],
+            "title": "State"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "title",
+          "explanation",
+          "next_step"
+        ],
+        "title": "OriginSummary"
       },
       "OriginVerdict": {
         "properties": {
@@ -5044,6 +5207,42 @@
         ],
         "title": "ReaderBand"
       },
+      "ReaderBox": {
+        "properties": {
+          "x": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y"
+          },
+          "width": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Width"
+          },
+          "height": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Height"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "title": "ReaderBox"
+      },
       "ReaderCoverage": {
         "properties": {
           "width": {
@@ -5097,9 +5296,37 @@
       },
       "ReaderDocument": {
         "properties": {
+          "detector_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detector Status"
+          },
+          "decision_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Policy"
+          },
           "policy": {
             "type": "string",
-            "const": "investigation-reader-v1",
+            "enum": [
+              "investigation-reader-v1",
+              "investigation-reader-v2",
+              "investigation-reader-v3",
+              "investigation-reader-v4",
+              "investigation-reader-v5"
+            ],
             "title": "Policy",
             "default": "investigation-reader-v1"
           },
@@ -5194,6 +5421,22 @@
       },
       "ReaderEvidence": {
         "properties": {
+          "preview_pair": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ReaderBox"
+                },
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview Pair"
+          },
           "evidence_key": {
             "type": "string",
             "title": "Evidence Key"
@@ -5276,7 +5519,8 @@
             "enum": [
               "processing",
               "coverage",
-              "detail"
+              "detail",
+              "regions"
             ],
             "title": "Kind"
           },
@@ -5325,6 +5569,20 @@
             },
             "type": "array",
             "title": "Bands"
+          },
+          "regions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ReaderRegion"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regions"
           }
         },
         "type": "object",
@@ -5415,6 +5673,25 @@
           "reference_ids"
         ],
         "title": "ReaderMetric"
+      },
+      "ReaderRegion": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "detail": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "detail"
+        ],
+        "title": "ReaderRegion"
       },
       "ReaderResponse": {
         "properties": {
@@ -5526,6 +5803,21 @@
       },
       "ReportReadView": {
         "properties": {
+          "presentation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "fieldbook",
+                  "brief"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Presentation"
+          },
           "report_id": {
             "type": "string",
             "title": "Report Id"
@@ -5676,6 +5968,7 @@
               "RUNNING",
               "COMPLETED",
               "UNSUPPORTED",
+              "NOT_APPLICABLE",
               "ERROR",
               "CANCELLED"
             ],

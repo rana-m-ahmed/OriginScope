@@ -44,6 +44,13 @@ def dataset_info(database, dataset_id, owner_id):
 def register_dataset(database, owner_id, body, key):
     # Drop all raw evidence capabilities before persistence, hashing, logging or export.
     manifest = body.model_dump(exclude={"images": {"__all__": {"access_token"}}})
+    # Preserve the serialized shape and idempotency hashes for existing callers.
+    if manifest["archive"] is None:
+        manifest.pop("archive")
+    for image in manifest["images"]:
+        for field in ("related_parent_ids", "declared_dhash64"):
+            if not image[field]:
+                image.pop(field)
     payload = json.dumps(manifest, sort_keys=True)
     digest = hashlib.sha256(payload.encode()).hexdigest()
     checked = preflight(manifest)

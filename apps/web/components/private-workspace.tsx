@@ -21,56 +21,76 @@ export default function PrivateWorkspace({
     );
   if (!session)
     return (
-      <section className="panel unlock-panel">
-        <h2>Open your workspace</h2>
-        <p>
-          Enter the workspace key supplied by your local administrator. Your
-          cases and reports will be available after unlocking.
-        </p>
-        <form
-          onSubmit={async (event) => {
-            event.preventDefault();
-            setBusy(true);
-            setNotice("");
-            try {
-              await unlock(key.trim());
-              setKey("");
-            } catch (error) {
-              setNotice(message(error));
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          <label htmlFor="owner-key">Workspace key</label>
-          <input
-            id="owner-key"
-            type="password"
-            autoComplete="off"
-            value={key}
-            onChange={(event) => setKey(event.target.value)}
-            required
-            disabled={busy}
-            aria-describedby="unlock-help"
-          />
-          <p id="unlock-help" className="muted">
-            This browser can restore your workspace after reload. Lock it when
-            you finish on a shared computer.
-          </p>
-          <button disabled={busy || !key.trim()}>
-            {busy ? "Unlocking..." : "Open workspace"}
-          </button>
-        </form>
-        <p role="alert">{notice || error}</p>
-        <details>
-          <summary>First time here?</summary>
+      <div className="workspace-entry">
+        <section className="panel unlock-panel">
+          <h2>Open your workspace</h2>
           <p>
-            The local administrator creates a key with{" "}
-            <code>python -m scripts.create_owner</code>. Ask them for your key,
-            then paste it above.
+            Use the private key from your local administrator to unlock this
+            workspace.
           </p>
-        </details>
-      </section>
+          <form
+            onSubmit={async (event) => {
+              event.preventDefault();
+              setBusy(true);
+              setNotice("");
+              try {
+                await unlock(key.trim());
+                setKey("");
+              } catch (error) {
+                setNotice(message(error));
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            <label htmlFor="owner-key">Workspace key</label>
+            <input
+              id="owner-key"
+              type="password"
+              autoComplete="off"
+              value={key}
+              onChange={(event) => setKey(event.target.value)}
+              required
+              disabled={busy}
+              aria-describedby="unlock-help"
+            />
+            <p id="unlock-help" className="muted">
+              This browser can restore your workspace after reload. Lock it when
+              you finish on a shared computer.
+            </p>
+            <button disabled={busy || !key.trim()}>
+              {busy ? "Unlocking..." : "Open workspace"}
+            </button>
+          </form>
+          <p role="alert">{notice || error}</p>
+          <details>
+            <summary>First time here?</summary>
+            <p>
+              The local administrator creates a key with{" "}
+              <code>python -m scripts.create_owner</code>. Ask them for your
+              key, then paste it above.
+            </p>
+          </details>
+        </section>
+        <aside className="entry-context">
+          <h2>
+            {view === "benchmarks"
+              ? "Evaluate a dataset"
+              : "Keep a record of your work"}
+          </h2>
+          {view === "benchmarks" ? (
+            <p>
+              Register images, review dataset checks and run repeatable
+              development evaluations. Results apply to the selected dataset.
+            </p>
+          ) : (
+            <p>
+              Group related images, add reviewer notes and keep report revisions
+              together. Save a temporary inspection before reloading.
+            </p>
+          )}
+        </aside>
+      </div>
     );
   return (
     <>

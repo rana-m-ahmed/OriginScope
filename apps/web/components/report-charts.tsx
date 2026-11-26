@@ -1,9 +1,73 @@
 "use client";
 import type { components } from "../../../packages/contracts/schema";
-import theme from "../../../packages/report-theme/tokens.json";
 type Exhibit = components["schemas"]["ReaderExhibit"];
-export default function ReportChart({ exhibit }: { exhibit: Exhibit }) {
+export default function ReportChart({
+  exhibit,
+  revised,
+}: {
+  exhibit: Exhibit;
+  revised?: boolean;
+}) {
   const title = `${exhibit.exhibit_key}-chart-title`;
+  if (exhibit.kind === "regions" && exhibit.regions?.length) {
+    const max = Math.max(...exhibit.regions.map((r) => r.detail)) || 1;
+    return (
+      <ul
+        className="reader-chart-rows"
+        aria-label="Local detail by image region, in luminance levels RMS"
+      >
+        {exhibit.regions.map((row) => (
+          <li key={row.label}>
+            <span>{row.label}</span>
+            <span className="reader-chart-track" aria-hidden="true">
+              <span style={{ width: `${(100 * row.detail) / max}%` }} />
+            </span>
+            <strong>{row.detail.toFixed(2)}</strong>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (revised && exhibit.kind === "processing" && exhibit.responses?.length) {
+    const origin = exhibit.responses[0].score;
+    const changes = exhibit.responses.map((row) => ({
+      ...row,
+      delta: row.score - origin,
+    }));
+    const max = Math.max(...changes.map((row) => Math.abs(row.delta))) || 1;
+    return (
+      <>
+        <p className="reader-chart-axis">
+          Lower response ← <strong>0 change</strong> → Higher response
+        </p>
+        <ul
+          className="reader-chart-rows"
+          aria-label="Detector response change from the original"
+        >
+          {changes.map((row) => (
+            <li key={row.label}>
+              <span>{row.label}</span>
+              <span
+                className="reader-chart-track reader-chart-signed"
+                aria-hidden="true"
+              >
+                <span
+                  style={{
+                    width: `${(50 * Math.abs(row.delta)) / max}%`,
+                    left: `${50 + Math.min(0, (50 * row.delta) / max)}%`,
+                  }}
+                />
+              </span>
+              <strong>
+                {row.delta > 0 ? "+" : ""}
+                {row.delta.toPrecision(3)}
+              </strong>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+  }
   if (exhibit.kind === "processing")
     return (
       <svg
@@ -22,7 +86,7 @@ export default function ReportChart({ exhibit }: { exhibit: Exhibit }) {
               x2={180 + v * 400}
               y1="20"
               y2="191"
-              stroke={theme.line}
+              stroke={"var(--report-line)"}
             />
             <text x={180 + v * 400} y="220" textAnchor="middle">
               {v}
@@ -38,7 +102,7 @@ export default function ReportChart({ exhibit }: { exhibit: Exhibit }) {
               cx={180 + row.score * 400}
               cy={39 + i * 43}
               r="6"
-              fill={theme.accent}
+              fill={"var(--report-accent)"}
             />
             <text x="674" y={44 + i * 43} textAnchor="end">
               {row.score.toPrecision(3)}
@@ -70,8 +134,8 @@ export default function ReportChart({ exhibit }: { exhibit: Exhibit }) {
           y={y}
           width={w}
           height={h}
-          fill={theme.surface}
-          stroke={theme.muted}
+          fill={"var(--report-surface)"}
+          stroke={"var(--report-muted)"}
         />
         <rect
           x={x + g.x * scale}
@@ -79,7 +143,7 @@ export default function ReportChart({ exhibit }: { exhibit: Exhibit }) {
           width={g.crop_width * scale}
           height={g.crop_height * scale}
           fill="none"
-          stroke={theme.accent}
+          stroke={"var(--report-accent)"}
           strokeWidth="3"
         />
         <text x="465" y="100" className="reader-chart-number">
@@ -124,7 +188,7 @@ export default function ReportChart({ exhibit }: { exhibit: Exhibit }) {
                   y={185 - (v / maximum) * 125}
                   width="26"
                   height={(v / maximum) * 125}
-                  fill={[theme.accent, theme.ink, "#75818A"][j]}
+                  fill={["var(--report-accent)", "var(--report-ink)", "#75818A"][j]}
                 />
                 <text
                   x={68 + i * 215 + j * 39}

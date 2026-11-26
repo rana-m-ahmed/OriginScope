@@ -10,7 +10,7 @@ test("landing to inspection, readable findings, verified report and confirmed de
   test.setTimeout(120000);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Understand the evidence",
+    "Image forensics.",
   );
   const landing = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -31,6 +31,13 @@ test("landing to inspection, readable findings, verified report and confirmed de
     /^(Complete|Partially complete)$/,
     { timeout: 45000 },
   );
+  const registry = await (await page.request.get("/api/v1/models")).json();
+  if (registry.some((m: { model_id: string; status: string }) =>
+    m.model_id === "commfor-224" && m.status === "BLOCKED_EXTERNAL_MODEL"
+  )) {
+    await expect(analysis.getByRole("heading", { name: "Unclear", exact: true })).toBeVisible();
+    await expect(analysis.getByText(/The AI detector did not run on this image/)).toBeVisible();
+  }
   await analysis
     .getByText("Explore completed findings", { exact: true })
     .click();

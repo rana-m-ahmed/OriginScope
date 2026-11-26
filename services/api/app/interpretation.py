@@ -39,6 +39,11 @@ BLIND_SPOTS = [
         "reason": "No validated visual-reasoning or geometry analyzer ran. Unusual content alone cannot attribute generation.",
     },
     {
+        "method": "CFA or camera-model attribution",
+        "status": "NOT_QUALIFIED",
+        "reason": "A tested camera pipeline and reference evaluation are required.",
+    },
+    {
         "method": "Universal real/fake probability",
         "status": "UNSUPPORTED_CLAIM",
         "reason": "No calibrated, source-matched origin probability or universal error rate is established.",
@@ -49,6 +54,27 @@ BLIND_SPOTS = [
         "reason": "Bounded residual, grid and re-encode measurements may describe processing where requested; they are not PRNU, double-compression attribution or a validated origin rule.",
     },
 ]
+
+
+# Same-model responses and overlapping JPEG observations share explicit mechanism groups.
+EVIDENCE_GROUPS = (
+    ("File custody", ("PROVENANCE_INTEGRITY",), ("BYTE_INTEGRITY",)),
+    ("Signed declarations", ("PROVENANCE_INTEGRITY", "CONTENT_ORIGIN", "ACQUISITION_PATH", "MODIFICATION_HISTORY"),
+     ("PROVENANCE_PRESENCE",)),
+    ("Editable metadata", ("ACQUISITION_PATH", "MODIFICATION_HISTORY"), ("METADATA_DECLARED",)),
+    ("Encoding and pixel structure", ("MODIFICATION_HISTORY",), ("FILE_STRUCTURAL", "JPEG_COEFFICIENT_CONTEXT")),
+    ("Geometric correspondence", ("MODIFICATION_HISTORY",), ("REGION_CORRESPONDENCE",)),
+    ("CF-224 and its repeated views", ("CONTENT_ORIGIN",), ("MODEL_ORIGIN_SIGNAL", "PROCESSING_SENSITIVITY")),
+)
+
+
+def evidence_groups(findings):
+    groups = []
+    for mechanism, dimensions, claims in EVIDENCE_GROUPS:
+        ids = [f["finding_id"] for f in findings if f["claim_type"] in claims]
+        if ids:
+            groups.append({"mechanism": mechanism, "dimensions": list(dimensions), "finding_ids": ids})
+    return groups
 
 
 def review(findings: list[dict], stages: list[dict]) -> dict:
@@ -90,6 +116,8 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
                 for k, v in value.get("fields", {}).items()
                 if k.split(":")[-1] == "DigitalSourceType"
             ]
+            if count := len(value.get("consistency", [])):
+                panel["meaning"] += f" {count} declared dimension values differ from the decoded size."
             if declared := [v for v in declarations if v]:
                 panel["meaning"] += (
                     " The editable digital-source-type declaration states: "
@@ -115,6 +143,8 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
                 meaning = "Credential validation reported a mismatch or invalid claim. This concerns the credential/content relationship; it does not identify AI generation."
             else:
                 meaning = "Credential presence or validity could not be fully assessed. An unavailable scan is not equivalent to absent credentials."
+            if (value.get("checks") or {}).get("action_coverage") == "INCOMPLETE":
+                meaning += " Only part of the signed action history could be interpreted."
             panel = {
                 "title": "Signed provenance and declared history",
                 "scope": "Signed claims and trust under a named policy",
@@ -131,6 +161,32 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
                 "alternative_view": "A signature can accurately record editing or generation history without establishing that a pictured event happened. An untrusted signer may still have a valid signature.",
                 "example": "Hypothetical example: a valid signed claim records AI-assisted retouching of a camera photograph; this does not imply the complete scene was generated.",
                 "next_step": "Review the signed actions and signer policy, then corroborate important historical claims with source material.",
+            }
+        elif kind == "JPEG_COEFFICIENT_CONTEXT":
+            panel = {
+                "title": "JPEG coefficient research",
+                "scope": "Encoded luma blocks and aligned and shifted-grid research probes",
+                "weight": "EXPERIMENTAL_DIAGNOSTIC",
+                "reference_ids": ["R5", "R15"],
+                "meaning": f"Measured coefficients in {len(value['regions'])} encoded regions. The ideal gap counts and shifted-grid distances describe separate compression hypotheses.",
+                "alternative_view": "Scene content, low sample counts, clipping and ordinary exports can produce similar distributions.",
+                "example": "Hypothetical example: a photograph saved twice can carry quantization traces with no change to the scene.",
+                "next_step": "Compare known processing histories. The measurements do not establish the number of prior saves.",
+            }
+        elif kind == "REGION_CORRESPONDENCE":
+            count = len(value["region_pairs"])
+            panel = {
+                "title": "Geometric correspondence research",
+                "scope": "Same-image feature correspondence in original encoded coordinates",
+                "weight": "EXPERIMENTAL_DIAGNOSTIC",
+                "reference_ids": ["R16"],
+                "meaning": (
+                    f"Candidate region pairs with geometric support: {count}."
+                    if count else "This run did not yield a supported region pair. Small or smooth regions may be missed."
+                ),
+                "alternative_view": "Natural repetition or multiple similar objects can produce coherent correspondences.",
+                "example": "Hypothetical example: repeated windows on a building can match one another.",
+                "next_step": "Compare the paired regions against the earliest available copy. The method does not identify which region came first.",
             }
         elif kind == "MODEL_ORIGIN_SIGNAL":
             panel = {

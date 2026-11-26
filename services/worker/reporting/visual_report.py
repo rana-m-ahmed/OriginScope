@@ -32,7 +32,11 @@ from .visuals import Bars, DetailGrid, raster
 
 def render_pdf(snapshot, snapshot_sha):
     policy = snapshot.get("reader_policy")
-    if policy == "investigation-reader-v1":
+    if policy == "investigation-reader-v5":
+        from .brief import render_pdf as render_brief
+
+        return render_brief(snapshot, snapshot_sha)
+    if policy in ("investigation-reader-v1", "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4"):
         from .editorial import render_pdf as render_editorial
         return render_editorial(snapshot, snapshot_sha)
     if policy == "compact-reader-v1":

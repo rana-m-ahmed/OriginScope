@@ -34,9 +34,14 @@ class IsolatedCF224:
     def describe(self):
         return self.info
 
-    def predict(self, path):
+    def predict(self, path, *, deadline=None):
         validate_input(path)
-        payload = self.channel.request({"operation": "predict", "path": str(path.resolve())})
+        request = {"operation": "predict", "path": str(path.resolve())}
+        payload = (
+            self.channel.request(request)
+            if deadline is None
+            else self.channel.request(request, deadline=deadline)
+        )
         if self.channel.metadata != vars(self.info):
             self.close()
             raise ProcessFailure("MODEL_IDENTITY_MISMATCH")

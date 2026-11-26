@@ -146,11 +146,11 @@ test("save a temporary inspection, restore after reload and lock every open tab"
   } finally {
     if (evidence)
       await request.delete(
-        `http://127.0.0.1:8000/v1/evidence/${evidence.evidence_id}`,
+        `/api/v1/evidence/${evidence.evidence_id}`,
         { headers: { Authorization: `Bearer ${evidence.access_token}` } },
       );
     if (caseId)
-      await request.delete(`http://127.0.0.1:8000/v1/cases/${caseId}`, {
+      await request.delete(`/api/v1/cases/${caseId}`, {
         headers,
       });
     execFileSync(python, ["-m", "scripts.revoke_owner", owner.owner_id], {

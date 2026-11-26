@@ -110,7 +110,7 @@ class Worker:
                 stage = db.execute(
                     "SELECT status FROM stages WHERE analysis_id=? AND name=?", (analysis_id, name)
                 ).fetchone()[0]
-                if stage in ("COMPLETED", "UNSUPPORTED", "ERROR"):
+                if stage in ("COMPLETED", "UNSUPPORTED", "NOT_APPLICABLE", "ERROR"):
                     continue
                 evidence = dict(
                     db.execute("SELECT * FROM evidence WHERE evidence_id=?", (run["evidence_id"],)).fetchone()
@@ -160,7 +160,7 @@ class Worker:
             ]
             final = (
                 "COMPLETED"
-                if all(s == "COMPLETED" for s in statuses)
+                if all(s in ("COMPLETED", "NOT_APPLICABLE") for s in statuses)
                 else ("PARTIAL" if "COMPLETED" in statuses else "FAILED")
             )
             db.execute("UPDATE analyses SET status=? WHERE analysis_id=?", (final, analysis_id))
@@ -180,15 +180,72 @@ class Worker:
         db.execute("UPDATE analyses SET status='CANCELLED' WHERE analysis_id=?", (analysis_id,))
         db.execute("UPDATE jobs SET state='DONE',lease_until=NULL WHERE analysis_id=?", (analysis_id,))
 
+    def analyze_cpu(self, name, analysis_id, evidence, settings, config_sha):
+        from .forensics.deep_cpu import installed
+        from .forensics.engine_cpu import METHODS, supports
+
+        package, release, _ = METHODS[name]
+        recipe = settings.get("recipe")
+        if not supports(name, recipe):
+            return "UNSUPPORTED", "CPU_RECIPE_UNAVAILABLE", None
+        if name == "jpeg_coefficients" and evidence["media_type"] != "image/jpeg":
+            return "NOT_APPLICABLE", "JPEG_ORIGINAL_REQUIRED", None
+        pixels = evidence["width"] * evidence["height"]
+        if pixels > 8_000_000 or max(evidence["width"], evidence["height"]) > 8192:
+            return "NOT_APPLICABLE", "CPU_DIAGNOSTIC_IMAGE_LIMIT", None
+        if min(evidence["width"], evidence["height"]) < 64:
+            return "NOT_APPLICABLE", "CPU_DIAGNOSTIC_MINIMUM_SIDE", None
+        if not settings.get("enabled"):
+            return "UNSUPPORTED", "CPU_METHOD_DEPENDENCY_UNAVAILABLE", None
+        if not installed(package, release):
+            return "ERROR", "CPU_METHOD_DEPENDENCY_CHANGED", None
+        path = self.store.original(evidence["sha256"])
+        with path.open("rb") as handle:
+            if hashlib.file_digest(handle, "sha256").hexdigest() != evidence["sha256"]:
+                return "ERROR", "CHECKSUM_MISMATCH", None
+        value = json.loads(run_bounded(
+            [sys.executable, "-m", "services.worker.forensics.engine_cpu", name, str(path), recipe],
+            timeout=15, max_output=64 * 1024,
+        ))
+        if value.get("unavailable_reason") == "JPEG_LUMA_COMPONENT_REQUIRED":
+            return "NOT_APPLICABLE", "JPEG_LUMA_COMPONENT_REQUIRED", None
+        is_jpeg = name == "jpeg_coefficients"
+        return "COMPLETED", None, Finding(
+            finding_id=str(uuid5(NAMESPACE_URL, f"{analysis_id}/{name}/{config_sha}")),
+            analysis_id=analysis_id,
+            evidence_id=evidence["evidence_id"],
+            channel="technical",
+            claim_type="JPEG_COEFFICIENT_CONTEXT" if is_jpeg else "REGION_CORRESPONDENCE",
+            method_id=name,
+            method_version=recipe,
+            input_original_sha256=evidence["sha256"],
+            method_configuration_sha256=config_sha,
+            observed_at=time.time(),
+            summary=(
+                "Measured encoded JPEG coefficients and ideal aligned requantization hypotheses."
+                if is_jpeg else "Checked physically separated regions for geometric feature matches."
+            ),
+            value=value,
+            limitations=[
+                "This experimental method contributes no origin verdict.",
+                "Routine exports can explain compression traces." if is_jpeg
+                else "Natural repetition can produce geometric matches. A pair does not identify the original region.",
+            ],
+        )
+
     def analyze(self, name, analysis_id, evidence, config, config_sha):
+        if name in config.get("cpu_diagnostics", {}):
+            return self.analyze_cpu(name, analysis_id, evidence, config["cpu_diagnostics"][name], config_sha)
         if name in ("cf224", "stability"):
             from services.api.app.model_registry import INFERENCE_RUNTIME
 
             if config.get("inference_runtime", INFERENCE_RUNTIME) != INFERENCE_RUNTIME:
                 return "ERROR", "MODEL_RUNTIME_POLICY_CHANGED", None
         if name == "technical":
+            from .forensics.technical import RECIPES
+
             recipe = config.get("technical_recipe", "bounded-raster-v1")
-            if recipe not in ("bounded-raster-v1", "bounded-raster-v2", "bounded-raster-v3"):
+            if recipe not in RECIPES:
                 return "ERROR", "TECHNICAL_RECIPE_UNSUPPORTED", None
             path = self.store.original(evidence["sha256"])
             with path.open("rb") as handle:
@@ -255,6 +312,7 @@ class Worker:
                 json.loads(row[0])["value"],
                 check_cancel,
                 recipe_id=config.get("stability_recipe", "jpeg90-jpeg70-resize75-v1"),
+                expected_sha256=evidence["sha256"],
             )
             return (
                 "COMPLETED",
@@ -266,14 +324,16 @@ class Worker:
                     channel="diagnostics",
                     claim_type="PROCESSING_SENSITIVITY",
                     method_id="cf224-processing-stability",
-                    method_version="v2" if value["recipe_id"] == "jpeg420-90-70-resize75-v2" else "v1",
+                    method_version=value["recipe_id"].rsplit("-", 1)[1],
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),
                     summary="CF-224 was evaluated on bounded derived copies to measure processing sensitivity, not tampering or origin.",
                     value=value,
                     limitations=[
-                        "Four views represent one source image, not four independent detector votes.",
+                        "Four views represent one source image, not four independent detector votes."
+                        if "controlled_tests" not in value
+                        else "All processed views come from one source image and their responses are correlated.",
                         "No calibrated threshold or accuracy claim is available for these transformed responses.",
                     ],
                 ),
@@ -300,7 +360,11 @@ class Worker:
                     or tool["version"] != policy["version"]
                 ):
                     return "ERROR", "METADATA_TOOL_CHANGED", None
-                value = inspect_metadata(path, tool)
+                encoded_size = (
+                    (evidence["width"], evidence["height"])
+                    if policy.get("adapter_id") == "exiftool-allowlist-v2" else None
+                )
+                value = inspect_metadata(path, tool, encoded_size=encoded_size)
                 summary = "The allowlisted metadata fields are editable declarations, not verified camera provenance."
                 claim_type, channel, version = "METADATA_DECLARED", "metadata", policy["version"]
                 limitations = [
@@ -438,6 +502,21 @@ class Worker:
                 "Dimensions refer to the original encoded raster.",
             ]
             version = "ingest-receipt-v1"
+            if config.get("container_recipe"):
+                from .forensics.container import RECIPE
+
+                if config["container_recipe"] != RECIPE:
+                    return "UNSUPPORTED", "CONTAINER_RECIPE_UNAVAILABLE", None
+                path = self.store.original(evidence["sha256"])
+                with path.open("rb") as handle:
+                    if hashlib.file_digest(handle, "sha256").hexdigest() != evidence["sha256"]:
+                        return "ERROR", "CHECKSUM_MISMATCH", None
+                value["inventory"] = json.loads(run_bounded(
+                    [sys.executable, "-m", "services.worker.forensics.container", str(path)],
+                    timeout=8, max_output=32 * 1024,
+                ))
+                version = RECIPE
+                summary = "Measured the original signature and bounded container structure."
         finding = Finding(
             finding_id=str(uuid5(NAMESPACE_URL, f"{analysis_id}/{name}/{config_sha}")),
             analysis_id=analysis_id,
