@@ -311,6 +311,43 @@
   padding-top: 23px;
   border-top: 1px solid var(--report-line);
 }
+.brief-checks {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--report-line);
+}
+.brief-checks > li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--report-line);
+}
+.brief-check-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 16px;
+  align-items: baseline;
+}
+.brief-check-heading h3 {
+  margin: 0;
+}
+.brief-check-heading strong {
+  color: var(--report-accent);
+  font-size: 15px;
+}
+.brief-checks > li > p {
+  margin: 5px 0;
+  color: var(--report-muted);
+}
+.brief-checks details {
+  max-width: 76ch;
+}
+.brief-checks details summary {
+  font-size: 14px;
+}
+.brief-checks details p {
+  overflow-wrap: anywhere;
+}
 .report-brief .brief-chart {
   margin: 12px 0 20px;
   padding: 20px;

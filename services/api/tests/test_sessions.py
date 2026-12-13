@@ -5,6 +5,9 @@ import pytest
 from services.api.app.database import Database
 from services.api.app.evidence import token_digest
 from services.api.app.owners import create_owner
+from services.api.app.sessions import cleanup_expired_temporary
+
+from .conftest import upload
 
 ORIGIN = "http://127.0.0.1:3000"
 
@@ -96,5 +99,78 @@ def test_invalid_key_and_foreign_origin_cannot_create_session(client, app):
             "/v1/session", headers={"Authorization": "Bearer " + "x" * 43, "Origin": ORIGIN}
         ).status_code
         == 401
+    )
+    assert not client.cookies.get("originscope_session")
+
+
+def test_temporary_workspace_runs_cases_without_key_and_lock_erases_it(client, app):
+    response = client.post("/v1/session/temporary", headers={"Origin": ORIGIN})
+    assert response.status_code == 201
+    value = response.json()
+    assert value["kind"] == "TEMPORARY"
+    assert value["owner"]["label"] == "Temporary workspace"
+    assert value["expires_at"] - time.time() <= 24 * 60 * 60
+    cookie = response.headers["set-cookie"]
+    assert "HttpOnly" in cookie and "SameSite=strict" in cookie
+    assert "Max-Age=86400" in cookie
+    assert "key" not in response.json()
+
+    headers = {"Origin": ORIGIN, "X-CSRF-Token": value["csrf_token"]}
+    receipt = upload(client).json()
+    assert receipt["expires_at"] <= value["expires_at"]
+    case = client.post("/v1/cases", json={"title": "Temporary case"}, headers=headers)
+    assert case.status_code == 201
+    owner_id = value["owner"]["owner_id"]
+    assert client.get("/v1/cases").json()[0]["title"] == "Temporary case"
+    assert client.get("/v1/session").json()["kind"] == "TEMPORARY"
+    assert client.delete("/v1/session", headers=headers).status_code == 204
+    assert client.get("/v1/cases").status_code == 401
+    assert client.get(
+        f"/v1/evidence/{receipt['evidence_id']}",
+        headers={"Authorization": f"Bearer {receipt['access_token']}"},
+    ).status_code == 404
+    with app.state.database.connect() as db:
+        assert not db.execute("SELECT 1 FROM owners WHERE owner_id=?", (owner_id,)).fetchone()
+        assert not db.execute("SELECT 1 FROM cases WHERE case_id=?", (case.json()["case_id"],)).fetchone()
+
+
+def test_expired_temporary_workspace_is_deleted_by_cleanup(client, app):
+    response = client.post("/v1/session/temporary", headers={"Origin": ORIGIN})
+    owner_id = response.json()["owner"]["owner_id"]
+    headers = {"Origin": ORIGIN, "X-CSRF-Token": response.json()["csrf_token"]}
+    case = client.post("/v1/cases", json={"title": "Expires"}, headers=headers).json()
+    with app.state.database.transaction() as db:
+        db.execute(
+            "UPDATE temporary_workspaces SET expires_at=? WHERE owner_id=?",
+            (time.time() - 1, owner_id),
+        )
+    assert client.get("/v1/session").status_code == 401
+    assert cleanup_expired_temporary(app.state.database)
+    assert not cleanup_expired_temporary(app.state.database)
+    with app.state.database.connect() as db:
+        assert not db.execute("SELECT 1 FROM owners WHERE owner_id=?", (owner_id,)).fetchone()
+        assert not db.execute("SELECT 1 FROM cases WHERE case_id=?", (case["case_id"],)).fetchone()
+
+
+def test_temporary_workspace_survives_idle_period_until_absolute_expiry(client, app):
+    assert (
+        client.post("/v1/session/temporary", headers={"Origin": ORIGIN}).status_code
+        == 201
+    )
+    with app.state.database.transaction() as db:
+        db.execute(
+            "UPDATE workspace_sessions SET last_seen=?",
+            (time.time() - 2 * 60 * 60,),
+        )
+    assert client.get("/v1/session").status_code == 200
+
+
+def test_temporary_workspace_creation_requires_local_origin(client):
+    assert client.post("/v1/session/temporary").status_code == 403
+    assert (
+        client.post(
+            "/v1/session/temporary", headers={"Origin": "https://evil.example"}
+        ).status_code
+        == 403
     )
     assert not client.cookies.get("originscope_session")

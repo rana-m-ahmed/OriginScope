@@ -9,7 +9,7 @@ Latest forensic work: [native-region measurements and controlled CF-224 probes](
 New analyses record regional detail and block-phase measurements. Deep inspection adds a matched lossless resize
 and a WebP control when a qualified model is available. Both additions are available in the JSON evidence.
 
-Latest report experience: [visual investigation reader and editorial PDF](docs/implementation_reports/REPORT_READER_RECEIPT_20261118.md).
+Latest report experience: [complete requested-check report reader and editorial PDF](docs/implementation_reports/REQUESTED_CHECKS_REPORT_RECEIPT_20261201.md).
 New revisions share a frozen document across the interactive viewer and flowing PDF, with evidence
 inspection, preview zoom, source references and verified exports.
 
@@ -20,10 +20,17 @@ documents substantial compression/noise failures, so detector accuracy remains u
 Newly generated reports use an editorial visual investigation with scoped evidence rows, measured
 exhibits and plain-language camera/AI context. The full technical record stays
 in JSON and the reviewer bundle. See the [report revision receipt](docs/implementation_reports/COMPACT_REPORT_RECEIPT_20261117.md).
+The current report also lists the outcome of every requested check, including the actual detector response
+or an explicit unavailable/incomplete state. New reports use the Soko-786 product name and disclose its upstream
+lineage; previously published report revisions remain unchanged.
 
 An evidence-first image investigation workbench with guided inspection, private cases, readable reports and a development evaluation lab:
 original upload → SHA-256 receipt → protected sanitized preview → durable worker → independent findings →
-real CF-224 CPU inference when qualified → JSON export → deletion.
+Soko-786 model response when qualified → JSON export → deletion.
+
+Soko-786 is the product display name for the unchanged OwensLab `commfor-224` checkpoint. It is not a separately
+trained model; the original source, weights, processor, license, method identifiers and historical results remain
+recorded as technical provenance.
 
 The local application includes a landing page and complete browser flows for the implemented backend capabilities. Metadata/Content Credentials and versioned
 PDF/JSON/ZIP reports, private case APIs, bounded Deep diagnostics and development-only Benchmark Lab APIs are implemented. No calibrated AI probability,
@@ -42,7 +49,7 @@ python -m scripts.run_local
 ```
 
 Open http://127.0.0.1:3000. API explorer: http://127.0.0.1:8000/docs. Ctrl+C stops all three services.
-The launcher enables CF-224 only when a local qualification receipt and optional ML environment exist.
+The launcher enables the Soko-786 display model only when a local qualification receipt and optional ML environment exist.
 Do not start another instance on the same ports. Nothing deploys externally.
 
 ## Fresh checkout
@@ -72,7 +79,10 @@ python -m scripts.run_local
 Without qualified model assets the same journey works with `PARTIAL` results and explicit model `UNSUPPORTED`.
 All development and validation run locally in `.venv` / `.venv-ml`. Docker is not required; its scaffolding and CI check have been removed per the user request.
 
-## Optional real CF-224
+## Optional qualified Soko-786 model
+
+The display name maps to the official OwensLab `commfor-224` checkpoint. Its upstream identity and MIT license are
+preserved in [ml/cf224-manifest.json](ml/cf224-manifest.json); no custom Soko-786 weights or training are claimed.
 
 The current artifact is public, ~87 MB, MIT-licensed according to its model card. We pin its revision,
 SHA-256, source, native preprocessing, label direction and exact tested runtime in [ml/cf224-manifest.json](ml/cf224-manifest.json).
@@ -110,7 +120,7 @@ The clean environment instructions above are provided but have not been replayed
 If the API uses a different local port, set `ORIGINSCOPE_API_PORT` before starting the web development server
 or building the production frontend. Its default is `8000`.
 
-To start services manually use three terminals. Set `ORIGINSCOPE_ENABLE_CF224=1` in API and worker terminals
+To start services manually use three terminals. The internal compatibility flag `ORIGINSCOPE_ENABLE_CF224=1` must be set in API and worker terminals
 only after qualification; both need the same absolute `ORIGINSCOPE_DATA` if it is overridden.
 
 ```powershell
@@ -154,6 +164,11 @@ development evaluation at `/benchmarks`, and methods/privacy help at `/guide`.
 Create an owner locally with `.venv\Scripts\python.exe -m scripts.create_owner`; the ignored `.data/private-owner.json`
 contains its secret key. See [the private workspace receipt](docs/implementation_reports/PRIVATE_WORKSPACE_AND_BENCHMARK_RECEIPT.md)
 for retention, revocation, API usage, sample reports and verification. Do not use an owner key as an upload key.
+
+New users can start a temporary workspace from `/workspace` or `/benchmarks` without an administrator key. It supports
+the existing case, note, report and evaluation flows in an HttpOnly-cookie session. The session and workspace data
+expire after 24 hours; ending it early removes its owner records and reconciles unshared image objects. Credentials
+are never written to browser local storage.
 
 The local setup now includes `.data/private-owner.json` on this machine. Paste its key into the workspace form;
 the form exchanges it for an opaque HttpOnly, SameSite Strict browser session and clears the input.

@@ -10,6 +10,7 @@ import { useReportAccess } from "./report-access";
 import { useWorkspaceSession } from "./workspace-session";
 import { verifiedDownload } from "./workspace-utils";
 import briefTheme from "../../../packages/report-theme/tokens-v4.json";
+import currentTheme from "../../../packages/report-theme/tokens-v5.json";
 import ReportBrief from "./report-brief";
 import ReportChart from "./report-charts";
 import Brand from "./brand";
@@ -187,7 +188,11 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
   const revised = doc && doc.policy !== "investigation-reader-v1";
   const fieldbook = view?.presentation === "fieldbook";
   const brief = view?.presentation === "brief";
-  const palette = brief
+  const palette = doc?.policy === "investigation-reader-v6" ||
+    doc?.policy === "investigation-reader-v7" ||
+    doc?.policy === "investigation-reader-v8"
+    ? currentTheme
+    : brief
     ? briefTheme
     : fieldbook
       ? fieldTheme

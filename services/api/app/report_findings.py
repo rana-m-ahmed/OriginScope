@@ -33,6 +33,7 @@ def preview_pair(value):
 def format_findings(evidence, by_claim):
     priority = {
         "source-record": 0,
+        "generator-traces": 1,
         "editable-tags": 3,
         "correspondences": 2,
         "jpeg-coefficients": 2,

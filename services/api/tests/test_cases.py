@@ -174,6 +174,29 @@ def test_case_report_freezes_notes_and_requires_owner(app, client):
     assert client.get(report_path + "/pdf", headers=headers).status_code == 404
 
 
+def test_case_report_keeps_the_latest_fifty_notes_in_reading_order(app, client):
+    _, _, headers = account(app)
+    case = new_case(client, headers)
+    receipt = upload(client).json()
+    path = f"/v1/cases/{case['case_id']}"
+    client.post(
+        path + "/evidence",
+        json={"evidence_id": receipt["evidence_id"], "access_token": receipt["access_token"], "retain_days": 1},
+        headers=headers,
+    )
+    for index in range(53):
+        assert client.post(path + "/notes", json={"text": f"Note {index:02d}"}, headers=headers).status_code == 201
+    run = start(client, receipt)
+    worker = Worker(app.state.settings, app.state.database, app.state.store)
+    assert worker.process_one()
+    body = {"analysis_id": run["analysis_id"], "case_id": case["case_id"], "include_case_notes": True}
+    report = client.post("/v1/reports", json=body, headers=headers)
+    assert report.status_code == 202, report.text
+    assert worker.process_one()
+    notes = client.get(f"/v1/reports/{report.json()['report_id']}/json", headers=headers).json()["case_context"]["notes"]
+    assert [n["text"] for n in notes] == [f"Note {index:02d}" for index in range(3, 53)]
+
+
 def test_owner_revocation_and_concurrent_note_revision(app, client):
     info, _, headers = account(app)
     case = new_case(client, headers)

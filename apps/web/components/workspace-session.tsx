@@ -9,6 +9,7 @@ type WorkspaceSession = {
   loading: boolean;
   error: string;
   unlock: (key: string) => Promise<void>;
+  createTemporary: () => Promise<void>;
   lock: () => Promise<void>;
 };
 const Context = createContext<WorkspaceSession | null>(null);
@@ -20,12 +21,16 @@ export function WorkspaceSessionProvider({
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  function endSession(message = "") {
+    setSession(null);
+    setSessionCsrf("");
+    setError(message);
+    window.dispatchEvent(new Event("workspace-ended"));
+  }
   useEffect(() => {
     const channel = new BroadcastChannel("originscope-workspace");
     function expired() {
-      setSession(null);
-      setSessionCsrf("");
-      setError("Unlock your workspace again to continue with your saved work.");
+      endSession("Your workspace session ended. Reopen it to continue.");
     }
     channel.onmessage = expired;
     window.addEventListener("workspace-expired", expired);
@@ -63,19 +68,25 @@ export function WorkspaceSessionProvider({
       throw error;
     }
   }
+  async function createTemporary() {
+    setError("");
+    const value = unwrap(await api.POST("/v1/session/temporary", {}));
+    setSessionCsrf(value.csrf_token);
+    setSession(value);
+  }
   async function lock() {
     const result = await api.DELETE("/v1/session", { headers: auth("") });
     if (result.error && result.response.status !== 401)
       throw new Error(message(result.error));
-    setSessionCsrf("");
-    setSession(null);
-    setError("");
+    endSession();
     const channel = new BroadcastChannel("originscope-workspace");
     channel.postMessage("locked");
     channel.close();
   }
   return (
-    <Context.Provider value={{ session, loading, error, unlock, lock }}>
+    <Context.Provider
+      value={{ session, loading, error, unlock, createTemporary, lock }}
+    >
       {children}
     </Context.Provider>
   );

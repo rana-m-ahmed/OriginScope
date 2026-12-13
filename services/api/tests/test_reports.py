@@ -61,13 +61,17 @@ def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path)
         assert "It cannot prove how this image was made" in text
         assert "They cannot identify its origin" in " ".join(text.split())
         assert "Sources used in this report" in text
+        normalized = " ".join(text.split())
+        assert "Soko-786" in normalized
+        assert "unchanged OwensLab commfor-224 classifier" in normalized
         assert 2 <= len(PdfReader(io.BytesIO(archive.read("report.pdf"))).pages) <= 4
         assert text.index("What we found") < text.index("Evidence and supporting observations")
         assert text.index("Next action") < text.index("What we found")
         snapshot = json.loads(archive.read("report.json"))
-        assert snapshot["schema_version"] == "report-v11"
-        assert snapshot["reader_policy"] == "investigation-reader-v5"
-        assert snapshot["reader_document"]["policy"] == "investigation-reader-v5"
+        assert snapshot["schema_version"] == "report-v12"
+        assert snapshot["reader_policy"] == "investigation-reader-v8"
+        assert snapshot["reader_document"]["policy"] == "investigation-reader-v8"
+        assert len(snapshot["reader_document"]["checks"]) == len(snapshot["analysis"]["stages"])
         assert snapshot["review"]["references"]
         assert all(f["method_configuration_sha256"] for f in snapshot["analysis"]["findings"])
         assert json.loads(archive.read("report.json"))["display_image"]["encoding"] == "base64-jpeg"

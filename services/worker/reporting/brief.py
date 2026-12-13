@@ -26,7 +26,14 @@ from services.api.app.report_document import snapshot_document
 from .editorial import ASSESSMENT_NOTICE, ROOT, WIDTH, Exhibit, NumberedCanvas
 from .reader import picture
 
-THEME = json.loads((ROOT / "packages/report-theme/tokens-v4.json").read_bytes())
+# Token versions are frozen per reader policy so published reports keep their appearance.
+THEMES = {
+    "investigation-reader-v5": json.loads((ROOT / "packages/report-theme/tokens-v4.json").read_bytes()),
+    "investigation-reader-v6": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
+    "investigation-reader-v7": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
+    "investigation-reader-v8": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
+}
+THEME = THEMES["investigation-reader-v5"]
 
 
 def ink(key):
@@ -63,6 +70,8 @@ class ImagePlate(Flowable):
 
 
 def render_pdf(snapshot, snapshot_sha):
+    global THEME
+    THEME = THEMES.get(snapshot.get("reader_policy"), THEMES["investigation-reader-v5"])
     doc = snapshot_document(snapshot)
     image = picture(snapshot)
     if image is None:
@@ -163,9 +172,25 @@ def render_pdf(snapshot, snapshot_sha):
     if not other:
         story.append(p("This inspection returned no completed evidence checks."))
     detector_copy = [
-        p("AI detector · CF-224", label),
+        p(
+            "AI detector · Soko-786"
+            if doc.policy == "investigation-reader-v8"
+            else "AI detector · CF-224",
+            label,
+        ),
         p(detector.status if detector else doc.detector_status, strong),
         p(detector.interpretation if detector else "There is no model score for this image.", small),
+        *(
+            [
+                p(
+                    "Soko-786 is the app display name for the unchanged OwensLab commfor-224 classifier; "
+                    "no separately trained Soko-786 checkpoint is installed.",
+                    small,
+                )
+            ]
+            if doc.policy == "investigation-reader-v8"
+            else []
+        ),
     ]
     policy_copy = [
         p("How the verdict is decided", label),
@@ -188,9 +213,57 @@ def render_pdf(snapshot, snapshot_sha):
                 ],
             ),
             PageBreak(),
-            p("Evidence and supporting observations", section),
         ]
     )
+    if doc.policy in ("investigation-reader-v7", "investigation-reader-v8"):
+        status_labels = {
+            "QUEUED": "Not started",
+            "RUNNING": "In progress",
+            "COMPLETED": "Completed",
+            "UNSUPPORTED": "Unavailable",
+            "NOT_APPLICABLE": "Not applicable",
+            "ERROR": "Could not complete",
+            "CANCELLED": "Cancelled",
+        }
+        story.extend(
+            [
+                p("Requested checks", section),
+                p(
+                    "Each row shows what happened. An unavailable or unfinished check is not evidence "
+                    "for or against AI origin.",
+                    body,
+                ),
+            ]
+        )
+        for check in doc.checks:
+            parts = [
+                p(check.title, label),
+                p(status_labels[check.status], strong),
+                p(check.result, body),
+            ]
+            if check.reference_ids:
+                parts.append(p("Sources: " + ", ".join(check.reference_ids), small))
+            if check.reason_code:
+                parts.append(p("Technical status: " + check.reason_code, small))
+            story.append(
+                KeepTogether(
+                    [
+                        table(
+                            [[parts]],
+                            [WIDTH],
+                            8,
+                            [
+                                ("LINEABOVE", (0, 0), (-1, 0), 0.65, ink("line")),
+                                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                            ],
+                        )
+                    ]
+                )
+            )
+        story.append(
+            p("Exact finding identifiers and method recipes are preserved in the accompanying JSON.", small)
+        )
+    story.append(p("Evidence and supporting observations", section))
     story.extend(finding(r) for r in other[3:])
     for item in doc.exhibits:
         if item.kind in ("processing", "regions", "coverage"):

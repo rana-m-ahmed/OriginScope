@@ -33,7 +33,7 @@ test("landing to inspection, readable findings, verified report and confirmed de
   );
   const registry = await (await page.request.get("/api/v1/models")).json();
   if (registry.some((m: { model_id: string; status: string }) =>
-    m.model_id === "commfor-224" && m.status === "BLOCKED_EXTERNAL_MODEL"
+    m.model_id === "soko-786" && m.status === "BLOCKED_EXTERNAL_MODEL"
   )) {
     await expect(analysis.getByRole("heading", { name: "Unclear", exact: true })).toBeVisible();
     await expect(analysis.getByText(/The AI detector did not run on this image/)).toBeVisible();
@@ -49,7 +49,7 @@ test("landing to inspection, readable findings, verified report and confirmed de
   ).toBeVisible();
   if (process.env.EXPECT_CF224 === "1")
     await expect(
-      analysis.getByRole("heading", { name: "CF-224 statistical response" }),
+      analysis.getByRole("heading", { name: "Soko-786 statistical response" }),
     ).toBeVisible();
   await page.getByRole("link", { name: "Guide", exact: true }).click();
   await page.getByRole("link", { name: "Inspect", exact: true }).click();

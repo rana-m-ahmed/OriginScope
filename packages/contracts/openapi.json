@@ -147,6 +147,57 @@
         }
       }
     },
+    "/v1/session/temporary": {
+      "post": {
+        "tags": [
+          "local browser session"
+        ],
+        "summary": "Create Temporary",
+        "operationId": "create_temporary_v1_session_temporary_post",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionInfo"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health/live": {
       "get": {
         "summary": "Live",
@@ -4977,6 +5028,8 @@
             "type": "string",
             "enum": [
               "LIKELY_AI_GENERATED",
+              "POSSIBLY_AI_GENERATED",
+              "CONFLICTING",
               "UNSURE",
               "PENDING"
             ],
@@ -5025,6 +5078,9 @@
               "AI_GENERATION_DECLARED",
               "AI_EDITING_DECLARED",
               "AI_USE_UNVERIFIED",
+              "AI_GENERATION_LIKELY",
+              "AI_SIGNAL_REVIEW",
+              "EVIDENCE_CONFLICT",
               "CAMERA_CAPTURE_DECLARED",
               "INCONCLUSIVE"
             ],
@@ -5074,9 +5130,40 @@
           },
           "model_decision": {
             "type": "string",
-            "const": "NOT_CALIBRATED",
+            "enum": [
+              "NOT_CALIBRATED",
+              "DEVELOPMENT_OPERATING_POINT"
+            ],
             "title": "Model Decision",
             "default": "NOT_CALIBRATED"
+          },
+          "detector_band": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "STRONG",
+                  "ELEVATED",
+                  "WEAK",
+                  "LOW"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detector Band"
+          },
+          "detector_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detector Score"
           },
           "limitations": {
             "items": {
@@ -5243,6 +5330,68 @@
         ],
         "title": "ReaderBox"
       },
+      "ReaderCheck": {
+        "properties": {
+          "check_key": {
+            "type": "string",
+            "title": "Check Key"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "COMPLETED",
+              "UNSUPPORTED",
+              "NOT_APPLICABLE",
+              "ERROR",
+              "CANCELLED"
+            ],
+            "title": "Status"
+          },
+          "result": {
+            "type": "string",
+            "title": "Result"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Finding Ids"
+          },
+          "reference_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reference Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "check_key",
+          "title",
+          "status",
+          "result"
+        ],
+        "title": "ReaderCheck"
+      },
       "ReaderCoverage": {
         "properties": {
           "width": {
@@ -5325,7 +5474,10 @@
               "investigation-reader-v2",
               "investigation-reader-v3",
               "investigation-reader-v4",
-              "investigation-reader-v5"
+              "investigation-reader-v5",
+              "investigation-reader-v6",
+              "investigation-reader-v7",
+              "investigation-reader-v8"
             ],
             "title": "Policy",
             "default": "investigation-reader-v1"
@@ -5368,6 +5520,13 @@
             },
             "type": "array",
             "title": "Exhibits"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/ReaderCheck"
+            },
+            "type": "array",
+            "title": "Checks"
           },
           "measurements": {
             "items": {
@@ -5907,13 +6066,22 @@
           "csrf_token": {
             "type": "string",
             "title": "Csrf Token"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "TEMPORARY"
+            ],
+            "title": "Kind"
           }
         },
         "type": "object",
         "required": [
           "owner",
           "expires_at",
-          "csrf_token"
+          "csrf_token",
+          "kind"
         ],
         "title": "SessionInfo"
       },

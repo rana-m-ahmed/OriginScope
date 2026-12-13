@@ -69,10 +69,11 @@ def create_report(
                     dict(n)
                     for n in db.execute(
                         "SELECT n.note_id,n.revision,n.text,n.evidence_id,n.created_at FROM case_notes n WHERE case_id=? "
-                        "AND (evidence_id IS NULL OR evidence_id=?) AND revision=(SELECT max(r.revision) FROM case_notes r WHERE r.note_id=n.note_id) ORDER BY created_at LIMIT 50",
+                        "AND (evidence_id IS NULL OR evidence_id=?) AND revision=(SELECT max(r.revision) FROM case_notes r WHERE r.note_id=n.note_id) "
+                        "ORDER BY created_at DESC, rowid DESC LIMIT 50",
                         (case_id, analysis.evidence_id),
                     )
-                ]
+                ][::-1]  # The 50 most recent notes, presented oldest first.
             case_context = {
                 "case_id": case_id,
                 "title": case["title"],
@@ -140,8 +141,8 @@ def create_report(
             "scope": "Sanitized display preview; not original analysis pixels.",
         }
         content = {
-            "schema_version": "report-v11",
-            "reader_policy": "investigation-reader-v5",
+            "schema_version": "report-v12",
+            "reader_policy": "investigation-reader-v8",
             "display_image": display_image,
             "report_id": report_id,
             "version": version,
@@ -205,7 +206,16 @@ def report_info(database, report_id: str, token: str) -> ReportInfo:
 def report_document(database, report_id: str, token: str) -> ReportReadView:
     raw, _, _ = report_artifact(database, report_id, token, "json")
     snapshot = json.loads(raw)
-    if snapshot.get("reader_policy") not in ("investigation-reader-v1", "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4", "investigation-reader-v5"):
+    if snapshot.get("reader_policy") not in (
+        "investigation-reader-v1",
+        "investigation-reader-v2",
+        "investigation-reader-v3",
+        "investigation-reader-v4",
+        "investigation-reader-v5",
+        "investigation-reader-v6",
+        "investigation-reader-v7",
+        "investigation-reader-v8",
+    ):
         raise DomainError(
             409,
             "LEGACY_REPORT_FORMAT",
@@ -218,7 +228,11 @@ def report_document(database, report_id: str, token: str) -> ReportReadView:
             409, "REPORT_DOCUMENT_INVALID", "The report document failed its evidence check."
         ) from exc
     return ReportReadView(
-        presentation={"report-v10": "fieldbook", "report-v11": "brief"}.get(snapshot.get("schema_version")),
+        presentation={
+            "report-v10": "fieldbook",
+            "report-v11": "brief",
+            "report-v12": "brief",
+        }.get(snapshot.get("schema_version")),
         report_id=report_id,
         version=snapshot["version"],
         created_at=snapshot["created_at"],

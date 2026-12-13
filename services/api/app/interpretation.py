@@ -4,8 +4,9 @@ from copy import deepcopy
 
 from .references import REFERENCES
 from .source_types import generative_declaration
+from .verdict import detector_band
 
-POLICY_ID = "human-evidence-review-v2"
+POLICY_ID = "human-evidence-review-v3"
 
 BLIND_SPOTS = [
     {
@@ -62,9 +63,10 @@ EVIDENCE_GROUPS = (
     ("Signed declarations", ("PROVENANCE_INTEGRITY", "CONTENT_ORIGIN", "ACQUISITION_PATH", "MODIFICATION_HISTORY"),
      ("PROVENANCE_PRESENCE",)),
     ("Editable metadata", ("ACQUISITION_PATH", "MODIFICATION_HISTORY"), ("METADATA_DECLARED",)),
+    ("Generator traces in metadata", ("CONTENT_ORIGIN", "ACQUISITION_PATH"), ("GENERATOR_TRACE",)),
     ("Encoding and pixel structure", ("MODIFICATION_HISTORY",), ("FILE_STRUCTURAL", "JPEG_COEFFICIENT_CONTEXT")),
     ("Geometric correspondence", ("MODIFICATION_HISTORY",), ("REGION_CORRESPONDENCE",)),
-    ("CF-224 and its repeated views", ("CONTENT_ORIGIN",), ("MODEL_ORIGIN_SIGNAL", "PROCESSING_SENSITIVITY")),
+    ("Soko-786 and its repeated views", ("CONTENT_ORIGIN",), ("MODEL_ORIGIN_SIGNAL", "PROCESSING_SENSITIVITY")),
 )
 
 
@@ -188,15 +190,36 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
                 "example": "Hypothetical example: repeated windows on a building can match one another.",
                 "next_step": "Compare the paired regions against the earliest available copy. The method does not identify which region came first.",
             }
-        elif kind == "MODEL_ORIGIN_SIGNAL":
+        elif kind == "GENERATOR_TRACE":
+            traces = value.get("traces", [])
+            labels = sorted({t["label"] for t in traces})
             panel = {
-                "title": "CF-224 statistical response",
+                "title": "AI generator traces in metadata",
+                "weight": "STRONG_EDITABLE_DECLARATION" if value.get("generation_traces") else "CONTEXT_ONLY",
+                "scope": "Metadata containers of this file; pixel data is not searched",
+                "reference_ids": ["R4", "R7"],
+                "origin_relevance": "EDITABLE_GENERATIVE_DECLARATION" if traces else "NO_ORIGIN_CONCLUSION",
+                "meaning": (
+                    "The file carries: " + "; ".join(labels) + ". Camera capture does not write generation recipes "
+                    "or generator names, so these traces weigh strongly towards AI generation or editing."
+                    if traces else
+                    "No generation recipe, generator name or AI-source label was found. Sharing and re-export "
+                    "usually strip these entries, so their absence says little."
+                ),
+                "alternative_view": "Metadata can be copied onto a camera photo or removed from a generated image.",
+                "example": "Hypothetical example: a generated PNG keeps its prompt and seed until it is uploaded to a social network.",
+                "next_step": "Ask the provider for the original export and the generator account or project it came from.",
+            }
+        elif kind == "MODEL_ORIGIN_SIGNAL":
+            band = detector_band(value.get("sigmoid_score"))
+            panel = {
+                "title": "Soko-786 statistical response",
                 "weight": "EXPERIMENTAL_SIGNAL",
                 "scope": "This checkpoint's response to this input and processor",
                 "reference_ids": ["R2", "R3", "R6", "R8", "R9"],
                 "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
-                "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. A logit is the model response before scaling; sigmoid maps it monotonically onto 0 to 1. Higher values are more synthetic-like for this model. Neither value is a calibrated probability that the image is AI generated.",
-                "alternative_view": "Unseen generators may evade a detector, and genuine images from unfamiliar sources or processing pipelines may trigger a response. No validated decision threshold is applied here.",
+                "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. Higher values are more synthetic-like for the unchanged OwensLab commfor-224 classifier, shown in the app as Soko-786. Operating band: {(band or 'unavailable').lower()} (strong at 0.85 or above, elevated from 0.60, weak from 0.40). Bands come from a development stress test, where camera copies rarely reached 0.60; the score is not a calibrated probability that the image is AI generated.",
+                "alternative_view": "Unseen generators, JPEG compression and resizing often lower the score of generated images, so a low score does not indicate a camera photo. Added noise produced the few camera false alarms observed in development.",
                 "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
                 "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",
             }

@@ -90,7 +90,16 @@ class EvidenceStore:
         return self.root / "previews" / f"{evidence_id}.jpg"
 
     def finalize(
-        self, temporary: Path, digest: str, size: int, media_type: str, token: str, key: str | None
+        self,
+        temporary: Path,
+        digest: str,
+        size: int,
+        media_type: str,
+        token: str,
+        key: str | None,
+        *,
+        max_expires_at: float | None = None,
+        temporary_owner_id: str | None = None,
     ) -> dict:
         preview_temp = self.root / "quarantine" / f"{uuid4().hex}.preview"
         try:
@@ -135,8 +144,21 @@ class EvidenceStore:
                 )
             now, evidence_id = time.time(), str(uuid4())
             expires = now + self.settings.token_hours * 3600
+            if max_expires_at is not None:
+                expires = min(expires, max_expires_at)
+            if expires <= now:
+                raise DomainError(
+                    401, "TEMPORARY_WORKSPACE_EXPIRED", "The temporary workspace has expired."
+                )
             preview_digest = digest_bytes(preview_temp.read_bytes())
             with self.database.transaction() as db:
+                if temporary_owner_id and not db.execute(
+                    "SELECT 1 FROM temporary_workspaces WHERE owner_id=? AND expires_at>?",
+                    (temporary_owner_id, now),
+                ).fetchone():
+                    raise DomainError(
+                        401, "TEMPORARY_WORKSPACE_EXPIRED", "The temporary workspace has expired."
+                    )
                 if key:
                     existing = db.execute(
                         "SELECT * FROM evidence WHERE token_hash=? AND upload_key=?",
@@ -181,6 +203,11 @@ class EvidenceStore:
                         expires,
                     ),
                 )
+                if temporary_owner_id:
+                    db.execute(
+                        "INSERT INTO temporary_evidence VALUES (?,?)",
+                        (temporary_owner_id, evidence_id),
+                    )
                 db.execute(
                     "INSERT INTO audit_events(object_id,action,at) VALUES (?,?,?)",
                     (evidence_id, "EVIDENCE_ACCEPTED", now),

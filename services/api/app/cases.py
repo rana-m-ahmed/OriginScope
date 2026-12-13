@@ -108,6 +108,11 @@ def attach(database, case_id, owner_id, body):
         ):
             raise DomainError(429, "ATTACHMENT_LIMIT", "A local case supports at most 100 attachments.")
         until = time.time() + body.retain_days * 86400
+        temporary = db.execute(
+            "SELECT expires_at FROM temporary_workspaces WHERE owner_id=?", (owner_id,)
+        ).fetchone()
+        if temporary:
+            until = min(until, temporary["expires_at"])
         db.execute(
             "INSERT INTO case_evidence VALUES (?,?,?,?) ON CONFLICT(case_id,evidence_id) DO UPDATE SET retain_until=excluded.retain_until",
             (case_id, evidence["evidence_id"], until, time.time()),

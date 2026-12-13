@@ -8,6 +8,7 @@ from uuid import uuid4
 from services.worker.forensics.container import RECIPE as CONTAINER_RECIPE
 from services.worker.forensics.deep_cpu import installed
 from services.worker.forensics.engine_cpu import METHODS
+from services.worker.forensics.generator_traces import RECIPE as TRACE_RECIPE
 from services.worker.forensics.stability import LINEAGE_RECIPE_ID
 from services.worker.forensics.technical import EXPOSURE_RECIPE
 
@@ -18,16 +19,17 @@ from .forensic_policy import snapshot as forensic_snapshot
 from .interpretation import evidence_groups, review
 from .model_registry import INFERENCE_RUNTIME, qualification
 from .origin_summary import summarize_origin
+from .verdict import LEGACY_POLICY_ID, verdict
 from .verdict import POLICY_ID as VERDICT_POLICY
-from .verdict import verdict
 
-STAGES = ("integrity", "container", "metadata", "c2pa", "technical", "cf224")
+STAGES = ("integrity", "container", "metadata", "generator_traces", "c2pa", "technical", "cf224")
 CONFIG = {
-    "pipeline": "quick-v7",
+    "pipeline": "quick-v8",
     "policy": "evidence-separation-v1",
     "stages": STAGES,
     "technical_recipe": EXPOSURE_RECIPE,
     "container_recipe": CONTAINER_RECIPE,
+    "generator_traces_recipe": TRACE_RECIPE,
 }
 CONFIG_SHA = hashlib.sha256(json.dumps(CONFIG, sort_keys=True).encode()).hexdigest()
 
@@ -36,12 +38,15 @@ def models(settings) -> list[ModelCard]:
     pinned = qualification(settings)
     return [
         ModelCard(
-            model_id="commfor-224",
+            model_id="soko-786",
             status="QUALIFIED_LOCAL_ASSET" if pinned else "BLOCKED_EXTERNAL_MODEL",
             source="https://huggingface.co/OwensLab/commfor-model-224",
-            reason="CPU float32 implementation parity passed; no calibrated origin decision. Worker runtime required."
-            if pinned
-            else "Enable only after official checkpoint, processor and golden parity are qualified.",
+            reason="Soko-786 is the product display name for the unchanged OwensLab commfor-224 checkpoint. "
+            + (
+                "CPU float32 implementation parity passed; no calibrated origin decision. Worker runtime required."
+                if pinned
+                else "Enable only after the official checkpoint, processor and golden parity are qualified."
+            ),
             weights_sha256=pinned["weights_sha256"] if pinned else None,
             processor_sha256=pinned["processor_sha256"] if pinned else None,
             score_direction=pinned["score_direction"] if pinned else None,
@@ -155,10 +160,14 @@ def get_analysis(database, analysis_id: str, token: str) -> Analysis:
                 "SELECT payload FROM findings WHERE analysis_id=? ORDER BY rowid", (analysis_id,)
             )
         ]
+        config_row = db.execute(
+            "SELECT payload FROM analysis_configs WHERE analysis_id=?", (analysis_id,)
+        ).fetchone()
+    policy = json.loads(config_row[0]).get("verdict_policy", LEGACY_POLICY_ID) if config_row else LEGACY_POLICY_ID
     # Only completed observations become claims; blocked channels cannot become negative findings.
     claims = [Claim(text=f.summary, finding_ids=[f.finding_id]) for f in findings]
     observations = [f.model_dump() for f in findings]
-    decision = verdict(observations, row["status"])
+    decision = verdict(observations, row["status"], policy)
     evidence_review = review(observations, stages)
     evidence_review.update(
         headline=decision.title, conclusion=decision.explanation, conclusion_finding_ids=decision.finding_ids

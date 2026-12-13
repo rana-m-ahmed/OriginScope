@@ -6,14 +6,27 @@ import { ensure, message, unwrap, verifiedDownload } from "./workspace-utils";
 import CaseAnalysis from "./case-analysis";
 import BenchmarkManager from "./benchmark-manager";
 import CaseImageControls from "./case-image-controls";
+import Icon from "./icons";
 import ConfirmAction from "./confirm-action";
 import DownloadFeedback from "./download-feedback";
 import { OpenReport } from "./report-access";
+import { useWorkspaceSession } from "./workspace-session";
 
 type Case = components["schemas"]["CaseInfo"];
 type Summary = components["schemas"]["CaseSummary"];
 type Note = components["schemas"]["CaseNote"];
 type Report = components["schemas"]["ReportInfo"];
+const readable: Record<string, string> = {
+  QUEUED: "Waiting",
+  RUNNING: "In progress",
+  COMPLETED: "Complete",
+  PARTIAL: "Partially complete",
+  FAILED: "Failed",
+  CANCELLED: "Cancelled",
+  READY: "Ready",
+};
+const when = (seconds: number) =>
+  new Date(seconds * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
 
 export default function CaseManager({
   token,
@@ -250,6 +263,8 @@ function CaseDetail({
   onChanged: () => Promise<void>;
   onLoaded: (value: Case) => void;
 }) {
+  const { session } = useWorkspaceSession();
+  const maxRetainDays = session?.kind === "TEMPORARY" ? 1 : 30;
   const [data, setData] = useState<Case | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -331,7 +346,13 @@ function CaseDetail({
   }
   async function attach(event: React.FormEvent) {
     event.preventDefault();
-    if (!file || !consent || !Number.isInteger(days) || days < 1 || days > 30)
+    if (
+      !file ||
+      !consent ||
+      !Number.isInteger(days) ||
+      days < 1 ||
+      days > maxRetainDays
+    )
       return;
     if (file.size > 20 * 1024 * 1024) {
       setNotice("The image limit is 20 MiB.");
@@ -414,9 +435,9 @@ function CaseDetail({
             Refresh case and history
           </button>
         </div>
-        <p>
-          {data.evidence.length}{" "}
-          {data.evidence.length === 1 ? "image" : "images"}
+        <p className="case-meta">
+          {data.evidence.length} {data.evidence.length === 1 ? "image" : "images"} · {data.notes.length}{" "}
+          {data.notes.length === 1 ? "note" : "notes"} · revision {data.version}
         </p>
         <DownloadFeedback message={notice} sha256={digest} />
         <nav className="section-nav" aria-label="Case sections">
@@ -428,7 +449,7 @@ function CaseDetail({
           ].map(([id, label]) => (
             <button
               type="button"
-              className="secondary"
+              className="segment"
               key={id}
               aria-pressed={view === id}
               onClick={() => setView(id)}
@@ -461,12 +482,16 @@ function CaseDetail({
                 uploadIntent.current = null;
               }}
             />
-            <label htmlFor="retention">Retain for days (1–30)</label>
+            <label htmlFor="retention">
+              {session?.kind === "TEMPORARY"
+                ? "Retain for days (up to 1)"
+                : "Retain for days (1–30)"}
+            </label>
             <input
               id="retention"
               type="number"
               min={1}
-              max={30}
+              max={maxRetainDays}
               value={days}
               disabled={busy}
               onChange={(e) => setDays(Number(e.target.value))}
@@ -500,15 +525,22 @@ function CaseDetail({
             />
             Use Deep processing sensitivity for new analyses (maximum 8 MP)
           </label>
-          {data.evidence.map((image) => (
+          {data.evidence.length > 0 && <h3 className="list-title">Images in this case</h3>}
+          {data.evidence.map((image, index) => (
             <article className="evidence-item" key={image.evidence_id}>
-              <h3>
-                {image.media_type} · {image.width} × {image.height}
-              </h3>
-              <p className="hash">{image.sha256}</p>
-              <p>
-                Case access until{" "}
-                {new Date(image.retain_until * 1000).toLocaleString()}.
+              <div className="evidence-item-head">
+                <span className="evidence-index" aria-hidden="true">
+                  <Icon name="image" />
+                </span>
+                <div>
+                  <h3>
+                    Image {index + 1} · {image.media_type.replace("image/", "").toUpperCase()} · {image.width} × {image.height}
+                  </h3>
+                  <p className="muted">Retained until {when(image.retain_until)}</p>
+                </div>
+              </div>
+              <p className="hash" title="Original SHA-256">
+                {image.sha256}
               </p>
               <CaseImageControls
                 caseId={caseId}
@@ -606,9 +638,9 @@ function CaseDetail({
               onChange={(e) => setNoteEvidence(e.target.value)}
             >
               <option value="">Whole case</option>
-              {data.evidence.map((image) => (
+              {data.evidence.map((image, index) => (
                 <option key={image.evidence_id} value={image.evidence_id}>
-                  {image.evidence_id}
+                  Image {index + 1} · {image.media_type.replace("image/", "").toUpperCase()} · {image.width} × {image.height}
                 </option>
               ))}
             </select>
@@ -644,23 +676,31 @@ function CaseDetail({
             >
               Load history
             </button>
-            <ul>
-              {runs.map((run) => (
-                <li key={run.analysis_id}>
-                  <button
-                    className="secondary"
-                    onClick={() => setAnalysisId(run.analysis_id)}
-                  >
-                    Open analysis {run.analysis_id.slice(0, 8)}
-                  </button>{" "}
-                  {run.status}
-                </li>
-              ))}
+            <ul className="history-list">
+              {runs.map((run) => {
+                const image = data.evidence.findIndex((item) => item.evidence_id === run.evidence_id);
+                return (
+                  <li key={run.analysis_id}>
+                    <span className="history-copy">
+                      <strong>Analysis of {image >= 0 ? `image ${image + 1}` : "a detached image"}</strong>
+                      <small>
+                        {when(run.created_at)} · <span className={`status-text status-${run.status.toLowerCase()}`}>{readable[run.status] ?? run.status}</span>
+                      </small>
+                    </span>
+                    <button className="secondary button-sm" onClick={() => setAnalysisId(run.analysis_id)}>
+                      Open analysis<span className="sr-only"> from {when(run.created_at)}</span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
-            <ul>
+            <ul className="history-list">
               {reports.map((report) => (
                 <li key={report.report_id}>
-                  Report revision {report.version}: {report.status}{" "}
+                  <span className="history-copy">
+                    <strong>Report revision {report.version}</strong>
+                    <small className={`status-text status-${report.status.toLowerCase()}`}>{readable[report.status] ?? report.status}</small>
+                  </span>{" "}
                   {report.status === "READY" && (
                     <>
                       <OpenReport id={report.report_id} token={token}>

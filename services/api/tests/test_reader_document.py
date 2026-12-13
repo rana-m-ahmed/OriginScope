@@ -46,6 +46,20 @@ def test_document_requires_ready_authorized_report_and_matches_frozen_json(clien
     ):
         assert item["finding_ids"] and set(item["finding_ids"]) <= ids
         assert item["reference_ids"] and set(item["reference_ids"]) <= refs
+    checked = set()
+    for check in value["document"]["checks"]:
+        assert set(check["finding_ids"]) <= ids
+        assert set(check["reference_ids"]) <= refs
+        if check["status"] == "COMPLETED":
+            assert check["finding_ids"]
+            checked.update(check["finding_ids"])
+    assert checked == ids
+    detector_check = next(row for row in value["document"]["checks"] if row["check_key"] == "cf224")
+    assert detector_check["title"] == "Soko-786 AI detector"
+    assert detector_check["status"] == "UNSUPPORTED"
+    assert "not available" in detector_check["result"]
+    assert value["document"]["policy"] == "investigation-reader-v8"
+    assert not detector_check["finding_ids"]
     assert receipt["access_token"] not in response.text
     before = response.content
     with app.state.database.transaction() as db:
@@ -181,7 +195,9 @@ def test_archived_cf224_result_is_printed_without_turning_into_an_origin_decisio
     snapshot = json.loads(archive.read_bytes())
     snapshot.update(schema_version="report-v11", reader_policy="investigation-reader-v5")
     analysis = snapshot["analysis"]
-    analysis["assessment"]["verdict"] = verdict(analysis["findings"], analysis["status"]).model_dump()
+    analysis["assessment"]["verdict"] = verdict(
+        analysis["findings"], analysis["status"], "origin-verdict-v1"
+    ).model_dump()
     snapshot["review"] = review(analysis["findings"], analysis["stages"])
     signal = next(f for f in analysis["findings"] if f["claim_type"] == "MODEL_ORIGIN_SIGNAL")
     score = f"{signal['value']['sigmoid_score']:.6g}"
@@ -194,6 +210,50 @@ def test_archived_cf224_result_is_printed_without_turning_into_an_origin_decisio
     snapshot["reader_document"] = document.model_dump()
     page = PdfReader(io.BytesIO(render_pdf(snapshot, "0" * 64))).pages[0]
     assert f"Model response {score}" in " ".join(page.extract_text().split())
+
+
+def test_current_report_lists_each_check_and_preserves_the_detector_outcome():
+    from pathlib import Path
+
+    from services.api.app.interpretation import review
+    from services.api.app.verdict import verdict
+
+    archive = (
+        Path(__file__).resolve().parents[3] / "docs/implementation_reports/sample-consumer-report/report.json"
+    )
+    snapshot = json.loads(archive.read_bytes())
+    snapshot.update(schema_version="report-v11", reader_policy="investigation-reader-v7")
+    analysis = snapshot["analysis"]
+    analysis["assessment"]["verdict"] = verdict(analysis["findings"], analysis["status"]).model_dump()
+    snapshot["review"] = review(analysis["findings"], analysis["stages"])
+    snapshot["reader_document"] = build_document(snapshot).model_dump()
+
+    document = snapshot_document(snapshot)
+    assert [row.check_key for row in document.checks] == [
+        stage["name"] for stage in analysis["stages"]
+    ]
+    signal = next(f for f in analysis["findings"] if f["claim_type"] == "MODEL_ORIGIN_SIGNAL")
+    score = f"{signal['value']['sigmoid_score']:.6g}"
+    detector_check = next(row for row in document.checks if row.check_key == "cf224")
+    assert detector_check.status == "COMPLETED"
+    assert detector_check.finding_ids == [signal["finding_id"]]
+    assert score in detector_check.result
+
+    reader = PdfReader(io.BytesIO(render_pdf(snapshot, "0" * 64)))
+    text = " ".join(page.extract_text() for page in reader.pages)
+    assert "Requested checks" in text
+    assert "CF-224 AI detector" in text
+    assert score in text
+
+
+def test_reader_v6_snapshots_keep_their_frozen_projection(client, app):
+    _, _, _, snapshot = ready(client, app)
+    snapshot["reader_policy"] = "investigation-reader-v6"
+    snapshot["reader_document"] = build_document(snapshot).model_dump()
+    document = snapshot_document(snapshot)
+    assert document.policy == "investigation-reader-v6"
+    assert document.checks == []
+    assert "0.60 or above" in document.decision_policy
 
 
 def test_oriented_pair_projects_to_the_same_display_regions():

@@ -1,7 +1,7 @@
 import pytest
 
 from services.api.app.origin_summary import summarize_origin
-from services.api.app.verdict import verdict
+from services.api.app.verdict import LEGACY_POLICY_ID, verdict
 
 from .test_interpretation import finding
 
@@ -14,7 +14,7 @@ def test_origin_headline_requires_intact_trusted_creation_and_abstains_on_confli
     integrity = finding("BYTE_INTEGRITY", {}, identifier="integrity")
 
     def result(items, status="COMPLETED"):
-        return summarize_origin(items, status, verdict(items, status).model_dump())
+        return summarize_origin(items, status, verdict(items, status, LEGACY_POLICY_ID).model_dump())
 
     assert result([created, integrity]).title == "AI detected"
     assert result([created, integrity]).finding_ids == ["signed"]
@@ -74,7 +74,7 @@ def test_invalid_or_unavailable_credentials_never_decide_origin(validation):
     assert verdict([declaration("trainedAlgorithmicMedia", validation=validation)]).code == "INCONCLUSIVE"
 
 
-def test_pending_untrusted_camera_and_unvalidated_scores_abstain():
+def test_legacy_policy_pending_untrusted_camera_and_scores_abstain():
     assert verdict([declaration("trainedAlgorithmicMedia")], "RUNNING").code == "PENDING"
     assert verdict([declaration("digitalCapture", trust="UNTRUSTED")]).code == "INCONCLUSIVE"
     for score in (0, 0.01, 0.5, 0.99, 1):
@@ -82,12 +82,13 @@ def test_pending_untrusted_camera_and_unvalidated_scores_abstain():
             [
                 finding("MODEL_ORIGIN_SIGNAL", {"sigmoid_score": score, "raw_logit": 100}),
                 finding("METADATA_DECLARED", {"fields": {}}, identifier="metadata"),
-            ]
+            ],
+            policy=LEGACY_POLICY_ID,
         )
         assert result.code == "INCONCLUSIVE" and result.finding_ids == []
 
 
-def test_editing_wins_over_camera_and_editable_ai_stays_unverified():
+def test_legacy_policy_editing_wins_over_camera_and_editable_ai_stays_unverified():
     result = verdict(
         [
             declaration("digitalCapture", identifier="camera"),
@@ -100,7 +101,7 @@ def test_editing_wins_over_camera_and_editable_ai_stays_unverified():
         {"fields": {"XMP:DigitalSourceType": PREFIX + "trainedAlgorithmicMedia"}},
         identifier="tag",
     )
-    result = verdict([declaration("digitalCapture"), editable])
+    result = verdict([declaration("digitalCapture"), editable], policy=LEGACY_POLICY_ID)
     assert result.code == "AI_USE_UNVERIFIED" and result.finding_ids == ["tag"]
     assert verdict([declaration("trainedAlgorithmicMedia", trust="UNTRUSTED")]).signer_trust == "UNTRUSTED"
     assert verdict([declaration("digitalCapture?fake=1")]).code == "INCONCLUSIVE"

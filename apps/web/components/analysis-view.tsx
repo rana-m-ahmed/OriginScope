@@ -3,17 +3,20 @@ import type { components } from "../../../packages/contracts/schema";
 import CorrespondenceView from "./correspondence-view";
 import JpegGridView from "./jpeg-grid-view";
 import VerdictCard from "./verdict-card";
+import EvidenceChannels from "./evidence-channels";
+import Icon from "./icons";
 
 type Analysis = components["schemas"]["Analysis"];
 const names: Record<string, string> = {
   integrity: "Original file fingerprint",
   container: "File type and dimensions",
   metadata: "Camera and software information",
+  generator_traces: "AI generator traces",
   c2pa: "Signed image history",
   technical: "Pixel and processing context",
   jpeg_coefficients: "JPEG coefficient research",
   copy_move: "Geometric correspondence research",
-  cf224: "Experimental detector",
+  cf224: "Soko-786 model signal",
   stability: "Processing sensitivity",
 };
 const statuses: Record<string, string> = {
@@ -46,30 +49,42 @@ export default function AnalysisView({ analysis, preview }: { analysis: Analysis
     : gridStatus === "UNSUPPORTED" ? "Earlier JPEG grid could not be measured" : null;
   return (
     <>
-      <div className="row">
+      <div className="analysis-head">
         <h2>{pending ? "Following the evidence" : "Your findings"}</h2>
-        <p className="status-chip" role="status">
+        <p className={`status-chip status-${analysis.status.toLowerCase()}`} role="status">
           {statuses[analysis.status]}
         </p>
       </div>
       {pending && (
-        <>
-          <label htmlFor={`progress-${analysis.analysis_id}`}>
-            Checks finished
-          </label>
-          <progress
-            id={`progress-${analysis.analysis_id}`}
-            max={analysis.stages.length}
-            value={completed}
-          />
-          <p>
-            {completed} of {analysis.stages.length} checks finished. You can
-            keep this page open while the worker processes your image.
-          </p>
-        </>
+        <div className="stage-progress">
+          <div className="stage-progress-head">
+            <label htmlFor={`progress-${analysis.analysis_id}`}>Checks finished</label>
+            <span className="tabular">
+              {completed} of {analysis.stages.length}
+            </span>
+          </div>
+          <progress id={`progress-${analysis.analysis_id}`} max={analysis.stages.length} value={completed} />
+          <ol className="stage-checklist">
+            {analysis.stages.map((stage) => {
+              const done = !["QUEUED", "RUNNING"].includes(stage.status);
+              return (
+                <li key={stage.name} data-state={stage.status.toLowerCase()}>
+                  <span className="stage-mark" aria-hidden="true">
+                    {stage.status === "COMPLETED" ? <Icon name="check" size={14} /> : stage.status === "RUNNING" ? <span className="spinner" /> : done ? <Icon name="minus" size={14} /> : null}
+                  </span>
+                  <span>{names[stage.name] || stage.name}</span>
+                  <small>{statuses[stage.status] || stage.status}</small>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="muted">Keep this page open while the local worker processes your image. Unfinished checks are not evidence either way.</p>
+        </div>
       )}
       <VerdictCard assessment={analysis.assessment} />
-      <details open={pending}>
+      {!pending && <EvidenceChannels analysis={analysis} />}
+      {!pending && <h3 className="details-title">Details and records</h3>}
+      <details>
         <summary>Check progress and availability</summary>
         <ul className="stages">
           {analysis.stages.map((stage) => (

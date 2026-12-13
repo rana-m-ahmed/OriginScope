@@ -104,5 +104,7 @@ def test_references_examples_and_gaps_are_explicit_and_non_mutating():
     assert all(p["finding_ids"] for p in result["panels"])
     assert any(g["method"] == "stability" for g in result["coverage_gaps"])
     assert result["panels"][0]["weight"] == "EXPERIMENTAL_SIGNAL"
+    assert result["policy_id"] == "human-evidence-review-v3"
+    assert result["panels"][0]["title"] == "Soko-786 statistical response"
     assert "calibrated probability" in result["panels"][0]["meaning"]
     assert "0.99%" not in result["panels"][0]["meaning"]

@@ -1,5 +1,30 @@
 # Architecture as built
 
+## Soko-786 identity and temporary workspaces, 2026-12-13
+
+The app-facing model identifier and new-product copy use `soko-786`. This is a display alias for the unchanged
+OwensLab `commfor-224` checkpoint, not a new model or training claim; source identity, weights, license and internal
+method identifiers remain technical provenance. New reports freeze this name in `report-v12` and
+`investigation-reader-v8`; published older projections retain their original presentation.
+
+`POST /v1/session/temporary` creates a server-backed owner without an administrator key. The server stores only
+the owner-key digest and issues an HttpOnly, SameSite Strict cookie; the session-bound CSRF token stays in memory.
+Creation is restricted to the local web origins and capped at 100 active temporary workspaces. Temporary sessions
+have an absolute 24-hour expiry, independent of idle activity. Their evidence grants cannot outlive the session;
+ending or expiring a workspace revokes its upload capabilities and reconciles unshared originals while preserving
+evidence with other live grants. Existing cases, notes, reports and evaluation flows work within the temporary
+owner. Persistent administrator-issued workspaces remain available.
+
+## Complete requested-check report, 2026-12-01
+
+New `report-v11` snapshots freeze `investigation-reader-v7`. The shared reader projection lists every
+requested stage with its actual state and result, linking completed checks to finding and reference IDs.
+Unavailable, failed and unfinished checks are not presented as negative evidence. CF-224's measured response
+is explicit and remains distinct from an origin probability; its v2 development bands and low-score limitation
+are described in the report. Web and PDF render the same checklist. Reader policies v1-v6 retain their
+historical projections and layouts. See REQUESTED_CHECKS_REPORT_RECEIPT_20261201.md for implementation and
+verification evidence.
+
 ## Shared visual reader and flowing PDF, 2026-11-18
 
 New report-v6 snapshots freeze investigation-reader-v1 documents. `report_document.py` projects

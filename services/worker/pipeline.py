@@ -66,6 +66,9 @@ class Worker:
         return row is not None and row["lease_until"] > time.time()
 
     def process_one(self) -> bool:
+        from services.api.app.sessions import cleanup_expired_temporary
+
+        cleanup_expired_temporary(self.database)
         self.store.reconcile()
         from services.worker.benchmarks.jobs import process_one as benchmark_one
         from services.worker.reporting.jobs import process_one
@@ -278,6 +281,41 @@ class Worker:
                     ],
                 ),
             )
+        if name == "generator_traces":
+            from .forensics.generator_traces import RECIPE
+
+            if config.get("generator_traces_recipe") != RECIPE:
+                return "UNSUPPORTED", "GENERATOR_TRACE_RECIPE_UNAVAILABLE", None
+            path = self.store.original(evidence["sha256"])
+            with path.open("rb") as handle:
+                if hashlib.file_digest(handle, "sha256").hexdigest() != evidence["sha256"]:
+                    return "ERROR", "CHECKSUM_MISMATCH", None
+            value = json.loads(run_bounded(
+                [sys.executable, "-m", "services.worker.forensics.generator_traces", str(path)],
+                timeout=10, max_output=64 * 1024,
+            ))
+            found = value["generation_traces"] or value["editing_traces"]
+            return "COMPLETED", None, Finding(
+                finding_id=str(uuid5(NAMESPACE_URL, f"{analysis_id}/{name}/{config_sha}")),
+                analysis_id=analysis_id,
+                evidence_id=evidence["evidence_id"],
+                channel="metadata",
+                claim_type="GENERATOR_TRACE",
+                method_id="generator-traces",
+                method_version=RECIPE,
+                input_original_sha256=evidence["sha256"],
+                method_configuration_sha256=config_sha,
+                observed_at=time.time(),
+                summary=(
+                    f"Found {len(value['traces'])} AI generator trace(s) in the file's metadata."
+                    if found else "No AI generator recipe, name or AI-source label was found in the file's metadata."
+                ),
+                value=value,
+                limitations=[
+                    "Metadata traces are editable declarations; they can be removed, copied or forged.",
+                    "Absence of traces is common for generated images that were exported, shared or screenshotted.",
+                ],
+            )
         if name == "stability":
             if not config.get("cf224_enabled"):
                 return "UNSUPPORTED", "MODEL_NOT_QUALIFIED", None
@@ -328,7 +366,7 @@ class Worker:
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),
-                    summary="CF-224 was evaluated on bounded derived copies to measure processing sensitivity, not tampering or origin.",
+                    summary="Soko-786, the app display name for the unchanged OwensLab commfor-224 classifier, was evaluated on bounded derived copies to measure processing sensitivity, not tampering or origin.",
                     value=value,
                     limitations=[
                         "Four views represent one source image, not four independent detector votes."
@@ -454,7 +492,7 @@ class Worker:
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),
-                    summary="CF-224 produced an experimental model signal; no calibrated origin decision is available.",
+                    summary="Soko-786, the app display name for the unchanged OwensLab commfor-224 classifier, scored this image. The origin verdict applies development operating bands to this score; it is not a calibrated probability.",
                     value={
                         **asdict(result),
                         **asdict(self.cf224.describe()),

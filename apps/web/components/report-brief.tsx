@@ -3,6 +3,17 @@ import ReportChart from "./report-charts";
 
 type View = components["schemas"]["ReportReadView"];
 type Evidence = components["schemas"]["ReaderEvidence"];
+type Check = components["schemas"]["ReaderCheck"];
+
+const checkStatus: Record<Check["status"], string> = {
+  QUEUED: "Not started",
+  RUNNING: "In progress",
+  COMPLETED: "Completed",
+  UNSUPPORTED: "Unavailable",
+  NOT_APPLICABLE: "Not applicable",
+  ERROR: "Could not complete",
+  CANCELLED: "Cancelled",
+};
 
 export default function ReportBrief({
   view,
@@ -16,6 +27,11 @@ export default function ReportBrief({
   onEvidence: (item: Evidence) => void;
 }) {
   const doc = view.document;
+  const checks = doc.checks ?? [];
+  const hasChecks =
+    ["investigation-reader-v7", "investigation-reader-v8"].includes(
+      doc.policy,
+    ) && checks.length > 0;
   const detector = doc.evidence.find(
     (item) => item.evidence_key === "detector",
   );
@@ -103,6 +119,7 @@ export default function ReportBrief({
       <nav className="brief-index" aria-label="Report sections">
         <a href="#evidence">Findings</a>
         <a href="#detector">AI detector</a>
+        {hasChecks && <a href="#checks">Requested checks</a>}
         <a href="#measurements">Measurements</a>
         <a href="#sources">Sources</a>
       </nav>
@@ -141,7 +158,16 @@ export default function ReportBrief({
         >
           <div className="brief-model">
             <h2 id="brief-model">AI detector</h2>
-            <div className="brief-model-id">CF-224</div>
+            <div className="brief-model-id">
+              {doc.policy === "investigation-reader-v8" ? "Soko-786" : "CF-224"}
+            </div>
+            {doc.policy === "investigation-reader-v8" && (
+              <p>
+                App display name for the unchanged OwensLab commfor-224
+                classifier. No separately trained Soko-786 checkpoint is
+                installed.
+              </p>
+            )}
             <strong>{detector?.status ?? doc.detector_status}</strong>
             <p>
               {detector
@@ -160,6 +186,46 @@ export default function ReportBrief({
           </div>
         </aside>
       </div>
+      {hasChecks && (
+        <section id="checks" className="brief-section" aria-labelledby="brief-checks">
+          <h2 id="brief-checks">Requested checks</h2>
+          <p>
+            Each row shows what happened. An unavailable or unfinished check is
+            not evidence for or against AI origin.
+          </p>
+          <ol className="brief-checks">
+            {checks.map((check) => {
+              const findingIds = check.finding_ids ?? [];
+              const referenceIds = check.reference_ids ?? [];
+              return (
+                <li key={check.check_key}>
+                  <div className="brief-check-heading">
+                    <h3>{check.title}</h3>
+                    <strong>{checkStatus[check.status]}</strong>
+                  </div>
+                  <p>{check.result}</p>
+                  {(findingIds.length > 0 ||
+                    referenceIds.length > 0 ||
+                    check.reason_code) && (
+                    <details>
+                      <summary>Evidence links and technical status</summary>
+                      {!!findingIds.length && (
+                        <p>Completed finding IDs: {findingIds.join(", ")}</p>
+                      )}
+                      {!!referenceIds.length && (
+                        <p>Sources: {referenceIds.join(", ")}</p>
+                      )}
+                      {check.reason_code && (
+                        <p>Technical status: {check.reason_code}</p>
+                      )}
+                    </details>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
       <section id="measurements" className="brief-section">
         <h2>Image measurements</h2>
         {exhibits.map((item) => (

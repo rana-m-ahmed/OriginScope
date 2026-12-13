@@ -60,6 +60,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app):
+        from .sessions import cleanup_expired_temporary
+
+        cleanup_expired_temporary(database)
         await asyncio.to_thread(store.reconcile)
         yield
 
@@ -70,9 +73,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         responses={401: {"model": Problem}, 404: {"model": Problem}, 422: {"model": Problem}},
     )
     app.state.database, app.state.store, app.state.settings = database, store, settings
+    from .sessions import COOKIE, owner_for_session
     from .sessions import router as session_router
 
-    app.include_router(session_router(database))
+    app.include_router(session_router(database, store))
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
@@ -178,6 +182,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if request.headers.get("authorization")
             else secrets.token_urlsafe(32)
         )
+        temporary_expiry = None
+        temporary_owner_id = None
+        session_cookie = request.cookies.get(COOKIE)
+        if session_cookie:
+            with database.connect() as db:
+                session = owner_for_session(db, session_cookie)
+            if session and session["workspace_kind"] == "TEMPORARY":
+                temporary_expiry = session["temporary_expires_at"]
+                temporary_owner_id = session["owner_id"]
         with database.connect() as db:
             from .evidence import token_digest
 
@@ -211,7 +224,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         handle.write(chunk)
                 handle.flush()
                 os.fsync(handle.fileno())
-            return await asyncio.to_thread(store.finalize, temp, digest.hexdigest(), size, media, token, key)
+            return await asyncio.to_thread(
+                store.finalize,
+                temp,
+                digest.hexdigest(),
+                size,
+                media,
+                token,
+                key,
+                max_expires_at=temporary_expiry,
+                temporary_owner_id=temporary_owner_id,
+            )
         except TimeoutError as exc:
             raise DomainError(408, "UPLOAD_TIMEOUT", "Upload exceeded its time budget.", True) from exc
         finally:

@@ -15,6 +15,7 @@ class SessionInfo(BaseModel):
     owner: OwnerInfo
     expires_at: float
     csrf_token: str
+    kind: Literal["OWNER", "TEMPORARY"]
 
 
 class CaseCreate(BaseModel):

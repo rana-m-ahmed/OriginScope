@@ -4,7 +4,102 @@ from .contracts import ReaderDocument
 from .origin_summary import summarize_origin
 from .report_findings import format_findings
 from .report_validation import validate_links
-from .verdict import verdict
+from .verdict import legacy_verdict as verdict
+
+CHECK_TITLES = {
+    "integrity": "Uploaded-file integrity",
+    "container": "File type and dimensions",
+    "metadata": "Camera and software details",
+    "generator_traces": "AI generator traces",
+    "c2pa": "Signed source history",
+    "technical": "Image measurements",
+    "cf224": "CF-224 AI detector",
+    "stability": "Detector processing comparison",
+    "jpeg_coefficients": "JPEG compression patterns",
+    "copy_move": "Repeated image areas",
+}
+CHECK_METHODS = {
+    "metadata": {"exiftool-allowlist"},
+    "generator_traces": {"generator-traces"},
+    "c2pa": {"c2pa-reader"},
+    "technical": {"bounded-raster-diagnostics"},
+    "cf224": {"commfor-224"},
+    "stability": {"cf224-processing-stability"},
+    "jpeg_coefficients": {"jpeg_coefficients"},
+    "copy_move": {"copy_move"},
+}
+INCOMPLETE_CHECK_RESULTS = {
+    "UNSUPPORTED": "This check was not available. It gives no evidence for or against image origin.",
+    "NOT_APPLICABLE": "This check does not apply to this file.",
+    "ERROR": "This check did not complete successfully.",
+    "CANCELLED": "This check was cancelled before it produced a result.",
+    "QUEUED": "This check had not started when the report was saved.",
+    "RUNNING": "This check was still running when the report was saved.",
+}
+
+
+def build_checks(analysis, evidence, review, policy):
+    findings = analysis["findings"]
+    finding_by_id = {finding["finding_id"]: finding for finding in findings}
+    evidence_by_finding = {
+        finding_id: row
+        for row in evidence
+        for finding_id in row["finding_ids"]
+    }
+    panel_by_finding = {
+        finding_id: panel
+        for panel in review["panels"]
+        for finding_id in panel["finding_ids"]
+    }
+    checks = []
+    represented = set()
+    for stage in analysis["stages"]:
+        methods = CHECK_METHODS.get(stage["name"], {stage["name"]})
+        linked = [finding for finding in findings if finding["method_id"] in methods]
+        finding_ids = [finding["finding_id"] for finding in linked]
+        represented.update(finding_ids)
+        if stage["status"] == "COMPLETED" and not finding_ids:
+            raise ValueError("COMPLETED_READER_CHECK_WITHOUT_FINDING")
+
+        result = INCOMPLETE_CHECK_RESULTS.get(stage["status"])
+        references = set()
+        if linked:
+            results = []
+            for finding in linked:
+                row = evidence_by_finding.get(finding["finding_id"])
+                panel = panel_by_finding.get(finding["finding_id"], {})
+                if row:
+                    results.append(row["status"] + ". " + row["interpretation"])
+                    references.update(row["reference_ids"])
+                elif panel.get("meaning"):
+                    results.append(panel["meaning"])
+                else:
+                    results.append(finding["summary"])
+                references.update(panel.get("reference_ids", []))
+            result = " ".join(results)
+            if not references:
+                raise ValueError("COMPLETED_READER_CHECK_WITHOUT_REFERENCE")
+        elif result is None:
+            result = "No completed finding was saved for this check."
+
+        checks.append(
+            {
+                "check_key": stage["name"],
+                "title": (
+                    "Soko-786 AI detector"
+                    if policy == "investigation-reader-v8" and stage["name"] == "cf224"
+                    else CHECK_TITLES.get(stage["name"], stage["name"].replace("_", " ").capitalize())
+                ),
+                "status": stage["status"],
+                "result": result,
+                "reason_code": stage.get("reason_code"),
+                "finding_ids": finding_ids,
+                "reference_ids": sorted(references),
+            }
+        )
+    if represented != set(finding_by_id):
+        raise ValueError("UNMAPPED_READER_FINDING")
+    return checks
 
 
 def build_document(snapshot):
@@ -12,11 +107,17 @@ def build_document(snapshot):
 
     analysis = snapshot["analysis"]
     policy = snapshot.get("reader_policy", "investigation-reader-v1")
-    revised = policy in ("investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4", "investigation-reader-v5")
+    revised = policy in (
+        "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4",
+        "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7",
+        "investigation-reader-v8",
+    )
+    current = policy == "investigation-reader-v6"
+    detector_v2 = policy in ("investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8")
     review = snapshot["review"]
     validate_links(
         analysis, review, require_references=True,
-        require_finding_identity=snapshot.get("schema_version") in ("report-v10", "report-v11"),
+        require_finding_identity=snapshot.get("schema_version") in ("report-v10", "report-v11", "report-v12"),
     )
     findings = analysis["findings"]
     by_claim = {f["claim_type"]: f for f in findings}
@@ -32,6 +133,9 @@ def build_document(snapshot):
         "AI_GENERATION_DECLARED": "AI generation declared",
         "CAMERA_CAPTURE_DECLARED": "Camera capture declared",
         "AI_USE_UNVERIFIED": "AI use needs verification",
+        "AI_GENERATION_LIKELY": "Likely AI-generated",
+        "AI_SIGNAL_REVIEW": "Possibly AI-generated",
+        "EVIDENCE_CONFLICT": "Conflicting evidence",
     }
     trust = {
         "TRUSTED_UNDER_POLICY": "Signer trusted under this policy",
@@ -175,7 +279,7 @@ def build_document(snapshot):
         )
     if technical:
         value = technical["value"]
-        show_crop = policy not in ("investigation-reader-v4", "investigation-reader-v5") or "MODEL_ORIGIN_SIGNAL" in by_claim
+        show_crop = policy not in ("investigation-reader-v4", "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8") or "MODEL_ORIGIN_SIGNAL" in by_claim
         if show_crop and (geometry := value.get("model_input_geometry")):
             region = geometry["encoded_region"]
             exhibits.append(
@@ -328,17 +432,58 @@ def build_document(snapshot):
                     "regions": windows,
                 },
             )
-    if policy in ("investigation-reader-v4", "investigation-reader-v5"):
+    if policy in ("investigation-reader-v4", "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8"):
         for row in evidence:
             if row["evidence_key"] == "editable-tags" and row["status"] == "0 selected fields":
                 row["status"] = "No selected tags found"
     detector_status = None
     decision_policy = None
-    if policy == "investigation-reader-v5":
-        decision_policy = (
-            "AI detected requires a verified record from a trusted signer that explicitly declares AI creation. "
-            "Conflicting or insufficient source evidence leaves the verdict Unclear. The model and image checks provide context."
-        )
+    if policy in ("investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8"):
+        if current:
+            decision_policy = (
+                "A trusted signed record decides first. Otherwise generator recipes or names in the file's metadata, "
+                "or a strong AI detector response (0.60 or above), mark the image Likely AI-generated. A weaker response "
+                "(0.40 to 0.60) asks for review. A low score never counts as proof of a camera photo."
+            )
+        elif policy == "investigation-reader-v8":
+            decision_policy = (
+                "A valid signed AI declaration is handled first; signer trust is shown separately. A trusted signed "
+                "camera record is checked against other AI clues. Otherwise, generator traces or an editable AI label "
+                "may support Likely AI-generated. A strong Soko-786 response (0.85 or above) may also support that result. "
+                "Soko-786 is the app display name for the unchanged OwensLab commfor-224 classifier; no separately "
+                "trained Soko-786 checkpoint is installed. From 0.60, the outcome depends on camera-style tags and "
+                "repeat views; some responses from 0.40 may prompt review. These development bands are not probabilities. "
+                "A low score never proves camera origin."
+            )
+        elif policy == "investigation-reader-v7":
+            decision_policy = (
+                "A valid signed AI declaration is handled first; signer trust is shown separately. A trusted signed "
+                "camera record is checked against other AI clues. Otherwise, generator traces or an editable AI label "
+                "may support Likely AI-generated. A strong CF-224 response (0.85 or above) may also support that result. "
+                "From 0.60, the outcome depends on camera-style tags and repeat views; some responses from 0.40 may prompt "
+                "review. These development bands are not probabilities. A low score never proves camera origin."
+            )
+        else:
+            decision_policy = (
+                "AI detected requires a verified record from a trusted signer that explicitly declares AI creation. "
+                "Conflicting or insufficient source evidence leaves the verdict Unclear. The model and image checks provide context."
+            )
+        traces = by_claim.get("GENERATOR_TRACE")
+        if detector_v2 and traces:
+            labels = sorted({t["label"] for t in traces["value"].get("traces", [])})
+            found = traces["value"].get("generation_traces", 0) > 0
+            add_evidence(
+                "generator-traces",
+                "AI generator traces",
+                "Generator traces found" if found else "AI editing label found" if labels else "No generator traces found",
+                "red" if found else "amber" if labels else "neutral",
+                ("Found: " + "; ".join(labels) + ".") if labels else "No generation recipe, generator name or AI label was found in the metadata.",
+                "Camera capture does not write these entries, so they weigh strongly towards AI use."
+                if labels else "Sharing and re-export usually remove these entries, so their absence says little.",
+                "Metadata can be copied onto a camera photo or removed from a generated image.",
+                traces,
+                ["R4", "R7"],
+            )
         detector_stage = next((s for s in analysis["stages"] if s["name"] == "cf224"), {})
         signal = by_claim.get("MODEL_ORIGIN_SIGNAL")
         if signal:
@@ -347,14 +492,29 @@ def build_document(snapshot):
             score = signal["value"]["sigmoid_score"]
             if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 1:
                 raise ValueError("REPORT_DETECTOR_RESPONSE_INVALID")
-            detector_status = "Experimental response recorded"
+            band = decision.get("detector_band") if detector_v2 else None
+            detector_status = {
+                "STRONG": "Strong AI response", "ELEVATED": "Elevated AI response",
+                "WEAK": "Weak AI response", "LOW": "Low AI response",
+            }.get(band, "Experimental response recorded")
             add_evidence(
                 "detector",
-                "AI detector",
+                "Soko-786 AI detector" if policy == "investigation-reader-v8" else "AI detector",
                 f"Model response {score:.6g} on a 0–1 scale",
-                "neutral",
-                "CF-224 measured the uploaded image. Higher responses indicate a stronger AI-generation signal from the model.",
-                "This score has no validated cutoff for deciding the origin of this image.",
+                "red" if band in ("STRONG", "ELEVATED") else "amber" if band == "WEAK" else "neutral",
+                (
+                    "Soko-786 is the app display name for the unchanged OwensLab commfor-224 classifier. "
+                    "Its higher responses indicate a stronger AI-generation signal; no separately trained Soko-786 "
+                    "checkpoint is installed."
+                    if policy == "investigation-reader-v8"
+                    else "CF-224 measured the uploaded image. Higher responses indicate a stronger AI-generation signal from the model."
+                ),
+                {
+                    "STRONG": "This response is in the strong band (0.85 or above). Camera images rarely reached it in development tests.",
+                    "ELEVATED": "This response is in the elevated band (0.60 to 0.85). Camera images rarely reached it in development tests.",
+                    "WEAK": "This response is in the weak band (0.40 to 0.60). It asks for review but does not flag the image alone.",
+                    "LOW": "A low response does not prove a camera photo. The detector misses many generated images.",
+                }.get(band, "This score has no validated cutoff for deciding the origin of this image."),
                 "Image processing can change the response. Compare the signed source history.",
                 signal,
                 ["R2", "R6"],
@@ -367,7 +527,16 @@ def build_document(snapshot):
                 "NOT_APPLICABLE": "Check does not apply",
             }.get(detector_stage.get("status"), "No completed model result")
         format_findings(evidence, by_claim)
-    used = {r for item in evidence + exhibits + measured for r in item["reference_ids"]}
+    checks = (
+        build_checks(analysis, evidence, review, policy)
+        if policy in ("investigation-reader-v7", "investigation-reader-v8")
+        else []
+    )
+    used = {
+        r
+        for item in evidence + exhibits + measured + checks
+        for r in item["reference_ids"]
+    }
     document = ReaderDocument.model_validate(
         {
             "policy": policy,
@@ -380,6 +549,7 @@ def build_document(snapshot):
             "next_step": next_step,
             "evidence": evidence,
             "exhibits": exhibits,
+            "checks": checks,
             "measurements": measured,
             "limitations": limitations,
             "references": sorted(
@@ -398,13 +568,15 @@ def validate_document(document, analysis):
     ids = {f["finding_id"] for f in analysis["findings"]}
     refs = {r.reference_id for r in document.references}
     for item in document.evidence + document.exhibits + document.measurements:
-        if (
-            not item.finding_ids
-            or not set(item.finding_ids) <= ids
-            or not item.reference_ids
-            or not set(item.reference_ids) <= refs
-        ):
+        if not item.finding_ids or not set(item.finding_ids) <= ids or not item.reference_ids or not set(item.reference_ids) <= refs:
             raise ValueError("UNRESOLVED_READER_EVIDENCE")
+    for check in document.checks:
+        if not set(check.finding_ids) <= ids or not set(check.reference_ids) <= refs:
+            raise ValueError("UNRESOLVED_READER_CHECK")
+    if document.policy in ("investigation-reader-v7", "investigation-reader-v8") and len(document.checks) != len(analysis["stages"]):
+        raise ValueError("INCOMPLETE_READER_CHECKS")
+    if any(check.status == "COMPLETED" and not check.finding_ids for check in document.checks):
+        raise ValueError("COMPLETED_READER_CHECK_WITHOUT_FINDING")
     if any(e.tone == "red" for e in document.evidence):
         decision = (
             analysis["assessment"].get("verdict")

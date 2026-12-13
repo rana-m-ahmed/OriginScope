@@ -24,7 +24,7 @@ from reportlab.platypus import (
 
 from services.api.app.interpretation import review as build_review
 from services.api.app.report_validation import validate_links
-from services.api.app.verdict import verdict as build_verdict
+from services.api.app.verdict import legacy_verdict as build_verdict
 
 from .reader import PALETTE, flags, picture
 from .visuals import Bars, DetailGrid, raster
@@ -32,7 +32,7 @@ from .visuals import Bars, DetailGrid, raster
 
 def render_pdf(snapshot, snapshot_sha):
     policy = snapshot.get("reader_policy")
-    if policy == "investigation-reader-v5":
+    if policy in ("investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8"):
         from .brief import render_pdf as render_brief
 
         return render_brief(snapshot, snapshot_sha)

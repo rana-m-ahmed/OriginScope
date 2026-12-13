@@ -226,4 +226,5 @@ def test_signed_validation_status_matrix(success, failure, term, checks, headlin
         {"finding_id": "signed", "claim_type": "PROVENANCE_PRESENCE", "value": record.model_dump()},
         {"finding_id": "jpeg", "claim_type": "JPEG_COEFFICIENT_CONTEXT", "value": {}},
     ]
-    assert summarize_origin(findings, "COMPLETED", verdict(findings).model_dump()).title == headline
+    legacy = verdict(findings, policy="origin-verdict-v1").model_dump()
+    assert summarize_origin(findings, "COMPLETED", legacy).title == headline

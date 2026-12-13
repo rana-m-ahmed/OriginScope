@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
 type Receipt = components["schemas"]["UploadReceipt"];
 type Analysis = components["schemas"]["Analysis"];
@@ -36,6 +36,19 @@ export function InspectionProvider({
   const [busy, setBusy] = useState(false);
   const intent = useRef<UploadIntent | null>(null);
   const analysisKey = useRef("");
+  useEffect(() => {
+    function clear() {
+      setEvidence(null);
+      setAnalysis(null);
+      setFile(null);
+      setDeep(false);
+      setBusy(false);
+      intent.current = null;
+      analysisKey.current = "";
+    }
+    window.addEventListener("workspace-ended", clear);
+    return () => window.removeEventListener("workspace-ended", clear);
+  }, []);
   return (
     <Context.Provider
       value={{

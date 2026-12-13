@@ -117,6 +117,9 @@ class OriginVerdict(BaseModel):
         "AI_GENERATION_DECLARED",
         "AI_EDITING_DECLARED",
         "AI_USE_UNVERIFIED",
+        "AI_GENERATION_LIKELY",
+        "AI_SIGNAL_REVIEW",
+        "EVIDENCE_CONFLICT",
         "CAMERA_CAPTURE_DECLARED",
         "INCONCLUSIVE",
     ]
@@ -126,12 +129,14 @@ class OriginVerdict(BaseModel):
     finding_ids: list[str]
     reference_ids: list[str]
     signer_trust: Literal["TRUSTED_UNDER_POLICY", "UNTRUSTED", "UNASSESSED"] = "UNASSESSED"
-    model_decision: Literal["NOT_CALIBRATED"] = "NOT_CALIBRATED"
+    model_decision: Literal["NOT_CALIBRATED", "DEVELOPMENT_OPERATING_POINT"] = "NOT_CALIBRATED"
+    detector_band: Literal["STRONG", "ELEVATED", "WEAK", "LOW"] | None = None
+    detector_score: float | None = None
     limitations: list[str]
 
 
 class OriginSummary(BaseModel):
-    state: Literal["LIKELY_AI_GENERATED", "UNSURE", "PENDING"]
+    state: Literal["LIKELY_AI_GENERATED", "POSSIBLY_AI_GENERATED", "CONFLICTING", "UNSURE", "PENDING"]
     title: str
     explanation: str
     next_step: str
@@ -300,10 +305,20 @@ class ReaderExhibit(BaseModel):
     regions: list[ReaderRegion] | None = None
 
 
+class ReaderCheck(BaseModel):
+    check_key: str
+    title: str
+    status: StageStatus
+    result: str
+    reason_code: str | None = None
+    finding_ids: list[str] = Field(default_factory=list)
+    reference_ids: list[str] = Field(default_factory=list)
+
+
 class ReaderDocument(BaseModel):
     detector_status: str | None = None
     decision_policy: str | None = None
-    policy: Literal["investigation-reader-v1", "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4", "investigation-reader-v5"] = "investigation-reader-v1"
+    policy: Literal["investigation-reader-v1", "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4", "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8"] = "investigation-reader-v1"
     title: str
     explanation: str
     tone: Literal["red", "amber", "neutral"]
@@ -311,6 +326,7 @@ class ReaderDocument(BaseModel):
     next_step: str
     evidence: list[ReaderEvidence]
     exhibits: list[ReaderExhibit]
+    checks: list[ReaderCheck] = Field(default_factory=list)
     measurements: list[ReaderMetric]
     limitations: list[str]
     references: list[SourceReference]

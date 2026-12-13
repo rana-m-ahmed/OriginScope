@@ -52,6 +52,11 @@ test("visual report supports evidence inspection, accessible zoom, downloads and
         name: "Unclear",
       }),
     ).toBeVisible();
+    const checks = page.locator("#checks");
+    await expect(checks.getByRole("heading", { name: "Requested checks" })).toBeVisible();
+    await expect(
+      checks.getByRole("heading", { name: "Soko-786 AI detector" }),
+    ).toBeVisible();
     const reader = page.locator(".investigation");
     await expect(reader.locator(".reader-photo img")).toBeVisible();
     await reader.locator(".reader-evidence-row").first().click();

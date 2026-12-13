@@ -9,7 +9,8 @@ export default function PrivateWorkspace({
 }: {
   view?: "cases" | "benchmarks";
 }) {
-  const { session, loading, error, unlock, lock } = useWorkspaceSession();
+  const { session, loading, error, unlock, createTemporary, lock } =
+    useWorkspaceSession();
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -23,7 +24,37 @@ export default function PrivateWorkspace({
     return (
       <div className="workspace-entry">
         <section className="panel unlock-panel">
-          <h2>Open your workspace</h2>
+          <h2>Start your workspace</h2>
+          <p>
+            Start a temporary workspace now, or open a persistent private
+            workspace with a key from your local administrator.
+          </p>
+          <button
+            type="button"
+            className="secondary"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              setNotice("");
+              try {
+                await createTemporary();
+              } catch (error) {
+                setNotice(message(error));
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            {busy ? "Starting..." : "Start a temporary workspace"}
+          </button>
+          <p className="muted">
+            No key or signup needed. It works in this browser for up to 24
+            hours; its cases and saved work are automatically deleted when it
+            expires. Your access cookie is HttpOnly and secrets are not saved
+            in local storage.
+          </p>
+          <hr />
+          <h3>Already have a private workspace?</h3>
           <p>
             Use the private key from your local administrator to unlock this
             workspace.
@@ -64,7 +95,7 @@ export default function PrivateWorkspace({
           </form>
           <p role="alert">{notice || error}</p>
           <details>
-            <summary>First time here?</summary>
+            <summary>Need a persistent workspace?</summary>
             <p>
               The local administrator creates a key with{" "}
               <code>python -m scripts.create_owner</code>. Ask them for your
@@ -100,12 +131,16 @@ export default function PrivateWorkspace({
           <details className="session-details">
             <summary>Session details</summary>
             <p className="muted">
-              Session available until{" "}
+              {session.kind === "TEMPORARY"
+                ? "This temporary workspace and its saved data expire at "
+                : "Session available until "}
               {new Date(session.expires_at * 1000).toLocaleTimeString([], {
                 hour: "2-digit",
                 minute: "2-digit",
               })}
-              . Inactivity can require another unlock.
+              {session.kind === "TEMPORARY"
+                ? ". Ending it now deletes its cases, notes, reports and images uploaded in this workspace."
+                : ". Inactivity can require another unlock."}
             </p>
           </details>
         </div>
@@ -123,7 +158,9 @@ export default function PrivateWorkspace({
             }
           }}
         >
-          Lock workspace
+          {session.kind === "TEMPORARY"
+            ? "End temporary workspace"
+            : "Lock workspace"}
         </button>
         <p role="alert">{notice}</p>
       </section>

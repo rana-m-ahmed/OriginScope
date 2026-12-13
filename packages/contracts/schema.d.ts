@@ -23,6 +23,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/session/temporary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Temporary */
+        post: operations["create_temporary_v1_session_temporary_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -1192,7 +1209,7 @@ export interface components {
              * State
              * @enum {string}
              */
-            state: "LIKELY_AI_GENERATED" | "UNSURE" | "PENDING";
+            state: "LIKELY_AI_GENERATED" | "POSSIBLY_AI_GENERATED" | "CONFLICTING" | "UNSURE" | "PENDING";
             /** Title */
             title: string;
             /** Explanation */
@@ -1213,7 +1230,7 @@ export interface components {
              * Code
              * @enum {string}
              */
-            code: "PENDING" | "AI_GENERATION_DECLARED" | "AI_EDITING_DECLARED" | "AI_USE_UNVERIFIED" | "CAMERA_CAPTURE_DECLARED" | "INCONCLUSIVE";
+            code: "PENDING" | "AI_GENERATION_DECLARED" | "AI_EDITING_DECLARED" | "AI_USE_UNVERIFIED" | "AI_GENERATION_LIKELY" | "AI_SIGNAL_REVIEW" | "EVIDENCE_CONFLICT" | "CAMERA_CAPTURE_DECLARED" | "INCONCLUSIVE";
             /** Title */
             title: string;
             /** Explanation */
@@ -1236,9 +1253,13 @@ export interface components {
             /**
              * Model Decision
              * @default NOT_CALIBRATED
-             * @constant
+             * @enum {string}
              */
-            model_decision: "NOT_CALIBRATED";
+            model_decision: "NOT_CALIBRATED" | "DEVELOPMENT_OPERATING_POINT";
+            /** Detector Band */
+            detector_band?: ("STRONG" | "ELEVATED" | "WEAK" | "LOW") | null;
+            /** Detector Score */
+            detector_score?: number | null;
             /** Limitations */
             limitations: string[];
         };
@@ -1299,6 +1320,26 @@ export interface components {
             /** Height */
             height: number;
         };
+        /** ReaderCheck */
+        ReaderCheck: {
+            /** Check Key */
+            check_key: string;
+            /** Title */
+            title: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "QUEUED" | "RUNNING" | "COMPLETED" | "UNSUPPORTED" | "NOT_APPLICABLE" | "ERROR" | "CANCELLED";
+            /** Result */
+            result: string;
+            /** Reason Code */
+            reason_code?: string | null;
+            /** Finding Ids */
+            finding_ids?: string[];
+            /** Reference Ids */
+            reference_ids?: string[];
+        };
         /** ReaderCoverage */
         ReaderCoverage: {
             /** Width */
@@ -1327,7 +1368,7 @@ export interface components {
              * @default investigation-reader-v1
              * @enum {string}
              */
-            policy: "investigation-reader-v1" | "investigation-reader-v2" | "investigation-reader-v3" | "investigation-reader-v4" | "investigation-reader-v5";
+            policy: "investigation-reader-v1" | "investigation-reader-v2" | "investigation-reader-v3" | "investigation-reader-v4" | "investigation-reader-v5" | "investigation-reader-v6" | "investigation-reader-v7" | "investigation-reader-v8";
             /** Title */
             title: string;
             /** Explanation */
@@ -1345,6 +1386,8 @@ export interface components {
             evidence: components["schemas"]["ReaderEvidence"][];
             /** Exhibits */
             exhibits: components["schemas"]["ReaderExhibit"][];
+            /** Checks */
+            checks?: components["schemas"]["ReaderCheck"][];
             /** Measurements */
             measurements: components["schemas"]["ReaderMetric"][];
             /** Limitations */
@@ -1521,6 +1564,11 @@ export interface components {
             expires_at: number;
             /** Csrf Token */
             csrf_token: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "OWNER" | "TEMPORARY";
         };
         /** SourceReference */
         SourceReference: {
@@ -1694,6 +1742,53 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_temporary_v1_session_temporary_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionInfo"];
+                };
             };
             /** @description Unauthorized */
             401: {

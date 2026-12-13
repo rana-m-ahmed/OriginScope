@@ -50,6 +50,41 @@ def summarize_origin(findings, status, decision, stages=(), *, legacy=False) -> 
             next_step="Read the source record before relying on the image.",
             finding_ids=sorted(generation | ({signal["finding_id"]} if signal and not legacy else set())),
         )
+    scored = {
+        "AI_GENERATION_LIKELY": (
+            "LIKELY_AI_GENERATED", "Likely AI-generated",
+            "Treat this image as AI-generated unless its original source shows otherwise.",
+        ),
+        "AI_SIGNAL_REVIEW": (
+            "POSSIBLY_AI_GENERATED", "Possibly AI-generated",
+            "Ask for the earliest available copy and its source history before relying on it.",
+        ),
+        "EVIDENCE_CONFLICT": (
+            "CONFLICTING", "Conflicting evidence",
+            "Compare the signed source record with the original publisher before relying on the image.",
+        ),
+    }
+    current = not legacy and decision.get("policy_id") == "origin-verdict-v2"
+    if current and not (generation and competing) and not incomplete:
+        # A valid signature that declares AI is strong evidence even when its signer is not on the trust
+        # list: false declarations of AI are rare, and the signer is named in the explanation.
+        scored["AI_GENERATION_DECLARED"] = (
+            "LIKELY_AI_GENERATED", "Likely AI-generated",
+            "Read the signed source record and check who signed it before relying on the image.",
+        )
+        scored["AI_EDITING_DECLARED"] = (
+            "POSSIBLY_AI_GENERATED", "AI editing declared",
+            "Parts of the picture may come from a camera. Read the signed record to see what was changed.",
+        )
+    if not legacy and status in ("COMPLETED", "PARTIAL") and decision["code"] in scored:
+        state, title, next_step = scored[decision["code"]]
+        return OriginSummary(
+            state=state,
+            title=title,
+            explanation=decision["explanation"],
+            next_step=next_step,
+            finding_ids=decision["finding_ids"],
+        )
     linked = decision["finding_ids"]
     if generation and competing:
         reason = "Trusted source records describe different kinds of image creation."
@@ -67,6 +102,8 @@ def summarize_origin(findings, status, decision, stages=(), *, legacy=False) -> 
         reason = "A trusted record reports camera capture. Later edits remain possible."
     elif status in ("FAILED", "CANCELLED"):
         reason = "The inspection ended before it had enough evidence."
+    elif signal and decision.get("detector_band"):
+        reason = "The detector did not respond strongly enough to flag this image. A low score does not prove camera capture."
     elif signal:
         reason = "The detector ran, but its response alone cannot establish where this image came from."
     else:
@@ -74,7 +111,7 @@ def summarize_origin(findings, status, decision, stages=(), *, legacy=False) -> 
     if not legacy:
         if signal:
             linked = sorted(set(linked) | {signal["finding_id"]})
-        if not reason.startswith("The detector ran"):
+        if not reason.startswith("The detector "):
             reason = f"{reason} {detector_note}"
     return OriginSummary(
         state="UNSURE",
