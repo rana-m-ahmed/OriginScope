@@ -8,6 +8,7 @@ export type Tone = "verified" | "neutral" | "caution" | "alert" | "processing" |
 type Channel = {
   stage: string;
   claim?: string;
+  method?: string;
   title: string;
   icon: IconName;
   read: (finding: Finding, analysis: Analysis) => { tone: Tone; state: string; detail: string };
@@ -84,7 +85,8 @@ const channels: Channel[] = [
   {
     stage: "cf224",
     claim: "MODEL_ORIGIN_SIGNAL",
-    title: "Soko-786 AI detector",
+    method: "commfor-224",
+    title: "Soko-786 AI detector (Primary)",
     icon: "detector",
     read: (finding, analysis) => {
       const score = finding.value.sigmoid_score;
@@ -99,6 +101,28 @@ const channels: Channel[] = [
           band === "LOW"
             ? "A low score does not indicate a camera photo. The detector misses many generated images."
             : "Uncalibrated 0–1 response from Soko-786, the display name for the unchanged OwensLab commfor-224 classifier; not a probability.",
+      };
+    },
+  },
+  {
+    stage: "dinov3",
+    claim: "MODEL_ORIGIN_SIGNAL",
+    method: "dinov3l-lora",
+    title: "DINOv3-L LoRA detector (Secondary)",
+    icon: "detector",
+    read: (finding, analysis) => {
+      const score = finding.value.sigmoid_score;
+      const band = analysis.assessment.verdict?.secondary_detector_band;
+      const shown = typeof score === "number" ? score.toFixed(2) : "—";
+      const tone: Tone = band === "STRONG" || band === "ELEVATED" ? "alert" : band === "WEAK" ? "caution" : "neutral";
+      const label = band ? `${band.charAt(0)}${band.slice(1).toLowerCase()} · ${shown}` : `Score ${shown}`;
+      return {
+        tone,
+        state: label,
+        detail:
+          band === "LOW"
+            ? "Low 5-crop native-resolution response from the team-trained DINOv3-L LoRA model; does not prove camera capture."
+            : "Uncalibrated 0–1 5-crop response from DINOv3-L LoRA (step 4,687 EMA); used for secondary corroboration and review.",
       };
     },
   },
@@ -161,7 +185,9 @@ export default function EvidenceChannels({ analysis }: { analysis: Analysis }) {
     const stage = analysis.stages.find((item) => item.name === channel.stage);
     if (!stage) return [];
     const finding = analysis.findings.find((item) =>
-      channel.claim ? item.claim_type === channel.claim : item.method_id === "bounded-raster-diagnostics",
+      channel.claim
+        ? item.claim_type === channel.claim && (!channel.method || item.method_id === channel.method)
+        : item.method_id === "bounded-raster-diagnostics",
     );
     if (stage.status === "COMPLETED" && finding)
       return [{ channel, ...channel.read(finding, analysis) }];

@@ -29,13 +29,18 @@ export default function ReportBrief({
   const doc = view.document;
   const checks = doc.checks ?? [];
   const hasChecks =
-    ["investigation-reader-v7", "investigation-reader-v8"].includes(
+    ["investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9"].includes(
       doc.policy,
     ) && checks.length > 0;
   const detector = doc.evidence.find(
     (item) => item.evidence_key === "detector",
   );
-  const findings = doc.evidence.filter((item) => item !== detector);
+  const secondaryDetector = doc.evidence.find(
+    (item) => item.evidence_key === "secondary-detector",
+  );
+  const findings = doc.evidence.filter(
+    (item) => item !== detector && item !== secondaryDetector,
+  );
   const boxes = findings.find((item) => item.preview_pair)?.preview_pair;
   const date = new Date(view.created_at * 1000).toLocaleDateString("en-GB", {
     timeZone: "UTC",
@@ -157,11 +162,15 @@ export default function ReportBrief({
           aria-labelledby="brief-model"
         >
           <div className="brief-model">
-            <h2 id="brief-model">AI detector</h2>
+            <h2 id="brief-model">
+              {doc.policy === "investigation-reader-v9" ? "AI detectors" : "AI detector"}
+            </h2>
             <div className="brief-model-id">
-              {doc.policy === "investigation-reader-v8" ? "Soko-786" : "CF-224"}
+              {doc.policy === "investigation-reader-v8" || doc.policy === "investigation-reader-v9"
+                ? "Soko-786 (Primary)"
+                : "CF-224"}
             </div>
-            {doc.policy === "investigation-reader-v8" && (
+            {(doc.policy === "investigation-reader-v8" || doc.policy === "investigation-reader-v9") && (
               <p>
                 App display name for the unchanged OwensLab commfor-224
                 classifier. No separately trained Soko-786 checkpoint is
@@ -176,8 +185,35 @@ export default function ReportBrief({
             </p>
             {detector && (
               <button type="button" onClick={() => onEvidence(detector)}>
-                Inspect model result ↗
+                Inspect primary result ↗
               </button>
+            )}
+            {doc.policy === "investigation-reader-v9" && (
+              <div className="brief-model-secondary">
+                <div className="brief-model-id">DINOv3-L LoRA (Secondary)</div>
+                <p>
+                  Team-trained 5-crop native-resolution ViT-L LoRA classifier
+                  (step 4,687 EMA).
+                </p>
+                <strong>
+                  {secondaryDetector?.status ??
+                    doc.secondary_detector_status ??
+                    "Unavailable for this inspection"}
+                </strong>
+                <p>
+                  {secondaryDetector
+                    ? secondaryDetector.interpretation
+                    : "There is no secondary model score for this image."}
+                </p>
+                {secondaryDetector && (
+                  <button
+                    type="button"
+                    onClick={() => onEvidence(secondaryDetector)}
+                  >
+                    Inspect secondary result ↗
+                  </button>
+                )}
+              </div>
             )}
           </div>
           <div className="brief-policy">

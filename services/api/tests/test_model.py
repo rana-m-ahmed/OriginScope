@@ -18,17 +18,27 @@ def test_model_is_explicitly_unavailable_by_default(client):
     assert "unchanged OwensLab commfor-224 checkpoint" in cards[0]["reason"]
     assert cards[0]["status"] == "BLOCKED_EXTERNAL_MODEL"
     assert cards[0]["score_direction"] is None
-    assert cards[1]["status"] == "NOT_TRAINED"
+    assert cards[1]["model_id"] == "dinov3l-lora"
+    assert cards[1]["status"] == "BLOCKED_EXTERNAL_MODEL"
+    assert cards[1]["score_direction"] is None
 
 
 def test_missing_or_changed_qualification_fails_closed(app, monkeypatch):
+    from services.api.app.model_registry import dinov3_qualification
+
     monkeypatch.setenv("ORIGINSCOPE_ENABLE_CF224", "1")
+    monkeypatch.setenv("ORIGINSCOPE_ENABLE_DINOV3", "1")
     assert qualification(app.state.settings) is None
+    assert dinov3_qualification(app.state.settings) is None
     folder = app.state.settings.data_dir / "models" / "commfor-224"
     folder.mkdir(parents=True)
     receipt = {"status": "PARITY_PASSED", "manifest_sha256": "wrong", "max_abs_logit_difference": 0}
     (folder / "qualification.json").write_text(json.dumps(receipt))
     assert qualification(app.state.settings) is None
+    d_folder = app.state.settings.data_dir / "models" / "dinov3l-lora"
+    d_folder.mkdir(parents=True)
+    (d_folder / "qualification.json").write_text(json.dumps(receipt))
+    assert dinov3_qualification(app.state.settings) is None
 
 
 @pytest.mark.skipif(

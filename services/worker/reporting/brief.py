@@ -32,6 +32,7 @@ THEMES = {
     "investigation-reader-v6": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
     "investigation-reader-v7": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
     "investigation-reader-v8": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
+    "investigation-reader-v9": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
 }
 THEME = THEMES["investigation-reader-v5"]
 
@@ -117,8 +118,9 @@ def render_pdf(snapshot, snapshot_sha):
         )
         return item
 
-    other = [r for r in doc.evidence if r.evidence_key != "detector"]
+    other = [r for r in doc.evidence if r.evidence_key not in ("detector", "secondary-detector")]
     detector = next((r for r in doc.evidence if r.evidence_key == "detector"), None)
+    secondary_detector = next((r for r in doc.evidence if r.evidence_key == "secondary-detector"), None)
     boxes = next((r.preview_pair for r in other if r.preview_pair), None)
     result = [p("Overall verdict", kicker), p(doc.title, verdict), p(doc.explanation, light)]
     if doc.trust != "Signer trust not assessed":
@@ -174,7 +176,7 @@ def render_pdf(snapshot, snapshot_sha):
     detector_copy = [
         p(
             "AI detector · Soko-786"
-            if doc.policy == "investigation-reader-v8"
+            if doc.policy in ("investigation-reader-v8", "investigation-reader-v9")
             else "AI detector · CF-224",
             label,
         ),
@@ -188,7 +190,27 @@ def render_pdf(snapshot, snapshot_sha):
                     small,
                 )
             ]
-            if doc.policy == "investigation-reader-v8"
+            if doc.policy in ("investigation-reader-v8", "investigation-reader-v9")
+            else []
+        ),
+        *(
+            [
+                Spacer(1, 8),
+                p("Secondary detector · DINOv3-L LoRA", label),
+                p(
+                    secondary_detector.status
+                    if secondary_detector
+                    else (doc.secondary_detector_status or "Unavailable for this inspection"),
+                    strong,
+                ),
+                p(
+                    secondary_detector.interpretation
+                    if secondary_detector
+                    else "There is no secondary model score for this image.",
+                    small,
+                ),
+            ]
+            if doc.policy == "investigation-reader-v9"
             else []
         ),
     ]
@@ -215,7 +237,7 @@ def render_pdf(snapshot, snapshot_sha):
             PageBreak(),
         ]
     )
-    if doc.policy in ("investigation-reader-v7", "investigation-reader-v8"):
+    if doc.policy in ("investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9"):
         status_labels = {
             "QUEUED": "Not started",
             "RUNNING": "In progress",

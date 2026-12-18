@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource/instrument-serif/latin-400.css";
@@ -10,10 +10,10 @@ import { WorkspaceSessionProvider } from "../components/workspace-session";
 import { InspectionProvider } from "../components/inspection-session";
 import Brand from "../components/brand";
 import { ReportAccessProvider } from "../components/report-access";
+
 export const metadata: Metadata = {
   title: "OriginScope | Image evidence workbench",
-  description:
-    "Inspect image evidence, preserve original bytes and understand method limitations.",
+  description: "Inspect image evidence, preserve original bytes and understand method limitations.",
   robots: { index: false, follow: false },
   icons: {
     icon: [
@@ -23,9 +23,10 @@ export const metadata: Metadata = {
     apple: "/brand/apple-touch-icon.png",
   },
 };
-export default function Layout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+
+export const viewport: Viewport = { themeColor: "#f7f8fc", colorScheme: "light" };
+
+export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
@@ -40,18 +41,18 @@ export default function Layout({
                 {children}
               </main>
               <footer className="site-footer">
-                <div>
-                  <Link
-                    className="brand"
-                    href="/"
-                    aria-label="OriginScope home"
-                  >
-                    <Brand />
-                  </Link>
-                </div>
-                <div className="footer-links">
-                  <Link href="/guide">Methods and guidance</Link>
-                  <Link href="/guide#privacy">Privacy and retention</Link>
+                <div className="footer-inner">
+                  <div className="footer-brand">
+                    <Link className="brand" href="/" aria-label="OriginScope home">
+                      <Brand />
+                    </Link>
+                    <p>Evidence first. Every finding names its scope and its limits.</p>
+                  </div>
+                  <nav className="footer-links" aria-label="Footer">
+                    <Link href="/guide">Methods and guidance</Link>
+                    <Link href="/guide#result">Reading a result</Link>
+                    <Link href="/guide#privacy">Privacy and retention</Link>
+                  </nav>
                 </div>
               </footer>
             </ReportAccessProvider>

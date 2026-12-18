@@ -82,14 +82,23 @@ test("optical scene responds to motion controls and sleeps offscreen", async ({
   await page
     .getByRole("heading", { name: "Saved investigations." })
     .scrollIntoViewIfNeeded();
-  await page.waitForTimeout(200);
-  const frames = await page
-    .locator(".optical-canvas")
-    .getAttribute("data-frames");
-  await page.waitForTimeout(400);
-  expect(
-    await page.locator(".optical-canvas").getAttribute("data-frames"),
-  ).toBe(frames);
+  // State-based: once offscreen, the renderer must stop advancing across 30 browser frames.
+  await expect
+    .poll(
+      () =>
+        page.locator(".optical-canvas").evaluate(
+          (host: HTMLElement) =>
+            new Promise<boolean>((resolve) => {
+              const start = host.dataset.frames;
+              let remaining = 30;
+              const tick = () =>
+                --remaining > 0 ? requestAnimationFrame(tick) : resolve(host.dataset.frames === start);
+              requestAnimationFrame(tick);
+            }),
+        ),
+      { timeout: 10000 },
+    )
+    .toBe(true);
   await art.scrollIntoViewIfNeeded();
   await page
     .locator("canvas")

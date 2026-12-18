@@ -76,6 +76,7 @@ class BenchmarkRequest(BaseModel):
     dataset_id: str = Field(min_length=1, max_length=64)
     image_ids: list[str] | None = Field(default=None, min_length=1, max_length=100)
     threshold: float | None = Field(default=None, ge=0, le=1, allow_inf_nan=False)
+    model_id: Literal["soko-786", "dinov3l-lora"] = "soko-786"
 
 
 class BenchmarkPrediction(BaseModel):
@@ -94,6 +95,7 @@ class BenchmarkPrediction(BaseModel):
 class BenchmarkSummary(BaseModel):
     run_id: str
     dataset_id: str
+    model_id: str | None = None
     status: Literal["QUEUED", "RUNNING", "COMPLETED", "PARTIAL", "FAILED", "CANCELLED"]
     spec_sha256: str
     created_at: float

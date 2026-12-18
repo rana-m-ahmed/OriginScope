@@ -17,6 +17,7 @@ const names: Record<string, string> = {
   jpeg_coefficients: "JPEG coefficient research",
   copy_move: "Geometric correspondence research",
   cf224: "Soko-786 model signal",
+  dinov3: "DINOv3-L LoRA secondary signal",
   stability: "Processing sensitivity",
 };
 const statuses: Record<string, string> = {

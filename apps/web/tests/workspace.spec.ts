@@ -179,7 +179,7 @@ test("private case → note revision → verdict report → benchmark → reload
     await expect(page.locator(".reader-notes")).toContainText("Revised human hypothesis");
     await page.goto(returnToCase);
     await page
-      .getByRole("link", { name: "Evaluation lab", exact: true })
+      .getByRole("link", { name: "Benchmark Lab", exact: true })
       .click();
     await page.getByLabel("Open a case").selectOption(caseId);
     const lab = page.getByRole("region", {

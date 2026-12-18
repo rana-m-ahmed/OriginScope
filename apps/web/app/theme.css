@@ -1,57 +1,122 @@
-/* Semantic application palette. The report has a separate, always-light print palette. */
+/*
+ * OriginScope design tokens — "Optical Editorial Lab".
+ * Light-first. Color encodes evidence STATE (verified, editable, caution, error, processing,
+ * annotation), never the evidence channel; channels carry an icon and a label.
+ * Text colors were contrast-checked against --bg and --surface (WCAG 2.2 AA, see
+ * docs/ui-ux-redesign/02-design-system.md). Fill-only colors (*-fill, --teal) are never used for text.
+ * The report reader has its own versioned, print-safe palette in packages/report-theme.
+ */
 :root {
   color-scheme: light;
-  --bg: #f5f3eb;
-  --surface: #fffef9;
-  --text: #18221c;
-  --muted: #49564c;
-  --accent: #78401e;
-  --accent-hover: #542914;
-  --button-text: #fff;
-  --border: #c6cbc0;
-  --control-border: #687367;
-  --soft: #f3e9d8;
-  --well: #edece2;
-  --danger: #8f2d3a;
-  --danger-surface: #fae9ea;
-  --review: #795020;
-  --review-surface: #f7efe0;
-  --focus: #965122;
-  --art: #142019;
-  --art-text: #fff9e9;
-  --art-muted: #d4dbca;
-  --art-accent: #ffc17e;
-  --radius: 6px;
-  --radius-control: 4px;
-  --shadow: 0 1px 2px #1228240c, 0 12px 36px #12282409;
-  --space: clamp(16px, 3.7vw, 52px);
-  --panel-space: clamp(16px, 2.2vw, 32px);
-  --display: "Instrument Serif", Georgia, serif;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --shell: 1360px;
-  --motion: 160ms;
-  --ease: cubic-bezier(.2,.7,.2,1);
+
+  /* Neutrals */
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --sunken: #f1f3f8;
+  --sunken-2: #e9edf4;
+  --text: #121827;
+  --muted: #5b6577;
+  --border: #e6eaf1;
+  --border-strong: #d3d9e4;
+  --control-border: #8a94a6;
+  --ink-inverse: #ffffff;
+
+  /* Brand */
+  --accent: #365be3;
+  --accent-hover: #2b4bc4;
+  --accent-ink: #2b4bc4;
+  --accent-soft: #eef2fd;
+  --accent-line: #c9d5f8;
+  --teal: #16a6a0;
+
+  /* Evidence states */
+  --verified: #0b7570;
+  --verified-soft: #e8f6f5;
+  --verified-line: #a6dcd8;
+  --caution: #8c5a0b;
+  --caution-fill: #c68a25;
+  --caution-soft: #fbf3e4;
+  --caution-line: #ebcf9c;
+  --danger: #b7313c;
+  --danger-fill: #d64b55;
+  --danger-soft: #fcedee;
+  --danger-line: #f1b9be;
+  --processing: #2b4bc4;
+  --processing-soft: #eef2fd;
+  --annotation: #6941c6;
+  --annotation-soft: #f2eefc;
+  --annotation-line: #d3c6f4;
+
+  /* Typography */
+  --font-ui: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  --text-2xs: 11.5px;
+  --text-xs: 12.5px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 21px;
+  --text-2xl: clamp(24px, 2.4vw, 28px);
+  --text-3xl: clamp(30px, 3.6vw, 40px);
+  --text-display: clamp(52px, 8.4vw, 112px);
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+  --tracking-tight: -0.022em;
+  --tracking-label: 0.06em;
+
+  /* Space (4px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  /* Shape and elevation */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(18 24 39 / 0.05);
+  --shadow-2: 0 1px 2px rgb(18 24 39 / 0.04), 0 8px 24px -10px rgb(18 24 39 / 0.12);
+  --shadow-3: 0 2px 6px rgb(18 24 39 / 0.06), 0 28px 64px -20px rgb(18 24 39 / 0.3);
+  --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+
+  /* Controls */
+  --control-h: 40px;
+  --control-h-sm: 32px;
+  --control-h-lg: 48px;
+
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 560ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --shell: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 64px;
+
+  /* Compatibility aliases for the versioned report stylesheet. */
+  --display: var(--font-display);
+  --mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (max-width: 767px) {
   :root {
-    color-scheme: dark;
-    --bg: #101713;
-    --surface: #1b2620;
-    --text: #fff9ec;
-    --muted: #c2cbbb;
-    --accent: #ffc282;
-    --accent-hover: #ffdab0;
-    --button-text: #21190e;
-    --border: #4b574b;
-    --control-border: #94a18f;
-    --soft: #373126;
-    --well: #131f18;
-    --danger: #ffb3be;
-    --danger-surface: #432a30;
-    --review: #f2cc90;
-    --review-surface: #392f24;
-    --focus: #ffba70;
-    --shadow: 0 1px 2px #0004, 0 12px 36px #0002;
+    --header-h: 56px;
   }
 }

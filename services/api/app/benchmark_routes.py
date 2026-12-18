@@ -80,9 +80,14 @@ def router(database, settings, store, bearer, idempotency):
         with database.connect() as db:
             benchmarks.authorized_dataset(db, dataset_id, account.owner_id)
             return [
-                BenchmarkSummary(**dict(r))
+                BenchmarkSummary(
+                    **{
+                        **dict(r),
+                        "model_id": json.loads(r["spec"]).get("model_id", "soko-786") if r["spec"] else "soko-786",
+                    }
+                )
                 for r in db.execute(
-                    "SELECT run_id,dataset_id,status,spec_sha256,created_at,finished_at,reason_code FROM benchmark_runs WHERE dataset_id=? AND owner_id=? ORDER BY created_at DESC LIMIT 100",
+                    "SELECT run_id,dataset_id,status,spec_sha256,spec,created_at,finished_at,reason_code FROM benchmark_runs WHERE dataset_id=? AND owner_id=? ORDER BY created_at DESC LIMIT 100",
                     (dataset_id, account.owner_id),
                 )
             ]

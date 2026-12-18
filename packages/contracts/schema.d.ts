@@ -702,6 +702,8 @@ export interface components {
             run_id: string;
             /** Dataset Id */
             dataset_id: string;
+            /** Model Id */
+            model_id?: string | null;
             /**
              * Status
              * @enum {string}
@@ -756,6 +758,12 @@ export interface components {
             image_ids?: string[] | null;
             /** Threshold */
             threshold?: number | null;
+            /**
+             * Model Id
+             * @default soko-786
+             * @enum {string}
+             */
+            model_id: "soko-786" | "dinov3l-lora";
         };
         /** BenchmarkSummary */
         BenchmarkSummary: {
@@ -763,6 +771,8 @@ export interface components {
             run_id: string;
             /** Dataset Id */
             dataset_id: string;
+            /** Model Id */
+            model_id?: string | null;
             /**
              * Status
              * @enum {string}
@@ -1260,6 +1270,12 @@ export interface components {
             detector_band?: ("STRONG" | "ELEVATED" | "WEAK" | "LOW") | null;
             /** Detector Score */
             detector_score?: number | null;
+            /** Secondary Detector Band */
+            secondary_detector_band?: ("STRONG" | "ELEVATED" | "WEAK" | "LOW") | null;
+            /** Secondary Detector Score */
+            secondary_detector_score?: number | null;
+            /** Detector Agreement */
+            detector_agreement?: ("BOTH_ELEVATED" | "BOTH_LOW" | "PRIMARY_ONLY" | "SECONDARY_ONLY" | "SPLIT_SIGNAL" | "SINGLE_DETECTOR" | "UNAVAILABLE") | null;
             /** Limitations */
             limitations: string[];
         };
@@ -1361,6 +1377,8 @@ export interface components {
         ReaderDocument: {
             /** Detector Status */
             detector_status?: string | null;
+            /** Secondary Detector Status */
+            secondary_detector_status?: string | null;
             /** Decision Policy */
             decision_policy?: string | null;
             /**
@@ -1368,7 +1386,7 @@ export interface components {
              * @default investigation-reader-v1
              * @enum {string}
              */
-            policy: "investigation-reader-v1" | "investigation-reader-v2" | "investigation-reader-v3" | "investigation-reader-v4" | "investigation-reader-v5" | "investigation-reader-v6" | "investigation-reader-v7" | "investigation-reader-v8";
+            policy: "investigation-reader-v1" | "investigation-reader-v2" | "investigation-reader-v3" | "investigation-reader-v4" | "investigation-reader-v5" | "investigation-reader-v6" | "investigation-reader-v7" | "investigation-reader-v8" | "investigation-reader-v9";
             /** Title */
             title: string;
             /** Explanation */

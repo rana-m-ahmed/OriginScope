@@ -19,7 +19,7 @@ from reportlab.platypus import Paragraph
 
 from services.api.app.interpretation import review as build_review
 from services.api.app.report_validation import validate_links
-from services.api.app.verdict import verdict as build_verdict
+from services.api.app.verdict import legacy_verdict as build_verdict
 
 from .reader import PALETTE, measurement_cards, picture
 
@@ -143,6 +143,9 @@ def render_pdf(snapshot, snapshot_sha):
         "AI_GENERATION_DECLARED": "AI generation declared",
         "AI_EDITING_DECLARED": "AI editing declared",
         "AI_USE_UNVERIFIED": "AI use needs verification",
+        "AI_GENERATION_LIKELY": "Likely AI-generated",
+        "AI_SIGNAL_REVIEW": "Possibly AI-generated",
+        "EVIDENCE_CONFLICT": "Conflicting evidence",
         "CAMERA_CAPTURE_DECLARED": "Camera capture declared",
     }
     verdict_title = titles.get(decision["code"], decision["title"])
@@ -269,8 +272,10 @@ def render_pdf(snapshot, snapshot_sha):
         (
             "Experimental detector",
             f"{model['sigmoid_score']:.3g} / 1" if model else "Unavailable",
-            "Uncalibrated response. No validated origin cutoff.",
-            "AMBER" if model else "GRAY",
+            {"STRONG": "Strong AI response (development band).", "ELEVATED": "Elevated AI response (development band).",
+             "WEAK": "Weak AI response (development band).", "LOW": "Low response; does not prove camera capture."
+             }.get(decision.get("detector_band"), "Uncalibrated response. No validated origin cutoff."),
+            "RED" if decision.get("detector_band") in ("STRONG", "ELEVATED") else "AMBER" if model else "GRAY",
             sources(labels("MODEL_ORIGIN_SIGNAL"), ["R2", "R3"]),
         ),
         (

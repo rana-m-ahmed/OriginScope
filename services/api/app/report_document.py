@@ -14,6 +14,7 @@ CHECK_TITLES = {
     "c2pa": "Signed source history",
     "technical": "Image measurements",
     "cf224": "CF-224 AI detector",
+    "dinov3": "DINOv3-L LoRA AI detector",
     "stability": "Detector processing comparison",
     "jpeg_coefficients": "JPEG compression patterns",
     "copy_move": "Repeated image areas",
@@ -24,6 +25,7 @@ CHECK_METHODS = {
     "c2pa": {"c2pa-reader"},
     "technical": {"bounded-raster-diagnostics"},
     "cf224": {"commfor-224"},
+    "dinov3": {"dinov3l-lora"},
     "stability": {"cf224-processing-stability"},
     "jpeg_coefficients": {"jpeg_coefficients"},
     "copy_move": {"copy_move"},
@@ -87,7 +89,7 @@ def build_checks(analysis, evidence, review, policy):
                 "check_key": stage["name"],
                 "title": (
                     "Soko-786 AI detector"
-                    if policy == "investigation-reader-v8" and stage["name"] == "cf224"
+                    if policy in ("investigation-reader-v8", "investigation-reader-v9") and stage["name"] == "cf224"
                     else CHECK_TITLES.get(stage["name"], stage["name"].replace("_", " ").capitalize())
                 ),
                 "status": stage["status"],
@@ -110,14 +112,14 @@ def build_document(snapshot):
     revised = policy in (
         "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4",
         "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7",
-        "investigation-reader-v8",
+        "investigation-reader-v8", "investigation-reader-v9",
     )
     current = policy == "investigation-reader-v6"
-    detector_v2 = policy in ("investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8")
+    detector_v2 = policy in ("investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9")
     review = snapshot["review"]
     validate_links(
         analysis, review, require_references=True,
-        require_finding_identity=snapshot.get("schema_version") in ("report-v10", "report-v11", "report-v12"),
+        require_finding_identity=snapshot.get("schema_version") in ("report-v10", "report-v11", "report-v12", "report-v13"),
     )
     findings = analysis["findings"]
     by_claim = {f["claim_type"]: f for f in findings}
@@ -279,7 +281,7 @@ def build_document(snapshot):
         )
     if technical:
         value = technical["value"]
-        show_crop = policy not in ("investigation-reader-v4", "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8") or "MODEL_ORIGIN_SIGNAL" in by_claim
+        show_crop = policy not in ("investigation-reader-v4", "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9") or "MODEL_ORIGIN_SIGNAL" in by_claim
         if show_crop and (geometry := value.get("model_input_geometry")):
             region = geometry["encoded_region"]
             exhibits.append(
@@ -350,6 +352,7 @@ def build_document(snapshot):
         "c2pa": "Signed history",
         "technical": "Image detail",
         "cf224": "Detector response",
+        "dinov3": "Secondary AI detector",
         "stability": "Detector processing comparison",
         "jpeg_coefficients": "JPEG coefficient research",
         "copy_move": "Geometric correspondence research",
@@ -432,18 +435,29 @@ def build_document(snapshot):
                     "regions": windows,
                 },
             )
-    if policy in ("investigation-reader-v4", "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8"):
+    if policy in ("investigation-reader-v4", "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9"):
         for row in evidence:
             if row["evidence_key"] == "editable-tags" and row["status"] == "0 selected fields":
                 row["status"] = "No selected tags found"
     detector_status = None
+    secondary_detector_status = None
     decision_policy = None
-    if policy in ("investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8"):
+    if policy in ("investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9"):
         if current:
             decision_policy = (
                 "A trusted signed record decides first. Otherwise generator recipes or names in the file's metadata, "
                 "or a strong AI detector response (0.60 or above), mark the image Likely AI-generated. A weaker response "
                 "(0.40 to 0.60) asks for review. A low score never counts as proof of a camera photo."
+            )
+        elif policy == "investigation-reader-v9":
+            decision_policy = (
+                "A valid signed AI declaration is handled first; signer trust is shown separately. A trusted signed "
+                "camera record is checked against other AI clues. Otherwise, generator traces or an editable AI label "
+                "may support Likely AI-generated. Soko-786 (primary; unchanged OwensLab commfor-224) and DINOv3-L LoRA "
+                "(secondary; team-trained 5-crop ViT-L) are evaluated independently without summing scores. A strong "
+                "Soko-786 response (0.85 or above) or corroborated elevated response may support Likely AI-generated; "
+                "secondary-only or moderate responses route to review. These development bands are not probabilities. "
+                "A low score never proves camera origin."
             )
         elif policy == "investigation-reader-v8":
             decision_policy = (
@@ -485,7 +499,9 @@ def build_document(snapshot):
                 ["R4", "R7"],
             )
         detector_stage = next((s for s in analysis["stages"] if s["name"] == "cf224"), {})
-        signal = by_claim.get("MODEL_ORIGIN_SIGNAL")
+        signals = [f for f in findings if f["claim_type"] == "MODEL_ORIGIN_SIGNAL"]
+        signal = next((f for f in signals if f.get("method_id") != "dinov3l-lora"), None)
+        secondary_signal = next((f for f in signals if f.get("method_id") == "dinov3l-lora"), None)
         if signal:
             if detector_stage.get("status") != "COMPLETED":
                 raise ValueError("REPORT_DETECTOR_STAGE_MISMATCH")
@@ -499,14 +515,14 @@ def build_document(snapshot):
             }.get(band, "Experimental response recorded")
             add_evidence(
                 "detector",
-                "Soko-786 AI detector" if policy == "investigation-reader-v8" else "AI detector",
+                "Soko-786 AI detector" if policy in ("investigation-reader-v8", "investigation-reader-v9") else "AI detector",
                 f"Model response {score:.6g} on a 0–1 scale",
                 "red" if band in ("STRONG", "ELEVATED") else "amber" if band == "WEAK" else "neutral",
                 (
                     "Soko-786 is the app display name for the unchanged OwensLab commfor-224 classifier. "
                     "Its higher responses indicate a stronger AI-generation signal; no separately trained Soko-786 "
                     "checkpoint is installed."
-                    if policy == "investigation-reader-v8"
+                    if policy in ("investigation-reader-v8", "investigation-reader-v9")
                     else "CF-224 measured the uploaded image. Higher responses indicate a stronger AI-generation signal from the model."
                 ),
                 {
@@ -526,10 +542,52 @@ def build_document(snapshot):
                 "CANCELLED": "Check cancelled",
                 "NOT_APPLICABLE": "Check does not apply",
             }.get(detector_stage.get("status"), "No completed model result")
+        if policy == "investigation-reader-v9":
+            sec_stage = next((s for s in analysis["stages"] if s["name"] == "dinov3"), {})
+            if secondary_signal:
+                if sec_stage.get("status") != "COMPLETED":
+                    raise ValueError("REPORT_DETECTOR_STAGE_MISMATCH")
+                sec_score = secondary_signal["value"]["sigmoid_score"]
+                if isinstance(sec_score, bool) or not isinstance(sec_score, (int, float)) or not 0 <= sec_score <= 1:
+                    raise ValueError("REPORT_DETECTOR_RESPONSE_INVALID")
+                sec_band = decision.get("secondary_detector_band")
+                secondary_detector_status = {
+                    "STRONG": "Strong AI response", "ELEVATED": "Elevated AI response",
+                    "WEAK": "Weak AI response", "LOW": "Low AI response",
+                }.get(sec_band, "Experimental response recorded")
+                add_evidence(
+                    "secondary-detector",
+                    "DINOv3-L LoRA AI detector",
+                    f"Model response {sec_score:.6g} on a 0–1 scale",
+                    (
+                        "red"
+                        if sec_band in ("STRONG", "ELEVATED") and decision["code"] == "AI_GENERATION_LIKELY"
+                        else "amber"
+                        if sec_band in ("STRONG", "ELEVATED", "WEAK")
+                        else "neutral"
+                    ),
+                    "DINOv3-L LoRA is the team-trained secondary detector evaluated across 5 aligned native 256 px crops (step 4,687 EMA weights).",
+                    {
+                        "STRONG": "This secondary response is in the strong band (0.85 or above); corroborate with Soko-786 and source history.",
+                        "ELEVATED": "This secondary response is in the elevated band (0.60 to 0.85); corroborate with Soko-786 and source history.",
+                        "WEAK": "This secondary response is in the weak band (0.40 to 0.60), near the NB-9 1% R-cal triage region; review recommended.",
+                        "LOW": "A low secondary response does not prove a camera photo; detectors miss many generated images.",
+                    }.get(sec_band, "This secondary score has no validated cutoff for deciding origin."),
+                    "NB-9 evaluation observed 15.2%/5.8% T3 false-positive rates at nominal 5%/1% targets; blur and compression can shift scores.",
+                    secondary_signal,
+                    ["R8", "R17"],
+                )
+            else:
+                secondary_detector_status = {
+                    "UNSUPPORTED": "Unavailable for this inspection",
+                    "ERROR": "Check failed",
+                    "CANCELLED": "Check cancelled",
+                    "NOT_APPLICABLE": "Check does not apply",
+                }.get(sec_stage.get("status"), "No completed model result")
         format_findings(evidence, by_claim)
     checks = (
         build_checks(analysis, evidence, review, policy)
-        if policy in ("investigation-reader-v7", "investigation-reader-v8")
+        if policy in ("investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9")
         else []
     )
     used = {
@@ -541,6 +599,7 @@ def build_document(snapshot):
         {
             "policy": policy,
             "detector_status": detector_status,
+            "secondary_detector_status": secondary_detector_status,
             "decision_policy": decision_policy,
             "title": title,
             "explanation": explanation,
@@ -573,7 +632,7 @@ def validate_document(document, analysis):
     for check in document.checks:
         if not set(check.finding_ids) <= ids or not set(check.reference_ids) <= refs:
             raise ValueError("UNRESOLVED_READER_CHECK")
-    if document.policy in ("investigation-reader-v7", "investigation-reader-v8") and len(document.checks) != len(analysis["stages"]):
+    if document.policy in ("investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9") and len(document.checks) != len(analysis["stages"]):
         raise ValueError("INCOMPLETE_READER_CHECKS")
     if any(check.status == "COMPLETED" and not check.finding_ids for check in document.checks):
         raise ValueError("COMPLETED_READER_CHECK_WITHOUT_FINDING")
@@ -582,7 +641,13 @@ def validate_document(document, analysis):
             analysis["assessment"].get("verdict")
             or verdict(analysis["findings"], analysis["status"]).model_dump()
         )
-        if decision["code"] not in ("AI_GENERATION_DECLARED", "AI_EDITING_DECLARED"):
+        allowed = (
+            ("AI_GENERATION_DECLARED", "AI_EDITING_DECLARED", "AI_GENERATION_LIKELY")
+            if document.policy
+            in ("investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9")
+            else ("AI_GENERATION_DECLARED", "AI_EDITING_DECLARED")
+        )
+        if decision["code"] not in allowed:
             raise ValueError("INVALID_READER_ORIGIN_FLAG")
 
 

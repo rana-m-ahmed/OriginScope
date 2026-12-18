@@ -74,7 +74,22 @@ def measurement_cards(analysis):
     technical = next((f["value"] for f in findings if f["method_id"] == "bounded-raster-diagnostics"), {})
     stats = technical.get("sample_statistics", {})
     spatial = technical.get("spatial_diagnostics") or {}
-    model = next((f["value"] for f in findings if f["claim_type"] == "MODEL_ORIGIN_SIGNAL"), {})
+    model = next(
+        (
+            f["value"]
+            for f in findings
+            if f["claim_type"] == "MODEL_ORIGIN_SIGNAL" and f.get("method_id") != "dinov3l-lora"
+        ),
+        {},
+    )
+    secondary_model = next(
+        (
+            f["value"]
+            for f in findings
+            if f["claim_type"] == "MODEL_ORIGIN_SIGNAL" and f.get("method_id") == "dinov3l-lora"
+        ),
+        {},
+    )
     sensitivity = next((f["value"] for f in findings if f["claim_type"] == "PROCESSING_SENSITIVITY"), {})
 
     def number(value):
@@ -170,7 +185,25 @@ def measurement_cards(analysis):
             "High and low responses can occur.",
             ["R2", "R3"],
             claim="MODEL_ORIGIN_SIGNAL",
+            method="commfor-224" if any(f.get("method_id") == "commfor-224" for f in findings) else None,
             maximum=1,
+        ),
+        *(
+            [
+                metric(
+                    "Secondary detector (DINOv3-L LoRA)",
+                    secondary_model.get("sigmoid_score"),
+                    "score / 1; uncalibrated 5-crop mean",
+                    "High and low responses can occur.",
+                    "High and low responses can occur.",
+                    ["R2", "R17"],
+                    claim="MODEL_ORIGIN_SIGNAL",
+                    method="dinov3l-lora",
+                    maximum=1,
+                )
+            ]
+            if secondary_model
+            else []
         ),
         metric(
             "Deep response range",
@@ -192,10 +225,12 @@ def measurement_cards(analysis):
         )
         cards[4]["units"] = "H / V; zero baseline is undefined"
     scores = [r["sigmoid_score"] for r in sensitivity.get("rows", [])]
-    if scores:
-        cards[7]["value"] = number(min(scores)) + " to " + number(max(scores))
-    else:
-        requested = any(s["name"] == "stability" for s in analysis.get("stages", []))
-        cards[7]["units"] = "Deep check not completed" if requested else "Deep check not requested"
+    range_card = next((c for c in cards if c["title"] == "Deep response range"), None)
+    if range_card is not None:
+        if scores:
+            range_card["value"] = number(min(scores)) + " to " + number(max(scores))
+        else:
+            requested = any(s["name"] == "stability" for s in analysis.get("stages", []))
+            range_card["units"] = "Deep check not completed" if requested else "Deep check not requested"
     cards[3]["cells"] = spatial.get("cells", [])
     return cards

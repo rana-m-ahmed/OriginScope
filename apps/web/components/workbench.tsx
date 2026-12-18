@@ -18,7 +18,7 @@ const scope = {
       "Signed history (Content Credentials) and signer trust",
       "Editable camera, software and AI tags",
       "AI generator traces in metadata",
-      "Pixel detail and the AI detector when available",
+      "Pixel detail and paired AI detectors when available",
     ],
   },
   deep: {
@@ -88,11 +88,18 @@ export default function Workbench() {
       let label = "Detector availability could not be checked.";
       try {
         const { data } = await api.GET("/v1/models", { signal: controller.signal });
-        const detector = data?.find((model) => model.model_id === "soko-786");
-        if (detector?.status === "BLOCKED_EXTERNAL_MODEL")
-          label = "Soko-786 unavailable. File and source checks can still run.";
-        else if (detector?.status === "QUALIFIED_LOCAL_ASSET")
-          label = "Soko-786 configured. Its response is experimental.";
+        const primary = data?.find((model) => model.model_id === "soko-786");
+        const secondary = data?.find((model) => model.model_id === "dinov3l-lora");
+        const pOk = primary?.status === "QUALIFIED_LOCAL_ASSET";
+        const sOk = secondary?.status === "QUALIFIED_LOCAL_ASSET";
+        if (pOk && sOk)
+          label = "Dual detectors ready: Soko-786 & DINOv3-L LoRA. Responses are experimental.";
+        else if (pOk)
+          label = "Soko-786 configured (DINOv3-L LoRA unavailable). Response is experimental.";
+        else if (sOk)
+          label = "DINOv3-L LoRA configured (Soko-786 unavailable). Response is experimental.";
+        else if (primary?.status === "BLOCKED_EXTERNAL_MODEL" || secondary?.status === "BLOCKED_EXTERNAL_MODEL")
+          label = "Detectors unavailable. File and source checks can still run.";
       } catch {
         // The upload and file checks can proceed independently of the registry.
       }

@@ -33,11 +33,15 @@ def summarize_origin(findings, status, decision, stages=(), *, legacy=False) -> 
                     generation.add(f["finding_id"])
                 if term in ("digitalCapture", "computationalCapture", "compositeWithTrainedAlgorithmicMedia"):
                     competing.add(f["finding_id"])
-    signal = next((f for f in findings if f["claim_type"] == "MODEL_ORIGIN_SIGNAL"), None)
-    detector = next((stage for stage in stages if stage["name"] == "cf224"), {})
-    if signal:
+    signals = [f for f in findings if f["claim_type"] == "MODEL_ORIGIN_SIGNAL"]
+    signal_ids = {f["finding_id"] for f in signals}
+    cf_stage = next((stage for stage in stages if stage["name"] == "cf224"), {})
+    dinov3_stage = next((stage for stage in stages if stage["name"] == "dinov3"), {})
+    if len(signals) >= 2:
+        detector_note = "Both AI detectors returned experimental responses."
+    elif signals:
         detector_note = "The detector returned an experimental response."
-    elif detector.get("status") == "UNSUPPORTED":
+    elif cf_stage.get("status") == "UNSUPPORTED" and dinov3_stage.get("status") in (None, "UNSUPPORTED"):
         detector_note = "The AI detector did not run on this image."
     else:
         detector_note = "There is no completed AI detector result for this image."
@@ -48,7 +52,7 @@ def summarize_origin(findings, status, decision, stages=(), *, legacy=False) -> 
             explanation="A trusted, signed source record says this image was created with AI."
             + ("" if legacy else " " + detector_note),
             next_step="Read the source record before relying on the image.",
-            finding_ids=sorted(generation | ({signal["finding_id"]} if signal and not legacy else set())),
+            finding_ids=sorted(generation | (signal_ids if signals and not legacy else set())),
         )
     scored = {
         "AI_GENERATION_LIKELY": (
@@ -102,15 +106,15 @@ def summarize_origin(findings, status, decision, stages=(), *, legacy=False) -> 
         reason = "A trusted record reports camera capture. Later edits remain possible."
     elif status in ("FAILED", "CANCELLED"):
         reason = "The inspection ended before it had enough evidence."
-    elif signal and decision.get("detector_band"):
+    elif signals and (decision.get("detector_band") or decision.get("secondary_detector_band")):
         reason = "The detector did not respond strongly enough to flag this image. A low score does not prove camera capture."
-    elif signal:
+    elif signals:
         reason = "The detector ran, but its response alone cannot establish where this image came from."
     else:
         reason = "The available checks couldn’t establish how this image was made."
     if not legacy:
-        if signal:
-            linked = sorted(set(linked) | {signal["finding_id"]})
+        if signals:
+            linked = sorted(set(linked) | signal_ids)
         if not reason.startswith("The detector "):
             reason = f"{reason} {detector_note}"
     return OriginSummary(

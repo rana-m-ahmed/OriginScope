@@ -130,12 +130,16 @@ def legacy_verdict(findings, status="COMPLETED") -> OriginVerdict:
 # times (one WebP and two additive-noise copies) and 0.85 twice (noise only), while most generated
 # variants scored low. LOW therefore never supports camera capture. These are development operating
 # points, not calibrated probabilities or deployment error rates.
+# DINOv3-L LoRA (secondary) uses the same descriptive bands for triage alignment; NB-9 measured
+# 1% R-cal target at ~0.42 sigmoid (5.8% observed T3 FPR), so secondary-only responses always route
+# through review rather than independent high-confidence flagging.
 BANDS = (("STRONG", 0.85), ("ELEVATED", 0.60), ("WEAK", 0.40))
 CAMERA_EXPOSURE_TAGS = ("ExposureTime", "FNumber", "ISO")
 DETECTOR_REFERENCES = ["R2", "R3", "R8"]
+DUAL_DETECTOR_REFERENCES = ["R2", "R3", "R8", "R17"]
 DETECTOR_LIMIT = (
     "Detector bands come from a small development stress test. They are operating points, not calibrated "
-    "probabilities. The detector misses many generated images, especially after JPEG compression or added noise."
+    "probabilities. Detectors miss many generated images, especially after JPEG compression or added noise."
 )
 
 
@@ -143,6 +147,24 @@ def detector_band(score):
     if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 1:
         return None
     return next((name for name, floor in BANDS if score >= floor), "LOW")
+
+
+def _detector_agreement(primary_band, secondary_band):
+    if primary_band and secondary_band:
+        p_high = primary_band in ("STRONG", "ELEVATED")
+        s_high = secondary_band in ("STRONG", "ELEVATED")
+        if p_high and s_high:
+            return "BOTH_ELEVATED"
+        if primary_band == "LOW" and secondary_band == "LOW":
+            return "BOTH_LOW"
+        if p_high and not s_high:
+            return "PRIMARY_ONLY"
+        if s_high and not p_high:
+            return "SECONDARY_ONLY"
+        return "SPLIT_SIGNAL"
+    if primary_band or secondary_band:
+        return "SINGLE_DETECTOR"
+    return "UNAVAILABLE"
 
 
 def camera_exif(metadata):
@@ -165,7 +187,7 @@ def persistent_response(sensitivity):
 
 
 def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
-    """origin-verdict-v2: signed declarations first, then generator traces, then detector bands."""
+    """origin-verdict-v2: signed declarations first, then generator traces, then paired detector bands."""
     if policy != POLICY_ID:
         return legacy_verdict(findings, status)
     declared = legacy_verdict(findings, status)
@@ -176,20 +198,34 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
     by_claim = {}
     for finding in findings:
         by_claim.setdefault(finding["claim_type"], finding)
-    signal = by_claim.get("MODEL_ORIGIN_SIGNAL")
+    signals = [f for f in findings if f["claim_type"] == "MODEL_ORIGIN_SIGNAL"]
+    signal = next((f for f in signals if f.get("method_id") != "dinov3l-lora"), None)
+    secondary = next((f for f in signals if f.get("method_id") == "dinov3l-lora"), None)
     traces = by_claim.get("GENERATOR_TRACE")
     sensitivity = by_claim.get("PROCESSING_SENSITIVITY")
     score = signal["value"].get("sigmoid_score") if signal else None
+    sec_score = secondary["value"].get("sigmoid_score") if secondary else None
     band = detector_band(score)
+    sec_band = detector_band(sec_score)
+    agreement = _detector_agreement(band, sec_band)
+    result.update(
+        detector_band=band,
+        detector_score=float(score) if band else None,
+        secondary_detector_band=sec_band,
+        secondary_detector_score=float(sec_score) if sec_band else None,
+        detector_agreement=agreement,
+    )
     if declared.code in ("AI_GENERATION_DECLARED", "AI_EDITING_DECLARED"):
-        # Signed declarations decide; the detector score is recorded but never overrides them.
-        result.update(detector_band=band, detector_score=float(score) if band else None)
+        # Signed declarations decide; the detector scores are recorded but never override them.
         return OriginVerdict(**result)
-    responsive = band in ("STRONG", "ELEVATED", "WEAK")
-    detector_ids = [signal["finding_id"]] if band else []
+    primary_responsive = band in ("STRONG", "ELEVATED", "WEAK")
+    secondary_responsive = sec_band in ("STRONG", "ELEVATED", "WEAK")
+    responsive = primary_responsive or secondary_responsive
+    detector_ids = ([signal["finding_id"]] if band else []) + ([secondary["finding_id"]] if sec_band else [])
     persistent = band is not None and persistent_response(sensitivity)
     if sensitivity and band:
         detector_ids.append(sensitivity["finding_id"])
+    detector_refs = DUAL_DETECTOR_REFERENCES if sec_band else DETECTOR_REFERENCES
     trace_value = traces["value"] if traces else {}
     metadata = by_claim.get("METADATA_DECLARED")
     tagged = {
@@ -210,18 +246,34 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
     signed_camera = legacy_verdict(signed, status)
     if signed_camera.code == "CAMERA_CAPTURE_DECLARED":
         declared = signed_camera
-        result.update(declared.model_dump(), policy_id=POLICY_ID)
-    note = (
-        f" The AI detector scored {score:.2f} on a 0 to 1 scale ({band.lower()} response)."
-        if band
-        else " No AI detector result is available for this image."
-    )
-    result.update(detector_band=band, detector_score=float(score) if band else None)
+        result.update(
+            declared.model_dump(),
+            policy_id=POLICY_ID,
+            detector_band=band,
+            detector_score=float(score) if band else None,
+            secondary_detector_band=sec_band,
+            secondary_detector_score=float(sec_score) if sec_band else None,
+            detector_agreement=agreement,
+        )
+    if band and sec_band:
+        note = (
+            f" Soko-786 scored {score:.2f} ({band.lower()} response) and "
+            f"DINOv3-L LoRA scored {sec_score:.2f} ({sec_band.lower()} response) on a 0 to 1 scale."
+        )
+    elif band:
+        note = f" The AI detector scored {score:.2f} on a 0 to 1 scale ({band.lower()} response)."
+    elif sec_band:
+        note = (
+            f" DINOv3-L LoRA (secondary detector) scored {sec_score:.2f} on a 0 to 1 scale "
+            f"({sec_band.lower()} response); Soko-786 did not run."
+        )
+    else:
+        note = " No AI detector result is available for this image."
     if responsive:
         result["model_decision"] = "DEVELOPMENT_OPERATING_POINT"
     limitations = [DETECTOR_LIMIT, *declared.limitations]
 
-    def flag(code, title, color, explanation, ids, references=DETECTOR_REFERENCES):
+    def flag(code, title, color, explanation, ids, references=detector_refs):
         result.update(
             code=code, title=title, color=color, explanation=explanation,
             finding_ids=sorted(set(ids)), reference_ids=references, limitations=limitations,
@@ -229,8 +281,17 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
         return OriginVerdict(**result)
 
     if declared.code == "CAMERA_CAPTURE_DECLARED":
-        if band in ("STRONG", "ELEVATED") or generated:
-            cause = "generator traces were found in its metadata" if generated else "the AI detector responded strongly"
+        secondary_conflict = sec_band == "STRONG" or (
+            sec_band in ("ELEVATED", "WEAK") and band in ("STRONG", "ELEVATED", "WEAK")
+        )
+        if band in ("STRONG", "ELEVATED") or secondary_conflict or generated:
+            cause = (
+                "generator traces were found in its metadata"
+                if generated
+                else "both AI detectors responded"
+                if (band in ("STRONG", "ELEVATED", "WEAK") and sec_band in ("STRONG", "ELEVATED", "WEAK"))
+                else "the AI detector responded strongly"
+            )
             return flag(
                 "EVIDENCE_CONFLICT",
                 "Conflicting evidence — signed camera record versus AI indicators",
@@ -238,7 +299,7 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
                 f"A trusted signed record declares camera capture, but {cause}. Later AI editing, a mislabeled "
                 "record or a detector error could each explain this." + note,
                 [*declared.finding_ids, *detector_ids, *trace_ids],
-                ["R1", "R7", *DETECTOR_REFERENCES],
+                sorted({"R1", "R7", *detector_refs}),
             )
         return OriginVerdict(**result)
 
@@ -248,27 +309,49 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
             if trace_value.get("structured_recipe")
             else "names an AI image generator or labels the image as AI-generated"
         )
-        agreement = (
-            " The AI detector agrees." if responsive
+        agreement_note = (
+            " Both AI detectors agree."
+            if (primary_responsive and secondary_responsive)
+            else " The AI detector agrees."
+            if responsive
+            else " Low detector scores do not outweigh this, because detectors miss many generated images."
+            if (band and sec_band)
             else " A low detector score does not outweigh this, because the detector misses many generated images."
-            if band else ""
+            if (band or sec_band)
+            else ""
+        )
+        responsive_ids = (
+            ([signal["finding_id"]] if primary_responsive else [])
+            + ([secondary["finding_id"]] if secondary_responsive else [])
+            + ([sensitivity["finding_id"]] if sensitivity and primary_responsive else [])
         )
         return flag(
             "AI_GENERATION_LIKELY",
             "Likely AI-generated",
             "RED",
-            f"This file's metadata {source}. Camera capture does not write these entries.{agreement}{note}"
+            f"This file's metadata {source}. Camera capture does not write these entries.{agreement_note}{note}"
             " Metadata can be copied or forged, so confirm with the original source when the stakes are high.",
-            [*trace_ids, *(detector_ids if responsive else [])],
-            ["R4", "R7", *DETECTOR_REFERENCES],
+            [*trace_ids, *responsive_ids],
+            sorted({"R4", "R7", *detector_refs}),
         )
 
-    if band == "STRONG" or (band == "ELEVATED" and (not camera or persistent)):
+    dual_corroborated = sec_band in ("STRONG", "ELEVATED")
+    dual_pair_likely = band == "WEAK" and sec_band == "STRONG" and not camera
+    if band == "STRONG" or (band == "ELEVATED" and (not camera or persistent or dual_corroborated)) or dual_pair_likely:
+        corroboration = (
+            " Both Soko-786 and DINOv3-L LoRA responded to this image."
+            if (band and dual_corroborated)
+            else " Soko-786 flagged this image while the secondary DINOv3-L LoRA detector scored lower; confirm with the original source."
+            if (band in ("STRONG", "ELEVATED") and sec_band in ("LOW", "WEAK"))
+            else ""
+        )
         return flag(
             "AI_GENERATION_LIKELY",
             "Likely AI-generated",
             "RED",
-            "The AI detector responded strongly to this image." + note
+            "The AI detector responded strongly to this image."
+            + corroboration
+            + note
             + (" The response persisted across processed copies." if persistent else "")
             + (" The file carries camera-style tags, but tags are editable and can be copied." if camera else "")
             + " No signed source record contradicts this result.",
@@ -276,37 +359,50 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
         )
 
     if editing_ids:
+        responsive_ids = (
+            ([signal["finding_id"]] if primary_responsive else [])
+            + ([secondary["finding_id"]] if secondary_responsive else [])
+            + ([sensitivity["finding_id"]] if sensitivity and primary_responsive else [])
+        )
         return flag(
             "AI_USE_UNVERIFIED",
             "AI editing indicated in editable information — unverified",
             "AMBER",
             "An editable source label says generative AI was used to edit this image. Parts of the picture may "
             "still come from a camera, and labels can be changed or copied." + note,
-            [*editing_ids, *(detector_ids if responsive else [])],
-            ["R4", "R7", *DETECTOR_REFERENCES],
+            [*editing_ids, *responsive_ids],
+            sorted({"R4", "R7", *detector_refs}),
         )
 
-    if band == "ELEVATED" or (band == "WEAK" and (not camera or persistent)):
+    secondary_review = sec_band in ("STRONG", "ELEVATED") or (sec_band == "WEAK" and not camera)
+    if band == "ELEVATED" or (band == "WEAK" and (not camera or persistent or secondary_responsive)) or secondary_review:
+        lead_msg = (
+            "The secondary DINOv3-L LoRA detector responded towards AI generation, while Soko-786 scored lower — independent review is recommended."
+            if (sec_band in ("STRONG", "ELEVATED", "WEAK") and band == "LOW")
+            else "The secondary DINOv3-L LoRA detector responded towards AI generation; Soko-786 was unavailable."
+            if (sec_band in ("STRONG", "ELEVATED", "WEAK") and band is None)
+            else "The AI detector leaned towards AI generation, but not strongly enough to flag this image on its own."
+        )
         return flag(
             "AI_SIGNAL_REVIEW",
             "Possibly AI-generated — review recommended",
             "AMBER",
-            "The AI detector leaned towards AI generation, but not strongly enough to flag this image on its own."
+            lead_msg
             + note
             + (" Camera-style tags are present; they are editable but weigh against generation." if camera else "")
             + " Obtain the earliest copy and its source history before relying on it.",
             detector_ids,
         )
 
-    if band:
+    if band or sec_band:
         lead = declared.explanation if declared.finding_ids else (
             "The completed checks found no AI indicator strong enough to flag this image."
         )
         result.update(
             explanation=lead + note
-            + " A low or moderate detector score does not prove camera capture; the detector misses many generated images.",
+            + " A low or moderate detector score does not prove camera capture; detectors miss many generated images.",
             finding_ids=sorted(set(declared.finding_ids) | set(detector_ids)),
-            reference_ids=sorted(set(declared.reference_ids) | set(DETECTOR_REFERENCES)),
+            reference_ids=sorted(set(declared.reference_ids) | set(detector_refs)),
             limitations=limitations,
         )
     return OriginVerdict(**result)

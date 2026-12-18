@@ -75,7 +75,11 @@ def evidence_groups(findings):
     for mechanism, dimensions, claims in EVIDENCE_GROUPS:
         ids = [f["finding_id"] for f in findings if f["claim_type"] in claims]
         if ids:
-            groups.append({"mechanism": mechanism, "dimensions": list(dimensions), "finding_ids": ids})
+            has_dinov3 = any(f.get("method_id") == "dinov3l-lora" for f in findings if f["finding_id"] in ids)
+            label = "Paired AI detectors (Soko-786 & DINOv3-L LoRA) and repeated views" if (
+                mechanism == "Soko-786 and its repeated views" and has_dinov3
+            ) else mechanism
+            groups.append({"mechanism": label, "dimensions": list(dimensions), "finding_ids": ids})
     return groups
 
 
@@ -212,17 +216,30 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
             }
         elif kind == "MODEL_ORIGIN_SIGNAL":
             band = detector_band(value.get("sigmoid_score"))
-            panel = {
-                "title": "Soko-786 statistical response",
-                "weight": "EXPERIMENTAL_SIGNAL",
-                "scope": "This checkpoint's response to this input and processor",
-                "reference_ids": ["R2", "R3", "R6", "R8", "R9"],
-                "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
-                "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. Higher values are more synthetic-like for the unchanged OwensLab commfor-224 classifier, shown in the app as Soko-786. Operating band: {(band or 'unavailable').lower()} (strong at 0.85 or above, elevated from 0.60, weak from 0.40). Bands come from a development stress test, where camera copies rarely reached 0.60; the score is not a calibrated probability that the image is AI generated.",
-                "alternative_view": "Unseen generators, JPEG compression and resizing often lower the score of generated images, so a low score does not indicate a camera photo. Added noise produced the few camera false alarms observed in development.",
-                "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
-                "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",
-            }
+            if f.get("method_id") == "dinov3l-lora":
+                panel = {
+                    "title": "DINOv3-L LoRA statistical response",
+                    "weight": "EXPERIMENTAL_SIGNAL",
+                    "scope": "Secondary team-trained ViT-L LoRA detector on 5 aligned native 256 px crops",
+                    "reference_ids": ["R2", "R3", "R8", "R9", "R17"],
+                    "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
+                    "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. Higher values are more synthetic-like for the team-trained DINOv3-L LoRA classifier (step 4,687 EMA weights). Operating band: {(band or 'unavailable').lower()} (strong at 0.85 or above, elevated from 0.60, weak from 0.40). NB-9 measured strong ranking (T2 AUC 0.9874, T3 AUC 0.9739), while observed T3 false-positive rates were 15.2% / 5.8% at nominal 5% / 1% R-cal targets; not a calibrated probability.",
+                    "alternative_view": "Blur, recompression, resizing and unseen capture pipelines shift scores and produced false positives in condition-matched subsets.",
+                    "example": "Hypothetical example: a camera photograph subjected to heavy sharpening or social-media blur receives a higher response without any AI generation.",
+                    "next_step": "Read this alongside the primary Soko-786 detector, signed provenance and source history rather than treating it as a standalone decision.",
+                }
+            else:
+                panel = {
+                    "title": "Soko-786 statistical response",
+                    "weight": "EXPERIMENTAL_SIGNAL",
+                    "scope": "This checkpoint's response to this input and processor",
+                    "reference_ids": ["R2", "R3", "R6", "R8", "R9"],
+                    "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
+                    "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. Higher values are more synthetic-like for the unchanged OwensLab commfor-224 classifier, shown in the app as Soko-786. Operating band: {(band or 'unavailable').lower()} (strong at 0.85 or above, elevated from 0.60, weak from 0.40). Bands come from a development stress test, where camera copies rarely reached 0.60; the score is not a calibrated probability that the image is AI generated.",
+                    "alternative_view": "Unseen generators, JPEG compression and resizing often lower the score of generated images, so a low score does not indicate a camera photo. Added noise produced the few camera false alarms observed in development.",
+                    "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
+                    "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",
+                }
         elif kind == "PROCESSING_SENSITIVITY":
             panel = {
                 "title": "Sensitivity to controlled processing",
@@ -287,6 +304,14 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
         if declared
         else "The available checks do not establish whether this image is AI generated or camera captured. Review the separate evidence channels and their limitations."
     )
+    blind_spots = [
+        spot
+        for spot in deepcopy(BLIND_SPOTS)
+        if not (
+            spot["method"] == "Independent second detector / own trained ViT"
+            and "dinov3" in covered
+        )
+    ]
     return {
         "policy_id": POLICY_ID,
         "headline": "Image origin is not conclusively established",
@@ -296,7 +321,7 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
         "completed_methods": len(covered),
         "requested_methods": len(stages),
         "panels": panels,
-        "coverage_gaps": missing + deepcopy(BLIND_SPOTS),
+        "coverage_gaps": missing + blind_spots,
         "review_questions": [
             "Can the provider supply a consented original/RAW file or a documented earlier copy?",
             "Do signed actions, editable declarations and source records describe compatible histories?",

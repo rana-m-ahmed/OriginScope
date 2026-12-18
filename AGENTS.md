@@ -13,10 +13,16 @@ Backend development and validation run locally in virtual environments. Docker i
 - `benchmark_contracts.py`, `benchmark_preflight.py`, `benchmarks.py`: immutable dataset QA and frozen run intent. Never persist raw image capabilities.
 - `services/worker/benchmarks/`: real checkpoint execution, fencing and development-only metrics; `scripts/recompute_benchmark.py` validates exports.
 - `services/api/app/analysis.py`: durable analysis intent, queries, deterministic finding-linked assessment.
-- `services/api/app/verdict.py`: typed declaration-scoped origin verdicts; queued work stays pending, unvalidated model output stays inconclusive.
+- `services/api/app/verdict.py`: typed origin verdicts. `origin-verdict-v2` ranks signed C2PA, then metadata generator traces,
+  then CF-224 development bands (strong 0.85, elevated 0.60, weak 0.40). Low scores never imply camera capture. v1 stays frozen for old analyses.
+- `services/worker/forensics/generator_traces.py`: bounded metadata-only scan for generator recipes, names and AI labels; never echo matched text.
 - `services/worker/pipeline.py`: leased jobs and stage execution. Never infer a model score in an API route.
 - `apps/web/components`: thin typed client, in-memory capability tokens, semantic basic UI.
 - `private-workspace.tsx`, `case-manager.tsx`, `benchmark-manager.tsx`: functional private workflows. Never persist owner/image keys in browser storage.
+- UI system: tokens in `apps/web/app/theme.css`, one ordered `styles.css`, rules in `docs/ui-ux-redesign/02-design-system.md`.
+  Use tokens only; color is evidence state, never channel; entrances animate transform only (axe contrast).
+  App element rules exclude `.investigation *`. Report tokens are frozen per reader policy (`tokens-v5` = reader-v6).
+  `npx playwright test -c playwright.visual.config.ts` (SURVEY_LABEL=...) captures screens to ignored `.data/ui-redesign`.
 - `services/worker/inference/isolated.py`, `resident.py`, `service.py`: resident model child with deadlines, bounded transport, cleanup and confined image paths. Do not edit the pinned native adapter for orchestration changes.
 - `ml/`: upstream audit and model qualification. No training without licensed data and approved split/resource gates.
 - `docs/implementation_reports`: current execution truth; update receipts when capability changes.
@@ -55,7 +61,8 @@ Keep published reader projections reproducible. Version new copy/selection seman
 stored documents when changing the builder or its measurement catalog.
 Only a hashed server-sanitized JPEG embedded in the immutable snapshot may be pictured. Never load image paths/URLs
 from report text. Contrast/entropy/compression are context, with no invented camera/AI bands or origin thresholds.
-Red currently means a valid signed generative declaration, amber means review, green means only its named check
-passed. Do not turn an uncalibrated detector response into a red/green verdict. Keep exact recipes and findings in JSON.
+Red means a signed generative declaration, metadata generator traces, or an elevated/strong CF-224 band (v2). Amber means
+review or conflict; green means only its named check passed. Never call a band a probability; retune bands only from a
+frozen, recorded evaluation. Keep exact recipes and findings in JSON.
 Reports should prioritize human interpretation, clear units, references and viewpoints; raw structured values
 belong in report.json. Keep reviewer notes separate and unverified. Inspect rendered pagination after report edits.

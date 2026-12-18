@@ -21,9 +21,13 @@ def main():
     env = os.environ.copy()
     env["ORIGINSCOPE_DATA"] = str(ROOT / ".data")
     model_receipt = ROOT / ".data/models/commfor-224/qualification.json"
+    dinov3_receipt = ROOT / ".data/models/dinov3l-lora/qualification.json"
     worker_python = api_python
-    if model_receipt.exists() and python_in(".venv-ml").exists():
-        env["ORIGINSCOPE_ENABLE_CF224"] = "1"
+    if (model_receipt.exists() or dinov3_receipt.exists()) and python_in(".venv-ml").exists():
+        if model_receipt.exists():
+            env["ORIGINSCOPE_ENABLE_CF224"] = "1"
+        if dinov3_receipt.exists():
+            env["ORIGINSCOPE_ENABLE_DINOV3"] = "1"
         worker_python = python_in(".venv-ml")
     logs = ROOT / ".data/logs"
     logs.mkdir(parents=True, exist_ok=True)

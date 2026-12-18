@@ -31,7 +31,7 @@ from .contracts import (
 from .database import Database
 from .errors import DomainError
 from .evidence import EvidenceStore, authorize, public_evidence
-from .model_registry import qualification
+from .model_registry import dinov3_qualification, qualification
 from .reports import create_report, report_artifact, report_document, report_info
 
 
@@ -158,7 +158,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             status="READY_PARTIAL" if worker_ok else "NOT_READY",
             storage="SQLITE_READY",
             worker="LIVE" if worker_ok else "NO_RECENT_HEARTBEAT",
-            model="QUALIFIED_LOCAL_ASSET" if qualification(settings) else "NOT_QUALIFIED",
+            model=(
+                "QUALIFIED_LOCAL_ASSET"
+                if (qualification(settings) or dinov3_qualification(settings))
+                else "NOT_QUALIFIED"
+            ),
         )
 
     @app.post(

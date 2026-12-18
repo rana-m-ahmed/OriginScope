@@ -9,7 +9,12 @@ from uuid import uuid4
 
 from services.api.app.errors import DomainError
 from services.api.app.evidence import authorize_owner_evidence
-from services.api.app.model_registry import INFERENCE_RUNTIME, qualification
+from services.api.app.model_registry import (
+    DINOV3_RUNTIME,
+    INFERENCE_RUNTIME,
+    dinov3_qualification,
+    qualification,
+)
 from services.worker.processes import ProcessFailure
 
 from .metrics import calculate
@@ -74,17 +79,34 @@ def process_one(worker):
     if not intact:
         finish("FAILED", "FROZEN_SPEC_OR_CODE_MISMATCH")
         return True
-    if qualification(settings) != spec["model"]:
-        finish("FAILED", "MODEL_CONFIGURATION_CHANGED")
-        return True
-    if spec.get("inference_runtime", INFERENCE_RUNTIME) != INFERENCE_RUNTIME:
-        finish("FAILED", "MODEL_RUNTIME_POLICY_CHANGED")
-        return True
+    model_id = spec.get("model_id", "soko-786")
+    if model_id == "dinov3l-lora":
+        if dinov3_qualification(settings) != spec["model"]:
+            finish("FAILED", "MODEL_CONFIGURATION_CHANGED")
+            return True
+        if spec.get("inference_runtime", DINOV3_RUNTIME) != DINOV3_RUNTIME:
+            finish("FAILED", "MODEL_RUNTIME_POLICY_CHANGED")
+            return True
+    else:
+        if qualification(settings) != spec["model"]:
+            finish("FAILED", "MODEL_CONFIGURATION_CHANGED")
+            return True
+        if spec.get("inference_runtime", INFERENCE_RUNTIME) != INFERENCE_RUNTIME:
+            finish("FAILED", "MODEL_RUNTIME_POLICY_CHANGED")
+            return True
     try:
-        if worker.cf224 is None:
-            from services.worker.inference.isolated import IsolatedCF224 as CF224
+        if model_id == "dinov3l-lora":
+            if getattr(worker, "dinov3", None) is None:
+                from services.worker.inference.isolated_dinov3 import IsolatedDINOv3
 
-            worker.cf224 = CF224(settings.data_dir / "models/commfor-224/model.safetensors")
+                worker.dinov3 = IsolatedDINOv3(settings.data_dir / "models/dinov3l-lora")
+            detector = worker.dinov3
+        else:
+            if worker.cf224 is None:
+                from services.worker.inference.isolated import IsolatedCF224 as CF224
+
+                worker.cf224 = CF224(settings.data_dir / "models/commfor-224/model.safetensors")
+            detector = worker.cf224
         for image in spec["images"]:
             with db_layer.transaction() as db:
                 current = fenced(db)
@@ -120,7 +142,7 @@ def process_one(worker):
                 with path.open("rb") as handle:
                     if hashlib.file_digest(handle, "sha256").hexdigest() != image["sha256"]:
                         raise ValueError("CHECKSUM_MISMATCH")
-                result = worker.cf224.predict(path)
+                result = detector.predict(path)
                 if (
                     not all(
                         math.isfinite(v)

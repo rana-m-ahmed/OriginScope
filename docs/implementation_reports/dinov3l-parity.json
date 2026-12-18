@@ -1,0 +1,51 @@
+{
+  "status": "PARITY_PASSED",
+  "manifest_sha256": "7aafb59e7d30987d6bac9037948d6c555242e3372359b642ec7e7895f37d9bed",
+  "max_abs_logit_difference": 0.0,
+  "rows": [
+    {
+      "fixture_sha256": "73737deb9561f2dc4e8406916e670ada95f3ea8a8d870a7a30b1e8eb41fc9370",
+      "fixture": "qa-0.jpg",
+      "crops_evaluated": 5,
+      "reference_raw_logit": -8.895744323730469,
+      "adapter_raw_logit": -8.895744323730469,
+      "sigmoid_score": 0.00013695183203539578,
+      "tensor_max_abs_error": 0.0,
+      "logit_abs_error": 0.0,
+      "latency_seconds": 13.869641299999785
+    },
+    {
+      "fixture_sha256": "4ff56dd7b183e533f977e5f4b0365091537d2100f3614baead5845adb3606e5a",
+      "fixture": "qa-1.jpg",
+      "crops_evaluated": 3,
+      "reference_raw_logit": -9.944575309753418,
+      "adapter_raw_logit": -9.944575309753418,
+      "sigmoid_score": 4.79849424203153e-05,
+      "tensor_max_abs_error": 0.0,
+      "logit_abs_error": 0.0,
+      "latency_seconds": 8.508852300001308
+    },
+    {
+      "fixture_sha256": "9a475bb0899779b28f8022e1014c0f360d746d2e552b51eca7ad7478bb3394b1",
+      "fixture": "qa-2.jpg",
+      "crops_evaluated": 1,
+      "reference_raw_logit": -10.67080020904541,
+      "adapter_raw_logit": -10.67080020904541,
+      "sigmoid_score": 2.3212412014546057e-05,
+      "tensor_max_abs_error": 0.0,
+      "logit_abs_error": 0.0,
+      "latency_seconds": 3.1077577999967616
+    }
+  ],
+  "model_load_seconds": 9.99674820000655,
+  "device": "cpu",
+  "precision": "float32",
+  "torch": "2.14.0+cpu",
+  "torchvision": "0.29.0+cpu",
+  "timm": "1.0.31",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "threads": 2,
+  "fixture_scope": "implementation QA, not accuracy or calibration"
+}

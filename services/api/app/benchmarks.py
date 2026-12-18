@@ -11,7 +11,7 @@ from .benchmark_preflight import preflight
 from .cases import recalculate_retention
 from .errors import DomainError
 from .evidence import authorize, authorize_owner_evidence
-from .model_registry import INFERENCE_RUNTIME, qualification
+from .model_registry import DINOV3_RUNTIME, INFERENCE_RUNTIME, dinov3_qualification, qualification
 from .owners import require_owner
 
 
@@ -150,10 +150,15 @@ def create_run(database, settings, owner_id, body, key):
                 raise DomainError(
                     409, "MANIFEST_CONTENT_MISMATCH", "Original identity changed since registration."
                 )
-        model = qualification(settings)
+        if body.model_id == "dinov3l-lora":
+            model = dinov3_qualification(settings)
+            runtime = DINOV3_RUNTIME
+        else:
+            model = qualification(settings)
+            runtime = INFERENCE_RUNTIME
         if not model:
             raise DomainError(
-                409, "MODEL_NOT_QUALIFIED", "A locally qualified official checkpoint is required."
+                409, "MODEL_NOT_QUALIFIED", "A locally qualified checkpoint is required for the selected model."
             )
         pending = db.execute(
             "SELECT count(*) FROM benchmark_runs WHERE status IN ('QUEUED','RUNNING')"
@@ -167,13 +172,14 @@ def create_run(database, settings, owner_id, body, key):
             "manifest_sha256": dataset["manifest_sha256"],
             "task": manifest["task"],
             "images": sorted(images, key=lambda i: i["image_id"]),
+            "model_id": body.model_id,
             "model": model,
             "threshold": body.threshold,
             "threshold_policy": "USER_DECLARED_UNCALIBRATED" if body.threshold is not None else "NOT_APPLIED",
             "scope": "DEVELOPMENT_ONLY; user-declared rights/labels; ancestry UNVERIFIED",
             "device": "cpu",
             "precision": "float32",
-            "inference_runtime": INFERENCE_RUNTIME,
+            "inference_runtime": runtime,
             "metrics_recipe": "auc-pauc05-group-fpr-v1",
             "bootstrap_seed": 1729,
             "bootstrap_replicates": 500,
@@ -212,6 +218,8 @@ def run_info(database, run_id, owner_id):
     with database.connect() as db:
         row = dict(authorized_run(db, run_id, owner_id))
         row["metrics"] = json.loads(row["metrics"]) if row["metrics"] else None
+        spec = json.loads(row["spec"]) if row.get("spec") else {}
+        row["model_id"] = spec.get("model_id", "soko-786")
         predictions = [
             json.loads(r[0])
             for r in db.execute(

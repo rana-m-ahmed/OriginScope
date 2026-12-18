@@ -58,7 +58,10 @@ def test_document_requires_ready_authorized_report_and_matches_frozen_json(clien
     assert detector_check["title"] == "Soko-786 AI detector"
     assert detector_check["status"] == "UNSUPPORTED"
     assert "not available" in detector_check["result"]
-    assert value["document"]["policy"] == "investigation-reader-v8"
+    secondary_check = next(row for row in value["document"]["checks"] if row["check_key"] == "dinov3")
+    assert secondary_check["title"] == "DINOv3-L LoRA AI detector"
+    assert secondary_check["status"] == "UNSUPPORTED"
+    assert value["document"]["policy"] == "investigation-reader-v9"
     assert not detector_check["finding_ids"]
     assert receipt["access_token"] not in response.text
     before = response.content

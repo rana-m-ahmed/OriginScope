@@ -101,7 +101,7 @@ export default function Page() {
                 <dd>Camera, software and AI labels, plus generation recipes left by AI tools. Anyone can add, copy or remove them.</dd>
               </div>
               <div>
-                <dt>Soko-786 detector</dt>
+                <dt>Soko-786 detector (Primary)</dt>
                 <dd>
                   Soko-786 is the app display name for the unchanged{" "}
                   <a
@@ -114,6 +114,25 @@ export default function Page() {
                   ; it is not a separately trained model. Its uncalibrated 0–1
                   response and development bands are not probabilities, and
                   the detector misses many generated images.
+                </dd>
+              </div>
+              <div>
+                <dt>DINOv3-L LoRA detector (Secondary)</dt>
+                <dd>
+                  Team-trained rank-16 LoRA detector over a frozen{" "}
+                  <a
+                    href="https://huggingface.co/timm/vit_large_patch16_dinov3.lvd1689m"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    DINOv3-L backbone
+                  </a>{" "}
+                  (step 4,687 EMA), evaluated on five aligned native 256 px
+                  crops without resizing. Runs alongside Soko-786 for
+                  independent cross-detector corroboration without summing
+                  scores; NB-9 measured strong ranking (T2 AUC 0.9874, T3 AUC
+                  0.9739) alongside 15.2%/5.8% T3 false-positive rates at
+                  nominal 5%/1% R-cal targets.
                 </dd>
               </div>
               <div>

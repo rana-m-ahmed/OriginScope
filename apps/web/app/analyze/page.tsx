@@ -1,16 +1,17 @@
 import Workbench from "../../components/workbench";
 import ServiceStatus from "../../components/service-status";
+import PageHeader from "../../components/page-header";
+
 export default function Page() {
   return (
-    <>
-      <div className="page-heading">
-        <h1>Inspect an image</h1>
-        <p className="intro">
-          Choose an image, follow the checks and explore the findings.
-        </p>
-      </div>
+    <div className="page-shell">
+      <PageHeader
+        eyebrow="Inspect"
+        title="Inspect an image"
+        intro="Choose an image and a depth. Follow the checks, then read each evidence channel and its limits."
+      />
       <ServiceStatus />
       <Workbench />
-    </>
+    </div>
   );
 }

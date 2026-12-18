@@ -132,6 +132,17 @@ class OriginVerdict(BaseModel):
     model_decision: Literal["NOT_CALIBRATED", "DEVELOPMENT_OPERATING_POINT"] = "NOT_CALIBRATED"
     detector_band: Literal["STRONG", "ELEVATED", "WEAK", "LOW"] | None = None
     detector_score: float | None = None
+    secondary_detector_band: Literal["STRONG", "ELEVATED", "WEAK", "LOW"] | None = None
+    secondary_detector_score: float | None = None
+    detector_agreement: Literal[
+        "BOTH_ELEVATED",
+        "BOTH_LOW",
+        "PRIMARY_ONLY",
+        "SECONDARY_ONLY",
+        "SPLIT_SIGNAL",
+        "SINGLE_DETECTOR",
+        "UNAVAILABLE",
+    ] | None = None
     limitations: list[str]
 
 
@@ -317,8 +328,19 @@ class ReaderCheck(BaseModel):
 
 class ReaderDocument(BaseModel):
     detector_status: str | None = None
+    secondary_detector_status: str | None = None
     decision_policy: str | None = None
-    policy: Literal["investigation-reader-v1", "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4", "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8"] = "investigation-reader-v1"
+    policy: Literal[
+        "investigation-reader-v1",
+        "investigation-reader-v2",
+        "investigation-reader-v3",
+        "investigation-reader-v4",
+        "investigation-reader-v5",
+        "investigation-reader-v6",
+        "investigation-reader-v7",
+        "investigation-reader-v8",
+        "investigation-reader-v9",
+    ] = "investigation-reader-v1"
     title: str
     explanation: str
     tone: Literal["red", "amber", "neutral"]

@@ -15,6 +15,7 @@ class Worker:
         self.settings, self.database, self.store = settings, database, store
         self.worker_id = str(uuid4())
         self.cf224 = None
+        self.dinov3 = None
         self.analyses_since_report = 0
         self.jobs_since_benchmark = 0
 
@@ -243,6 +244,11 @@ class Worker:
             from services.api.app.model_registry import INFERENCE_RUNTIME
 
             if config.get("inference_runtime", INFERENCE_RUNTIME) != INFERENCE_RUNTIME:
+                return "ERROR", "MODEL_RUNTIME_POLICY_CHANGED", None
+        if name == "dinov3":
+            from services.api.app.model_registry import DINOV3_RUNTIME
+
+            if config.get("dinov3_runtime", DINOV3_RUNTIME) != DINOV3_RUNTIME:
                 return "ERROR", "MODEL_RUNTIME_POLICY_CHANGED", None
         if name == "technical":
             from .forensics.technical import RECIPES
@@ -506,11 +512,56 @@ class Worker:
                     ],
                 ),
             )
-        if name in ("metadata", "c2pa", "cf224"):
+        if name == "dinov3" and config.get("dinov3_enabled"):
+            from dataclasses import asdict
+
+            from services.api.app.model_registry import dinov3_qualification
+
+            from .inference.isolated_dinov3 import IsolatedDINOv3
+
+            pinned = dinov3_qualification(self.settings)
+            if pinned != config.get("dinov3_model"):
+                return "ERROR", "MODEL_CONFIGURATION_CHANGED", None
+            if self.dinov3 is None:
+                self.dinov3 = IsolatedDINOv3(self.settings.data_dir / "models" / "dinov3l-lora")
+            with self.store.original(evidence["sha256"]).open("rb") as handle:
+                if hashlib.file_digest(handle, "sha256").hexdigest() != evidence["sha256"]:
+                    return "ERROR", "CHECKSUM_MISMATCH", None
+            result = self.dinov3.predict(self.store.original(evidence["sha256"]))
+            return (
+                "COMPLETED",
+                None,
+                Finding(
+                    finding_id=str(uuid5(NAMESPACE_URL, f"{analysis_id}/{name}/{config_sha}")),
+                    analysis_id=analysis_id,
+                    evidence_id=evidence["evidence_id"],
+                    channel="statistical",
+                    claim_type="MODEL_ORIGIN_SIGNAL",
+                    method_id="dinov3l-lora",
+                    method_version=pinned["source_commit"],
+                    input_original_sha256=evidence["sha256"],
+                    method_configuration_sha256=config_sha,
+                    observed_at=time.time(),
+                    summary="DINOv3-L LoRA, the team-trained secondary classifier (step 4,687 EMA, 5 native 256 px crops), scored this image for cross-detector triage; it is not a calibrated probability.",
+                    value={
+                        **asdict(result),
+                        **asdict(self.dinov3.describe()),
+                        "threshold_policy": None,
+                        "interpretation": "sigmoid(mean_5crop_logit), higher is synthetic; not a probability of image origin",
+                    },
+                    limitations=[
+                        "NB-9 measured strong ranking (T2 AUC 0.9874, T3 AUC 0.9739) alongside 15.2%/5.8% T3 FPRs at nominal 5%/1% R-cal targets.",
+                        "No hard production cutoff or universal source-independent accuracy is claimed.",
+                        "EXIF orientation is applied with 16-px JPEG grid alignment matching NB-9 evaluation.",
+                    ],
+                ),
+            )
+        if name in ("metadata", "c2pa", "cf224", "dinov3"):
             reasons = {
                 "metadata": "EXIFTOOL_NOT_INTEGRATED",
                 "c2pa": "C2PA_NOT_QUALIFIED",
                 "cf224": "MODEL_NOT_QUALIFIED",
+                "dinov3": "MODEL_NOT_QUALIFIED",
             }
             return "UNSUPPORTED", reasons[name], None
         if name == "integrity":

@@ -17,14 +17,14 @@ from .errors import DomainError
 from .evidence import authorize
 from .forensic_policy import snapshot as forensic_snapshot
 from .interpretation import evidence_groups, review
-from .model_registry import INFERENCE_RUNTIME, qualification
+from .model_registry import DINOV3_RUNTIME, INFERENCE_RUNTIME, dinov3_qualification, qualification
 from .origin_summary import summarize_origin
 from .verdict import LEGACY_POLICY_ID, verdict
 from .verdict import POLICY_ID as VERDICT_POLICY
 
-STAGES = ("integrity", "container", "metadata", "generator_traces", "c2pa", "technical", "cf224")
+STAGES = ("integrity", "container", "metadata", "generator_traces", "c2pa", "technical", "cf224", "dinov3")
 CONFIG = {
-    "pipeline": "quick-v8",
+    "pipeline": "quick-v9",
     "policy": "evidence-separation-v1",
     "stages": STAGES,
     "technical_recipe": EXPOSURE_RECIPE,
@@ -36,6 +36,7 @@ CONFIG_SHA = hashlib.sha256(json.dumps(CONFIG, sort_keys=True).encode()).hexdige
 
 def models(settings) -> list[ModelCard]:
     pinned = qualification(settings)
+    dinov3 = dinov3_qualification(settings)
     return [
         ModelCard(
             model_id="soko-786",
@@ -52,10 +53,18 @@ def models(settings) -> list[ModelCard]:
             score_direction=pinned["score_direction"] if pinned else None,
         ),
         ModelCard(
-            model_id="originscope-vit-v1",
-            status="NOT_TRAINED",
-            source=None,
-            reason="No team-trained checkpoint or model card has been supplied.",
+            model_id="dinov3l-lora",
+            status="QUALIFIED_LOCAL_ASSET" if dinov3 else "BLOCKED_EXTERNAL_MODEL",
+            source="https://huggingface.co/timm/vit_large_patch16_dinov3.lvd1689m",
+            reason="Team-trained DINOv3-L LoRA secondary detector (step 4,687 EMA, 5 native 256 px crops). "
+            + (
+                "CPU float32 implementation parity passed (NB-9 T2 AUC 0.9874 / T3 AUC 0.9739; triage only, no calibrated cutoff)."
+                if dinov3
+                else "Enable only after the backbone, adapter safetensors and parity receipt are qualified."
+            ),
+            weights_sha256=dinov3["weights_sha256"] if dinov3 else None,
+            processor_sha256=dinov3["processor_sha256"] if dinov3 else None,
+            score_direction=dinov3["score_direction"] if dinov3 else None,
         ),
         ModelCard(
             model_id="universal-fake-detect",
@@ -102,6 +111,7 @@ def create_analysis(
             raise DomainError(429, "QUEUE_FULL", "The local analysis queue is full. Retry later.", True)
         analysis_id = str(uuid4())
         pinned = qualification(settings)
+        dinov3_pinned = dinov3_qualification(settings)
         diagnostics = {
             name: {"recipe": recipe, "enabled": installed(package, release)}
             for name, (package, release, recipe) in METHODS.items()
@@ -110,10 +120,13 @@ def create_analysis(
             **CONFIG,
             "model": pinned,
             "cf224_enabled": pinned is not None,
+            "dinov3_model": dinov3_pinned,
+            "dinov3_enabled": dinov3_pinned is not None,
             "forensics": forensic_snapshot(settings),
             "mode": mode,
             "verdict_policy": VERDICT_POLICY,
             "inference_runtime": INFERENCE_RUNTIME,
+            "dinov3_runtime": DINOV3_RUNTIME,
             "stages": list(STAGES) + list(diagnostics) + (["stability"] if mode == "deep" else []),
             "cpu_diagnostics": diagnostics,
             "stability_recipe": LINEAGE_RECIPE_ID if mode == "deep" else None,

@@ -46,6 +46,8 @@ def main():
         thread.join(timeout=2)
         if worker.cf224 is not None and hasattr(worker.cf224, "close"):
             worker.cf224.close()
+        if getattr(worker, "dinov3", None) is not None and hasattr(worker.dinov3, "close"):
+            worker.dinov3.close()
 
 
 if __name__ == "__main__":

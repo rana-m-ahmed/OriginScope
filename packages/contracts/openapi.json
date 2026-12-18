@@ -3554,6 +3554,17 @@
             "type": "string",
             "title": "Dataset Id"
           },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -3763,6 +3774,15 @@
               }
             ],
             "title": "Threshold"
+          },
+          "model_id": {
+            "type": "string",
+            "enum": [
+              "soko-786",
+              "dinov3l-lora"
+            ],
+            "title": "Model Id",
+            "default": "soko-786"
           }
         },
         "type": "object",
@@ -3780,6 +3800,17 @@
           "dataset_id": {
             "type": "string",
             "title": "Dataset Id"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
           },
           "status": {
             "type": "string",
@@ -5165,6 +5196,54 @@
             ],
             "title": "Detector Score"
           },
+          "secondary_detector_band": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "STRONG",
+                  "ELEVATED",
+                  "WEAK",
+                  "LOW"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secondary Detector Band"
+          },
+          "secondary_detector_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secondary Detector Score"
+          },
+          "detector_agreement": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "BOTH_ELEVATED",
+                  "BOTH_LOW",
+                  "PRIMARY_ONLY",
+                  "SECONDARY_ONLY",
+                  "SPLIT_SIGNAL",
+                  "SINGLE_DETECTOR",
+                  "UNAVAILABLE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detector Agreement"
+          },
           "limitations": {
             "items": {
               "type": "string"
@@ -5456,6 +5535,17 @@
             ],
             "title": "Detector Status"
           },
+          "secondary_detector_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secondary Detector Status"
+          },
           "decision_policy": {
             "anyOf": [
               {
@@ -5477,7 +5567,8 @@
               "investigation-reader-v5",
               "investigation-reader-v6",
               "investigation-reader-v7",
-              "investigation-reader-v8"
+              "investigation-reader-v8",
+              "investigation-reader-v9"
             ],
             "title": "Policy",
             "default": "investigation-reader-v1"

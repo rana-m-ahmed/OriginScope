@@ -303,6 +303,16 @@
 .brief-model button {
   margin-top: 12px;
 }
+.brief-model-secondary {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #c5d5e6;
+}
+.brief-model-secondary > strong {
+  display: block;
+  font-size: 18px;
+  margin: 10px 0 4px;
+}
 .investigation[data-presentation="brief"] .brief-model button:hover {
   background: var(--report-masthead);
 }
