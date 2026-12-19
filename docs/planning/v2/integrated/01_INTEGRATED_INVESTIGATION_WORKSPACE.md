@@ -179,3 +179,83 @@ No new endpoint is presumed. For every button, record the exact API operation or
 - All actions have keyboard equivalents and visible focus.
 - Lock/expiry clears private rendered content.
 - Every displayed field and action maps to a real API response or is explicitly marked as future work.
+
+
+
+---
+
+## Second-pass contract-grounded workflow corrections — 2026-12-19
+
+### Verified domain limits
+
+The generated OpenAPI contract and source confirm these boundaries:
+
+- `POST /v1/evidence` uploads one image and returns an `UploadReceipt` with a per-evidence access token and expiry.
+- `POST /v1/analyses` accepts one `evidence_id` and `mode: quick | deep`. It is one analysis per evidence item, not a batch of case images.
+- `GET /v1/analyses/{analysis_id}` returns run status, stages, findings and assessment. `POST /v1/analyses/{analysis_id}/cancel` is available.
+- `POST /v1/cases/{case_id}/evidence` attaches an uploaded or owner-authorized evidence item to a case with an explicit retention duration. A case supports at most 100 attachments in current local mode.
+- Current case limits: up to 100 cases per owner; up to 100 case attachments; up to 100 distinct notes; up to 100 immutable revisions per note. The case list returns at most 100 rows; analysis and report histories return at most 100 each; events return at most 500.
+- `GET /v1/cases/{case_id}/analyses` and `GET /v1/cases/{case_id}/reports` are case-scoped history endpoints. There is no owner-wide report-list endpoint.
+- Case notes have immutable revisions and optimistic concurrency via `expected_revision`; case update uses `expected_version`.
+- The UI currently limits case retention controls to 30 days in a persistent owner session and one day in a temporary workspace. Actual temporary-workspace expiry may shorten this further. Display the server-returned effective expiry, not only a client-side default.
+
+### Journey A — Quick inspection (existing contract)
+
+1. `/` → `/analyze`.
+2. Select exactly one JPEG, PNG or still WebP image, up to 20 MiB; the intake text also discloses a 30-megapixel limit.
+3. Select Quick Check or Deep inspection; explain that Deep has a current 8-megapixel cap and does not guarantee more certainty.
+4. Upload via `POST /v1/evidence` using the in-memory capability and idempotency key.
+5. Start via `POST /v1/analyses`; show actual QUEUED/RUNNING and per-stage statuses. Never invent percentage completion.
+6. Poll `GET /v1/analyses/{analysis_id}`; offer supported cancellation and retry-connection behavior.
+7. Review assessment, evidence channels, coverage, findings and limitations.
+8. Optionally create a report via `POST /v1/reports`; expose reader only when READY.
+9. Offer Save to Case as a separate, explicit owner/workspace operation. Do not imply that temporary upload is already durable.
+
+### Journey B — Deep case investigation (existing contract)
+
+1. Enter or unlock the private workspace/session.
+2. Create/open a case using `POST/GET /v1/cases`.
+3. Upload each image separately through `POST /v1/evidence`.
+4. Attach each successful receipt through `POST /v1/cases/{case_id}/evidence`, specifying explicit `retain_days`. The owner authorization path is distinct from a temporary per-image token.
+5. Start one analysis for each evidence item. Present a case-level collection of independent analysis runs; never label them a single multi-image inference.
+6. Use case detail to compare item histories, notes and report records. Do not imply cross-image automated comparison unless a real method/API is added and approved.
+7. Add reviewer notes through `POST /v1/cases/{case_id}/notes`; revisions through `POST /v1/cases/{case_id}/notes/{note_id}/revisions`; history through the corresponding `/history` endpoint.
+8. Generate a report from a specific analysis and optional case notes. State which image and analysis revision the report describes.
+
+### Journey C — Return and recovery
+
+- `GET /v1/session`, `POST /v1/session`, `POST /v1/session/temporary`, and `DELETE /v1/session` own workspace session lifecycle.
+- A valid workspace session does not mean a temporary image capability can be reconstructed after reload. If an evidence token has been lost/expired, explain the boundary and use the owner-authorized case path where the API permits it.
+- Case list, selected case and current case section may be navigational state; bearer/owner/evidence/report capabilities remain memory-only.
+- The current CaseManager uses local selected-case state and case section controls; route continuity should improve orientation without moving credentials into URL/storage.
+- On lock/expiry, clear image preview, report document, cached sensitive content and capabilities. Preserve only safe navigational identifiers and explanatory state.
+
+### Exact API operation map
+
+| Task | Method + path | Contract/authority |
+|---|---|---|
+| Session status | GET `/v1/session` | SessionInfo |
+| Create owner session | POST `/v1/session` | owner/session auth |
+| Temporary session | POST `/v1/session/temporary` | bounded temporary session |
+| Upload evidence | POST `/v1/evidence` | UploadReceipt; per-image capability |
+| Evidence details/preview/content | GET `/v1/evidence/{evidence_id}`, `/preview`, `/content` | evidence capability |
+| Delete temporary evidence | DELETE `/v1/evidence/{evidence_id}` | evidence capability |
+| Start analysis | POST `/v1/analyses` | AnalysisRequest |
+| Read/cancel/export analysis | GET `/v1/analyses/{analysis_id}`; POST `/cancel`; GET `/export` | analysis capability |
+| Models availability | GET `/v1/models` | ModelCard; not a promise of qualification |
+| Create/read report | POST `/v1/reports`; GET `/v1/reports/{report_id}` | ReportInfo |
+| Read report document | GET `/v1/reports/{report_id}/document` | READY-only scoped ReaderDocument |
+| Download report artifact | GET `/v1/reports/{report_id}/{kind}` | verified artifact flow |
+| Owner identity | GET `/v1/owner` | OwnerInfo |
+| Case CRUD | POST/GET `/v1/cases`; GET/PATCH/DELETE `/v1/cases/{case_id}` | owner scoped |
+| Case histories | GET `/analyses`, `/reports`, `/events` under case | owner scoped |
+| Evidence attach/detach | POST/DELETE `/v1/cases/{case_id}/evidence...` | explicit retention |
+| Notes/revisions | POST `/notes`, `/notes/{note_id}/revisions`, GET `/history` | immutable human revisions |
+
+### Product interaction corrections
+
+- In a case, show evidence items first, then their individual analysis revisions and reports. Keep the case as a collection and audit context, not a single mega-analysis.
+- Use the server's evidence digest and dimensions as technical detail. A thumbnail is a sanitized preview and must not be described as the original-resolution image.
+- Keep case retention, evidence expiry, workspace expiry and report-grant expiry as distinct concepts.
+- Report creation requires an eligible analysis and its report status; a queued/running/error report is not READY.
+- Do not show a “Save” success toast until the attachment endpoint returns success.
