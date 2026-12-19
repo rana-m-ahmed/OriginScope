@@ -2,143 +2,208 @@
 
 **Verification date:** 2026-12-19  
 **Repository:** `rana-m-ahmed/OriginScope`  
-**Source branch:** `main` at `898cb938131f0d2e7d7d8ebb387ecc45a894da17`  
+**Main SHA:** `898cb938131f0d2e7d7d8ebb387ecc45a894da17`  
+**Canonical PR:** #2  
 **Planning branch:** `planning/originscope-v2-integrated-experience`  
-**Scope:** repository-grounded planning; no application source changes.
+**Planning HEAD at start of this consolidation:** `e8fdd1b15d5caeff09b437a1da25a0f3892b1229`  
+**Scope:** source inspection and planning only; no application source or tests modified.
 
-## 1. Repository and PR state
+## 1. Verified repository and PR state
 
-- Default branch: `main`, observed HEAD `898cb938131f0d2e7d7d8ebb387ecc45a894da17`.
-- Remote planning branches observed: `planning/originscope-v2-product-experience` at `c129cfa2a55de2029aa291e91958550de6b61033`; `planning/originscope-v2-integrated-experience` at `edefad4328b68186e76238e15801ad8b4ebff89d` before this enhancement pass.
-- PR #1 is open and draft, head `planning/originscope-v2-product-experience`, base `main`.
-- PR #2 is open and draft, head `planning/originscope-v2-integrated-experience`, base `main`.
-- PR #2 contains the eight PR #1 commits followed by ten integrated-package commits; its file diff includes all eight original planning documents plus ten integrated documents. It is a true continuation and is the recommended canonical planning PR.
-- Do not close or merge PR #1 or PR #2 without explicit authorization. PR #1 can be marked superseded in the PR discussion after human review, but is not automatically closed.
-- Local branch/worktree/checkpoint state cannot be inferred from GitHub. No claim is made about local uncommitted files or Windows state.
+- Repository default branch is `main`; current observed SHA is `898cb938131f0d2e7d7d8ebb387ecc45a894da17`.
+- PR #2 is open, draft, unmerged and based on main. Its head branch is `planning/originscope-v2-integrated-experience`.
+- PR #2 is 44 commits ahead and 0 behind main at the time of the check. It contains 20 planning documents and no application source changes.
+- PR #1 is also open, draft and unmerged; it remains the predecessor and must not be closed or merged by this task.
+- No PR #2 review submissions or inline review comments were returned at the time of the check.
+- GitHub confirms push permission and the canonical branch exists.
+- Local implementation branch, HEAD, working-tree cleanliness, staged/unstaged/untracked files, stashes, worktrees and local checkpoint are **UNVERIFIED**. The current execution container contains uploaded prompt files only; no OriginScope checkout is mounted. GitHub branch cleanliness is not evidence of local cleanliness.
 
-## 2. CI evidence and blocker
+## 2. Current CI evidence — exact failure diagnosis
 
-The GitHub Actions run associated with the initial PR #2 planning commit (run 48, head `edefad4328b68186e76238e15801ad8b4ebff89d`) completed with failure. Job steps show:
-- setup Python/Node: pass;
-- `python -m pytest -q`: pass;
-- `python -m ruff check services scripts`: pass;
-- `python -m scripts.export_openapi`: pass;
-- `npm ci && npm run contracts && npm run typecheck && npm run build`: pass;
-- `git diff --exit-code packages/contracts`: pass;
-- Playwright browser install: pass;
-- **Run complete local pipeline: fail**.
+### Current PR-head run
 
-The connector metadata did not expose the full log for the failing final step. Therefore the exact failure cause is **unknown**. Do not infer it is the historical benchmark assertion or declare CI green. W0 must retrieve the complete job log, identify the failing subcommand/assertion, and reproduce in a disposable worktree. The same main commit also had failing check runs, so the failure may predate this planning branch.
+- Workflow: `.github/workflows/ci.yaml`, workflow name `foundation`.
+- Current PR-head run at the time of the audit: **run 88**, run ID `50480242946`, head `e8fdd1b15d5caeff09b437a1da25a0f3892b1229`.
+- Run 88 completed with **failure**.
+- The corresponding push run 87, ID `50480238268`, also failed at the same final browser-test stage.
+
+### What passed
+
+Run 88 logs show:
+- Python test suite: **268 passed, 26 skipped**, one warning.
+- Ruff: all checks passed.
+- OpenAPI export: passed.
+- npm install, contract generation, TypeScript typecheck and production build: passed.
+- Generated contract diff check: passed.
+- Playwright Chromium installation: passed.
+
+### What failed
+
+- Playwright ran **52 tests** using one worker.
+- **48 passed; 4 failed.**
+- All four failures are the same test in `apps/web/tests/workspace.spec.ts`, at the benchmark branch around line 232–235, across viewport projects 360px, 768px, 1024px and 1440px.
+- The assertion expects the text: `A locally qualified official checkpoint is required.`
+- The workflow file does not set `EXPECT_CF224=1`, so the test enters its unqualified-checkpoint branch.
+- Current `services/api/app/benchmarks.py` returns HTTP 409 with code `MODEL_NOT_QUALIFIED` and detail: `A locally qualified checkpoint is required for the selected model.`
+- Current `apps/web/components/benchmark-manager.tsx` catches the request failure and passes it through `message(e)` from `workspace-utils.ts`; that helper surfaces the error object's message.
+- The expected phrase containing “official” is not present in the current benchmark component or backend error detail. The test's copy expectation is stale relative to the current API/UI error contract.
+
+**Diagnosis:** SOURCE-CONFIRMED mismatch between the Playwright expected copy and current backend/UI error message. This is not evidence of a general backend, build, typecheck or responsive layout failure. It is also not permission to delete or weaken the assertion.
+
+### Required implementation correction
+
+W0/W6 must decide the canonical product-facing copy and align the API/UI/test contract:
+1. Preserve the unqualified model's HTTP 409 / `MODEL_NOT_QUALIFIED` behavior.
+2. Either update the test to assert the actual canonical API/UI message or deliberately standardize the server/UI message and test that exact contract.
+3. Assert that the error is visibly announced in the Benchmark Lab and that the benchmark is not queued.
+4. Rerun all four viewport variants and the complete 52-test suite.
+5. Do not set `EXPECT_CF224=1` unless the CI runner actually has the exact locally qualified checkpoint, processor and parity receipt.
+
+CI/release status remains **NOT READY** until this correction passes in a new commit-linked workflow run.
 
 ## 3. Source map
 
 ### Frontend
+
 - Public route: `apps/web/app/page.tsx`.
 - Current design tokens: `apps/web/app/theme.css`.
-- Ordered global stylesheet: `apps/web/app/styles.css`.
-- Landing: `apps/web/components/image-study.tsx`, `evidence-perspectives.tsx`, `hero-artwork.tsx`, `optical-scene.ts`, `landing-motion.tsx`.
-- Inspection: `workbench.tsx`, `inspection-session.tsx`, `analysis-view.tsx`, `evidence-channels.tsx`, `verdict-card.tsx`.
+- Global stylesheet: `apps/web/app/styles.css`.
+- Landing: `image-study.tsx`, `evidence-perspectives.tsx`, `hero-artwork.tsx`, `optical-scene.ts`, `landing-motion.tsx`.
+- Inspection: `workbench.tsx`, `inspection-session.tsx`, `analysis-view.tsx`, `evidence-channels.tsx`.
 - Private workspace: `private-workspace.tsx`, `workspace-session.tsx`, `case-manager.tsx`, `case-analysis.tsx`, `case-image-controls.tsx`, `save-to-case.tsx`.
-- Report: `report-access.tsx`, `report-controls.tsx`, `report-viewer.tsx`, `report-viewer.css`, `report-charts.tsx`, `report-brief.tsx`.
-- Typed client: `apps/web/components/api.ts`; generated schema: `packages/contracts/schema.d.ts`.
+- Report: `report-viewer.tsx`, `report-brief.tsx`, `report-charts.tsx`.
+- Benchmark: `benchmark-manager.tsx`, `workspace-utils.ts`.
+- Typed API client: `apps/web/components/api.ts`; generated schema: `packages/contracts/schema.d.ts`.
 
 ### Backend and worker
-- Canonical Pydantic: `services/api/app/contracts.py`.
+
+- Canonical Pydantic contracts: `services/api/app/contracts.py`.
 - Workspace contracts: `workspace_contracts.py`.
-- Session/owner routes: inspect application router registration and owner modules; do not invent a `workspace_routes.py` path (that file was not present).
-- Case routes and behavior: `case_routes.py`, `cases.py`, `owners.py`, evidence/retention modules.
-- Analysis: `analysis.py`, `verdict.py`, `interpretation.py`, `source_types.py`, worker `pipeline.py`.
-- Report projection: `report_document.py`; report API: `reports.py`.
-- PDF: `services/worker/reporting/visual_report.py`, `editorial.py`, `reader.py`, `visuals.py`, `compact.py`, `render.py`.
-- Generated OpenAPI: `packages/contracts/openapi.json`.
+- Session lifecycle: `sessions.py`.
+- Evidence capabilities and storage: `evidence.py`.
+- Case routes: `case_routes.py`; case lifecycle: `cases.py`; owner authentication: `owners.py`.
+- Analysis: `analysis.py`; interpretation review: `interpretation.py`; verdict: `verdict.py`.
+- Report creation/read: `reports.py`; immutable projection: `report_document.py`.
+- PDF dispatch and renderer: `services/worker/reporting/visual_report.py`, `brief.py`.
+- Report themes: `packages/report-theme/tokens-v4.json`, `tokens-v5.json`.
 
-## 4. Verified API traceability
+## 4. Verified API and domain traceability
 
-| User task | Operation | Request / response | Important semantics |
-|---|---|---|---|
-| Read/create/delete session | GET/POST/DELETE `/v1/session` | SessionInfo | session lifecycle, not evidence grant |
-| Create temporary session | POST `/v1/session/temporary` | SessionInfo | bounded expiry |
-| Upload one image | POST `/v1/evidence` | UploadReceipt | image/jpeg, image/png, image/webp; per-image capability |
-| Read/delete evidence | GET/DELETE `/v1/evidence/{evidence_id}` | Evidence / 204 | scoped capability |
-| Preview/content | GET `/v1/evidence/{evidence_id}/preview`, `/content` | preview/content | never expose arbitrary paths |
-| Start analysis | POST `/v1/analyses` | AnalysisRequest → 202 | one evidence ID + quick/deep |
-| Read/cancel/export analysis | GET `/v1/analyses/{analysis_id}`; POST `/cancel`; GET `/export` | Analysis / export | status + stages + findings; cancel is supported |
-| Model registry | GET `/v1/models` | ModelCard[] | local asset status is not scientific qualification |
-| Queue/read report | POST `/v1/reports`; GET `/v1/reports/{report_id}` | ReportInfo | report lifecycle QUEUED/RUNNING/READY/ERROR |
-| Read report | GET `/v1/reports/{report_id}/document` | ReportReadView | scoped READY document; immutable snapshot |
-| Download artifact | GET `/v1/reports/{report_id}/{kind}` | verified artifact | digest verification required |
-| Owner identity | GET `/v1/owner` | OwnerInfo | owner scope |
-| Cases | POST/GET `/v1/cases`; GET/PATCH/DELETE `/v1/cases/{case_id}` | CaseInfo/CaseSummary | owner scoped; up to 100 cases |
-| Case analyses/reports/events | GET under `/v1/cases/{case_id}/...` | typed histories | histories belong to case; no global report index |
-| Attach/detach evidence | POST/DELETE `/v1/cases/{case_id}/evidence...` | CaseInfo / 204 | explicit retain_days; up to 100 evidence items |
-| Notes/revisions/history | POST `/notes`; POST `/notes/{note_id}/revisions`; GET `/history` | CaseNote[] | human-authored immutable revisions |
+| User task | API operation | Contract / semantics |
+|---|---|---|
+| Create owner session | POST /v1/session | Owner workspace; HttpOnly session cookie, CSRF |
+| Create temporary session | POST /v1/session/temporary | Temporary owner/workspace; maximum 24-hour lifetime |
+| Read/lock/end session | GET/DELETE /v1/session | Session lifecycle; ending temporary workspace cleans temporary owner context |
+| Upload evidence | POST /v1/evidence | UploadReceipt includes evidence ID, digest and per-evidence access token |
+| Read/delete evidence | GET/DELETE /v1/evidence/{evidence_id} | Capability or owner-grant scoped |
+| Preview/content | GET /v1/evidence/{evidence_id}/preview or /content | Sanitized preview is distinct from original bytes |
+| Start analysis | POST /v1/analyses | One evidence ID and Quick/Deep mode |
+| Read/cancel/export analysis | GET /v1/analyses/{analysis_id}; POST /cancel; GET /export | Per-evidence analysis capability and terminal status |
+| Read model availability | GET /v1/models | ModelCard status is availability/qualification state, not scientific validity |
+| Create case | POST /v1/cases | Owner scoped; Idempotency-Key supported |
+| Attach evidence | POST /v1/cases/{case_id}/evidence | CaseAttachment: evidence_id, optional SecretStr access_token, retain_days 1–30 |
+| Read case histories | GET /v1/cases/{case_id}/analyses, /reports, /events | Analyses appear through evidence ID join; no case-wide multi-image analysis |
+| Add/revise notes | POST /notes; POST /notes/{note_id}/revisions; GET /history | Human-authored immutable revisions |
+| Create report | POST /v1/reports | Selected terminal analysis; optional case_id and include_case_notes |
+| Read report | GET /v1/reports/{report_id}/document | READY-only scoped immutable ReaderDocument |
+| Download artifact | GET /v1/reports/{report_id}/{kind} | READY gating and digest verification |
 
-## 5. Data ownership and limits
+## 5. Temporary-to-case behavior — source-confirmed facts and unverified product path
 
-- `Evidence`: evidence_id, SHA-256, size, media type, dimensions, created_at, expires_at, sanitized preview digest.
-- `UploadReceipt`: Evidence + access_token. Never persist the token to browser storage or URL.
-- `AnalysisRequest`: exactly one evidence_id and mode quick/deep.
-- `Analysis`: analysis_id, evidence_id, original hash, config hash, created_at, run status, stages, findings, assessment.
-- `Finding`: finding/channel/claim/method identity, method version, input hash, config hash, observation timestamp, summary, structured value, limitations.
-- `Assessment`: claims and evidence review; review panels carry finding IDs, references, observation, weight, scope, origin relevance, meaning, alternative view and next step.
-- `CaseInfo`: title/version, evidence items, current notes; notes have revisions; case events provide history.
-- `ReportInfo`: report ID, analysis ID, version, status, snapshot SHA, PDF/JSON digests.
-- `ReaderDocument`: versioned reader policy, title/explanation/tone/trust/next step, evidence, exhibits, checks, measurements, limitations, references, notes, deep_requested.
-- Case list up to 100; case attachments up to 100; distinct notes up to 100; note revisions up to 100; case analysis/report histories up to 100; events up to 500.
-- Normal workspace retention controls cap at 30 days; temporary workspace at one day, further bounded by workspace expiry. Effective server expiry is authoritative.
+### Confirmed
 
-## 6. Required v10 contract change proposal
+- `CaseAttachment` allows an optional SecretStr access_token and requires retain_days between 1 and 30.
+- Initial attachment can use the original evidence capability; the case route authenticates the destination owner.
+- The attachment function uses the capability to authorize evidence, writes the case_evidence grant, recalculates retention and records an EVIDENCE_ATTACHED event.
+- For a temporary destination owner, requested retention is capped by the temporary workspace expiry.
+- Temporary workspaces have a maximum 24-hour lifetime; cleanup expires temporary evidence and deletes the temporary owner context.
+- Case analysis history joins `analyses` to `case_evidence` using evidence_id. The existing analysis is therefore discoverable after attaching the same evidence ID.
+- Case report creation verifies that the selected analysis's evidence is attached to the selected case and requires owner authorization.
 
-Current ReaderEvidence has no explicit support/contradiction stance. Add a typed `position` for v10 only (or a versioned equivalent) with SUPPORTS, CONTRADICTS, QUALIFIES, CONTEXTUAL. Keep stage status separate. Do not overload tone or status.
+### Critical attachment retry limitation
 
-- Source: assessment review panels + finding semantics + deterministic policy.
-- Validation: every evidence item references completed finding IDs and known reference IDs.
-- If no safe classification is possible, use CONTEXTUAL; never force into a persuasive section.
-- Failed/unsupported/unrequested checks are represented only by ReaderCheck/coverage.
-- Human notes stay separate and labelled unverified.
-- Pydantic source, OpenAPI, TS types, projection builder, schema validation, report renderer and tests must change together under one owner.
+The current `POST /cases/{case_id}/evidence` route has no Idempotency-Key dependency. `cases.attach` uses an upsert, but each repeat recalculates `retain_until` and emits another case event. A blind retry after timeout can extend retention and duplicate history events.
 
-## 7. Confirmed non-capabilities / don't promise
+Required UX: after an uncertain response, GET the case and reconcile evidence ID and retain_until before retry. Any exactly-once/idempotency API change is PROPOSED and requires a separately reviewed contract/test.
+
+### Temporary-to-persistent transfer is not yet test-confirmed
+
+The API can authorize attachment to a destination owner's case using the original per-evidence capability, and the destination persistent owner's retention is calculated separately from the temporary workspace expiry. However, there is no retrieved end-to-end test proving that the evidence remains readable after temporary-owner cleanup when attached to a different persistent owner.
+
+Before promising “move to private workspace”, test the complete flow through temporary cleanup and verify the persistent grant still works. If that cannot be proven, ask the user to re-upload into the persistent workspace. Never claim transfer success based solely on an attachment response.
+
+## 6. Report source confirmation and version target
+
+Current main source creates:
+- snapshot schema `report-v13`;
+- reader policy `investigation-reader-v9`;
+- report-v10 already exists and maps to `fieldbook`;
+- report-v11/v12/v13 map to `brief`;
+- ReaderDocument policy literal currently permits v1–v9 only.
+
+The next additive target is:
+- snapshot schema `report-v14`;
+- reader policy `investigation-reader-v10`;
+- existing `brief` presentation;
+- new frozen theme `packages/report-theme/tokens-v6.json`.
+
+Adapt existing `ReportBrief` HTML and `services/worker/reporting/brief.py` PDF renderers. Extend `contracts.py`, `report_document.py`, `reports.py`, `visual_report.py`, HTML/PDF theme dispatch and regression fixtures together. Do not introduce a parallel report renderer.
+
+## 7. Confirmed HTML/PDF theme mismatch
+
+- HTML `report-viewer.tsx` selects `briefTheme` from `tokens-v4.json` for the `brief` presentation except reader policies v6–v8, which use `currentTheme` from `tokens-v5.json`. Reader-v9 therefore uses HTML tokens-v4.
+- PDF `brief.py` maps reader-v6 through reader-v9 to `tokens-v5.json`.
+- The v4 and v5 token values differ in ink, muted, accent, line, masthead, mark and status surfaces.
+
+This is a source-confirmed reader-v9 HTML/PDF theme mismatch. Do not silently change historical reader-v9 output as part of v10. For v10, both renderers must resolve the same tokens-v6 semantic values; add an automated parity test and visual golden inspection.
+
+## 8. Scientific evidence-position gap
+
+Current `InterpretationPanel` has finding IDs, observation, weight, scope, origin_relevance, meaning, alternative_view, example, next_step and references. It does not have an explicit relation to the primary verdict. Current `ReaderEvidence` has status and tone but no position. Current `Claim` is free text plus finding IDs, not a stable claim key.
+
+Therefore the report-v14/reader-v10 proposal requires a typed, versioned server-side relation to the primary assessment/verdict, copied into the immutable ReaderEvidence projection. Missing/legacy relation defaults to CONTEXTUAL. SUPPORTS/CONTRADICTS/QUALIFIES must be explicit and validated; no score/color/method-name inference. The exact proposed relation contract and section mapping are in document 03.
+
+## 9. Confirmed non-capabilities and don't-promise list
 
 - No batch multi-image analysis request.
 - No cross-image forensic comparison endpoint.
 - No owner-wide report-list endpoint.
-- No durable resume of a temporary per-image capability after reload.
-- No validated “typical AI vs typical camera” corpus established by this audit.
-- No verified runtime performance measurement from this planning environment.
-- No verified real-model inference during this pass.
+- No proven durable resume of a temporary per-image capability after reload.
+- No validated “typical AI vs typical camera” reference corpus established by this audit.
+- No verified runtime performance or actual responsive screenshot measurements from this planning environment.
+- No local implementation branch/worktree receipt available in this execution environment.
+- No current CI green receipt for PR #2.
 
-## 8. W0 checklist
+## 10. W0 execution checklist
 
-- [ ] Record current local branch, HEAD, tracked/untracked/dirty state and preserve it.
-- [ ] Find and inspect the actual implementation checkpoint if it exists locally.
-- [ ] Compare local execution branch with main and planning branches.
-- [ ] Retrieve complete CI failure log and reproduce final pipeline failure.
-- [ ] Run full backend, frontend and browser suites in disposable worktree.
-- [ ] Capture actual runtime screenshots at six widths.
-- [ ] Verify exact current report policy selected by create_report.
-- [ ] Inspect all method payload schemas before visualizing them.
-- [ ] Confirm session/capability expiry and lock recovery.
-- [ ] Publish exact receipts; distinguish current results from historical reports.
+- [ ] Inspect local implementation branch, exact HEAD, dirty/staged/unstaged/untracked files, stashes and worktrees.
+- [ ] Preserve all user changes; establish a recoverable checkpoint.
+- [ ] Compare local execution branch with current main and PR #2.
+- [ ] Inspect actual implementation checkpoint and test receipts.
+- [ ] Verify runtime versions, lockfiles, migrations, model manifests and environment configuration without exposing secrets.
+- [ ] Reproduce the Playwright assertion mismatch; align canonical message/test behavior without weakening the negative path.
+- [ ] Test temporary-to-persistent transfer through temporary cleanup or use re-upload fallback.
+- [ ] Add attachment timeout reconciliation tests and decide whether API idempotency is needed.
+- [ ] Freeze explicit evidence-position semantics and backward-compatible defaults.
+- [ ] Implement v14/reader-v10/tokens-v6 only after the contract and report fixture plan is approved.
+- [ ] Create and review the visual prototype at 1440/390/320/reduced-motion before full landing motion implementation.
+- [ ] Publish exact commit-linked test and visual receipts.
 
+## 11. Evidence and decision register
 
+| Finding | Source evidence | User impact | Decision | Workstream | Acceptance evidence |
+|---|---|---|---|---|---|
+| Temporary case retention is capped at temporary expiry | `sessions.py`, `cases.py`, `workspace_contracts.py` | User may believe temporary case is durable | Explicit temporary/persistent destination and expiry copy | W2 | Temporary expiry integration test |
+| Attachment retry is not exactly-once | `case_routes.py`, `cases.py` | Retry can extend retention and create repeated events | GET/reconcile before retry; propose idempotency separately | W2/W1 | Timeout/retry test |
+| No explicit evidence relation | `contracts.py`, `interpretation.py`, `report_document.py` | Arbitrary or misleading report placement | Typed relation policy; legacy default CONTEXTUAL | W1/W3 | Exhaustive mapping fixtures |
+| v9 HTML/PDF themes differ | `report-viewer.tsx`, `brief.py`, tokens-v4/v5 | Same report can look different across formats | v10 tokens-v6 parity | W3 | Token equality + visual golden |
+| CI message assertion is stale | `ci.yaml`, `workspace.spec.ts`, `benchmark-manager.tsx`, `workspace-utils.ts`, `benchmarks.py` | Current PR cannot pass full browser suite | Align API/UI/test copy contract | W0/W6 | All 52 Playwright tests pass |
+| Local work cannot be inspected here | Execution container has no repo checkout | Risk of overwriting user changes | W0 hard stop | W0 | Local status/checkpoint receipt |
+| Visual prototype absent | PR #2 contains planning docs only | Design remains conceptual | High-fidelity review gate | W5 | Desktop/mobile/reduced-motion board |
 
-## 9. Latest report-version source confirmation
+## 12. Readiness distinction
 
-A further source pass of `services/api/app/reports.py`, `report_document.py`, `contracts.py`, `visual_report.py`, `report-brief.tsx` and `brief.py` confirms:
-- Current generated snapshot schema is `report-v13`.
-- Current selected reader policy is `investigation-reader-v9`.
-- `ReaderDocument.policy` currently allows v1–v9 only.
-- The current presentation mapping already assigns report-v10 to `fieldbook` and report-v11/v12/v13 to `brief`.
-- The current user-facing HTML brief is `ReportBrief`; the corresponding PDF is `services/worker/reporting/brief.py`.
-- Current PDF theme registry maps reader-v5 to `tokens-v4.json` and reader-v6 through reader-v9 to `tokens-v5.json`.
-
-Therefore the next additive implementation target is **snapshot schema `report-v14` + reader policy `investigation-reader-v10` + new frozen report theme `tokens-v6.json`**. Map report-v14 to the existing brief presentation. Extend the existing brief HTML/PDF renderers; do not introduce an unrelated report renderer. Keep report-v10's existing fieldbook mapping intact.
-
-
-
-## 10. Additional confirmed HTML/PDF theme mismatch
-
-For current `brief` presentation, `apps/web/components/report-viewer.tsx` selects imported `briefTheme` from `packages/report-theme/tokens-v4.json`. The PDF renderer `services/worker/reporting/brief.py` maps `investigation-reader-v9` to `tokens-v5.json`. The two token files differ in several visible colors. This is a source-confirmed current HTML/PDF visual parity issue, not merely an unverified suspicion.
-
-For report-v14/reader-v10, add `tokens-v6.json` and select the same exact semantic token values in both HTML and PDF. Add an automated theme-parity test. Do not silently restyle v1–v9 snapshots; any v9 correction must be separately scoped and validated against historical golden screenshots/PDFs.
+- Planning-package readiness: conditionally ready after consolidation; critical findings have explicit owners and acceptance evidence.
+- Application implementation readiness: conditional on W0 local preservation and source revalidation.
+- CI/release readiness: not ready; run 88 failed.
+- Visual validation: not established until the prototype and actual runtime review are complete.
