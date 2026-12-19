@@ -100,7 +100,7 @@ The current theme is not warm paper / green / copper. `apps/web/app/theme.css` d
 - 4px spacing base, restrained 4–14px radii, documented shadows, focus ring and 120/200/320/560ms motion tokens;
 - 1200px shell and 64px desktop / 56px mobile header.
 
-**Decision:** retain and refine this system. Do not replace it with a competing green/copper palette. Remove actual cascade drift and tune tokens based on contrast and prototype evidence. Landing may use more expressive image composition and display typography but still uses the same semantic identity. Do not recolor historic reports; add a dedicated v10 report token version.
+**Decision:** retain and refine this system. Do not replace it with a competing green/copper palette. Remove actual cascade drift and tune tokens based on contrast and prototype evidence. Landing may use more expressive image composition and display typography but still uses the same semantic identity. Do not recolor historic reports; add the frozen `tokens-v6.json` theme for reader-v10; do not alter historical tokens-v4/v5.
 
 ### Component stack
 
