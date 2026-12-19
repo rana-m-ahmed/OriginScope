@@ -101,9 +101,9 @@ export default function Page() {
                 <dd>Camera, software and AI labels, plus generation recipes left by AI tools. Anyone can add, copy or remove them.</dd>
               </div>
               <div>
-                <dt>Soko-786 detector (Primary)</dt>
+                <dt>CF-224 detector (Primary)</dt>
                 <dd>
-                  Soko-786 is the app display name for the unchanged{" "}
+                  CF-224 is the app display name for the unchanged{" "}
                   <a
                     href="https://huggingface.co/OwensLab/commfor-model-224"
                     target="_blank"
@@ -117,7 +117,7 @@ export default function Page() {
                 </dd>
               </div>
               <div>
-                <dt>DINOv3-L LoRA detector (Secondary)</dt>
+                <dt>FVT-639 detector (Secondary)</dt>
                 <dd>
                   Team-trained rank-16 LoRA detector over a frozen{" "}
                   <a
@@ -128,7 +128,7 @@ export default function Page() {
                     DINOv3-L backbone
                   </a>{" "}
                   (step 4,687 EMA), evaluated on five aligned native 256 px
-                  crops without resizing. Runs alongside Soko-786 for
+                  crops without resizing. Runs alongside CF-224 for
                   independent cross-detector corroboration without summing
                   scores; NB-9 measured strong ranking (T2 AUC 0.9874, T3 AUC
                   0.9739) alongside 15.2%/5.8% T3 false-positive rates at
@@ -155,29 +155,14 @@ export default function Page() {
               <div>
                 <dt>Temporary inspection</dt>
                 <dd>
-                  Access lasts up to 24 hours. Reloading or closing the tab clears the key held in memory. Save important work to a case first.
-                </dd>
-              </div>
-              <div>
-                <dt>Private case</dt>
-                <dd>
-                  Set retention from 1 to 30 days. Your local administrator supplies the key. Lock the workspace when you finish on a shared
-                  computer.
-                </dd>
-              </div>
-              <div>
-                <dt>Temporary workspace</dt>
-                <dd>
-                  Start without an administrator key. The server stores cases,
-                  notes, reports and image grants for up to 24 hours in an
-                  HttpOnly-cookie session; ending it deletes the workspace
-                  immediately. Secrets are not written to local storage.
+                  Access lasts up to 24 hours. Reloading or closing the tab clears the key held in memory. Download your
+                  PDF report, JSON or reviewer bundle before closing the tab.
                 </dd>
               </div>
               <div>
                 <dt>Removing evidence</dt>
                 <dd>
-                  Removing a case ends its retention grants. An image can remain accessible through a different live grant or its temporary lifetime.
+                  Deleting an inspection removes access to the image, its analyses and its reports immediately.
                 </dd>
               </div>
             </dl>
@@ -188,8 +173,8 @@ export default function Page() {
               Keep the tab open and use Retry after a failed upload. A partial result includes the checks that finished. If you contact your
               administrator, share the error&apos;s trace identifier.
             </p>
-            <Link className="text-link" href="/workspace">
-              Open your workspace <Icon name="arrow" size={16} />
+            <Link className="text-link" href="/analyze">
+              Inspect an image <Icon name="arrow" size={16} />
             </Link>
           </section>
         </div>

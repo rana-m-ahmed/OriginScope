@@ -14,11 +14,11 @@ from .test_analysis import start
 
 def test_model_is_explicitly_unavailable_by_default(client):
     cards = client.get("/v1/models").json()
-    assert cards[0]["model_id"] == "soko-786"
+    assert cards[0]["model_id"] == "cf-224"
     assert "unchanged OwensLab commfor-224 checkpoint" in cards[0]["reason"]
     assert cards[0]["status"] == "BLOCKED_EXTERNAL_MODEL"
     assert cards[0]["score_direction"] is None
-    assert cards[1]["model_id"] == "dinov3l-lora"
+    assert cards[1]["model_id"] == "fvt-639"
     assert cards[1]["status"] == "BLOCKED_EXTERNAL_MODEL"
     assert cards[1]["score_direction"] is None
 

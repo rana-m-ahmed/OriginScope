@@ -198,6 +198,8 @@ class Health(BaseModel):
     storage: str
     worker: str
     model: str
+    checks: dict[str, str] | None = None
+    queue: dict[str, int] | None = None
 
 
 class ProvenanceChecks(BaseModel):
@@ -228,8 +230,6 @@ class ProvenanceRecord(BaseModel):
 class ReportRequest(BaseModel):
     analysis_id: str = Field(min_length=1, max_length=64)
     reviewer_note: str = Field(default="", max_length=2000)
-    case_id: str | None = Field(default=None, max_length=64)
-    include_case_notes: bool = False
 
 
 class ReportInfo(BaseModel):
@@ -394,7 +394,6 @@ class ReaderImage(BaseModel):
 
 
 class ReportReadView(BaseModel):
-    case_id: str | None = None
     presentation: Literal["fieldbook", "brief"] | None = None
     report_id: str
     version: int

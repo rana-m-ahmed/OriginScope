@@ -119,6 +119,6 @@ REFERENCES = [
         "publisher": "Siméoni et al., Meta AI / timm",
         "year": "2025",
         "url": "https://huggingface.co/timm/vit_large_patch16_dinov3.lvd1689m",
-        "scope": "Secondary DINOv3-L LoRA detector backbone and native-resolution 5-crop evaluation; NB-9 empirical false-positive rates do not establish a hard production cutoff.",
+        "scope": "Secondary FVT-639 (DINOv3-L LoRA) detector backbone and native-resolution 5-crop evaluation; NB-9 empirical false-positive rates do not establish a hard production cutoff.",
     },
 ]

@@ -9,20 +9,22 @@ type Report = components["schemas"]["ReportInfo"];
 export default function ReportControls({
   analysisId,
   token,
-  caseId,
+  onStatusChange,
 }: {
   analysisId: string;
   token: string;
-  caseId?: string;
+  onStatusChange?: (status: Report["status"]) => void;
 }) {
   const [report, setReport] = useState<Report | null>(null);
   const [note, setNote] = useState("");
   const [message, setMessage] = useState("");
   const [digest, setDigest] = useState("");
   const [busy, setBusy] = useState(false);
-  const [includeNotes, setIncludeNotes] = useState(false);
   const intent = useRef({ signature: "", key: "" });
   const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (report?.status && onStatusChange) onStatusChange(report.status);
+  }, [report?.status, onStatusChange]);
   useEffect(() => {
     if (!report || !["QUEUED", "RUNNING"].includes(report.status)) return;
     const id = report.report_id;
@@ -62,8 +64,6 @@ export default function ReportControls({
     const body = {
       analysis_id: analysisId,
       reviewer_note: note,
-      case_id: caseId,
-      include_case_notes: !!caseId && includeNotes,
     };
     const signature = JSON.stringify(body);
     if (intent.current.signature !== signature)
@@ -131,16 +131,6 @@ export default function ReportControls({
         measurements and sources share the same saved revision. The reviewer
         bundle includes the complete technical record.
       </p>
-      {caseId && (
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={includeNotes}
-            onChange={(event) => setIncludeNotes(event.target.checked)}
-          />
-          Include this case’s reviewer notes in the report
-        </label>
-      )}
       <label htmlFor={`note-${analysisId}`}>Reviewer note (optional)</label>
       <textarea
         id={`note-${analysisId}`}

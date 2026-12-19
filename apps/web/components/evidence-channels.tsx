@@ -86,7 +86,7 @@ const channels: Channel[] = [
     stage: "cf224",
     claim: "MODEL_ORIGIN_SIGNAL",
     method: "commfor-224",
-    title: "Soko-786 AI detector (Primary)",
+    title: "CF-224 AI detector (Primary)",
     icon: "detector",
     read: (finding, analysis) => {
       const score = finding.value.sigmoid_score;
@@ -100,7 +100,7 @@ const channels: Channel[] = [
         detail:
           band === "LOW"
             ? "A low score does not indicate a camera photo. The detector misses many generated images."
-            : "Uncalibrated 0–1 response from Soko-786, the display name for the unchanged OwensLab commfor-224 classifier; not a probability.",
+            : "Uncalibrated 0–1 response from CF-224, the display name for the unchanged OwensLab commfor-224 classifier; not a probability.",
       };
     },
   },
@@ -108,7 +108,7 @@ const channels: Channel[] = [
     stage: "dinov3",
     claim: "MODEL_ORIGIN_SIGNAL",
     method: "dinov3l-lora",
-    title: "DINOv3-L LoRA detector (Secondary)",
+    title: "FVT-639 detector (Secondary)",
     icon: "detector",
     read: (finding, analysis) => {
       const score = finding.value.sigmoid_score;
@@ -121,8 +121,8 @@ const channels: Channel[] = [
         state: label,
         detail:
           band === "LOW"
-            ? "Low 5-crop native-resolution response from the team-trained DINOv3-L LoRA model; does not prove camera capture."
-            : "Uncalibrated 0–1 5-crop response from DINOv3-L LoRA (step 4,687 EMA); used for secondary corroboration and review.",
+            ? "Low 5-crop native-resolution response from FVT-639 (team-trained DINOv3-L LoRA); does not prove camera capture."
+            : "Uncalibrated 0–1 5-crop response from FVT-639 (DINOv3-L LoRA, step 4,687 EMA); used for secondary corroboration and review.",
       };
     },
   },

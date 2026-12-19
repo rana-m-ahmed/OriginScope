@@ -38,7 +38,7 @@ test("reduced motion keeps the complete landing usable and evidence views select
     ).violations,
   ).toEqual([]);
   await page
-    .getByRole("heading", { name: "Saved investigations." })
+    .getByRole("heading", { name: "From findings to a clear report." })
     .scrollIntoViewIfNeeded();
   expect(
     await page.evaluate(
@@ -125,6 +125,7 @@ test("unavailable WebGL retains measurements and inspection entry", async ({ pag
   await expect(page.locator("canvas")).toHaveCount(0);
   await page
     .getByRole("link", { name: "Inspect an image", exact: true })
+    .first()
     .click();
   await expect(page.getByLabel("Select an image")).toBeVisible();
 });

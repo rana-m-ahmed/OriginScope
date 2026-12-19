@@ -7,7 +7,6 @@ import ReportControls from "./report-controls";
 import { useEvidencePreview } from "./use-evidence-preview";
 import AnalysisView from "./analysis-view";
 import ConfirmAction from "./confirm-action";
-import SaveToCase from "./save-to-case";
 import { useInspection } from "./inspection-session";
 import Icon from "./icons";
 
@@ -64,7 +63,11 @@ export default function Workbench() {
   const [retry, setRetry] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [detectorStatus, setDetectorStatus] = useState("");
+  const [reportStatus, setReportStatus] = useState<string>("");
   const [localPreview, setLocalPreview] = useState<{ url: string; width: number; height: number } | null>(null);
+  useEffect(() => {
+    setReportStatus("");
+  }, [analysis?.analysis_id]);
   useEffect(() => {
     if (!file) {
       setLocalPreview(null);
@@ -88,16 +91,16 @@ export default function Workbench() {
       let label = "Detector availability could not be checked.";
       try {
         const { data } = await api.GET("/v1/models", { signal: controller.signal });
-        const primary = data?.find((model) => model.model_id === "soko-786");
-        const secondary = data?.find((model) => model.model_id === "dinov3l-lora");
+        const primary = data?.find((model) => model.model_id === "cf-224");
+        const secondary = data?.find((model) => model.model_id === "fvt-639");
         const pOk = primary?.status === "QUALIFIED_LOCAL_ASSET";
         const sOk = secondary?.status === "QUALIFIED_LOCAL_ASSET";
         if (pOk && sOk)
-          label = "Dual detectors ready: Soko-786 & DINOv3-L LoRA. Responses are experimental.";
+          label = "Dual detectors ready: CF-224 & FVT-639. Responses are experimental.";
         else if (pOk)
-          label = "Soko-786 configured (DINOv3-L LoRA unavailable). Response is experimental.";
+          label = "CF-224 configured (FVT-639 unavailable). Response is experimental.";
         else if (sOk)
-          label = "DINOv3-L LoRA configured (Soko-786 unavailable). Response is experimental.";
+          label = "FVT-639 configured (CF-224 unavailable). Response is experimental.";
         else if (primary?.status === "BLOCKED_EXTERNAL_MODEL" || secondary?.status === "BLOCKED_EXTERNAL_MODEL")
           label = "Detectors unavailable. File and source checks can still run.";
       } catch {
@@ -239,6 +242,18 @@ export default function Workbench() {
       setBusy(false);
     }
   }
+  function startAnother() {
+    setEvidence(null);
+    setAnalysis(null);
+    setReportStatus("");
+    window.dispatchEvent(new Event("inspection-reset"));
+    setFile(null);
+    intent.current = null;
+    analysisKey.current = "";
+    setNotice(
+      "Ready for a new image. Previous temporary inspection data stays until it expires or is deleted.",
+    );
+  }
   async function remove() {
     if (!evidence) return;
     const result = await api.DELETE("/v1/evidence/{evidence_id}", {
@@ -248,6 +263,8 @@ export default function Workbench() {
     if (result.error) throw new Error(message(result.error));
     setEvidence(null);
     setAnalysis(null);
+    setReportStatus("");
+    window.dispatchEvent(new Event("inspection-reset"));
 
     setFile(null);
     intent.current = null;
@@ -256,6 +273,8 @@ export default function Workbench() {
       "Temporary image access and analyses deleted. You can inspect another image.",
     );
   }
+  const reportActive = ["QUEUED", "RUNNING", "READY"].includes(reportStatus);
+  const reportReady = reportStatus === "READY";
   return (
     <>
       {evidence && (
@@ -267,19 +286,25 @@ export default function Workbench() {
               <p className="inspection-mobile-result"><span>Assessment</span> <strong>{analysis.assessment.origin_summary.title}</strong></p>
             )}
           </div>
-          {analysis && !pending && <nav aria-label="Inspection actions">
-            <a href="#inspection-result">Findings</a>
-            <a href="#inspection-report">Report</a>
-            <a href="#inspection-save">Save to case</a>
-          </nav>}
+          <nav aria-label="Inspection actions">
+            {analysis && !pending && (
+              <>
+                <a href="#inspection-result">Findings</a>
+                <a href="#inspection-report" onClick={() => setReportStatus((prev) => prev || "VIEWING")}>Report</a>
+              </>
+            )}
+            <button type="button" className="secondary" onClick={startAnother}>
+              Inspect another image
+            </button>
+          </nav>
         </div>
       )}
       <ol className="journey" aria-label="Inspection steps">
         {[
           ["Choose image", !evidence, !!evidence],
-          ["Run checks", pending, !!analysis && !pending],
-          ["Understand findings", !!analysis && !pending, false],
-          ["Keep or export", false, false],
+          ["Run checks", !!evidence && (!analysis || pending), !!analysis && !pending],
+          ["Understand findings", !!analysis && !pending && !reportActive && reportStatus !== "VIEWING", !!analysis && !pending && (reportActive || reportStatus === "VIEWING")],
+          ["Export report", !!analysis && !pending && (reportActive || reportStatus === "VIEWING") && !reportReady, !!analysis && !pending && reportReady],
         ].map(([label, current, done], index) => (
           <li key={String(label)} aria-current={current ? "step" : undefined} data-done={done ? "true" : undefined}>
             <span className="journey-index" aria-hidden="true">
@@ -439,7 +464,7 @@ export default function Workbench() {
             <h3>Before you upload</h3>
             <p>
               Choose the earliest available copy, because sharing can remove source records. Temporary access lasts 24
-              hours; save to a case before reloading.
+              hours; download the report or JSON before reloading.
             </p>
           </aside>
         </div>
@@ -476,17 +501,21 @@ export default function Workbench() {
                 <dd>{evidence.size.toLocaleString()} bytes</dd>
               </dl>
             </details>
-            <ConfirmAction
-              label="Delete evidence"
-              title="Delete this temporary evidence?"
-              onConfirm={remove}
-            >
-              <p>
-                This removes temporary access to this image and its analyses and
-                reports. Save or download what you need first. Other live
-                retention grants can preserve the image for their owners.
-              </p>
-            </ConfirmAction>
+            <div className="actions">
+              <button type="button" className="secondary" onClick={startAnother}>
+                Inspect another image
+              </button>
+              <ConfirmAction
+                label="Delete evidence"
+                title="Delete this temporary evidence?"
+                onConfirm={remove}
+              >
+                <p>
+                  This removes temporary access to this image and its analyses and
+                  reports. Save or download what you need first.
+                </p>
+              </ConfirmAction>
+            </div>
           </aside>
           <section className="panel analysis-surface" id="inspection-result" aria-label="Analysis">
             {analysis ? (
@@ -576,10 +605,9 @@ export default function Workbench() {
       )}
       {analysis && evidence && !pending && (
         <div className="inspection-destination" id="inspection-report">
-          <ReportControls key={analysis.analysis_id} analysisId={analysis.analysis_id} token={evidence.access_token} />
+          <ReportControls key={analysis.analysis_id} analysisId={analysis.analysis_id} token={evidence.access_token} onStatusChange={setReportStatus} />
         </div>
       )}
-      {evidence && <div className="inspection-destination" id="inspection-save"><SaveToCase key={evidence.evidence_id} receipt={evidence} /></div>}
     </>
   );
 }

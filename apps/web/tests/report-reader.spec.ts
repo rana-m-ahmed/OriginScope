@@ -63,7 +63,7 @@ test("visual report supports evidence inspection, accessible zoom, downloads and
     const checks = page.locator("#checks");
     await expect(checks.getByRole("heading", { name: "Requested checks" })).toBeVisible();
     await expect(
-      checks.getByRole("heading", { name: "Soko-786 AI detector" }),
+      checks.getByRole("heading", { name: "CF-224 AI detector" }),
     ).toBeVisible();
     const reader = page.locator(".investigation");
     await expect(reader.locator(".reader-photo img")).toBeVisible();
@@ -215,7 +215,7 @@ test("report reader refuses a corrupt picture and explains lost in-memory access
       page.getByRole("heading", { name: "Report unavailable" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Open workspace", exact: true }),
+      page.getByRole("link", { name: "Inspect an image", exact: true }),
     ).toBeVisible();
   } finally {
     if (receipt)

@@ -14,8 +14,8 @@ const glyph: Record<string, IconName> = {
 const agreementCopy: Record<string, string> = {
   BOTH_ELEVATED: "Aligned elevated",
   BOTH_LOW: "Aligned low",
-  PRIMARY_ONLY: "Soko-786 higher",
-  SECONDARY_ONLY: "DINOv3-L higher",
+  PRIMARY_ONLY: "CF-224 higher",
+  SECONDARY_ONLY: "FVT-639 higher",
   SPLIT_SIGNAL: "Split response",
 };
 
@@ -47,12 +47,12 @@ export default function VerdictCard({ assessment }: { assessment: Assessment }) 
           <div className="outcome-bands">
             {hasPrimary && (
               <span className="outcome-band" title="Primary detector operating band, not a probability">
-                Soko-786 {band.toLowerCase()} · {score.toFixed(2)}
+                CF-224 {band.toLowerCase()} · {score.toFixed(2)}
               </span>
             )}
             {hasSecondary && (
               <span className="outcome-band" title="Secondary detector operating band, not a probability">
-                DINOv3-L {secBand.toLowerCase()} · {secScore.toFixed(2)}
+                FVT-639 {secBand.toLowerCase()} · {secScore.toFixed(2)}
               </span>
             )}
             {agreement && agreementCopy[agreement] && (
@@ -68,7 +68,7 @@ export default function VerdictCard({ assessment }: { assessment: Assessment }) 
           {hasPrimary && (
             <div className={`detector-meter tone-${meterTone(band)}`}>
               <div className="detector-meter-head">
-                <strong>Soko-786</strong>
+                <strong>CF-224</strong>
                 <span>Primary · commfor-224</span>
                 <span className="detector-meter-score tabular">
                   {score.toFixed(2)} · {band.toLowerCase()}
@@ -77,7 +77,7 @@ export default function VerdictCard({ assessment }: { assessment: Assessment }) 
               <div
                 className="detector-meter-track"
                 role="img"
-                aria-label={`Soko-786 response ${score.toFixed(2)} on a 0 to 1 uncalibrated scale`}
+                aria-label={`CF-224 response ${score.toFixed(2)} on a 0 to 1 uncalibrated scale`}
               >
                 <span className="detector-meter-fill" style={{ width: `${Math.round(score * 100)}%` }} />
               </div>
@@ -86,8 +86,8 @@ export default function VerdictCard({ assessment }: { assessment: Assessment }) 
           {hasSecondary && (
             <div className={`detector-meter tone-${meterTone(secBand)}`}>
               <div className="detector-meter-head">
-                <strong>DINOv3-L LoRA</strong>
-                <span>Secondary · 5-crop ViT-L</span>
+                <strong>FVT-639</strong>
+                <span>Secondary · DINOv3-L LoRA</span>
                 <span className="detector-meter-score tabular">
                   {secScore.toFixed(2)} · {secBand.toLowerCase()}
                 </span>
@@ -95,7 +95,7 @@ export default function VerdictCard({ assessment }: { assessment: Assessment }) 
               <div
                 className="detector-meter-track"
                 role="img"
-                aria-label={`DINOv3-L LoRA response ${secScore.toFixed(2)} on a 0 to 1 uncalibrated scale`}
+                aria-label={`FVT-639 response ${secScore.toFixed(2)} on a 0 to 1 uncalibrated scale`}
               >
                 <span className="detector-meter-fill" style={{ width: `${Math.round(secScore * 100)}%` }} />
               </div>

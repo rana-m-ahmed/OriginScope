@@ -39,10 +39,10 @@ def models(settings) -> list[ModelCard]:
     dinov3 = dinov3_qualification(settings)
     return [
         ModelCard(
-            model_id="soko-786",
+            model_id="cf-224",
             status="QUALIFIED_LOCAL_ASSET" if pinned else "BLOCKED_EXTERNAL_MODEL",
             source="https://huggingface.co/OwensLab/commfor-model-224",
-            reason="Soko-786 is the product display name for the unchanged OwensLab commfor-224 checkpoint. "
+            reason="CF-224 is the product display name for the unchanged OwensLab commfor-224 checkpoint. "
             + (
                 "CPU float32 implementation parity passed; no calibrated origin decision. Worker runtime required."
                 if pinned
@@ -53,10 +53,10 @@ def models(settings) -> list[ModelCard]:
             score_direction=pinned["score_direction"] if pinned else None,
         ),
         ModelCard(
-            model_id="dinov3l-lora",
+            model_id="fvt-639",
             status="QUALIFIED_LOCAL_ASSET" if dinov3 else "BLOCKED_EXTERNAL_MODEL",
             source="https://huggingface.co/timm/vit_large_patch16_dinov3.lvd1689m",
-            reason="Team-trained DINOv3-L LoRA secondary detector (step 4,687 EMA, 5 native 256 px crops). "
+            reason="FVT-639 is the team-trained DINOv3-L LoRA secondary detector (step 4,687 EMA, 5 native 256 px crops). "
             + (
                 "CPU float32 implementation parity passed (NB-9 T2 AUC 0.9874 / T3 AUC 0.9739; triage only, no calibrated cutoff)."
                 if dinov3

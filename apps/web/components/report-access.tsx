@@ -8,13 +8,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { useWorkspaceSession } from "./workspace-session";
 
 const Context = createContext<{
   grant: (id: string, token: string) => void;
   token: (id: string) => string;
   epoch: number;
 } | null>(null);
+
 export function ReportAccessProvider({
   children,
 }: {
@@ -22,29 +22,19 @@ export function ReportAccessProvider({
 }) {
   const grants = useRef(new Map<string, string>());
   const [epoch, setEpoch] = useState(0);
-  const { session } = useWorkspaceSession();
-  const previousSession = useRef(session);
-  useEffect(() => {
-    if (previousSession.current && previousSession.current.owner.owner_id !== session?.owner.owner_id) {
-      grants.current.clear();
-      setEpoch((n) => n + 1);
-    }
-    previousSession.current = session;
-  }, [session]);
+
   useEffect(() => {
     const clear = () => {
       grants.current.clear();
       setEpoch((n) => n + 1);
     };
-    const channel = new BroadcastChannel("originscope-workspace");
-    channel.onmessage = clear;
-    window.addEventListener("workspace-expired", clear);
+    window.addEventListener("inspection-reset", clear);
     return () => {
-      channel.close();
-      window.removeEventListener("workspace-expired", clear);
+      window.removeEventListener("inspection-reset", clear);
       grants.current.clear();
     };
   }, []);
+
   const value = useMemo(
     () => ({
       epoch,
@@ -59,11 +49,13 @@ export function ReportAccessProvider({
   );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
+
 export function useReportAccess() {
   const value = useContext(Context);
   if (!value) throw new Error("Report access provider required");
   return value;
 }
+
 export function OpenReport({
   id,
   token,

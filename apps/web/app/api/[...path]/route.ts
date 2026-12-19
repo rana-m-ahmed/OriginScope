@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const requestHeaders = ["content-type", "content-length", "origin", "idempotency-key", "x-csrf-token"];
+const requestHeaders = ["content-type", "content-length", "origin", "idempotency-key"];
 const responseHeaders = ["content-type", "content-disposition", "x-artifact-sha256", "x-trace-id", "retry-after"];
 
 function problem(status: number, code: string, message: string) {
@@ -39,9 +39,6 @@ async function proxy(request: Request, context: { params: Promise<{ path: string
     const value = request.headers.get(name);
     if (value !== null) headers.set(name, value);
   }
-  const sessionCookie = request.headers.get("cookie")?.split(";").map(value => value.trim())
-    .find(value => value.startsWith("originscope_session="));
-  if (sessionCookie) headers.set("Cookie", sessionCookie);
   const appAuth = request.headers.get("authorization");
   if (appAuth) headers.set("X-OriginScope-Authorization", appAuth);
   headers.set("Authorization", `Bearer ${config.token}`);
@@ -62,9 +59,6 @@ async function proxy(request: Request, context: { params: Promise<{ path: string
     for (const name of responseHeaders) {
       const value = result.headers.get(name);
       if (value !== null) outgoing.set(name, value);
-    }
-    for (const cookie of result.headers.getSetCookie()) {
-      if (cookie.startsWith("originscope_session=")) outgoing.append("Set-Cookie", cookie);
     }
     return new Response(result.body, { status: result.status, headers: outgoing });
   } catch {

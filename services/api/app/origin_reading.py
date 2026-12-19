@@ -128,8 +128,8 @@ def build_reading(document, analysis, decision):
         )
 
     detectors = [
-        ("detector", "Soko-786", "detector_band"),
-        ("secondary-detector", "DINOv3-L LoRA", "secondary_detector_band"),
+        ("detector", "CF-224", "detector_band"),
+        ("secondary-detector", "FVT-639", "secondary_detector_band"),
     ]
     high = []
     for key, name, field in detectors:

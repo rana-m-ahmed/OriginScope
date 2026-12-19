@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -11,7 +10,6 @@ const root = path.resolve(__dirname, "../../..");
 const label = process.env.SURVEY_LABEL ?? "survey";
 const out = path.join(root, ".data", "ui-redesign", label);
 const viewports = [[320, 800], [360, 800], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1440, 900]];
-const python = path.join(root, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
 const sample = JSON.parse(
   fs.readFileSync(path.join(root, "docs/implementation_reports/sample-consumer-report/report.json"), "utf8"),
 );
@@ -68,49 +66,8 @@ test("survey all major screens", async ({ page }) => {
   await expect(page).toHaveURL(/\/reports\//);
   await page.waitForLoadState("networkidle");
   await shoot(page, "06-report-reader", errors);
-
-  await page.goto("/workspace");
-  await expect(page.getByLabel("Workspace key")).toBeVisible();
-  await shoot(page, "07-workspace-locked", errors);
-  const owner = JSON.parse(
-    execFileSync(
-      python,
-      ["-c", "import json; from services.api.app.config import Settings; from services.api.app.database import Database; from services.api.app.owners import create_owner; info,key=create_owner(Database(Settings().data_dir),'Design survey workspace'); print(json.dumps({'token':key}))"],
-      { cwd: root, encoding: "utf8" },
-    ),
-  );
-  await page.getByLabel("Workspace key").fill(owner.token);
-  await page.getByRole("button", { name: "Open workspace", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Design survey workspace" })).toBeVisible();
-  await shoot(page, "08-workspace-empty", errors);
-  await page.getByLabel("New case title").fill("Harbour photograph review");
-  await page.getByRole("button", { name: "Create case", exact: true }).click();
-  await expect(page.getByRole("region", { name: "Selected case" })).toBeVisible();
-  await shoot(page, "09-workspace-case", errors);
-  await page.getByLabel("Case image", { exact: true }).setInputFiles({ name: "survey-case.jpg", mimeType: "image/jpeg", buffer: image });
-  await page.getByLabel("I authorize this private case", { exact: false }).check();
-  await page.getByRole("button", { name: "Upload and retain in case" }).click();
-  await expect(page.getByRole("button", { name: "Analyze image", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Show preview", exact: true }).click();
-  await expect(page.getByAltText("Sanitized preview of case evidence")).toBeVisible();
-  await shoot(page, "09-workspace-image", errors);
-  await page.getByRole("button", { name: "Analyze image", exact: true }).click();
-  const caseAnalysis = page.getByRole("region", { name: "Case analysis" });
-  await expect(caseAnalysis.getByRole("status").filter({ hasText: /^(Complete|Partially complete)$/ })).toBeVisible({ timeout: 90000 });
-  await expect(caseAnalysis.getByAltText("Sanitized preview of the image in the selected analysis")).toBeVisible();
-  await caseAnalysis.scrollIntoViewIfNeeded();
-  await shoot(page, "09-workspace-analysis", errors);
-  await page.getByRole("button", { name: "Notes", exact: true }).click();
-  await page.getByLabel("Reviewer note", { exact: true }).fill("QA observation: illustrative test image.");
-  await page.getByRole("button", { name: "Add note", exact: true }).click();
-  await expect(page.getByText("QA observation: illustrative test image.", { exact: true })).toBeVisible();
-  await shoot(page, "09-workspace-notes", errors);
-
-  await page.goto("/benchmarks");
-  await page.waitForLoadState("networkidle");
-  await shoot(page, "10-benchmarks", errors);
   await page.goto("/missing-page");
-  await shoot(page, "11-not-found", errors);
+  await shoot(page, "07-not-found", errors);
 
   fs.writeFileSync(path.join(out, "survey.json"), JSON.stringify(rows, null, 2));
   expect(rows.filter(row => row.overflow > 0)).toEqual([]);

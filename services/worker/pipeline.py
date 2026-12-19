@@ -2,12 +2,16 @@
 
 import hashlib
 import json
+import logging
 import sys
 import time
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from services.api.app.contracts import Finding
 from services.worker.processes import ProcessFailure, run_bounded
+
+LOG = logging.getLogger("originscope.worker.pipeline")
+RECONCILE_INTERVAL_SECONDS = 30.0
 
 
 class Worker:
@@ -17,7 +21,7 @@ class Worker:
         self.cf224 = None
         self.dinov3 = None
         self.analyses_since_report = 0
-        self.jobs_since_benchmark = 0
+        self._last_reconcile = 0.0
 
     def claim(self):
         now = time.time()
@@ -66,33 +70,21 @@ class Worker:
         ).fetchone()
         return row is not None and row["lease_until"] > time.time()
 
-    def process_one(self) -> bool:
-        from services.api.app.sessions import cleanup_expired_temporary
-
-        cleanup_expired_temporary(self.database)
-        self.store.reconcile()
-        from services.worker.benchmarks.jobs import process_one as benchmark_one
+    def process_one(self, *, force_reconcile: bool = False) -> bool:
+        now = time.monotonic()
+        if force_reconcile or now - self._last_reconcile >= RECONCILE_INTERVAL_SECONDS:
+            self.store.reconcile()
+            self._last_reconcile = now
         from services.worker.reporting.jobs import process_one
 
-        if self.jobs_since_benchmark >= 8 and benchmark_one(self):
-            self.jobs_since_benchmark = 0
-            return True
         if self.analyses_since_report >= 4 and process_one(self):
             self.analyses_since_report = 0
-            self.jobs_since_benchmark += 1
             return True
         job = self.claim()
         if job is None:
-            if process_one(self):
-                self.jobs_since_benchmark += 1
-                return True
-            if benchmark_one(self):
-                self.jobs_since_benchmark = 0
-                return True
-            return False
+            return process_one(self)
         self.execute(*job)
         self.analyses_since_report += 1
-        self.jobs_since_benchmark += 1
         return True
 
     def execute(self, analysis_id: str, lease: str):
@@ -131,6 +123,7 @@ class Worker:
                     "UPDATE jobs SET lease_until=? WHERE analysis_id=?",
                     (time.time() + self.settings.lease_seconds, analysis_id),
                 )
+            stage_started = time.perf_counter()
             try:
                 status, reason, finding = self.analyze(
                     name, analysis_id, evidence, config, run["config_sha256"]
@@ -139,6 +132,15 @@ class Worker:
                 status, reason, finding = "CANCELLED" if exc.code == "CANCELLED" else "ERROR", exc.code, None
             except Exception:  # noqa: BLE001 -- a failing plugin must not erase independent stage results
                 status, reason, finding = "ERROR", "STAGE_EXECUTION_FAILED", None
+            elapsed_ms = int((time.perf_counter() - stage_started) * 1000)
+            LOG.info(
+                "stage_finished analysis_id=%s stage=%s status=%s reason=%s elapsed_ms=%d",
+                analysis_id,
+                name,
+                status,
+                reason or "NONE",
+                elapsed_ms,
+            )
             with self.database.transaction() as db:
                 if not self.active(db, analysis_id, lease):
                     return
@@ -372,7 +374,7 @@ class Worker:
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),
-                    summary="Soko-786, the app display name for the unchanged OwensLab commfor-224 classifier, was evaluated on bounded derived copies to measure processing sensitivity, not tampering or origin.",
+                    summary="CF-224, the app display name for the unchanged OwensLab commfor-224 classifier, was evaluated on bounded derived copies to measure processing sensitivity, not tampering or origin.",
                     value=value,
                     limitations=[
                         "Four views represent one source image, not four independent detector votes."
@@ -498,7 +500,7 @@ class Worker:
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),
-                    summary="Soko-786, the app display name for the unchanged OwensLab commfor-224 classifier, scored this image. The origin verdict applies development operating bands to this score; it is not a calibrated probability.",
+                    summary="CF-224, the app display name for the unchanged OwensLab commfor-224 classifier, scored this image. The origin verdict applies development operating bands to this score; it is not a calibrated probability.",
                     value={
                         **asdict(result),
                         **asdict(self.cf224.describe()),
@@ -542,7 +544,7 @@ class Worker:
                     input_original_sha256=evidence["sha256"],
                     method_configuration_sha256=config_sha,
                     observed_at=time.time(),
-                    summary="DINOv3-L LoRA, the team-trained secondary classifier (step 4,687 EMA, 5 native 256 px crops), scored this image for cross-detector triage; it is not a calibrated probability.",
+                    summary="FVT-639, the team-trained secondary classifier (DINOv3-L LoRA, step 4,687 EMA, 5 native 256 px crops), scored this image for cross-detector triage; it is not a calibrated probability.",
                     value={
                         **asdict(result),
                         **asdict(self.dinov3.describe()),

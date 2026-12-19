@@ -42,13 +42,12 @@ test("keyboard navigation, help, invalid input and missing page recovery", async
   await expect(
     page.getByRole("heading", { name: "This page could not be found." }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Open workspace", exact: true }).click();
-  await expect(page.getByLabel("Workspace key")).toBeVisible();
+  await page.getByRole("link", { name: "Read the guide", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "Open workspace", exact: true }),
-  ).toBeDisabled();
+    page.getByRole("heading", { name: "Guide to image evidence" }),
+  ).toBeVisible();
   await page.screenshot({
-    path: `../../.data/frontend-experience/unlock-${info.project.name}.png`,
+    path: `../../.data/frontend-experience/guide-${info.project.name}.png`,
     fullPage: true,
   });
   expect(

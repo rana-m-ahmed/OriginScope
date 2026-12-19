@@ -358,7 +358,7 @@ export default function ReportBrief({
                 {reading ||
                 doc.policy === "investigation-reader-v8" ||
                 doc.policy === "investigation-reader-v9"
-                  ? "Soko-786 (Primary)"
+                  ? "CF-224 (Primary)"
                   : "CF-224"}
               </div>
               {(reading ||
@@ -366,8 +366,7 @@ export default function ReportBrief({
                 doc.policy === "investigation-reader-v9") && (
                 <p>
                   App display name for the unchanged OwensLab commfor-224
-                  classifier. No separately trained Soko-786 checkpoint is
-                  installed.
+                  classifier.
                 </p>
               )}
               <strong>{detector?.status ?? doc.detector_status}</strong>
@@ -384,11 +383,11 @@ export default function ReportBrief({
               {(reading || doc.policy === "investigation-reader-v9") && (
                 <div className="brief-model-secondary">
                   <div className="brief-model-id">
-                    DINOv3-L LoRA (Secondary)
+                    FVT-639 (Secondary)
                   </div>
                   <p>
-                    Team-trained 5-crop native-resolution ViT-L LoRA classifier
-                    (step 4,687 EMA).
+                    Team-trained 5-crop native-resolution DINOv3-L LoRA
+                    classifier (step 4,687 EMA).
                   </p>
                   <strong>
                     {secondaryDetector?.status ??

@@ -38,7 +38,7 @@ def test_document_requires_ready_authorized_report_and_matches_frozen_json(clien
     value = response.json()
     snapshot = client.get(path.removesuffix("document") + "json", headers=authorization(receipt)).json()
     assert value["document"] == snapshot["reader_document"]
-    assert value["case_id"] is None
+    assert "case_id" not in value
     assert value["display_image"] == snapshot["display_image"]
     ids = {f["finding_id"] for f in snapshot["analysis"]["findings"]}
     refs = {r["reference_id"] for r in value["document"]["references"]}
@@ -56,11 +56,11 @@ def test_document_requires_ready_authorized_report_and_matches_frozen_json(clien
             checked.update(check["finding_ids"])
     assert checked == ids
     detector_check = next(row for row in value["document"]["checks"] if row["check_key"] == "cf224")
-    assert detector_check["title"] == "Soko-786 AI detector"
+    assert detector_check["title"] == "CF-224 AI detector"
     assert detector_check["status"] == "UNSUPPORTED"
     assert "not available" in detector_check["result"]
     secondary_check = next(row for row in value["document"]["checks"] if row["check_key"] == "dinov3")
-    assert secondary_check["title"] == "DINOv3-L LoRA AI detector"
+    assert secondary_check["title"] == "FVT-639 AI detector"
     assert secondary_check["status"] == "UNSUPPORTED"
     assert value["document"]["policy"] == "investigation-reader-v10"
     assert not detector_check["finding_ids"]

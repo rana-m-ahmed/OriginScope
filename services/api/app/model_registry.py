@@ -1,9 +1,15 @@
-"""Qualification metadata is readable without importing the heavyweight ML runtime."""
+"""Qualification metadata is readable without importing the heavyweight ML runtime.
+
+Verification results are cached in memory by file (mtime_ns, size) across the manifest,
+receipt, adapter, and required model files so hot-path health/model polls never re-hash
+files repeatedly while immediately invalidating if any artifact changes on disk.
+"""
 
 import hashlib
 import json
 import math
 import os
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -22,6 +28,23 @@ DINOV3_RUNTIME = {
     "max_response_bytes": 16384,
 }
 
+_CACHE_LOCK = threading.Lock()
+_QUALIFICATION_CACHE: dict[tuple, dict | None] = {}
+
+
+def clear_qualification_cache() -> None:
+    """Clear cached qualification state (useful for tests after swapping model files)."""
+    with _CACHE_LOCK:
+        _QUALIFICATION_CACHE.clear()
+
+
+def _stat_sig(path: Path) -> tuple[int, int] | None:
+    try:
+        st = path.stat()
+        return (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
 
 def _verified_qualification(
     settings,
@@ -33,34 +56,47 @@ def _verified_qualification(
 ) -> dict | None:
     if os.getenv(env_flag, "0") != "1":
         return None
-    if not manifest_path.is_file():
+    model_dir = settings.data_dir / "models" / folder_name
+    receipt = model_dir / "qualification.json"
+    manifest_sig = _stat_sig(manifest_path)
+    receipt_sig = _stat_sig(receipt)
+    file_sigs = tuple(_stat_sig(model_dir / filename) for filename in required_files)
+    if manifest_sig is None or receipt_sig is None or any(sig is None for sig in file_sigs):
         return None
-    receipt = settings.data_dir / "models" / folder_name / "qualification.json"
     try:
-        data = json.loads(receipt.read_text(encoding="utf-8"))
-        if not isinstance(data, dict):
-            return None
-        difference = data.get("max_abs_logit_difference")
-        if (
-            type(difference) not in (int, float)
-            or not math.isfinite(difference)
-            or not 0 <= difference <= 1e-5
-        ):
-            return None
-        if data["manifest_sha256"] != hashlib.sha256(manifest_path.read_bytes()).hexdigest():
-            return None
-        if data["status"] != "PARITY_PASSED":
-            return None
         pinned = json.loads(manifest_path.read_text(encoding="utf-8"))
         adapter = ROOT / pinned["adapter_path"]
-        if hashlib.sha256(adapter.read_bytes()).hexdigest() != pinned["adapter_sha256"]:
+        adapter_sig = _stat_sig(adapter)
+        if adapter_sig is None:
             return None
-        model_dir = settings.data_dir / "models" / folder_name
-        if not all((model_dir / filename).is_file() for filename in required_files):
-            return None
-        return pinned
-    except (OSError, ValueError, KeyError, TypeError, OverflowError):
+    except (OSError, ValueError, KeyError, TypeError):
         return None
+
+    cache_key = (str(model_dir), env_flag, manifest_sig, receipt_sig, adapter_sig, file_sigs)
+    with _CACHE_LOCK:
+        if cache_key in _QUALIFICATION_CACHE:
+            return _QUALIFICATION_CACHE[cache_key]
+
+    result: dict | None = None
+    try:
+        data = json.loads(receipt.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            difference = data.get("max_abs_logit_difference")
+            if (
+                type(difference) in (int, float)
+                and math.isfinite(difference)
+                and 0 <= difference <= 1e-5
+                and data.get("manifest_sha256") == hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+                and data.get("status") == "PARITY_PASSED"
+                and hashlib.sha256(adapter.read_bytes()).hexdigest() == pinned["adapter_sha256"]
+            ):
+                result = pinned
+    except (OSError, ValueError, KeyError, TypeError, OverflowError):
+        result = None
+
+    with _CACHE_LOCK:
+        _QUALIFICATION_CACHE[cache_key] = result
+    return result
 
 
 def qualification(settings) -> dict | None:

@@ -62,7 +62,7 @@ def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path)
         assert "They cannot identify its origin" in " ".join(text.split())
         assert "Sources used in this report" in text
         normalized = " ".join(text.split())
-        assert "Soko-786" in normalized
+        assert "CF-224" in normalized
         assert "unchanged OwensLab commfor-224 classifier" in normalized
         assert 2 <= len(PdfReader(io.BytesIO(archive.read("report.pdf"))).pages) <= 4
         assert text.index("Evidence in favour") < text.index("Evidence against") < text.index("Technical appendix")

@@ -18,6 +18,7 @@ test("landing to inspection, readable findings, verified report and confirmed de
   expect(landing.violations).toEqual([]);
   await page
     .getByRole("link", { name: "Inspect an image", exact: true })
+    .first()
     .click();
   await page
     .getByLabel("Select an image")
@@ -34,11 +35,11 @@ test("landing to inspection, readable findings, verified report and confirmed de
   const registry = await (await page.request.get("/api/v1/models")).json();
   const primaryBlocked = registry.some(
     (m: { model_id: string; status: string }) =>
-      m.model_id === "soko-786" && m.status === "BLOCKED_EXTERNAL_MODEL",
+      m.model_id === "cf-224" && m.status === "BLOCKED_EXTERNAL_MODEL",
   );
   const secondaryBlocked = registry.some(
     (m: { model_id: string; status: string }) =>
-      m.model_id === "dinov3l-lora" && m.status === "BLOCKED_EXTERNAL_MODEL",
+      m.model_id === "fvt-639" && m.status === "BLOCKED_EXTERNAL_MODEL",
   );
   if (primaryBlocked && secondaryBlocked) {
     await expect(analysis.getByRole("heading", { name: "Unclear", exact: true })).toBeVisible();
@@ -54,11 +55,11 @@ test("landing to inspection, readable findings, verified report and confirmed de
   ).toBeVisible();
   if (process.env.EXPECT_CF224 === "1")
     await expect(
-      analysis.getByRole("heading", { name: "Soko-786 statistical response" }),
+      analysis.getByRole("heading", { name: "CF-224 statistical response" }),
     ).toBeVisible();
   if (process.env.EXPECT_DINOV3 === "1")
     await expect(
-      analysis.getByRole("heading", { name: "DINOv3-L LoRA statistical response" }),
+      analysis.getByRole("heading", { name: "FVT-639 statistical response" }),
     ).toBeVisible();
   await page.getByRole("link", { name: "Guide", exact: true }).click();
   await page.getByRole("link", { name: "Inspect", exact: true }).click();

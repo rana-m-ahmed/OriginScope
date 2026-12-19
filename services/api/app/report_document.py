@@ -14,7 +14,7 @@ CHECK_TITLES = {
     "c2pa": "Signed source history",
     "technical": "Image measurements",
     "cf224": "CF-224 AI detector",
-    "dinov3": "DINOv3-L LoRA AI detector",
+    "dinov3": "FVT-639 AI detector",
     "stability": "Detector processing comparison",
     "jpeg_coefficients": "JPEG compression patterns",
     "copy_move": "Repeated image areas",
@@ -88,7 +88,7 @@ def build_checks(analysis, evidence, review, policy):
             {
                 "check_key": stage["name"],
                 "title": (
-                    "Soko-786 AI detector"
+                    "CF-224 AI detector"
                     if policy in ("investigation-reader-v8", "investigation-reader-v9") and stage["name"] == "cf224"
                     else CHECK_TITLES.get(stage["name"], stage["name"].replace("_", " ").capitalize())
                 ),
@@ -457,9 +457,9 @@ def build_document(snapshot):
             decision_policy = (
                 "A valid signed AI declaration is handled first; signer trust is shown separately. A trusted signed "
                 "camera record is checked against other AI clues. Otherwise, generator traces or an editable AI label "
-                "may support Likely AI-generated. Soko-786 (primary; unchanged OwensLab commfor-224) and DINOv3-L LoRA "
-                "(secondary; team-trained 5-crop ViT-L) are evaluated independently without summing scores. A strong "
-                "Soko-786 response (0.85 or above) or corroborated elevated response may support Likely AI-generated; "
+                "may support Likely AI-generated. CF-224 (primary; unchanged OwensLab commfor-224) and FVT-639 "
+                "(secondary; team-trained 5-crop ViT-L LoRA) are evaluated independently without summing scores. A strong "
+                "CF-224 response (0.85 or above) or corroborated elevated response may support Likely AI-generated; "
                 "secondary-only or moderate responses route to review. These development bands are not probabilities. "
                 "A low score never proves camera origin."
             )
@@ -467,11 +467,10 @@ def build_document(snapshot):
             decision_policy = (
                 "A valid signed AI declaration is handled first; signer trust is shown separately. A trusted signed "
                 "camera record is checked against other AI clues. Otherwise, generator traces or an editable AI label "
-                "may support Likely AI-generated. A strong Soko-786 response (0.85 or above) may also support that result. "
-                "Soko-786 is the app display name for the unchanged OwensLab commfor-224 classifier; no separately "
-                "trained Soko-786 checkpoint is installed. From 0.60, the outcome depends on camera-style tags and "
-                "repeat views; some responses from 0.40 may prompt review. These development bands are not probabilities. "
-                "A low score never proves camera origin."
+                "may support Likely AI-generated. A strong CF-224 response (0.85 or above) may also support that result. "
+                "CF-224 is the app display name for the unchanged OwensLab commfor-224 classifier. From 0.60, the outcome "
+                "depends on camera-style tags and repeat views; some responses from 0.40 may prompt review. These "
+                "development bands are not probabilities. A low score never proves camera origin."
             )
         elif policy == "investigation-reader-v7":
             decision_policy = (
@@ -519,13 +518,12 @@ def build_document(snapshot):
             }.get(band, "Experimental response recorded")
             add_evidence(
                 "detector",
-                "Soko-786 AI detector" if policy in ("investigation-reader-v8", "investigation-reader-v9") else "AI detector",
+                "CF-224 AI detector" if policy in ("investigation-reader-v8", "investigation-reader-v9") else "AI detector",
                 f"Model response {score:.6g} on a 0–1 scale",
                 "red" if band in ("STRONG", "ELEVATED") else "amber" if band == "WEAK" else "neutral",
                 (
-                    "Soko-786 is the app display name for the unchanged OwensLab commfor-224 classifier. "
-                    "Its higher responses indicate a stronger AI-generation signal; no separately trained Soko-786 "
-                    "checkpoint is installed."
+                    "CF-224 is the app display name for the unchanged OwensLab commfor-224 classifier. "
+                    "Its higher responses indicate a stronger AI-generation signal."
                     if policy in ("investigation-reader-v8", "investigation-reader-v9")
                     else "CF-224 measured the uploaded image. Higher responses indicate a stronger AI-generation signal from the model."
                 ),
@@ -561,7 +559,7 @@ def build_document(snapshot):
                 }.get(sec_band, "Experimental response recorded")
                 add_evidence(
                     "secondary-detector",
-                    "DINOv3-L LoRA AI detector",
+                    "FVT-639 AI detector",
                     f"Model response {sec_score:.6g} on a 0–1 scale",
                     (
                         "red"
@@ -570,10 +568,10 @@ def build_document(snapshot):
                         if sec_band in ("STRONG", "ELEVATED", "WEAK")
                         else "neutral"
                     ),
-                    "DINOv3-L LoRA is the team-trained secondary detector evaluated across 5 aligned native 256 px crops (step 4,687 EMA weights).",
+                    "FVT-639 is the team-trained DINOv3-L LoRA secondary detector evaluated across 5 aligned native 256 px crops (step 4,687 EMA weights).",
                     {
-                        "STRONG": "This secondary response is in the strong band (0.85 or above); corroborate with Soko-786 and source history.",
-                        "ELEVATED": "This secondary response is in the elevated band (0.60 to 0.85); corroborate with Soko-786 and source history.",
+                        "STRONG": "This secondary response is in the strong band (0.85 or above); corroborate with CF-224 and source history.",
+                        "ELEVATED": "This secondary response is in the elevated band (0.60 to 0.85); corroborate with CF-224 and source history.",
                         "WEAK": "This secondary response is in the weak band (0.40 to 0.60), near the NB-9 1% R-cal triage region; review recommended.",
                         "LOW": "A low secondary response does not prove a camera photo; detectors miss many generated images.",
                     }.get(sec_band, "This secondary score has no validated cutoff for deciding origin."),

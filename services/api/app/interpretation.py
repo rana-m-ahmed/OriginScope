@@ -66,7 +66,7 @@ EVIDENCE_GROUPS = (
     ("Generator traces in metadata", ("CONTENT_ORIGIN", "ACQUISITION_PATH"), ("GENERATOR_TRACE",)),
     ("Encoding and pixel structure", ("MODIFICATION_HISTORY",), ("FILE_STRUCTURAL", "JPEG_COEFFICIENT_CONTEXT")),
     ("Geometric correspondence", ("MODIFICATION_HISTORY",), ("REGION_CORRESPONDENCE",)),
-    ("Soko-786 and its repeated views", ("CONTENT_ORIGIN",), ("MODEL_ORIGIN_SIGNAL", "PROCESSING_SENSITIVITY")),
+    ("CF-224 and its repeated views", ("CONTENT_ORIGIN",), ("MODEL_ORIGIN_SIGNAL", "PROCESSING_SENSITIVITY")),
 )
 
 
@@ -76,8 +76,8 @@ def evidence_groups(findings):
         ids = [f["finding_id"] for f in findings if f["claim_type"] in claims]
         if ids:
             has_dinov3 = any(f.get("method_id") == "dinov3l-lora" for f in findings if f["finding_id"] in ids)
-            label = "Paired AI detectors (Soko-786 & DINOv3-L LoRA) and repeated views" if (
-                mechanism == "Soko-786 and its repeated views" and has_dinov3
+            label = "Paired AI detectors (CF-224 & FVT-639) and repeated views" if (
+                mechanism == "CF-224 and its repeated views" and has_dinov3
             ) else mechanism
             groups.append({"mechanism": label, "dimensions": list(dimensions), "finding_ids": ids})
     return groups
@@ -218,24 +218,24 @@ def review(findings: list[dict], stages: list[dict]) -> dict:
             band = detector_band(value.get("sigmoid_score"))
             if f.get("method_id") == "dinov3l-lora":
                 panel = {
-                    "title": "DINOv3-L LoRA statistical response",
+                    "title": "FVT-639 statistical response",
                     "weight": "EXPERIMENTAL_SIGNAL",
                     "scope": "Secondary team-trained ViT-L LoRA detector on 5 aligned native 256 px crops",
                     "reference_ids": ["R2", "R3", "R8", "R9", "R17"],
                     "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
-                    "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. Higher values are more synthetic-like for the team-trained DINOv3-L LoRA classifier (step 4,687 EMA weights). Operating band: {(band or 'unavailable').lower()} (strong at 0.85 or above, elevated from 0.60, weak from 0.40). NB-9 measured strong ranking (T2 AUC 0.9874, T3 AUC 0.9739), while observed T3 false-positive rates were 15.2% / 5.8% at nominal 5% / 1% R-cal targets; not a calibrated probability.",
+                    "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. Higher values are more synthetic-like for FVT-639, the team-trained DINOv3-L LoRA classifier (step 4,687 EMA weights). Operating band: {(band or 'unavailable').lower()} (strong at 0.85 or above, elevated from 0.60, weak from 0.40). NB-9 measured strong ranking (T2 AUC 0.9874, T3 AUC 0.9739), while observed T3 false-positive rates were 15.2% / 5.8% at nominal 5% / 1% R-cal targets; not a calibrated probability.",
                     "alternative_view": "Blur, recompression, resizing and unseen capture pipelines shift scores and produced false positives in condition-matched subsets.",
                     "example": "Hypothetical example: a camera photograph subjected to heavy sharpening or social-media blur receives a higher response without any AI generation.",
-                    "next_step": "Read this alongside the primary Soko-786 detector, signed provenance and source history rather than treating it as a standalone decision.",
+                    "next_step": "Read this alongside the primary CF-224 detector, signed provenance and source history rather than treating it as a standalone decision.",
                 }
             else:
                 panel = {
-                    "title": "Soko-786 statistical response",
+                    "title": "CF-224 statistical response",
                     "weight": "EXPERIMENTAL_SIGNAL",
                     "scope": "This checkpoint's response to this input and processor",
                     "reference_ids": ["R2", "R3", "R6", "R8", "R9"],
                     "origin_relevance": "UNCLASSIFIED_MODEL_RESPONSE",
-                    "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. Higher values are more synthetic-like for the unchanged OwensLab commfor-224 classifier, shown in the app as Soko-786. Operating band: {(band or 'unavailable').lower()} (strong at 0.85 or above, elevated from 0.60, weak from 0.40). Bands come from a development stress test, where camera copies rarely reached 0.60; the score is not a calibrated probability that the image is AI generated.",
+                    "meaning": f"Raw logit {value.get('raw_logit')}; sigmoid score {value.get('sigmoid_score')}. Higher values are more synthetic-like for the unchanged OwensLab commfor-224 classifier, shown in the app as CF-224. Operating band: {(band or 'unavailable').lower()} (strong at 0.85 or above, elevated from 0.60, weak from 0.40). Bands come from a development stress test, where camera copies rarely reached 0.60; the score is not a calibrated probability that the image is AI generated.",
                     "alternative_view": "Unseen generators, JPEG compression and resizing often lower the score of generated images, so a low score does not indicate a camera photo. Added noise produced the few camera false alarms observed in development.",
                     "example": "Hypothetical example: a genuine image is resized and recompressed before upload; a model response to that processing is not proof of synthetic origin.",
                     "next_step": "Use source-matched, rights-cleared calibration and independent evaluation before applying an operational threshold; inspect processing sensitivity when requested.",

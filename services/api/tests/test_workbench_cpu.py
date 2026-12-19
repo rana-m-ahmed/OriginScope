@@ -147,16 +147,3 @@ def test_metadata_dimension_inconsistency_has_benign_context(tmp_path):
     finding = inspect_metadata(path, tool, encoded_size=(64, 80))
     assert [row["declared"] for row in finding["consistency"]] == [90]
     assert "stale tag" in finding["consistency"][0]["context"]
-
-
-def test_cross_role_donor_and_visual_fingerprint_are_screened():
-    from services.api.app.benchmark_preflight import preflight
-
-    from .test_benchmarks import manifest
-
-    dataset = manifest()
-    first, second = dataset["images"][:2]
-    first.update(parent_id="donor", role="DEVELOPMENT", declared_dhash64="0000000000000000")
-    second.update(role="QA_FIXTURE", declared_dhash64="0000000000000003", related_parent_ids=["donor"])
-    codes = {row.code for row in preflight(dataset).issues}
-    assert {"CROSS_ROLE_LEAKAGE", "CROSS_ROLE_PERCEPTUAL_MATCH"} <= codes

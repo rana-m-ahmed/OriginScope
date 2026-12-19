@@ -251,19 +251,13 @@ def render_pdf(snapshot, snapshot_sha):
     if not other:
         story.append(p("This inspection returned no completed evidence checks."))
     detector_copy = [
-        p(
-            "AI detector · Soko-786"
-            if doc.policy in ("investigation-reader-v8", "investigation-reader-v9")
-            else "AI detector · CF-224",
-            label,
-        ),
+        p("AI detector · CF-224", label),
         p(detector.status if detector else doc.detector_status, strong),
         p(detector.interpretation if detector else "There is no model score for this image.", small),
         *(
             [
                 p(
-                    "Soko-786 is the app display name for the unchanged OwensLab commfor-224 classifier; "
-                    "no separately trained Soko-786 checkpoint is installed.",
+                    "CF-224 is the app display name for the unchanged OwensLab commfor-224 classifier.",
                     small,
                 )
             ]
@@ -273,7 +267,7 @@ def render_pdf(snapshot, snapshot_sha):
         *(
             [
                 Spacer(1, 8),
-                p("Secondary detector · DINOv3-L LoRA", label),
+                p("Secondary detector · FVT-639", label),
                 p(
                     secondary_detector.status
                     if secondary_detector

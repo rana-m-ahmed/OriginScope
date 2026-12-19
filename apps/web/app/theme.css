@@ -1,52 +1,71 @@
 /*
- * OriginScope design tokens — "Optical Editorial Lab".
- * Light-first. Color encodes evidence STATE (verified, editable, caution, error, processing,
- * annotation), never the evidence channel; channels carry an icon and a label.
- * Text colors were contrast-checked against --bg and --surface (WCAG 2.2 AA, see
- * docs/ui-ux-redesign/02-design-system.md). Fill-only colors (*-fill, --teal) are never used for text.
+ * OriginScope design tokens — "Evidence & Signal".
+ * Parchment editorial canvas, Obsidian ink, Mineral Teal brand, Deep Forest dark bands,
+ * selective Copper accent, Sage supporting surfaces. Color encodes evidence STATE, never channel.
+ * Every text token is contrast-checked against its surface (WCAG 2.2 AA).
+ * Fill-only accents (--copper, --teal) are never used for small light text on light surfaces.
  * The report reader has its own versioned, print-safe palette in packages/report-theme.
  */
 :root {
   color-scheme: light;
 
-  /* Neutrals */
-  --bg: #f7f8fc;
-  --surface: #ffffff;
-  --surface-raised: #ffffff;
-  --sunken: #f1f3f8;
-  --sunken-2: #e9edf4;
-  --text: #121827;
-  --muted: #5b6577;
-  --border: #e6eaf1;
-  --border-strong: #d3d9e4;
-  --control-border: #8a94a6;
-  --ink-inverse: #ffffff;
+  /* Evidence & Signal — Core Brand Palette */
+  --obsidian: #172321;
+  --parchment: #f3f1eb;
+  --parchment-deep: #eae6dc;
+  --mineral-teal: #245b52;
+  --mineral-teal-hover: #1b463f;
+  --deep-forest: #14211f;
+  --deep-forest-raised: #1b2c29;
+  --copper: #c46a43;
+  --copper-ink: #9a4b2a;      /* 5.45:1 AA on Parchment, 6.15:1 on White */
+  --copper-light: #e4a486;    /* >6.5:1 AA on Deep Forest */
+  --sage: #d8e5d9;
+  --sage-soft: #e9f0e9;
+  --muted-slate: #5d6965;     /* 5.06:1 AA on Parchment, 5.72:1 on White */
+  --muted-on-dark: #b6c4be;   /* >8.5:1 AAA on Deep Forest */
+  --pure-white: #ffffff;
 
-  /* Brand */
-  --accent: #365be3;
-  --accent-hover: #2b4bc4;
-  --accent-ink: #2b4bc4;
-  --accent-soft: #eef2fd;
-  --accent-line: #c9d5f8;
-  --teal: #16a6a0;
+  /* Semantic Aliases */
+  --bg: var(--parchment);
+  --surface: var(--pure-white);
+  --surface-raised: var(--pure-white);
+  --sunken: #eae7df;
+  --sunken-2: #dfdbd1;
+  --text: var(--obsidian);
+  --muted: var(--muted-slate);
+  --border: #dcd7cc;
+  --border-strong: #c9c3b6;
+  --border-on-dark: rgb(216 229 217 / 0.18);
+  --border-on-dark-strong: rgb(216 229 217 / 0.32);
+  --control-border: #76807b;
+  --ink-inverse: var(--parchment);
 
-  /* Evidence states */
-  --verified: #0b7570;
-  --verified-soft: #e8f6f5;
-  --verified-line: #a6dcd8;
-  --caution: #8c5a0b;
-  --caution-fill: #c68a25;
-  --caution-soft: #fbf3e4;
-  --caution-line: #ebcf9c;
-  --danger: #b7313c;
-  --danger-fill: #d64b55;
-  --danger-soft: #fcedee;
-  --danger-line: #f1b9be;
-  --processing: #2b4bc4;
-  --processing-soft: #eef2fd;
-  --annotation: #6941c6;
-  --annotation-soft: #f2eefc;
-  --annotation-line: #d3c6f4;
+  /* Brand Actions */
+  --accent: var(--mineral-teal);
+  --accent-hover: var(--mineral-teal-hover);
+  --accent-ink: var(--mineral-teal);
+  --accent-soft: var(--sage-soft);
+  --accent-line: #b4cbb8;
+  --teal: #245b52;
+
+  /* Evidence States (harmonized with Evidence & Signal, WCAG AA) */
+  --verified: #1d5f4e;
+  --verified-soft: #e6f0ec;
+  --verified-line: #a7c9bc;
+  --caution: #824912;
+  --caution-fill: #c46a43;
+  --caution-soft: #f6ebe3;
+  --caution-line: #e2beaa;
+  --danger: #8f2931;
+  --danger-fill: #b43e47;
+  --danger-soft: #f8e8e9;
+  --danger-line: #e5b7bb;
+  --processing: #245b52;
+  --processing-soft: var(--sage-soft);
+  --annotation: #485652;
+  --annotation-soft: #ebefed;
+  --annotation-line: #c2cbc7;
 
   /* Typography */
   --font-ui: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -58,14 +77,14 @@
   --text-md: 16px;
   --text-lg: 18px;
   --text-xl: 21px;
-  --text-2xl: clamp(24px, 2.4vw, 28px);
-  --text-3xl: clamp(30px, 3.6vw, 40px);
-  --text-display: clamp(52px, 8.4vw, 112px);
-  --leading-tight: 1.15;
+  --text-2xl: clamp(24px, 2.4vw, 30px);
+  --text-3xl: clamp(32px, 3.6vw, 44px);
+  --text-display: clamp(54px, 7.6vw, 108px);
+  --leading-tight: 1.12;
   --leading-snug: 1.35;
-  --leading-body: 1.6;
+  --leading-body: 1.62;
   --tracking-tight: -0.022em;
-  --tracking-label: 0.06em;
+  --tracking-label: 0.09em;
 
   /* Space (4px base) */
   --s-1: 4px;
@@ -80,35 +99,36 @@
   --s-16: 64px;
   --s-20: 80px;
   --s-24: 96px;
+  --s-32: 128px;
 
   /* Shape and elevation */
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
   --r-pill: 999px;
-  --shadow-1: 0 1px 2px rgb(18 24 39 / 0.05);
-  --shadow-2: 0 1px 2px rgb(18 24 39 / 0.04), 0 8px 24px -10px rgb(18 24 39 / 0.12);
-  --shadow-3: 0 2px 6px rgb(18 24 39 / 0.06), 0 28px 64px -20px rgb(18 24 39 / 0.3);
-  --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  --shadow-1: 0 1px 2px rgb(20 33 31 / 0.06);
+  --shadow-2: 0 1px 2px rgb(20 33 31 / 0.04), 0 12px 32px -14px rgb(20 33 31 / 0.14);
+  --shadow-3: 0 2px 6px rgb(20 33 31 / 0.08), 0 32px 72px -24px rgb(20 33 31 / 0.34);
+  --ring: 0 0 0 2px var(--parchment), 0 0 0 4px var(--mineral-teal);
 
   /* Controls */
-  --control-h: 40px;
-  --control-h-sm: 32px;
-  --control-h-lg: 48px;
+  --control-h: 42px;
+  --control-h-sm: 34px;
+  --control-h-lg: 50px;
 
   /* Motion */
-  --dur-1: 120ms;
-  --dur-2: 200ms;
-  --dur-3: 320ms;
-  --dur-4: 560ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 380ms;
+  --dur-4: 640ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Layout */
-  --shell: 1200px;
-  --gutter: clamp(16px, 4vw, 40px);
-  --header-h: 64px;
+  --shell: 1240px;
+  --gutter: clamp(18px, 4vw, 48px);
+  --header-h: 68px;
 
   /* Compatibility aliases for the versioned report stylesheet. */
   --display: var(--font-display);
@@ -117,6 +137,6 @@
 
 @media (max-width: 767px) {
   :root {
-    --header-h: 56px;
+    --header-h: 58px;
   }
 }

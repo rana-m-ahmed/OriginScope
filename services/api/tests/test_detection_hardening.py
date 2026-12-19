@@ -63,7 +63,9 @@ def adapter_with_response(monkeypatch, response, *, identity=None):
         def close(self):
             self.closed = True
 
-    monkeypatch.setattr(isolated, "ResidentChannel", Channel)
+    from services.worker.inference import isolated_base
+
+    monkeypatch.setattr(isolated_base, "ResidentChannel", Channel)
     monkeypatch.setattr(isolated, "validate_input", lambda path: None)
     return isolated, Channel
 

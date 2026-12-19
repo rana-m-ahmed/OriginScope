@@ -58,18 +58,20 @@ NAMES = (
     ("fooocus", rb"fooocus"),
 )
 NAME_PATTERNS = [(rule, re.compile(rb"(?<![a-z0-9])(?:" + pattern + rb")(?![a-z0-9])", re.IGNORECASE)) for rule, pattern in NAMES]
-AIGC = re.compile(rb"AIGC[\"'>:=\s]{1,8}[^<]{0,64}Label[\"']?\s*[:=]\s*[\"']?1", re.DOTALL)
+AIGC = re.compile(rb"AIGC[\\>\"':=\s]{1,10}[^<]{0,64}Label[\\]?[\"']?\s*[:=]\s*[\\]?[\"']?1", re.DOTALL)
 
 
-def inflate(data):
+def inflate(data, stats=None):
     try:
         engine = zlib.decompressobj()
         return engine.decompress(data, INFLATE_BYTES)
     except zlib.error:
+        if stats is not None:
+            stats["corrupt_chunks"] += 1
         return b""
 
 
-def png_segments(stream, size):
+def png_segments(stream, size, stats=None):
     position = 8
     for _ in range(CHUNK_LIMIT):
         if position + 8 > size:
@@ -78,6 +80,8 @@ def png_segments(stream, size):
         header = stream.read(8)
         length, name = int.from_bytes(header[:4], "big"), header[4:]
         if position + 12 + length > size:
+            if stats is not None:
+                stats["corrupt_chunks"] += 1
             return
         if name in (b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"caBX"):
             data = stream.read(min(length, SEGMENT_BYTES))
@@ -89,18 +93,18 @@ def png_segments(stream, size):
                 keyword, _, rest = data.partition(b"\0")
                 key = keyword.decode("latin-1")[:79]
                 if name == b"zTXt":
-                    rest = inflate(rest[1:])
+                    rest = inflate(rest[1:], stats)
                 elif name == b"iTXt" and len(rest) >= 2:
                     compressed, body = rest[0], rest[2:]
                     body = body.split(b"\0", 2)[-1]
-                    rest = inflate(body) if compressed else body
+                    rest = inflate(body, stats) if compressed else body
                 yield f"PNG {name.decode()}:{key}", key, rest
         if name == b"IEND":
             return
         position += 12 + length
 
 
-def jpeg_segments(stream, size):
+def jpeg_segments(stream, size, stats=None):
     stream.seek(2)
     for _ in range(CHUNK_LIMIT):
         if stream.read(1) != b"\xff":
@@ -114,9 +118,13 @@ def jpeg_segments(stream, size):
             continue
         raw = stream.read(2)
         if len(raw) != 2:
+            if stats is not None:
+                stats["corrupt_chunks"] += 1
             return
         length = int.from_bytes(raw, "big")
         if length < 2 or stream.tell() + length - 2 > size:
+            if stats is not None:
+                stats["corrupt_chunks"] += 1
             return
         start = stream.tell()
         if 0xE0 <= marker[0] <= 0xEF or marker == b"\xfe":
@@ -126,7 +134,7 @@ def jpeg_segments(stream, size):
         stream.seek(start + length - 2)
 
 
-def webp_segments(stream, size):
+def webp_segments(stream, size, stats=None):
     end = min(size, 8 + int.from_bytes(stream.read(4), "little"))
     position = 12
     for _ in range(CHUNK_LIMIT):
@@ -135,6 +143,10 @@ def webp_segments(stream, size):
         stream.seek(position)
         header = stream.read(8)
         name, length = header[:4], int.from_bytes(header[4:], "little")
+        if position + 8 + length > end:
+            if stats is not None:
+                stats["corrupt_chunks"] += 1
+            return
         if name in (b"EXIF", b"XMP ", b"C2PA"):
             yield f"WEBP {name.decode().strip()}", "", stream.read(min(length, SEGMENT_BYTES))
         position += 8 + length + (length % 2)
@@ -143,6 +155,7 @@ def webp_segments(stream, size):
 def scan(path: Path) -> dict:
     size = path.stat().st_size
     traces, seen, scanned, credentials = [], set(), 0, False
+    stats = {"corrupt_chunks": 0}
 
     def add(kind, rule, label, location):
         if (rule, location) not in seen:
@@ -152,12 +165,12 @@ def scan(path: Path) -> dict:
     with path.open("rb") as stream:
         header = stream.read(12)
         if header[:8] == b"\x89PNG\r\n\x1a\n":
-            kind, segments = "PNG", png_segments(stream, size)
+            kind, segments = "PNG", png_segments(stream, size, stats)
         elif header[:4] == b"RIFF" and header[8:12] == b"WEBP":
             stream.seek(4)
-            kind, segments = "WEBP", webp_segments(stream, size)
+            kind, segments = "WEBP", webp_segments(stream, size, stats)
         elif header[:2] == b"\xff\xd8":
-            kind, segments = "JPEG", jpeg_segments(stream, size)
+            kind, segments = "JPEG", jpeg_segments(stream, size, stats)
         else:
             raise ValueError("UNKNOWN_FILE_SIGNATURE")
         for location, key, data in segments:
@@ -189,6 +202,7 @@ def scan(path: Path) -> dict:
         "editing_traces": sum(t["kind"] == "AI_EDITING_LABEL" for t in traces),
         "structured_recipe": any(t["kind"] == "GENERATION_RECIPE" for t in traces),
         "credential_container_present": credentials,
+        "corrupt_chunks": stats["corrupt_chunks"],
         "scanned_metadata_bytes": min(scanned, TOTAL_BYTES),
         "scope": "Metadata containers only; pixel data is not searched. Matched text is withheld for privacy.",
     }

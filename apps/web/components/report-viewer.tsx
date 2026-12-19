@@ -7,7 +7,6 @@ import fieldTheme from "../../../packages/report-theme/tokens-v3.json";
 import revisedTheme from "../../../packages/report-theme/tokens-v2.json";
 import { api, auth } from "./api";
 import { useReportAccess } from "./report-access";
-import { useWorkspaceSession } from "./workspace-session";
 import { verifiedDownload } from "./workspace-utils";
 import briefTheme from "../../../packages/report-theme/tokens-v4.json";
 import currentTheme from "../../../packages/report-theme/tokens-v5.json";
@@ -26,7 +25,6 @@ const hex = (buffer: ArrayBuffer) =>
 export default function ReportViewer({ reportId }: { reportId: string }) {
   const access = useReportAccess(),
     token = access.token(reportId);
-  const { session } = useWorkspaceSession();
   const [view, setView] = useState<View | null>(null),
     [image, setImage] = useState("");
   const [error, setError] = useState(""),
@@ -70,7 +68,7 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
         if (controller.signal.aborted) return;
         if (response.error) {
           deny(
-            "Report access expired or the saved evidence is no longer available. Reopen it from your analysis or workspace.",
+            "Report access expired or the saved evidence is no longer available. Reopen it from your analysis.",
           );
           return;
         }
@@ -148,7 +146,7 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
       clearTimeout(timer);
       if (url) URL.revokeObjectURL(url);
     };
-  }, [reportId, token, access.epoch, session?.owner.owner_id, attempt]);
+  }, [reportId, token, access.epoch, attempt]);
   useEffect(() => {
     if (!view) return;
     const observer = new IntersectionObserver(
@@ -231,9 +229,7 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
       style={variables}
     >
       <div className="reader-toolbar">
-        <Link href={view?.case_id ? `/workspace?case=${encodeURIComponent(view.case_id)}` : "/analyze"}>
-          {view?.case_id ? "Back to case" : "Back to inspection"}
-        </Link>
+        <Link href="/analyze">Back to inspection</Link>
         <div className="reader-export-actions">
           <button onClick={() => download("pdf")}>Download PDF</button>
           <details>
@@ -261,14 +257,14 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
           <h1>Report unavailable</h1>
           <p>{error}</p>
           <p>
-            Reopen a private report from its analysis, or unlock your saved
-            workspace. Earlier revisions keep their original PDF.
+            Reopen a private report from its analysis. Earlier revisions keep
+            their original PDF.
           </p>
           <div className="actions">
             <button onClick={() => setAttempt((n) => n + 1)}>
               Retry connection
             </button>
-            <Link href="/workspace">Open workspace</Link>
+            <Link href="/analyze">Inspect an image</Link>
           </div>
         </section>
       )}

@@ -6,7 +6,6 @@ import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./theme.css";
 import "./styles.css";
 import SiteNavigation from "../components/site-navigation";
-import { WorkspaceSessionProvider } from "../components/workspace-session";
 import { InspectionProvider } from "../components/inspection-session";
 import Brand from "../components/brand";
 import { ReportAccessProvider } from "../components/report-access";
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f7f8fc", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#f3f1eb", colorScheme: "light" };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -33,8 +32,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <WorkspaceSessionProvider>
-          <InspectionProvider>
+        <InspectionProvider>
             <ReportAccessProvider>
               <SiteNavigation />
               <main id="main" tabIndex={-1}>
@@ -59,8 +57,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
                 </div>
               </footer>
             </ReportAccessProvider>
-          </InspectionProvider>
-        </WorkspaceSessionProvider>
+        </InspectionProvider>
       </body>
     </html>
   );

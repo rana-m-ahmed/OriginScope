@@ -1,4 +1,4 @@
-"""Dual-detector (Soko-786 + DINOv3-L LoRA) pairing, interpretation, report, benchmark and parity tests."""
+"""Dual-detector (CF-224 + FVT-639) pairing, interpretation, report and parity tests."""
 
 import hashlib
 import io
@@ -13,14 +13,11 @@ from services.api.app.interpretation import review
 from services.api.app.origin_summary import summarize_origin
 from services.api.app.report_document import build_document, snapshot_document
 from services.api.app.verdict import POLICY_ID, verdict
-from services.worker.benchmarks.metrics import calculate
 from services.worker.pipeline import Worker
 from services.worker.reporting.render import render_pdf
 
 from .conftest import authorization, image_bytes, upload
 from .test_analysis import start
-from .test_benchmarks import attached
-from .test_cases import account
 from .test_interpretation import finding
 from .test_reports import analyzed, queue
 from .test_verdict import declaration
@@ -139,8 +136,8 @@ def test_interpretation_and_v9_brief_report_pair_both_detectors(client, app):
         for gap in snapshot["review"]["coverage_gaps"]
     )
     panel_titles = [p["title"] for p in snapshot["review"]["panels"]]
-    assert "Soko-786 statistical response" in panel_titles
-    assert "DINOv3-L LoRA statistical response" in panel_titles
+    assert "CF-224 statistical response" in panel_titles
+    assert "FVT-639 statistical response" in panel_titles
 
     snapshot["schema_version"] = "report-v13"
     snapshot["reader_policy"] = "investigation-reader-v9"
@@ -152,15 +149,15 @@ def test_interpretation_and_v9_brief_report_pair_both_detectors(client, app):
     keys = {e.evidence_key for e in doc.evidence}
     assert {"detector", "secondary-detector"} <= keys
     assert any(c.check_key == "dinov3" and c.status == "COMPLETED" for c in doc.checks)
-    assert any(m.title == "Secondary detector (DINOv3-L LoRA)" for m in doc.measurements)
+    assert any(m.title == "Secondary detector (FVT-639)" for m in doc.measurements)
 
     raw = json.dumps(snapshot, ensure_ascii=False).encode()
     pdf = render_pdf(snapshot, hashlib.sha256(raw).hexdigest())
     reader = PdfReader(io.BytesIO(pdf))
     assert 2 <= len(reader.pages) <= 5
     text = " ".join(p.extract_text() for p in reader.pages)
-    assert "Soko-786" in text
-    assert "DINOv3-L LoRA" in text
+    assert "CF-224" in text
+    assert "FVT-639" in text
 
     # Only the test fixture changes. The stored v9 report must still reconstruct.
     assert doc.reading is None
@@ -184,19 +181,6 @@ def test_interpretation_and_v9_brief_report_pair_both_detectors(client, app):
     snapshot["reader_document"]["reading"]["observations"][0]["responses"] = [0.99]
     with pytest.raises(ValueError, match="READER_DOCUMENT_MISMATCH"):
         snapshot_document(snapshot)
-
-
-def test_benchmark_accepts_model_id_selection_and_fails_closed_when_unqualified(app, client):
-    _, _, headers = account(app)
-    body = attached(client)
-    dataset = client.post("/v1/benchmarks/datasets", json=body, headers=headers).json()
-    for model_id in ("soko-786", "dinov3l-lora"):
-        resp = client.post(
-            "/v1/benchmarks/runs",
-            json={"dataset_id": dataset["dataset_id"], "model_id": model_id},
-            headers=headers,
-        )
-        assert resp.status_code == 409 and resp.json()["code"] == "MODEL_NOT_QUALIFIED"
 
 
 @pytest.mark.skipif(
@@ -250,33 +234,6 @@ def test_real_dual_detectors_end_to_end_and_edge_cases(app, client, monkeypatch,
             f"/v1/analyses/{tiny_run['analysis_id']}", headers=authorization(tiny_receipt)
         ).json()
         assert next(s for s in tiny_res["stages"] if s["name"] == "dinov3")["status"] == "COMPLETED"
-
-        # Benchmark run targeting dinov3l-lora
-        _, _, headers = account(app)
-        body = attached(client)
-        dataset = client.post("/v1/benchmarks/datasets", json=body, headers=headers).json()
-        bench = client.post(
-            "/v1/benchmarks/runs",
-            json={"dataset_id": dataset["dataset_id"], "model_id": "dinov3l-lora"},
-            headers=headers,
-        )
-        assert bench.status_code == 202, bench.text
-        assert worker.process_one()
-        bench_res = client.get(f"/v1/benchmarks/runs/{bench.json()['run_id']}", headers=headers).json()
-        assert bench_res["status"] == "COMPLETED"
-        assert bench_res["model_id"] == "dinov3l-lora"
-        assert len(bench_res["predictions"]) == 4
-
-        # Verify calculate accepts DINOv3 metrics cleanly
-        calc = calculate(
-            [
-                {**p, "label": i % 2}
-                for i, p in enumerate(bench_res["predictions"])
-            ],
-            "FULL_SYNTHETIC_ORIGIN_BINARY",
-            0.5,
-        )
-        assert 0.0 <= calc["auroc"] <= 1.0
         assert golden_cf["reference_raw_logit"] is not None
     finally:
         if worker.cf224:

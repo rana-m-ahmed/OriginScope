@@ -191,7 +191,7 @@ def measurement_cards(analysis):
         *(
             [
                 metric(
-                    "Secondary detector (DINOv3-L LoRA)",
+                    "Secondary detector (FVT-639)",
                     secondary_model.get("sigmoid_score"),
                     "score / 1; uncalibrated 5-crop mean",
                     "High and low responses can occur.",

@@ -1,4 +1,4 @@
-﻿import { createHash } from "node:crypto";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import reading from "./example-reading.json";
@@ -22,7 +22,7 @@ export default async function ExampleReading() {
           <h3>{reading.title}</h3>
           <p>{reading.scope}</p>
         </div>
-        <img src={`data:image/jpeg;base64,${image.data}`} alt="Illustrative mountain scene examined in the archived QA report" width="720" height="480" loading="lazy" />
+        <img src={`data:image/jpeg;base64,${image.data}`} alt="Illustrative mountain scene examined in the archived QA report" width="720" height="480" />
       </div>
       <div className="example-findings">
         <div>

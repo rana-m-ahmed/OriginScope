@@ -257,15 +257,15 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
         )
     if band and sec_band:
         note = (
-            f" Soko-786 scored {score:.2f} ({band.lower()} response) and "
-            f"DINOv3-L LoRA scored {sec_score:.2f} ({sec_band.lower()} response) on a 0 to 1 scale."
+            f" CF-224 scored {score:.2f} ({band.lower()} response) and "
+            f"FVT-639 scored {sec_score:.2f} ({sec_band.lower()} response) on a 0 to 1 scale."
         )
     elif band:
         note = f" The AI detector scored {score:.2f} on a 0 to 1 scale ({band.lower()} response)."
     elif sec_band:
         note = (
-            f" DINOv3-L LoRA (secondary detector) scored {sec_score:.2f} on a 0 to 1 scale "
-            f"({sec_band.lower()} response); Soko-786 did not run."
+            f" FVT-639 (secondary detector) scored {sec_score:.2f} on a 0 to 1 scale "
+            f"({sec_band.lower()} response); CF-224 did not run."
         )
     else:
         note = " No AI detector result is available for this image."
@@ -339,9 +339,9 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
     dual_pair_likely = band == "WEAK" and sec_band == "STRONG" and not camera
     if band == "STRONG" or (band == "ELEVATED" and (not camera or persistent or dual_corroborated)) or dual_pair_likely:
         corroboration = (
-            " Both Soko-786 and DINOv3-L LoRA responded to this image."
+            " Both CF-224 and FVT-639 responded to this image."
             if (band and dual_corroborated)
-            else " Soko-786 flagged this image while the secondary DINOv3-L LoRA detector scored lower; confirm with the original source."
+            else " CF-224 flagged this image while the secondary FVT-639 detector scored lower; confirm with the original source."
             if (band in ("STRONG", "ELEVATED") and sec_band in ("LOW", "WEAK"))
             else ""
         )
@@ -377,9 +377,9 @@ def verdict(findings, status="COMPLETED", policy=POLICY_ID) -> OriginVerdict:
     secondary_review = sec_band in ("STRONG", "ELEVATED") or (sec_band == "WEAK" and not camera)
     if band == "ELEVATED" or (band == "WEAK" and (not camera or persistent or secondary_responsive)) or secondary_review:
         lead_msg = (
-            "The secondary DINOv3-L LoRA detector responded towards AI generation, while Soko-786 scored lower — independent review is recommended."
+            "The secondary FVT-639 detector responded towards AI generation, while CF-224 scored lower — independent review is recommended."
             if (sec_band in ("STRONG", "ELEVATED", "WEAK") and band == "LOW")
-            else "The secondary DINOv3-L LoRA detector responded towards AI generation; Soko-786 was unavailable."
+            else "The secondary FVT-639 detector responded towards AI generation; CF-224 was unavailable."
             if (sec_band in ("STRONG", "ELEVATED", "WEAK") and band is None)
             else "The AI detector leaned towards AI generation, but not strongly enough to flag this image on its own."
         )

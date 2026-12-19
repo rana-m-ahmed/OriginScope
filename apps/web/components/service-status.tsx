@@ -15,7 +15,7 @@ export default function ServiceStatus() {
           setNotice(
             response.ok
               ? ""
-              : "Image processing is currently unavailable. Your saved workspace can still be opened while the local worker is restored.",
+              : "Image processing is currently unavailable while the local worker is starting or offline.",
           );
       } catch {
         if (!controller.signal.aborted)
