@@ -259,3 +259,75 @@ The generated OpenAPI contract and source confirm these boundaries:
 - Keep case retention, evidence expiry, workspace expiry and report-grant expiry as distinct concepts.
 - Report creation requires an eligible analysis and its report status; a queued/running/error report is not READY.
 - Do not show a “Save” success toast until the attachment endpoint returns success.
+
+
+
+## Final consolidation — temporary inspection to case, retention and retry semantics
+
+This section is the canonical transition specification. It supersedes any shorthand that says “Save to case” without distinguishing temporary and persistent workspaces.
+
+### Source-confirmed resource behavior
+
+- Temporary workspace creation is `POST /v1/session/temporary`; it creates a temporary owner/session with a maximum 24-hour lifetime. The browser session cookie is HttpOnly and SameSite=Strict; mutating requests require the CSRF header/origin checks.
+- Evidence upload is `POST /v1/evidence`. The upload receipt includes an evidence ID, digest and per-evidence access token. In a temporary workspace, evidence expiry is bounded by temporary-workspace expiry.
+- Analysis is `POST /v1/analyses` for one evidence ID and one Quick/Deep mode. The analysis is keyed to that evidence ID.
+- Case creation is `POST /v1/cases` with an Idempotency-Key. Case attachment is `POST /v1/cases/{case_id}/evidence` with `CaseAttachment`: evidence_id, optional SecretStr access_token and explicit retain_days (1–30).
+- The attachment route authenticates the destination owner, authorizes a new evidence grant using the supplied original evidence capability (or existing owner access), writes the case_evidence grant, recalculates evidence retention and emits an EVIDENCE_ATTACHED case event.
+- Case analysis history is discovered by joining analyses to case_evidence on evidence_id. Therefore attaching the same evidence ID makes its existing analysis history visible in the case; there is no separate “move analysis” or re-association endpoint.
+- Report creation accepts analysis_id, optional case_id and include_case_notes. When case_id is supplied, the server verifies that the selected analysis's evidence ID is attached to that case and that the caller is the owner. The immutable snapshot can include up to 50 latest case-wide or selected-evidence human notes.
+- A report remains tied to one analysis. A case report is not a case-wide multi-image analysis.
+
+### Retention distinction
+
+| Destination | Effective retention | User-facing meaning |
+|---|---|---|
+| Temporary workspace case | Case attachment retain_days is capped at temporary workspace expiry; temporary workspace lifetime is at most 24 hours | Temporary saved work; it will not become a durable private case |
+| Persistent owner case | Explicit retain_days from 1 to 30 days, subject to server policy and owner-key validity | Private case attachment retained for the selected bounded period |
+| Temporary evidence capability | Its own expiry is bounded by upload/session rules | Capability expiry is not the same as case retention |
+| Report access | Report and case authorization/READY checks apply | A report link is not a permanent data-retention grant |
+
+When a temporary workspace ends, its owner and associated temporary case data are removed. A report tied to that temporary case is no longer accessible through the owner/case authorization path. Never label a case created inside a temporary workspace as permanent.
+
+### Transition table
+
+| Step | Preconditions and API | State/result | Failure and recovery |
+|---|---|---|---|
+| 1. Inspect | Active session; upload via POST /v1/evidence | Evidence ID, SHA-256, sanitized preview and in-memory access token | Validate file and server response; no success UI before receipt |
+| 2. Analyze | Evidence capability; POST /v1/analyses with evidence_id and mode | Analysis ID, terminal status, stages and findings | Keep analysis tied to evidence; cancellation and polling recovery remain available |
+| 3. Choose destination | User selects temporary case or persistent owner case | UI explains actual destination type and effective expiry before consent | If no persistent owner session, do not imply durable storage |
+| 4. Create/open case | POST /v1/cases (Idempotency-Key) or GET /v1/cases/{case_id} | Owner-scoped case | Idempotency conflict: reload and reconcile; owner/session expiry: unlock or restart |
+| 5. Consent and attach | Explicit retain_days; POST /v1/cases/{case_id}/evidence with evidence_id and original access_token when granting a new case | Case attachment and EVIDENCE_ATTACHED event | 401/404: reauthenticate or re-upload if capability expired; 422: show retention validation; 429: explain limit |
+| 6. Verify attachment | GET /v1/cases/{case_id} and case histories | Same evidence ID appears; existing analyses become discoverable by case join | On timeout, GET case before retry; do not blindly POST again |
+| 7. Continue | Select the evidence item and its own analysis/revision | Context header identifies case, evidence and analysis | If evidence expired/detached, show unavailable state; never substitute another image |
+| 8. Report | POST /v1/reports with analysis_id and case_id; optionally include_case_notes | Report QUEUED → RUNNING → READY/ERROR; snapshot freezes selected case context | Report requires terminal analysis and evidence attached to the case; retry with same intent only after reading report state |
+| 9. Resume | GET case, analyses, reports and events | User resumes at a specific evidence/analysis/report | Lock/expiry clears private client state; reauthenticate; do not retain credentials |
+
+### Important API limitation: attachment is not exactly-once idempotent
+
+The current attachment route does not accept an Idempotency-Key. The storage operation uses an upsert, so it does not create duplicate case_evidence rows; however, each repeated request recalculates retain_until and emits another EVIDENCE_ATTACHED event, incrementing case version. A timeout followed by blind retry can therefore extend retention and create duplicate history events.
+
+**Required frontend behavior:** after an uncertain attachment response, read the case and compare the evidence ID and effective retain_until before deciding whether to retry. Do not silently extend retention. A future idempotency-key addition or no-op-on-identical-grant behavior is a proposed API contract change and requires tests; do not assume it already exists.
+
+### Temporary-to-persistent transfer
+
+The current API can authorize attachment to a destination owner case using the original per-evidence capability. The destination persistent owner's retention calculation is distinct from the temporary owner expiry. However, a complete cross-session transfer and post-cleanup persistence journey is not yet TEST-CONFIRMED.
+
+Before promising “move to private workspace”, implementation must add an integration test that:
+1. uploads and analyzes evidence in a temporary workspace;
+2. unlocks a persistent owner workspace without persisting the evidence capability;
+3. attaches the same evidence ID to a persistent case using the still-live original capability;
+4. expires/cleans the temporary workspace;
+5. verifies that the persistent case grant still authorizes the original evidence and its analysis history;
+6. verifies that the temporary owner/case is gone and no temporary credential remains.
+
+If this test cannot pass safely, use the honest fallback: ask the user to re-upload the original file into the persistent workspace. Never claim a transfer occurred when only a temporary case was created.
+
+### Required regression scenarios
+
+- Persistent destination: attach success, same evidence ID, existing analysis visible, report with case context READY.
+- Temporary destination: UI displays exact workspace expiry; case and report become unavailable after expiry.
+- Temporary-to-persistent path: explicit transfer test above.
+- Wrong/expired capability; owner mismatch; expired destination session; retain_days below 1 or above 30.
+- Attachment timeout followed by GET reconciliation; duplicate attach event behavior documented.
+- Report request before analysis terminal; evidence not attached to selected case; note inclusion without case; report access after case deletion/expiry.
+- Ensure no capability is written to URL, localStorage, sessionStorage, telemetry or logs.
