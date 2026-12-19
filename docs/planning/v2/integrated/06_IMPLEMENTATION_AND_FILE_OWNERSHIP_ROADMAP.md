@@ -143,3 +143,61 @@ Historical baseline claims (268 backend tests, 26 skipped, 48 browser passes/4 f
 ### Report version numbering correction
 
 The latest source snapshot is `report-v13` + `investigation-reader-v9`. The next three-section report is **`report-v14` + `investigation-reader-v10`**, not report-v10. Reuse the existing `ReportBrief` HTML component and `brief.py` PDF renderer. Add v10 to Pydantic policy literal, projection validation, reports.py allowlist/presentation map, visual_report.py dispatch and brief.py theme registry. Add `packages/report-theme/tokens-v6.json` and leave v4/v5 untouched. This correction supersedes any earlier shorthand that called the new report “report-v10”.
+
+
+
+## Final consolidation — dependency, ownership and W0 stop gates
+
+### Workstream order
+
+| ID | Accountable area | Primary modules/files | Dependency | Exit evidence |
+|---|---|---|---|---|
+| W0 | Execution lead / repository owner | Git state, checkpoint, workflow logs, manifests, migrations, model manifests | None | Local state receipt, preserved user changes, exact branch/base/head, reproducible CI diagnosis |
+| W1 | API contract owner + design-system owner | `services/api/app/contracts.py`, `workspace_contracts.py`, `packages/contracts/*`, `apps/web/app/theme.css`, shared primitives | W0 | Approved relation contract, generated schema diff, token ownership and design prototype acceptance |
+| W2 | Workspace frontend owner + API owner | `private-workspace.tsx`, `workspace-session.tsx`, `inspection-session.tsx`, `case-manager.tsx`, `save-to-case.tsx`, `case_routes.py`, `cases.py`, `sessions.py`, evidence/session tests | W0, W1 | Temporary/persistent journey, retention, attachment timeout reconciliation and case history tests |
+| W3 | Report contract owner | `contracts.py`, `report_document.py`, `reports.py`, `visual_report.py`, `brief.py`, `report-viewer.tsx`, `report-brief.tsx`, report-theme tokens | W1; W2 for case context | report-v14/reader-v10, immutable snapshots, v1–v13 regression, theme parity and PDF golden review |
+| W4 | Forensic visualization owner | `analysis-view.tsx`, `evidence-channels.tsx`, `correspondence-view.tsx`, `jpeg-grid-view.tsx`, report exhibits | W1, W3 | Finding-linked exhibits with source, method, unit, alternative and limitation |
+| W5 | Creative/frontend owner | `page.tsx`, `image-study.tsx`, `evidence-perspectives.tsx`, `hero-artwork.tsx`, `optical-scene.ts`, `landing-motion.tsx`, styles | W1 and approved prototype; may prototype in parallel without changing shared production files | Accepted 1440/390/320/reduced-motion prototype; poster-first responsive implementation |
+| W6 | Independent QA/release owner | frontend/backend/browser tests, security review, accessibility/performance receipts | W2–W5 integrated | Exact commit-linked test receipts, manual AT review, Web Vitals and release decision |
+
+### W0 is a hard stop
+
+The current chat execution environment has no OriginScope Git checkout; only uploaded planning files are mounted. The local branch, dirty state, stashes, worktrees and implementation checkpoint are UNVERIFIED. The implementation executor must inspect the actual development machine before touching application files.
+
+W0 must record:
+- local and remote branch names and exact SHAs;
+- staged, unstaged and untracked changes;
+- stashes and worktrees;
+- implementation checkpoint and receipts;
+- main and PR #2 ancestry;
+- Python/Node versions, lockfiles and generated-contract state;
+- database migration state and model assets/manifests;
+- environment configuration without exposing secrets;
+- current workflow run and exact failing test/log;
+- recovery checkpoint and rollback procedure.
+
+Never reset, clean, force-push, destructively rebase or overwrite untracked user work.
+
+### Safe parallel work
+
+- W5 may develop an isolated visual prototype while W2/W3 proceed, but may not modify shared theme tokens or production landing files before W1 and prototype approval.
+- W2 and W3 may design/test in parallel, but the report schema and case-context contract must be integrated by one owner before merge.
+- W1 owns canonical Pydantic/OpenAPI/TypeScript changes. No other workstream edits generated schemas.
+- W3 owns report theme files and both HTML/PDF version dispatch. No parallel changes to report-viewer or brief.py.
+- W6 is independent reviewer; it does not author implementation code while auditing.
+
+### API change controls
+
+Proposed evidence-position fields and any attachment idempotency change require:
+1. Pydantic model change;
+2. generated OpenAPI and TypeScript contract;
+3. compatibility defaults for historical analyses;
+4. server validation and immutable snapshot tests;
+5. frontend and PDF projection parity;
+6. security and owner-scope tests.
+
+The current attachment endpoint has no idempotency-key support. Do not describe it as exactly-once. Any API enhancement must be separately owned and explicitly tested.
+
+### Workstream exit and rollback
+
+Each workstream must record exact changed paths, source/API contracts affected, migrations (if any), automated and manual test receipts, screenshots/PDF artifacts, security checks, performance impact and rollback. If a contract change breaks a historical snapshot or capability boundary, revert that workstream before proceeding; do not patch around the failure in presentation code.
