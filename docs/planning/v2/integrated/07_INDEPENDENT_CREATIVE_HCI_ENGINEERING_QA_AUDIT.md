@@ -161,3 +161,7 @@ The plan is now directionally implementation-ready after W0; it is **not executi
 
 
 | A-15 | P2 | Root README branding statement is stale | README claims deep green/warm paper/copper; current theme tokens and `docs/ui-ux-redesign/02-design-system.md` specify cool neutral/blue/teal | Treat source tokens as current and correct README separately | Open documentation drift |
+
+
+
+| A-16 | P1 | Earlier report-version shorthand was ambiguous | Actual latest `reports.py` snapshot is report-v13 / investigation-reader-v9; report-v10 already exists and maps to fieldbook | Use report-v14 / reader-v10, extend existing brief renderers and add tokens-v6 | Corrected in plan |
