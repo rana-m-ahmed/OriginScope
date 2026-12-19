@@ -148,11 +148,11 @@ This pass inspected the GitHub-visible source, OpenAPI, planning documents, impl
 
 **B — HCI reviewer:** The highest-risk mental-model break is the handoff from temporary inspection to owner workspace/case. Users must know whether they are still in a temporary capability context, whether their image is attached, how long it is retained and whether a report is tied to this run. A case can hold many images, but the system does not run a batch multi-image analysis. Progressive disclosure and a single visible next action are more important than showing all panels at once.
 
-**C — Principal engineer:** Pydantic remains canonical; OpenAPI and TS are generated. Session, evidence and report grants must remain distinct. Reader-v10 must be additive. Do not add an Investigation entity, R3F, GSAP, Lenis, a chart framework or new report index without a demonstrated requirement. CI's failing final pipeline step is an unresolved blocker.
+**C — Principal engineer:** Pydantic remains canonical; OpenAPI and TS are generated. Session, evidence and report grants must remain distinct. Reader-v10 must be additive. Do not add an Investigation entity, R3F, GSAP, Lenis, a chart framework or new report index without a demonstrated requirement. The CI failure is now source-diagnosed as a stale benchmark error-copy assertion; implementation must align the test and API/UI contract and rerun the full suite.
 
 **D — Forensic/scientific reviewer:** Detector scores and development operating bands are not calibrated probabilities. C2PA validity, signer trust, editable EXIF, generator traces, file integrity and pixel measurements remain separate. A missing/failed/unavailable check is not negative evidence. Reference examples must be cohort-valid and matched for processing; otherwise omit the comparison. Every claim and exhibit must resolve to completed finding and source references.
 
-**E — QA director:** A plan is not release evidence. Require exact commit-linked test receipts, six responsive widths, report v1–v9 golden fixtures, v10 mixed/partial/failed fixtures, expiry/lock tests, checksum failures, keyboard alternatives, screen-reader announcements, reduced-motion and actual performance budgets. The CI run's final step must be understood, not ignored.
+**E — QA director:** A plan is not release evidence. Require exact commit-linked test receipts, six responsive widths, report v1–v9 golden fixtures, v10 mixed/partial/failed fixtures, expiry/lock tests, checksum failures, keyboard alternatives, screen-reader announcements, reduced-motion and actual performance budgets. The CI failure must be fixed without weakening the unqualified-model error-path assertion; preserve exact receipts.
 
 ### Overall disposition
 
