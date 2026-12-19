@@ -102,3 +102,77 @@ New three-section semantics require a new document policy/version and explicit d
 - Historical report fixture renders byte/semantic-equivalent output under its frozen renderer.
 - HTML/PDF semantic parity passes for each new version.
 - Non-specialist comprehension task meets the target in the validation plan.
+
+
+
+---
+
+## Second-pass report contract and scientific audit — 2026-12-19
+
+### Current source truth
+
+The current `ReaderDocument` in `services/api/app/contracts.py` supports reader policies v1–v9. Its fields include `evidence`, `exhibits`, `checks`, `measurements`, `limitations`, `references`, `notes` and `deep_requested`. The current UI in `report-viewer.tsx` presents an overview/result, evidence/exhibits, measurements, limitations, reviewer notes and sources. It is not yet the required three-section reader.
+
+The current API projection is built in `services/api/app/report_document.py`; PDF policy dispatch lives in `services/worker/reporting/visual_report.py`, with reader/visual helpers and editorial renderers. Do not add report copy only in React or only in the PDF renderer.
+
+### New policy decision
+
+Introduce **`investigation-reader-v10`** as an additive reader policy. Do not mutate v1–v9, their stored snapshots, report tokens or renderer dispatch. Confirm the exact current report policy chosen by `create_report` before implementing; do not assume that v9 is used for every report.
+
+Version the Pydantic/OpenAPI ReaderDocument contract, projection builder, HTML renderer, PDF renderer and report theme together. Preserve the top-level report version and immutable snapshot digest semantics. A report is still tied to a particular analysis and report version; v10 changes the reader projection, not the underlying scientific finding.
+
+### Exactly three primary sections
+
+1. **RESULT** — plain-language assessment, examined image identity, Quick/Deep scope, completion/coverage statement, strongest observation, most important qualification and what must not be concluded.
+2. **EVIDENCE IN FAVOUR** — completed findings that support the stated assessment under a versioned semantic policy.
+3. **EVIDENCE AGAINST** — genuine contradictory and qualifying evidence, with alternative explanations and method limits.
+
+A compact **coverage ledger** is metadata about what ran, not a fourth argumentative section. Technical sources, method versions, hashes, configuration and raw values are subordinate appendix material. Do not use “Evidence against” to hold failed, unavailable or unrequested methods.
+
+### Evidence-position contract
+
+Current `ReaderEvidence` has status and tone but no explicit semantic stance. Do not infer stance from colour, detector score, arbitrary thresholds or method name alone. The v10 contract must add a typed, versioned `position` (or equivalent explicit field) with:
+- `SUPPORTS`
+- `CONTRADICTS`
+- `QUALIFIES`
+- `CONTEXTUAL`
+
+The stage/coverage contract remains separate: COMPLETED, QUEUED, RUNNING, UNSUPPORTED, NOT_APPLICABLE, ERROR, CANCELLED. Failed/unavailable checks belong in coverage, not the evidence-against list. Reviewer notes remain `notes`, with an unmistakable human-authored/unverified label; never convert them into automatic evidence.
+
+**Classification authority:** use completed finding IDs, typed claim/source semantics, assessment policy and review-panel semantics from the analysis. If the existing assessment does not determine a safe stance, use CONTEXTUAL and expose the limitation. Do not classify from numeric detector cutoffs. Any new stance must be emitted by deterministic server-side projection and validated against source finding IDs/reference IDs.
+
+### Comparison corpus: do not fake the benchmark
+
+The existing reader has explanatory `camera` and `generated` strings in `ReaderMetric` and a hypothetical SVG illustration. This is not a validated reference corpus and must not be presented as “what normal samples usually look like” or “what AI samples usually look like”. In v10:
+- keep only explicitly hypothetical explanations if they materially help comprehension;
+- remove pseudo-typical comparison labels and duplicate schematic panels from the primary reader;
+- add a comparative cohort only after a separately governed corpus exists with rights, source, camera/generator diversity, processing-matched cohorts, sample counts, selection rules, frozen split, validation and bias/limitations report;
+- label all cohort images with actual dataset provenance and distinguish illustrative examples from statistical reference distributions.
+
+### Visual hierarchy and plain-language exhibit contract
+
+Each exhibit answers one question and follows:
+- **What we observed** — literal method output and unit.
+- **What it may mean** — bounded interpretation.
+- **What else could explain it** — plausible alternative.
+- **What it cannot tell us** — explicit limit.
+- **Where it came from** — method/version, finding ID and source references.
+
+Use a large source image only when safe sanitized preview exists in the immutable snapshot. Region callouts must preserve original coordinate/orientation semantics and link back to the parent image. No fabricated heatmaps, synthetic crops, or “normal vs AI” imagery.
+
+### Visual grammar
+
+- Result: large plain-language conclusion, scope/coverage and one or two decisive caveats.
+- Favour/Against: editorial exhibit spread with image/crop left and observation/meaning/alternative/limit right at desktop; linear reading order on mobile.
+- Coverage: compact labelled checklist/table with every stage state, not a chart.
+- Technical appendix: tabular measurements with units, method IDs, versions, references and hashes.
+- No giant confidence gauge, aggregate score, AI probability, “authenticity meter” or celebratory seal.
+- Colour encodes named evidence status only; section position is carried by explicit text, not colour.
+
+### Required fixtures and comprehension
+
+Fixtures: supports-only; contradictory-only; mixed; qualifying-only; contextual/no useful evidence; partial analysis; failed method; unsupported detector; no completed findings; reviewer note; maximum references; large image; old v1–v9 snapshots. For each v10 fixture, assert classification, finding/reference links, section placement and coverage integrity.
+
+Non-specialist formative test: ask a reader to explain (a) the result, (b) two supporting observations, (c) one contradictory/qualifying observation or why none exists, (d) what was not examined, and (e) what the report cannot prove. Target ≥80% correct on critical comprehension questions in a formative sample; report participant count and uncertainty and do not treat this as scientific model validation.
+
+HTML/PDF must consume the same immutable v10 projection. Golden tests must prove old v1–v9 render paths remain unchanged.
