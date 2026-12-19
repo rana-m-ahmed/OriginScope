@@ -204,3 +204,58 @@ Do not use “report-v10” to mean the new report schema. It is an existing sch
 ### Additional source-confirmed report parity issue
 
 Current reader-v9 brief HTML selects `packages/report-theme/tokens-v4.json` through `report-viewer.tsx`, while the PDF renderer `brief.py` selects `tokens-v5.json` for reader-v9. The two files have different ink, muted, accent, border, masthead and status colors. This is a source-confirmed HTML/PDF visual-token mismatch. Do not silently change historical v9 styling as part of v10. For v10, add `tokens-v6.json` and have both HTML and PDF select that exact file; add a test that serializes/compares the resolved theme values. Treat any v9 correction as a separately approved historical presentation fix with before/after golden evidence.
+
+
+
+## Final consolidation — evidence-position policy and v14 contract requirements
+
+The three-section structure is fixed. The evidence-position mechanism must not be implemented by guessing from detector score, method name, color, narrative wording or the mere presence of a finding.
+
+### Current source limitation
+
+The current `InterpretationPanel` carries finding_ids, observation, weight, scope, origin_relevance, meaning, alternative_view, example, next_step and reference_ids. It does not carry an explicit relation to the report's primary assessment. `Claim` currently carries free text and finding IDs but no stable claim key. `ReaderEvidence` currently has status and tone but no explicit position.
+
+Therefore, the proposed `ReaderEvidence.position` alone is insufficient unless the source relation is made explicit and testable.
+
+### Proposed additive relation contract
+
+For v14/reader-v10, add a typed, versioned relation to the analysis review and copy it into the immutable reader projection:
+
+- `position`: SUPPORTS | CONTRADICTS | QUALIFIES | CONTEXTUAL.
+- `relative_to`: the explicit primary assessment/verdict code to which the relation applies; nullable only when the panel is CONTEXTUAL.
+- `position_policy_id`: a stable policy identifier recorded in the reader snapshot.
+
+The canonical Pydantic model for the analysis review must emit this relation from deterministic server-side policy. Existing stored analyses that predate the field must default to CONTEXTUAL; never retroactively infer a position from their prose. The reader-v10 projection copies the relation and validates that every non-contextual position has a known target verdict, completed finding IDs and valid reference IDs.
+
+### Deterministic classification rules
+
+1. SUPPORTS only when the versioned review policy explicitly relates a completed finding to the target assessment and states why its scope supports that assessment.
+2. CONTRADICTS only when the versioned review policy explicitly identifies a completed finding as inconsistent with the target assessment. Absence of a signal is not contradiction.
+3. QUALIFIES when a completed finding narrows the scope, confidence or applicability of the assessment without directly negating it.
+4. CONTEXTUAL is the default for ambiguous, experimental, neutral, out-of-scope or unmapped findings.
+5. A numeric detector response, tone/color, generic weight label or method name alone must never determine position.
+6. A failed, unsupported, unavailable, cancelled, queued, running or unrequested stage is a ReaderCheck/coverage item only. It cannot be placed in either evidence argument section.
+7. Human reviewer notes remain separately labelled human statements, not model findings and not automatic evidence positions.
+
+The policy must have exhaustive unit fixtures for every supported finding/claim family. If a relation cannot be defended by a domain-reviewed mapping, it remains CONTEXTUAL. The review policy ID and position policy ID are frozen in the snapshot.
+
+### Section placement
+
+- RESULT: report outcome, scope, coverage summary, decisive qualification and plain-language limits.
+- EVIDENCE IN FAVOUR: only SUPPORTS exhibits.
+- EVIDENCE AGAINST: CONTRADICTS and QUALIFIES exhibits, explicitly labelled as contradiction or qualification.
+- CONTEXTUAL items remain in a subordinate contextual/technical exhibit or limitations area; they are not silently discarded and do not become a fourth dominant section.
+
+If no qualifying contradictory evidence exists, state that no contradictory evidence was identified among the completed checks in this report. Do not imply that no contradiction exists outside the performed examination.
+
+### Contract and migration safety
+
+- Keep the new position field additive and backward-compatible for older analysis snapshots.
+- Pydantic is canonical; regenerate OpenAPI and TypeScript contracts.
+- Validate every relation against completed finding IDs, target verdict and reference IDs.
+- Snapshot the exact relation and policy ID so future code changes cannot rewrite historical report meaning.
+- Preserve report-v1–v13 and reader-v1–v9 fixtures and renderers unchanged.
+- Add mixed, support-only, contradiction-only, qualification-only, contextual-only, no-completed-finding, partial, failed, unavailable and legacy-analysis fixtures.
+- HTML and PDF must consume the same immutable v14 ReaderDocument and the same v10 semantic theme tokens.
+
+This is a PROPOSED contract change, not current functionality.
