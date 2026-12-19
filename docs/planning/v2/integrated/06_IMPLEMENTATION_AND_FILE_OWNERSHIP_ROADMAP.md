@@ -75,3 +75,65 @@ A workstream is complete only when:
 - Screenshots and receipts are attached.
 - Known limitations are explicit.
 - Independent reviewer has no unresolved critical defect.
+
+
+
+---
+
+## Second-pass implementation programme and ownership — 2026-12-19
+
+### Critical path
+
+**P0 — Execution baseline and pipeline:** identify local execution branch and worktree, preserve dirty work, reconcile checkpoint and receipts, inspect CI's failing “complete local pipeline” step and reproduce in a disposable worktree. No redesign work starts on an unknown implementation baseline.
+
+**P1 — Contract freeze:** create exact source → API → UI state inventory. Freeze evidence-position semantics for reader-v10, report projection, coverage behavior, report tokens and historical dispatch. Pydantic remains canonical; regenerate OpenAPI and TS if the new field is approved.
+
+**P2 — Functional continuity:** improve temporary-to-case attachment and case context navigation using existing APIs. Do not add an Investigation table or a new case/report API.
+
+**P3 — Report v10:** server projection, validation, HTML, PDF, versioned theme, fixture/golden parity and non-specialist comprehension.
+
+**P4 — Evidence exhibits and case history:** use only actual method payloads and case data; provide accessible image/table alternatives.
+
+**P5 — Landing and visual system:** recompose current landing around Evidence Plate; preserve static poster and CSS first; one optional 3D scene.
+
+**P6 — integrated release qualification:** regression, accessibility, scientific semantics, security, performance, visual review, comprehension, receipts.
+
+### File ownership matrix (one accountable owner per shared area)
+
+| Owner role | Exclusive shared files | Must coordinate with |
+|---|---|---|
+| Product/contract lead | Pydantic `contracts.py`, OpenAPI/schema generation, reader policy enum | report and API owners |
+| Design-system lead | `theme.css`, `styles.css`, shared shell/navigation primitives | all UI owners; no parallel overrides |
+| Workflow/state lead | `inspection-session.tsx`, `workspace-session.tsx`, `private-workspace.tsx`, route integration | case/report owners |
+| Inspection lead | `workbench.tsx`, `analysis-view.tsx`, evidence detail components | workflow + visualization |
+| Case lead | `case-manager.tsx`, case image controls, note/history UI | workflow + API |
+| Report lead | `report_document.py`, `report-viewer.tsx/css`, `visual_report.py`, `editorial.py`, report-theme versions | contract lead + QA |
+| Visualization lead | `evidence-channels.tsx`, `correspondence-view.tsx`, `jpeg-grid-view.tsx`, report charts | forensic reviewer + report lead |
+| Landing creative lead | `page.tsx`, `image-study.tsx`, `evidence-perspectives.tsx`, `hero-artwork.tsx`, `optical-scene.ts`, landing CSS/assets | design-system + performance |
+| QA/release lead | Playwright fixtures, screenshots, axe tests, receipts | all owners; cannot edit product semantics unilaterally |
+
+### Parallelization rules
+
+Parallel work may begin only after W0 and the relevant shared contract freeze:
+- Report v10 projection and landing storyboard research may proceed independently after W0.
+- Case UI and inspection UI may proceed in parallel only after session/capability ownership and route transition contract is frozen.
+- Evidence visualizations may proceed only after payload schemas and finding/reference traceability are frozen.
+- Global tokens, shell and report tokens are not parallel editing targets.
+- All changes to `contracts.py`, OpenAPI and generated TS are serialized under one owner.
+
+### Work package definition of done
+
+Every PR/work package includes exact baseline SHA; source files touched; API methods/schemas; state transitions; desktop/mobile screenshots; keyboard and screen-reader notes; reduced-motion behavior; bundle/performance delta; test commands and pass/fail/skip counts; known limitations; rollback. No “done” based only on screenshots.
+
+### Test commands and release evidence
+
+Run in disposable/approved execution worktree, never against unknown dirty user state:
+- Backend: `python -m pytest -q`, `python -m ruff check services scripts`, `python -m scripts.export_openapi`.
+- Frontend: `npm.cmd run contracts`, `npm.cmd run typecheck`, `npm.cmd run build`, `npm.cmd run test:e2e`.
+- Visual: `npx playwright test -c playwright.visual.config.ts` with pinned browser/runtime and baseline screenshots.
+- Accessibility: axe on landing, inspect, case library/detail, report v10, benchmark and guide; manual keyboard and screen-reader pass.
+- Report: v1–v9 golden fixtures; v10 semantic validation; HTML/PDF parity; PDF page-break inspection; export digest checks.
+- Security: expired/locked capability clears; no tokens in URL/browser storage; owner scoping; CSRF; report READY gating; verified artifact mismatch blocks acceptance.
+- Performance: Web Vitals and route bundles before/after; 3D poster-first LCP; 3D offscreen/hidden cleanup; low-power/WebGL failure fallback.
+
+Historical baseline claims (268 backend tests, 26 skipped, 48 browser passes/4 failures; later 52 browser passes and 6 targeted backend tests) are not current receipts. Re-run and publish exact results.
