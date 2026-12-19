@@ -150,3 +150,32 @@ At minimum cover: fresh visitor, temporary session, locked session, expired evid
 - 1440: adaptive split workspace with case/evidence rail, image/findings canvas and inspector.
 - 1920: reading width constrained; no stretching of report prose or giant image.
 - Drag/drop must have file-picker equivalent; panel resize must have collapse/open buttons; image region selection must have keyboard or coordinate-input alternative.
+
+
+
+## Final consolidation — temporary/persistent save and attachment states
+
+Add the following states to the route and test matrix. These are required because the current UI must distinguish a temporary case from a persistent private case.
+
+| State | Trigger / source | Visible context | Allowed next action | Forbidden implication |
+|---|---|---|---|---|
+| TEMPORARY_INSPECTION | SessionInfo.kind = TEMPORARY | Temporary workspace expiry and selected evidence | Save temporarily, unlock persistent workspace, or end session | “Saved permanently” |
+| PERSISTENT_OWNER_INSPECTION | SessionInfo.kind = OWNER | Owner workspace and evidence expiry | Attach to persistent case with explicit retain_days | Retention beyond server limit |
+| SAVE_DESTINATION_REQUIRED | User selects Save to case without a destination | Explain temporary vs persistent case | Select/open destination | Silent destination choice |
+| RETENTION_CONSENT | Before CaseAttachment POST | Exact selected days and effective expiry | Confirm or cancel | Consent inferred from previous upload |
+| ATTACH_PENDING | POST attachment in flight | Evidence ID and destination case | Wait; prevent duplicate click | Success before server response |
+| ATTACH_OUTCOME_UNKNOWN | Network timeout / dropped response | “Checking whether this was saved” | GET case and reconcile | Blind automatic POST retry |
+| ATTACHED_VERIFIED | GET case confirms evidence ID and grant | Case, evidence, retention expiry | Open its analyses | Claim of case-wide analysis |
+| ATTACH_REJECTED | 401/404/422/429/409 | Error reason and safe recovery | Unlock, re-upload, choose valid retention, or reload | Hide authorization or retention failure |
+| TEMPORARY_CASE_EXPIRING | Temporary workspace near expiry | Absolute expiry and consequence | Export/transfer only if verified; otherwise re-upload to persistent workspace | Implied extension |
+| PERSISTENT_TRANSFER_UNVERIFIED | Cross-session path not yet proven by integration test | Clearly label as not yet transferred | Re-upload fallback | “Transfer complete” |
+| REPORT_CASE_CONTEXT_INVALID | Selected analysis evidence is not attached to selected case | Explain mismatch | Select correct case/evidence | Generate report with unrelated case notes |
+
+### Additional transition assertions
+
+- SessionInfo.kind, workspace expiry, evidence expires_at and case retain_until are different values; show the relevant destination's effective expiry.
+- After an uncertain attachment result, read GET /v1/cases/{case_id}; only retry after comparing evidence ID and retain_until.
+- A duplicate attachment may update retain_until and emit another event; test and disclose the behavior until an idempotency contract exists.
+- A temporary case/report must be treated as ephemeral and becomes unavailable after temporary owner cleanup.
+- The same evidence ID is the join key for its analyses; do not create a duplicate analysis just to show the evidence in the case.
+- Reports are created for a selected terminal analysis; case context requires that exact evidence item to be attached to the selected case.
