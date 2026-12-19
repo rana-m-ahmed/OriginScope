@@ -112,3 +112,48 @@ Do not proceed with implementation if:
 - a visual exhibit cannot be traced to a real schema/finding;
 - 3D blocks first content or lacks poster fallback;
 - case UI implies API capability that does not exist.
+
+
+
+---
+
+## Second-pass independent adversarial audit — 2026-12-19
+
+### Audit evidence boundary
+
+This pass inspected the GitHub-visible source, OpenAPI, planning documents, implementation receipts, public design references and current official library/asset pages. It did not execute the local app, interact with its local runtime, inspect the user's Windows working tree, or run model inference. Public-site HTML extraction does not equal a hands-on browser interaction test. Those gaps remain explicit.
+
+### Findings and disposition
+
+| ID | Severity | Finding | Evidence / impact | Required correction | Status |
+|---|---|---|---|---|---|
+| A-01 | P0 | Execution baseline is not reconciled | Local implementation branch/checkpoint and worktree cannot be observed from GitHub; overwrite risk | W0 preserve local state and inspect checkpoint before implementation | Open blocker |
+| A-02 | P1 | Landing concept is partially disconnected from real product | Current 3D scene is decorative three-ring optical assembly; hero itself is CSS image planes | Recompose around the actual specimen image and evidence questions; make all annotations truthful | Corrected in plan |
+| A-03 | P1 | Prior palette description contradicts source | Current theme is cool neutral/blue/teal Optical Editorial Lab | Retain/refine source identity; no green/copper migration | Corrected in plan |
+| A-04 | P1 | Case and analysis lifecycle can be misrepresented | API accepts one image per analysis but up to 100 case evidence attachments | Model case as a collection of individual evidence items and runs | Corrected in plan |
+| A-05 | P1 | Current reader is not the requested three-section report | ReaderDocument v1–v9 and current HTML show overview/evidence/measurements/limits/sources | Add reader-v10 with explicit evidence position and immutable history | Corrected in plan |
+| A-06 | P1 | Comparison illustration could be mistaken for a corpus | Current ReaderMetric has camera/generated explanatory fields and hypothetical SVG; no verified matched cohort in this pass | Remove generalizing language; no corpus claims without frozen validated reference corpus | Corrected in plan |
+| A-07 | P1 | CI pipeline is failing on PR #2 | GitHub Actions run 48: pytest, Ruff, OpenAPI export, contracts, typecheck/build, contract diff and Playwright install passed; “complete local pipeline” failed | Inspect full job log and reproduce; do not call branch green | Open blocker |
+| A-08 | P2 | Existing route transitions do not yet prove a single shared case/inspection context | Separate inspection/workspace providers; case manager has own selected state | Integrate context without merging capability stores or persisting secrets | Plan specified |
+| A-09 | P2 | Landing page has only four main sections | Source page has hero, evidence, report and continue/case panel | Add carefully sequenced contradiction, report, trust and final CTA chapters | Plan specified |
+| A-10 | P2 | 3D fallback is strong but should be verified under GPU/context loss | Existing scene has poster fallback, lazy load, offscreen pause and disposal; no runtime verification here | Add automated context-loss and reduced-motion tests; no continuous idle loop | Plan specified |
+| A-11 | P2 | Case limits and retention are not sufficiently visible in product language | APIs enforce 100-case, 100-attachment, 100-note limits; retain days are bounded and temp session can shorten them | Expose effective policy and avoid implying indefinite archive | Plan specified |
+| A-12 | P2 | Prior reports' semantic versions need stronger golden testing | Reader policy versions v1–v9 already exist | Freeze v1–v9 snapshots, token maps and render dispatch | Plan specified |
+| A-13 | P3 | A new UI primitive library is not yet justified | Existing app uses native/custom CSS controls and no UI library | Retain custom controls until a measured accessibility gap is proven | Decision |
+| A-14 | P3 | Website research pages are not all inspectable as live interactive demos through text-only retrieval | Some galleries/template pages blocked or text-only | Mark evidence type; do not claim hands-on interaction tests where not performed | Explicit limitation |
+
+### Five independent reviewer passes
+
+**A — Creative director:** Evidence Plate is stronger than an abstract observatory or generic archive because the image itself carries the story. Reject floating 3D, lens ornaments, fake scanlines, glowing data and generic dark SaaS tropes. The current hero's AI-generated specimen is visually coherent but must stay labelled illustrative. The page needs a complete editorial narrative and one signature motion sequence, not motion in every section.
+
+**B — HCI reviewer:** The highest-risk mental-model break is the handoff from temporary inspection to owner workspace/case. Users must know whether they are still in a temporary capability context, whether their image is attached, how long it is retained and whether a report is tied to this run. A case can hold many images, but the system does not run a batch multi-image analysis. Progressive disclosure and a single visible next action are more important than showing all panels at once.
+
+**C — Principal engineer:** Pydantic remains canonical; OpenAPI and TS are generated. Session, evidence and report grants must remain distinct. Reader-v10 must be additive. Do not add an Investigation entity, R3F, GSAP, Lenis, a chart framework or new report index without a demonstrated requirement. CI's failing final pipeline step is an unresolved blocker.
+
+**D — Forensic/scientific reviewer:** Detector scores and development operating bands are not calibrated probabilities. C2PA validity, signer trust, editable EXIF, generator traces, file integrity and pixel measurements remain separate. A missing/failed/unavailable check is not negative evidence. Reference examples must be cohort-valid and matched for processing; otherwise omit the comparison. Every claim and exhibit must resolve to completed finding and source references.
+
+**E — QA director:** A plan is not release evidence. Require exact commit-linked test receipts, six responsive widths, report v1–v9 golden fixtures, v10 mixed/partial/failed fixtures, expiry/lock tests, checksum failures, keyboard alternatives, screen-reader announcements, reduced-motion and actual performance budgets. The CI run's final step must be understood, not ignored.
+
+### Overall disposition
+
+The plan is now directionally implementation-ready after W0; it is **not execution-ready until A-01 and A-07 are closed**. No high-severity scientific or architectural decision is left ambiguous in the planning package. Local visual quality, performance and interaction remain unverified until runtime review.
