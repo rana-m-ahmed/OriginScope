@@ -157,3 +157,7 @@ This pass inspected the GitHub-visible source, OpenAPI, planning documents, impl
 ### Overall disposition
 
 The plan is now directionally implementation-ready after W0; it is **not execution-ready until A-01 and A-07 are closed**. No high-severity scientific or architectural decision is left ambiguous in the planning package. Local visual quality, performance and interaction remain unverified until runtime review.
+
+
+
+| A-15 | P2 | Root README branding statement is stale | README claims deep green/warm paper/copper; current theme tokens and `docs/ui-ux-redesign/02-design-system.md` specify cool neutral/blue/teal | Treat source tokens as current and correct README separately | Open documentation drift |
