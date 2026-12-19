@@ -112,3 +112,72 @@ Never invent detector output, provenance signature, sample measurements or a rea
 - All text contrast and target sizes pass WCAG 2.2 AA.
 - Test 360, 390, 768, 1024, 1440 and 1920 widths.
 - Verify no third-party font/CDN/analytics request; align with CSP and privacy policy.
+
+
+
+---
+
+## Second-pass creative direction and storyboard — 2026-12-19
+
+### Three distinct directions evaluated
+
+| Direction | Metaphor and visual language | Strength | Risk | Decision |
+|---|---|---|---|---|
+| **A. The Evidence Plate** | A single image as a specimen on an editorial examination plate; measured crop boundaries, sparse registration marks, paper/ink precision and layered evidence labels | Directly expresses the real product and gives a distinctive image-led composition | Can become fake-science theatre if labels/marks imply nonexistent measurements | **SELECT**; only use marks tied to real demo data or explicitly labelled illustration |
+| B. The Signal Observatory | Image treated as a field of signals, with spectral/measurement plots and dark instrument-room atmosphere | Strong technical mood and data-story potential | Encourages glowing dashboards, false precision and detector mystique; too close to generic AI/analytics marketing | Reject as primary; borrow only restrained plot design for actual report exhibits |
+| C. The Provenance Archive | Evidence folders, index cards, chronology, archival material and signed-history motifs | Excellent for case continuity, history and reports | Too static and administrative for first impression; may overstate what metadata proves | Adapt for case history and report appendix, not hero |
+
+Score A highest for product relevance, originality, non-specialist comprehension, visual scalability and scientific restraint. It is a creative direction choice, not an empirical usability result; validate with first-impression tests.
+
+### Actual source composition and correction
+
+The live source route `apps/web/app/page.tsx` contains: (1) hero with `ImageStudy`, (2) `EvidencePerspectives`, (3) report outline, (4) `ContinuePanel`/saved investigations. `ImageStudy` currently uses the labelled AI-generated Atlas moth wing, four decorative CSS planes and pointer tilt. `EvidencePerspectives` uses `HeroArtwork`, which lazy-loads a Three.js optical-ring assembly on desktop after the poster loads. Do not describe the current 3D assembly as the hero.
+
+**Decision:** retain and recompose `ImageStudy` as the core hero foundation; keep the specimen illustration only with its AI-generated label and a visible “illustrative specimen, not an analysed case” disclosure. Replace abstract upper planes with a carefully art-directed, semantically honest visual explanation of four different questions: file integrity, signed history, editable declarations, pixel/processing context. The visual planes must not imply these checks have run on the illustration.
+
+Rework or remove the current three-ring `optical-scene.ts` from the second section. Preferred replacement is an image-plane cross-section that spatially separates and reunites the same image under labelled evidence lenses. If the existing scene is kept, it must be reauthored to demonstrate that relationship. A decorative glass lens is not enough.
+
+### Full page story (nine purposeful chapters)
+
+| # | Chapter / message | Composition and interaction | Motion / transition | Fallback and acceptance |
+|---|---|---|---|---|
+| 1 | **Arrival — “An image can tell several stories.”** Product promise and inspect CTA | Editorial 42/58 split; left concise copy and two CTAs; right large specimen plate with restrained edge marks | Image resolves once; 600–850ms; no forced intro | Static poster, CTA immediately visible at 360px |
+| 2 | **One image, different questions** | Same image is shown with selectable file, signed history, editable tags and pixel-context lens | User-triggered overlay selection; 180–260ms | Native buttons and static labelled states |
+| 3 | **Inside the examination** | A short, explicitly illustrative three-step demonstration: upload → checks → findings | Image crop aligns to evidence ledger; 250–400ms | Static sequence and text |
+| 4 | **What a finding actually says** | One evidence exhibit with “Observed / May mean / Cannot establish” | Crop/annotation reveal tied to selected exhibit | No synthetic heatmap; text/table equivalent |
+| 5 | **Evidence can disagree** | Two-column supporting vs qualifying/contradictory exhibit; neutral/missing checks shown separately | Split/rejoin transition, no score animation | Linear mobile stack |
+| 6 | **A case keeps the work together** | Editorial evidence list and revision timeline, using fixture labels only | Timeline focus/selection; no autoplay | Static timeline and keyboard navigation |
+| 7 | **A report a person can read** | Large report spread with exact RESULT / EVIDENCE IN FAVOUR / EVIDENCE AGAINST hierarchy | Page-like section transition; no fake page-flip physics | Real report fixture or labelled mock projection |
+| 8 | **Trust is part of the method** | Privacy, original integrity, provenance boundaries, model qualification and limitations | Text-led, no 3D | All claims linked to actual policy |
+| 9 | **Begin an examination** | Strong closing CTA, concise route map and restrained footer | 150ms focus/hover feedback | Always available, no scroll lock |
+
+Do not add logo strips, customer counts, awards, testimonials or “accuracy” claims without substantiation. Remove any chapter that cannot be backed by implemented product capability.
+
+### Storyboard — key spatial states
+
+1. **S0 / poster:** flat specimen image with frame/caption; no WebGL required.
+2. **S1 / image resolves:** source plane sharpens; crop boundary appears only as a labelled illustrative boundary.
+3. **S2 / layers separate:** four thin planes move 8–16px apart, labels remain HTML and accessible.
+4. **S3 / selected question:** chosen lens comes forward; other planes remain visible but quiet.
+5. **S4 / evidence ledger:** image plane aligns to a two-column observation/limitation panel.
+6. **S5 / report:** same image and selected exhibit become a report figure; no synthetic verdict.
+7. **S6 / reset:** reverse only on explicit back/selection; scroll does not trap user.
+
+Camera remains orthographic or near-orthographic; no dramatic fly-through. Depth separation is shallow (8–16px visual displacement), camera movement under 4 degrees, pointer response capped and nonessential. Labels are HTML, never baked into a texture.
+
+### Motion policy
+
+- One owner for public landing motion. Existing `LandingMotion` is the motion-preference gate; preserve its explicit reduced-motion behavior.
+- CSS/SVG for section reveals, labels, hover/focus and simple transforms.
+- Existing Three.js only for the single image-plane spatial sequence, lazy loaded after the static poster and after user preference/device checks.
+- No Lenis or other smooth-scroll manager; preserve native scroll.
+- No GSAP + Motion dual stack. Motion for React remains an optional spike only if a demonstrated interactive transition cannot be implemented cleanly with CSS.
+- All animations interruptible; no scroll-jacking, forced pinning, auto-playing full-screen movie or motion-dependent content.
+- On reduced motion, low-power/mobile, WebGL unavailable or context loss: display the exact same static image plate and allow all content/controls to work.
+
+### Asset plan
+
+- Prefer an original commissioned/vector-authored specimen plate and locally hosted, licensed example images. Any image used for “AI vs camera” must be from a documented comparison corpus or be explicitly labelled illustrative.
+- Existing Atlas moth artwork may remain as a clearly labelled AI-generated illustration, not as forensic evidence.
+- For generic material/lighting tests only, Poly Haven assets are CC0; ambientCG assets are CC0 1.0 according to their current license page. Record exact asset ID, creator, URL, license snapshot and checksum in an asset ledger. Do not use generic stock 3D as the product concept.
+- No hotlinked production assets. No remote fonts or remote model runtime.
