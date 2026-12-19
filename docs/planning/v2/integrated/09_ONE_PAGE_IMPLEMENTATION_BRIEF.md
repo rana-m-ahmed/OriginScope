@@ -126,3 +126,9 @@ W0 baseline + CI → W1 contracts and shared vocabulary → W2 inspection/case c
 - Test receipts identify exact commit, commands, environment, pass/fail/skip counts and known limitations.
 
 Read `10_SOURCE_GROUNDED_TRACEABILITY_AND_GAPS.md` for exact API/source ownership and `11_VISUAL_STORYBOARD_AND_ASSET_ADAPTATION_CATALOGUE.md` for the storyboard, reusable patterns and asset decision log. This brief supersedes earlier execution summaries wherever it corrects a source claim.
+
+
+
+### Report numbering correction
+
+Current main generates `report-v13` snapshots with `investigation-reader-v9`. The next three-section version is **`report-v14` + `investigation-reader-v10`**. Extend existing `ReportBrief` HTML and `brief.py` PDF renderers; add v10 to all server/worker/client dispatch and use a new frozen `tokens-v6.json`. Existing v1–v9 readers and report-v1–v13 snapshots remain unchanged.
