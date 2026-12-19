@@ -76,22 +76,22 @@ export default async function Page() {
           <li>
             <span className="outline-index">01</span>
             <div>
-              <strong>Assessment</strong>
+              <strong>Result</strong>
               <span>What can we say about the image, and how firmly?</span>
             </div>
           </li>
           <li>
             <span className="outline-index">02</span>
             <div>
-              <strong>Evidence</strong>
-              <span>Which checks ran, what each found and what it cannot establish.</span>
+              <strong>Evidence in favour</strong>
+              <span>Which observations support AI generation?</span>
             </div>
           </li>
           <li>
             <span className="outline-index">03</span>
             <div>
-              <strong>Next step</strong>
-              <span>What would help verify where the image came from.</span>
+              <strong>Evidence against</strong>
+              <span>What challenges that interpretation or limits the evidence?</span>
             </div>
           </li>
         </ol>

@@ -52,6 +52,14 @@ test("visual report supports evidence inspection, accessible zoom, downloads and
         name: "Unclear",
       }),
     ).toBeVisible();
+    await expect(page.locator(".report-brief > section")).toHaveCount(3);
+    await expect(page.locator("#support")).toContainText("Evidence in favour");
+    await expect(page.locator("#challenge")).toContainText("Evidence against");
+    await expect(page.locator(".reading-map svg rect")).toHaveCount(6);
+    await expect(page.locator(".reading-map .reader-chart-rows li")).toHaveCount(5);
+    await expect(page.locator(".reading-coverage a")).toHaveCount(8);
+    await page.locator(".reading-coverage a").first().click();
+    await expect(page.locator(".reading-appendix")).toHaveAttribute("open", "");
     const checks = page.locator("#checks");
     await expect(checks.getByRole("heading", { name: "Requested checks" })).toBeVisible();
     await expect(

@@ -11,6 +11,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
+    CondPageBreak,
     Flowable,
     KeepTogether,
     PageBreak,
@@ -32,6 +33,7 @@ THEMES = {
     "investigation-reader-v6": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
     "investigation-reader-v7": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
     "investigation-reader-v8": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
+    "investigation-reader-v10": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
     "investigation-reader-v9": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
 }
 THEME = THEMES["investigation-reader-v5"]
@@ -39,6 +41,81 @@ THEME = THEMES["investigation-reader-v5"]
 
 def ink(key):
     return colors.HexColor(THEME[key])
+
+
+class ResponsePlot(Flowable):
+    """Unit interval with a single point at the recorded response."""
+
+    def __init__(self, score):
+        super().__init__()
+        self.width, self.height, self.score = 132, 31, score
+
+    def draw(self):
+        canvas = self.canv
+        canvas.setFont("ReportSans", 8)
+        for start, end, color in ((0, .4, "line"), (.4, .6, "mark"), (.6, .85, "muted"), (.85, 1, "ink")):
+            canvas.setFillColor(ink(color))
+            canvas.rect(5 + 122 * start, 17, 122 * (end - start), 6, stroke=0, fill=1)
+        for point, text in ((0, "0"), (.4, "0.40"), (.6, "0.60"), (.85, "0.85"), (1, "1")):
+            canvas.drawCentredString(5 + point * 122, 4, text)
+        canvas.setStrokeColor(ink("paper"))
+        canvas.setFillColor(ink("accent"))
+        canvas.rect(3 + 122 * self.score, 13, 4, 14, stroke=1, fill=1)
+
+
+class SamplingPlot(Flowable):
+    def __init__(self, sampling, regions):
+        super().__init__()
+        self.sampling, self.regions = sampling, regions
+        self.width, self.height = WIDTH, 98
+
+    def draw(self):
+        canvas, frame = self.canv, self.sampling
+        scale = min(153 / frame.width, 88 / frame.height)
+        w, h = frame.width * scale, frame.height * scale
+        x, y = (153 - w) / 2, (98 - h) / 2
+        canvas.setFillColor(ink("surface"))
+        canvas.rect(x, y, w, h, stroke=0, fill=1)
+        canvas.setFillColor(ink("mark"))
+        canvas.setStrokeColor(ink("accent"))
+        for box in frame.boxes:
+            canvas.rect(x + w * box.x, y + h * (1 - box.y - box.height),
+                        w * box.width, h * box.height, stroke=1, fill=1)
+        maximum = max(r.detail for r in self.regions) or 1
+        canvas.setFont("ReportSans", 10)
+        for i, row in enumerate(self.regions):
+            baseline = 82 - 18 * i
+            canvas.setFillColor(ink("ink"))
+            canvas.drawString(170, baseline, row.label)
+            canvas.drawRightString(500, baseline, f"{row.detail:.2f}")
+            canvas.setFillColor(ink("surface"))
+            canvas.rect(240, baseline, 217, 7, stroke=0, fill=1)
+            canvas.setFillColor(ink("accent"))
+            canvas.rect(240, baseline, 217 * row.detail / maximum, 7, stroke=0, fill=1)
+
+
+class RecordPath(Flowable):
+    """Linked steps from uploaded file to the scope of the declaration."""
+
+    def __init__(self, steps):
+        super().__init__()
+        self.steps = steps
+        self.width, self.height = 132, len(steps) * 28
+
+    def draw(self):
+        canvas = self.canv
+        canvas.setStrokeColor(ink("muted"))
+        canvas.line(5, self.height - 8, 5, 20)
+        for index, step in enumerate(self.steps):
+            y = self.height - index * 28 - 10
+            canvas.setFillColor(ink("accent"))
+            canvas.circle(5, y + 2, 3, stroke=0, fill=1)
+            canvas.setFillColor(ink("muted"))
+            canvas.setFont("ReportSans", 9)
+            canvas.drawString(15, y, step.label)
+            canvas.setFillColor(ink("ink"))
+            canvas.setFont("ReportBold", 10)
+            canvas.drawString(15, y - 11, step.value)
 
 
 class ImagePlate(Flowable):
@@ -122,7 +199,7 @@ def render_pdf(snapshot, snapshot_sha):
     detector = next((r for r in doc.evidence if r.evidence_key == "detector"), None)
     secondary_detector = next((r for r in doc.evidence if r.evidence_key == "secondary-detector"), None)
     boxes = next((r.preview_pair for r in other if r.preview_pair), None)
-    result = [p("Overall verdict", kicker), p(doc.title, verdict), p(doc.explanation, light)]
+    result = [p("01 / Result" if doc.reading else "Overall verdict", kicker), p(doc.title, verdict), p(doc.explanation, light)]
     if doc.trust != "Signer trust not assessed":
         result.append(p(doc.trust, light))
     plate = [
@@ -237,7 +314,59 @@ def render_pdf(snapshot, snapshot_sha):
             PageBreak(),
         ]
     )
-    if doc.policy in ("investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9"):
+    if doc.reading:
+        rows = {row.evidence_key: row for row in doc.evidence}
+        story = [hero, next_step, Spacer(1, 8), p(doc.reading.scope)]
+        for offset in range(0, len(doc.checks), 4):
+            group = doc.checks[offset:offset + 4]
+            cells = []
+            for check in group:
+                done = check.status == "COMPLETED"
+                state = {"UNSUPPORTED": "Unavailable", "ERROR": "Could not complete",
+                         "NOT_APPLICABLE": "Not applicable", "QUEUED": "Not started",
+                         "RUNNING": "In progress"}.get(check.status, check.status.capitalize())
+                cells.append(table(
+                    [[[p(check.title, small), p(state, label if done else small)]]],
+                    [120], 2,
+                    [("LINEABOVE", (0, 0), (-1, 0), 2, ink("green" if done else "muted"),
+                      0, None if done else [4, 3])],
+                ))
+            story.extend([Spacer(1, 8), table([cells], [126] * len(cells), 0, [])])
+        if doc.reading.sampling:
+            regions = next(item for item in doc.exhibits if item.kind == "regions")
+            story.append(KeepTogether([
+                Spacer(1, 10), p(regions.title, strong), p(regions.caption, small),
+                SamplingPlot(doc.reading.sampling, regions.regions),
+            ]))
+        for direction, heading, empty in (
+            ("support", "02 / Evidence in favour", "No completed check directly supports AI generation."),
+            ("challenge", "03 / Evidence against", "No completed check directly challenges AI generation."),
+        ):
+            items = [item for item in doc.reading.observations if item.direction == direction]
+            lead = [Spacer(1, 14), p(f"{heading}  ({len(items)})", section)]
+            if not items:
+                story.append(KeepTogether([*lead, p(empty + " The origin may still be uncertain.")]))
+            for index, item in enumerate(items, 1):
+                sources = [rows[key] for key in item.evidence_keys]
+                exhibit = []
+                for i, row in enumerate(sources):
+                    exhibit.append(p(row.title, label))
+                    if item.responses:
+                        score = item.responses[i]
+                        exhibit.extend([p(f"Response {score:.4f}", body), ResponsePlot(score),
+                                        p("Weak from 0.40, elevated from 0.60, strong from 0.85.", small)])
+                    else:
+                        exhibit.append(RecordPath(item.steps))
+                    exhibit.append(p(", ".join(row.reference_ids), small))
+                detail = [p(f"{index:02}   {item.title}", strong), p(item.observation),
+                          p(item.meaning), Spacer(1, 4), p(item.limitation, small)]
+                story.append(KeepTogether([*(lead if index == 1 else []), table(
+                    [[exhibit, detail]], [155, WIDTH - 155], 9,
+                    [("BACKGROUND", (0, 0), (0, 0), ink("surface")),
+                     ("LINEABOVE", (0, 0), (-1, 0), 0.7, ink("line"))],
+                )]))
+        story.extend([CondPageBreak(420), p("Technical appendix", section), *policy_copy, Spacer(1, 10)])
+    if doc.reading or doc.policy in ("investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9"):
         status_labels = {
             "QUEUED": "Not started",
             "RUNNING": "In progress",
@@ -285,9 +414,12 @@ def render_pdf(snapshot, snapshot_sha):
         story.append(
             p("Exact finding identifiers and method recipes are preserved in the accompanying JSON.", small)
         )
-    story.append(p("Evidence and supporting observations", section))
-    story.extend(finding(r) for r in other[3:])
+    if not doc.reading:
+        story.append(p("Evidence and supporting observations", section))
+        story.extend(finding(r) for r in other[3:])
     for item in doc.exhibits:
+        if doc.reading and doc.reading.sampling and item.kind == "regions":
+            continue
         if item.kind in ("processing", "regions", "coverage"):
             story.extend(
                 [
@@ -316,7 +448,10 @@ def render_pdf(snapshot, snapshot_sha):
             )
     sources = [p("Sources used in this report", strong)]
     sources.extend(p(f"{r.reference_id} · {r.publisher} · {r.title}", small) for r in doc.references)
-    story.extend([Spacer(1, 8), *sources])
+    if doc.reading:
+        story.append(KeepTogether([Spacer(1, 8), *sources]))
+    else:
+        story.extend([Spacer(1, 8), *sources])
     output = io.BytesIO()
     date = datetime.fromtimestamp(snapshot["created_at"], UTC).strftime("%d %b %Y · %H:%M UTC")
 

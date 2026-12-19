@@ -27,11 +27,15 @@ export default function ReportBrief({
   onEvidence: (item: Evidence) => void;
 }) {
   const doc = view.document;
+  const reading = doc.reading;
   const checks = doc.checks ?? [];
   const hasChecks =
-    ["investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9"].includes(
-      doc.policy,
-    ) && checks.length > 0;
+    [
+      "investigation-reader-v7",
+      "investigation-reader-v8",
+      "investigation-reader-v9",
+      "investigation-reader-v10",
+    ].includes(doc.policy) && checks.length > 0;
   const detector = doc.evidence.find(
     (item) => item.evidence_key === "detector",
   );
@@ -48,7 +52,12 @@ export default function ReportBrief({
     month: "short",
     year: "numeric",
   });
-  const exhibits = doc.exhibits.filter((e) => e.kind !== "detail");
+  const sampling = reading?.sampling;
+  const context =
+    reading && doc.exhibits.find((e) => e.kind === "regions" && sampling);
+  const exhibits = doc.exhibits.filter(
+    (e) => e.kind !== "detail" && e !== context,
+  );
   return (
     <article className="report-brief">
       <header className="brief-mast reader-masthead" id="overview">
@@ -68,13 +77,14 @@ export default function ReportBrief({
                 doc.tone === "red" ? "signal-declared" : "signal-unclear"
               }
             />
-            Overall verdict
+            {reading ? "01 / Result" : "Overall verdict"}
           </div>
           <h1 id="brief-verdict">{doc.title}</h1>
           <p>{doc.explanation}</p>
           {doc.trust !== "Signer trust not assessed" && (
             <p className="brief-trust">{doc.trust}</p>
           )}
+          {reading && <p className="reading-scope">{reading.scope}</p>}
           <div className="brief-next">
             <strong>Next action</strong>
             <span>{doc.next_step}</span>
@@ -121,254 +131,455 @@ export default function ReportBrief({
           </figcaption>
         </figure>
       </section>
-      <nav className="brief-index" aria-label="Report sections">
-        <a href="#evidence">Findings</a>
-        <a href="#detector">AI detector</a>
-        {hasChecks && <a href="#checks">Requested checks</a>}
-        <a href="#measurements">Measurements</a>
-        <a href="#sources">Sources</a>
-      </nav>
-      <div className="brief-body">
-        <section id="evidence" className="brief-findings">
-          <h2>What we found</h2>
-          {findings.length ? (
-            findings.map((row) => (
-              <button
-                key={row.evidence_key}
-                type="button"
-                className="brief-finding reader-evidence-row"
-                onClick={() => onEvidence(row)}
+      {reading && (
+        <>
+          <nav className="brief-index" aria-label="Report sections">
+            <a href="#overview">Result</a>
+            <a href="#support">In favour</a>
+            <a href="#challenge">Against</a>
+            <a
+              href="#measurements"
+              onClick={() => {
+                const appendix =
+                  document.querySelector<HTMLDetailsElement>(
+                    ".reading-appendix",
+                  );
+                if (appendix) appendix.open = true;
+              }}
+            >
+              Measurements
+            </a>
+          </nav>
+          <div
+            className="reading-coverage"
+            aria-label="Examination coverage"
+            role="group"
+          >
+            {checks.map((check) => (
+              <a
+                key={check.check_key}
+                href="#checks"
+                data-complete={check.status === "COMPLETED"}
+                onClick={() => {
+                  const appendix =
+                    document.querySelector<HTMLDetailsElement>(
+                      ".reading-appendix",
+                    );
+                  if (appendix) appendix.open = true;
+                }}
               >
-                <span className="brief-finding-content">
-                  <small>{row.title}</small>
-                  <strong>{row.status}</strong>
-                  <span>{row.interpretation}</span>
-                  {row.status === "Possible trace of an earlier JPEG save" && (
-                    <span>{row.observation}</span>
+                <span>{check.title}</span>
+                <strong>{checkStatus[check.status]}</strong>
+              </a>
+            ))}
+          </div>
+          {context && sampling && (
+            <figure className="reading-map">
+              <figcaption>
+                <strong>{context.title}</strong>
+                <p>{context.caption}</p>
+              </figcaption>
+              <svg
+                viewBox={`0 0 ${sampling.width} ${sampling.height}`}
+                role="img"
+                aria-label={`Five sampling windows on the stored ${sampling.width} by ${sampling.height} pixel frame`}
+              >
+                <rect width="100%" height="100%" fill="var(--report-surface)" />
+                {sampling.boxes.map((box, i) => (
+                  <rect
+                    key={i}
+                    x={box.x * sampling.width}
+                    y={box.y * sampling.height}
+                    width={box.width * sampling.width}
+                    height={box.height * sampling.height}
+                    fill="var(--report-mark)"
+                    stroke="var(--report-accent)"
+                    strokeWidth="2"
+                    vectorEffect="non-scaling-stroke"
+                  >
+                    <title>{context.regions?.[i].label}</title>
+                  </rect>
+                ))}
+              </svg>
+              <ReportChart exhibit={context} revised />
+            </figure>
+          )}
+          {(["support", "challenge"] as const).map((direction) => {
+            const items = reading.observations.filter(
+              (item) => item.direction === direction,
+            );
+            const supporting = direction === "support";
+            return (
+              <section
+                className="reading-part"
+                key={direction}
+                id={direction}
+                aria-labelledby={direction + "-title"}
+              >
+                <h2 id={direction + "-title"}>
+                  <span>{supporting ? "02" : "03"}</span>
+                  {supporting ? "Evidence in favour" : "Evidence against"}
+                  <small>({items.length})</small>
+                </h2>
+                {!items.length && (
+                  <p>
+                    No completed check directly{" "}
+                    {supporting ? "supports" : "challenges"} AI generation. The
+                    origin may still be uncertain.
+                  </p>
+                )}
+                {items.map((item, index) => (
+                  <div className="reading-item" key={item.title}>
+                    <div className="reading-plot">
+                      {item.evidence_keys.map((key, i) => {
+                        const row = doc.evidence.find(
+                          (e) => e.evidence_key === key,
+                        )!;
+                        const score = item.responses?.[i];
+                        return (
+                          <figure key={key}>
+                            <figcaption>{row.title}</figcaption>
+                            {score === undefined ? (
+                              <ol className="reading-chain">
+                                {item.steps?.map((step) => (
+                                  <li key={step.label}>
+                                    <small>{step.label}</small>
+                                    <strong>{step.value}</strong>
+                                  </li>
+                                ))}
+                              </ol>
+                            ) : (
+                              <>
+                                <div className="reading-value">
+                                  <strong>Response {score.toFixed(4)}</strong>
+                                </div>
+                                <div
+                                  className="reading-axis"
+                                  aria-hidden="true"
+                                >
+                                  <i style={{ left: score * 100 + "%" }} />
+                                </div>
+                                <div className="reading-ticks">
+                                  <span>0</span>
+                                  <span>0.40</span>
+                                  <span>0.60</span>
+                                  <span>0.85</span>
+                                  <span>1</span>
+                                </div>
+                                <small>
+                                  Weak from 0.40, elevated from 0.60, strong
+                                  from 0.85.
+                                </small>
+                              </>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => onEvidence(row)}
+                            >
+                              Inspect {row.reference_ids.join(", ")}
+                            </button>
+                          </figure>
+                        );
+                      })}
+                    </div>
+                    <div>
+                      <h3>
+                        {String(index + 1).padStart(2, "0")} / {item.title}
+                      </h3>
+                      <p>
+                        {item.observation} {item.meaning}
+                      </p>
+                      <p className="reading-limit">{item.limitation}</p>
+                    </div>
+                  </div>
+                ))}
+              </section>
+            );
+          })}
+        </>
+      )}
+      {!reading && (
+        <nav className="brief-index" aria-label="Report sections">
+          <a href="#evidence">Findings</a>
+          <a href="#detector">AI detector</a>
+          {hasChecks && <a href="#checks">Requested checks</a>}
+          <a href="#measurements">Measurements</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      )}
+      <Appendix visual={!!reading}>
+        <div className="brief-body">
+          <section id="evidence" className="brief-findings">
+            <h2>{reading ? "Source records and context" : "What we found"}</h2>
+            {findings.length ? (
+              findings.map((row) => (
+                <button
+                  key={row.evidence_key}
+                  type="button"
+                  className="brief-finding reader-evidence-row"
+                  onClick={() => onEvidence(row)}
+                >
+                  <span className="brief-finding-content">
+                    <small>{row.title}</small>
+                    <strong>{row.status}</strong>
+                    <span>{row.interpretation}</span>
+                    {row.status ===
+                      "Possible trace of an earlier JPEG save" && (
+                      <span>{row.observation}</span>
+                    )}
+                  </span>
+                  <span className="brief-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+              ))
+            ) : (
+              <p>This inspection returned no completed evidence checks.</p>
+            )}
+          </section>
+          <aside
+            className="brief-side"
+            id="detector"
+            aria-labelledby="brief-model"
+          >
+            <div className="brief-model">
+              <h2 id="brief-model">
+                {reading || doc.policy === "investigation-reader-v9"
+                  ? "AI detectors"
+                  : "AI detector"}
+              </h2>
+              <div className="brief-model-id">
+                {reading ||
+                doc.policy === "investigation-reader-v8" ||
+                doc.policy === "investigation-reader-v9"
+                  ? "Soko-786 (Primary)"
+                  : "CF-224"}
+              </div>
+              {(reading ||
+                doc.policy === "investigation-reader-v8" ||
+                doc.policy === "investigation-reader-v9") && (
+                <p>
+                  App display name for the unchanged OwensLab commfor-224
+                  classifier. No separately trained Soko-786 checkpoint is
+                  installed.
+                </p>
+              )}
+              <strong>{detector?.status ?? doc.detector_status}</strong>
+              <p>
+                {detector
+                  ? detector.interpretation
+                  : "There is no model score for this image."}
+              </p>
+              {detector && (
+                <button type="button" onClick={() => onEvidence(detector)}>
+                  Inspect primary result ↗
+                </button>
+              )}
+              {(reading || doc.policy === "investigation-reader-v9") && (
+                <div className="brief-model-secondary">
+                  <div className="brief-model-id">
+                    DINOv3-L LoRA (Secondary)
+                  </div>
+                  <p>
+                    Team-trained 5-crop native-resolution ViT-L LoRA classifier
+                    (step 4,687 EMA).
+                  </p>
+                  <strong>
+                    {secondaryDetector?.status ??
+                      doc.secondary_detector_status ??
+                      "Unavailable for this inspection"}
+                  </strong>
+                  <p>
+                    {secondaryDetector
+                      ? secondaryDetector.interpretation
+                      : "There is no secondary model score for this image."}
+                  </p>
+                  {secondaryDetector && (
+                    <button
+                      type="button"
+                      onClick={() => onEvidence(secondaryDetector)}
+                    >
+                      Inspect secondary result ↗
+                    </button>
                   )}
-                </span>
-                <span className="brief-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </button>
-            ))
-          ) : (
-            <p>This inspection returned no completed evidence checks.</p>
+                </div>
+              )}
+            </div>
+            <div className="brief-policy">
+              <h3>How the verdict is decided</h3>
+              <p>{doc.decision_policy}</p>
+            </div>
+          </aside>
+        </div>
+        {hasChecks && (
+          <section
+            id="checks"
+            className="brief-section"
+            aria-labelledby="brief-checks"
+          >
+            <h2 id="brief-checks">Requested checks</h2>
+            <p>
+              Each row shows what happened. An unavailable or unfinished check
+              is not evidence for or against AI origin.
+            </p>
+            <ol className="brief-checks">
+              {checks.map((check) => {
+                const findingIds = check.finding_ids ?? [];
+                const referenceIds = check.reference_ids ?? [];
+                return (
+                  <li key={check.check_key}>
+                    <div className="brief-check-heading">
+                      <h3>{check.title}</h3>
+                      <strong>{checkStatus[check.status]}</strong>
+                    </div>
+                    <p>{check.result}</p>
+                    {(findingIds.length > 0 ||
+                      referenceIds.length > 0 ||
+                      check.reason_code) && (
+                      <details>
+                        <summary>Evidence links and technical status</summary>
+                        {!!findingIds.length && (
+                          <p>Completed finding IDs: {findingIds.join(", ")}</p>
+                        )}
+                        {!!referenceIds.length && (
+                          <p>Sources: {referenceIds.join(", ")}</p>
+                        )}
+                        {check.reason_code && (
+                          <p>Technical status: {check.reason_code}</p>
+                        )}
+                      </details>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
+        <section id="measurements" className="brief-section">
+          <h2>Image measurements</h2>
+          {exhibits.map((item) => (
+            <figure key={item.exhibit_key} className="brief-chart">
+              <figcaption>
+                <h3>{item.title}</h3>
+                <p>{item.caption}</p>
+              </figcaption>
+              <ReportChart exhibit={item} revised />
+            </figure>
+          ))}
+          {!!doc.measurements.length && (
+            <details>
+              <summary>Measurement values and units</summary>
+              <dl className="brief-values">
+                {doc.measurements.map((m) => (
+                  <div key={m.title}>
+                    <dt>{m.title}</dt>
+                    <dd>
+                      {m.value} · {m.units}{" "}
+                      <a href="#sources">{m.reference_ids.join(", ")}</a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
+          <details>
+            <summary>How can camera and AI images behave alike?</summary>
+            <p>
+              These are hypothetical explanations. A smooth sky can have little
+              texture in either kind of image. Fine detail can come from grass,
+              fabric or compression. There is no validated normal range here
+              that separates AI images from camera photographs.
+            </p>
+            {doc.measurements.map((m) => (
+              <div className="brief-comparison" key={m.title}>
+                <strong>{m.title}</strong>
+                <p>Camera · {m.camera}</p>
+                <p>Generated · {m.generated}</p>
+              </div>
+            ))}
+          </details>
+          <details>
+            <summary>Limits of this inspection</summary>
+            <ul>
+              {doc.limitations.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
+          </details>
+          {!!doc.notes.length && (
+            <details className="reader-notes">
+              <summary>Reviewer notes</summary>
+              <p>These are unverified human observations.</p>
+              {doc.notes.map((note, i) => (
+                <p dir="auto" key={i}>
+                  {note}
+                </p>
+              ))}
+            </details>
           )}
         </section>
-        <aside
-          className="brief-side"
-          id="detector"
-          aria-labelledby="brief-model"
-        >
-          <div className="brief-model">
-            <h2 id="brief-model">
-              {doc.policy === "investigation-reader-v9" ? "AI detectors" : "AI detector"}
-            </h2>
-            <div className="brief-model-id">
-              {doc.policy === "investigation-reader-v8" || doc.policy === "investigation-reader-v9"
-                ? "Soko-786 (Primary)"
-                : "CF-224"}
-            </div>
-            {(doc.policy === "investigation-reader-v8" || doc.policy === "investigation-reader-v9") && (
-              <p>
-                App display name for the unchanged OwensLab commfor-224
-                classifier. No separately trained Soko-786 checkpoint is
-                installed.
-              </p>
-            )}
-            <strong>{detector?.status ?? doc.detector_status}</strong>
-            <p>
-              {detector
-                ? detector.interpretation
-                : "There is no model score for this image."}
-            </p>
-            {detector && (
-              <button type="button" onClick={() => onEvidence(detector)}>
-                Inspect primary result ↗
-              </button>
-            )}
-            {doc.policy === "investigation-reader-v9" && (
-              <div className="brief-model-secondary">
-                <div className="brief-model-id">DINOv3-L LoRA (Secondary)</div>
-                <p>
-                  Team-trained 5-crop native-resolution ViT-L LoRA classifier
-                  (step 4,687 EMA).
-                </p>
-                <strong>
-                  {secondaryDetector?.status ??
-                    doc.secondary_detector_status ??
-                    "Unavailable for this inspection"}
-                </strong>
-                <p>
-                  {secondaryDetector
-                    ? secondaryDetector.interpretation
-                    : "There is no secondary model score for this image."}
-                </p>
-                {secondaryDetector && (
-                  <button
-                    type="button"
-                    onClick={() => onEvidence(secondaryDetector)}
-                  >
-                    Inspect secondary result ↗
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-          <div className="brief-policy">
-            <h3>How the verdict is decided</h3>
-            <p>{doc.decision_policy}</p>
-          </div>
-        </aside>
-      </div>
-      {hasChecks && (
-        <section id="checks" className="brief-section" aria-labelledby="brief-checks">
-          <h2 id="brief-checks">Requested checks</h2>
-          <p>
-            Each row shows what happened. An unavailable or unfinished check is
-            not evidence for or against AI origin.
-          </p>
-          <ol className="brief-checks">
-            {checks.map((check) => {
-              const findingIds = check.finding_ids ?? [];
-              const referenceIds = check.reference_ids ?? [];
-              return (
-                <li key={check.check_key}>
-                  <div className="brief-check-heading">
-                    <h3>{check.title}</h3>
-                    <strong>{checkStatus[check.status]}</strong>
-                  </div>
-                  <p>{check.result}</p>
-                  {(findingIds.length > 0 ||
-                    referenceIds.length > 0 ||
-                    check.reason_code) && (
-                    <details>
-                      <summary>Evidence links and technical status</summary>
-                      {!!findingIds.length && (
-                        <p>Completed finding IDs: {findingIds.join(", ")}</p>
-                      )}
-                      {!!referenceIds.length && (
-                        <p>Sources: {referenceIds.join(", ")}</p>
-                      )}
-                      {check.reason_code && (
-                        <p>Technical status: {check.reason_code}</p>
-                      )}
-                    </details>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      )}
-      <section id="measurements" className="brief-section">
-        <h2>Image measurements</h2>
-        {exhibits.map((item) => (
-          <figure key={item.exhibit_key} className="brief-chart">
-            <figcaption>
-              <h3>{item.title}</h3>
-              <p>{item.caption}</p>
-            </figcaption>
-            <ReportChart exhibit={item} revised />
-          </figure>
-        ))}
-        {!!doc.measurements.length && (
+        <section id="sources" className="brief-section">
+          <h2>Sources and file record</h2>
           <details>
-            <summary>Measurement values and units</summary>
-            <dl className="brief-values">
-              {doc.measurements.map((m) => (
-                <div key={m.title}>
-                  <dt>{m.title}</dt>
-                  <dd>
-                    {m.value} · {m.units}{" "}
-                    <a href="#sources">{m.reference_ids.join(", ")}</a>
-                  </dd>
-                </div>
+            <summary>
+              Sources used in this report ({doc.references.length})
+            </summary>
+            <ul>
+              {doc.references.map((ref) => (
+                <li key={ref.reference_id}>
+                  {ref.reference_id} ·{" "}
+                  {ref.url.startsWith("https://") ? (
+                    <a href={ref.url} target="_blank" rel="noreferrer">
+                      {ref.title}
+                    </a>
+                  ) : (
+                    ref.title
+                  )}
+                  <p>
+                    {ref.publisher} · {ref.year}. {ref.scope}
+                  </p>
+                </li>
               ))}
+            </ul>
+          </details>
+          <details>
+            <summary>Report identity and integrity</summary>
+            <dl className="brief-values">
+              <div>
+                <dt>Report</dt>
+                <dd>
+                  {view.report_id} · Revision {view.version}
+                </dd>
+              </div>
+              <div>
+                <dt>Original file SHA-256</dt>
+                <dd>{view.original_sha256}</dd>
+              </div>
+              <div>
+                <dt>Saved report SHA-256</dt>
+                <dd>{view.snapshot_sha256}</dd>
+              </div>
             </dl>
           </details>
-        )}
-        <details>
-          <summary>How can camera and AI images behave alike?</summary>
-          <p>
-            These are hypothetical explanations. A smooth sky can have little
-            texture in either kind of image. Fine detail can come from grass,
-            fabric or compression. There is no validated normal range here that
-            separates AI images from camera photographs.
-          </p>
-          {doc.measurements.map((m) => (
-            <div className="brief-comparison" key={m.title}>
-              <strong>{m.title}</strong>
-              <p>Camera · {m.camera}</p>
-              <p>Generated · {m.generated}</p>
-            </div>
-          ))}
-        </details>
-        <details>
-          <summary>Limits of this inspection</summary>
-          <ul>
-            {doc.limitations.map((text) => (
-              <li key={text}>{text}</li>
-            ))}
-          </ul>
-        </details>
-        {!!doc.notes.length && (
-          <details className="reader-notes">
-            <summary>Reviewer notes</summary>
-            <p>These are unverified human observations.</p>
-            {doc.notes.map((note, i) => (
-              <p dir="auto" key={i}>
-                {note}
-              </p>
-            ))}
-          </details>
-        )}
-      </section>
-      <section id="sources" className="brief-section">
-        <h2>Sources and file record</h2>
-        <details>
-          <summary>
-            Sources used in this report ({doc.references.length})
-          </summary>
-          <ul>
-            {doc.references.map((ref) => (
-              <li key={ref.reference_id}>
-                {ref.reference_id} ·{" "}
-                {ref.url.startsWith("https://") ? (
-                  <a href={ref.url} target="_blank" rel="noreferrer">
-                    {ref.title}
-                  </a>
-                ) : (
-                  ref.title
-                )}
-                <p>
-                  {ref.publisher} · {ref.year}. {ref.scope}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </details>
-        <details>
-          <summary>Report identity and integrity</summary>
-          <dl className="brief-values">
-            <div>
-              <dt>Report</dt>
-              <dd>
-                {view.report_id} · Revision {view.version}
-              </dd>
-            </div>
-            <div>
-              <dt>Original file SHA-256</dt>
-              <dd>{view.original_sha256}</dd>
-            </div>
-            <div>
-              <dt>Saved report SHA-256</dt>
-              <dd>{view.snapshot_sha256}</dd>
-            </div>
-          </dl>
-        </details>
-      </section>
+        </section>
+      </Appendix>
     </article>
+  );
+}
+
+function Appendix({
+  visual,
+  children,
+}: {
+  visual: boolean;
+  children: React.ReactNode;
+}) {
+  return visual ? (
+    <details className="reading-appendix">
+      <summary>Technical appendix</summary>
+      {children}
+    </details>
+  ) : (
+    <>{children}</>
   );
 }

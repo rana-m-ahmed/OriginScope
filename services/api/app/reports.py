@@ -141,8 +141,8 @@ def create_report(
             "scope": "Sanitized display preview; not original analysis pixels.",
         }
         content = {
-            "schema_version": "report-v13",
-            "reader_policy": "investigation-reader-v9",
+            "schema_version": "report-v14",
+            "reader_policy": "investigation-reader-v10",
             "display_image": display_image,
             "report_id": report_id,
             "version": version,
@@ -216,6 +216,7 @@ def report_document(database, report_id: str, token: str) -> ReportReadView:
         "investigation-reader-v7",
         "investigation-reader-v8",
         "investigation-reader-v9",
+        "investigation-reader-v10",
     ):
         raise DomainError(
             409,
@@ -234,6 +235,7 @@ def report_document(database, report_id: str, token: str) -> ReportReadView:
             "report-v11": "brief",
             "report-v12": "brief",
             "report-v13": "brief",
+            "report-v14": "brief",
         }.get(snapshot.get("schema_version")),
         report_id=report_id,
         version=snapshot["version"],

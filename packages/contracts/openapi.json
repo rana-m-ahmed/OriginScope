@@ -5053,6 +5053,97 @@
         ],
         "title": "NoteRevision"
       },
+      "OriginObservation": {
+        "properties": {
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ReadingStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "support",
+              "challenge"
+            ],
+            "title": "Direction"
+          },
+          "evidence_keys": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Evidence Keys"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "observation": {
+            "type": "string",
+            "title": "Observation"
+          },
+          "meaning": {
+            "type": "string",
+            "title": "Meaning"
+          },
+          "limitation": {
+            "type": "string",
+            "title": "Limitation"
+          },
+          "responses": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Responses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "direction",
+          "evidence_keys",
+          "title",
+          "observation",
+          "meaning",
+          "limitation"
+        ],
+        "title": "OriginObservation"
+      },
+      "OriginReading": {
+        "properties": {
+          "sampling": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SamplingMap"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/OriginObservation"
+            },
+            "type": "array",
+            "title": "Observations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "observations"
+        ],
+        "title": "OriginReading"
+      },
       "OriginSummary": {
         "properties": {
           "state": {
@@ -5524,6 +5615,16 @@
       },
       "ReaderDocument": {
         "properties": {
+          "reading": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OriginReading"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "detector_status": {
             "anyOf": [
               {
@@ -5568,7 +5669,8 @@
               "investigation-reader-v6",
               "investigation-reader-v7",
               "investigation-reader-v8",
-              "investigation-reader-v9"
+              "investigation-reader-v9",
+              "investigation-reader-v10"
             ],
             "title": "Policy",
             "default": "investigation-reader-v1"
@@ -5963,6 +6065,24 @@
         ],
         "title": "ReaderResponse"
       },
+      "ReadingStep": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "ReadingStep"
+      },
       "ReportInfo": {
         "properties": {
           "report_id": {
@@ -6144,6 +6264,36 @@
           "analysis_id"
         ],
         "title": "ReportRequest"
+      },
+      "SamplingMap": {
+        "properties": {
+          "width": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Height"
+          },
+          "boxes": {
+            "items": {
+              "$ref": "#/components/schemas/ReaderBox"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Boxes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "width",
+          "height",
+          "boxes"
+        ],
+        "title": "SamplingMap"
       },
       "SessionInfo": {
         "properties": {

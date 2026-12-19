@@ -326,7 +326,36 @@ class ReaderCheck(BaseModel):
     reference_ids: list[str] = Field(default_factory=list)
 
 
+class ReadingStep(BaseModel):
+    label: str
+    value: str
+
+
+class OriginObservation(BaseModel):
+    steps: list[ReadingStep] = Field(default_factory=list)
+    direction: Literal["support", "challenge"]
+    evidence_keys: list[str] = Field(min_length=1)
+    title: str
+    observation: str
+    meaning: str
+    limitation: str
+    responses: list[float] = Field(default_factory=list)
+
+
+class SamplingMap(BaseModel):
+    width: int = Field(gt=0)
+    height: int = Field(gt=0)
+    boxes: list[ReaderBox] = Field(min_length=5, max_length=5)
+
+
+class OriginReading(BaseModel):
+    sampling: SamplingMap | None = None
+    scope: str
+    observations: list[OriginObservation]
+
+
 class ReaderDocument(BaseModel):
+    reading: OriginReading | None = None
     detector_status: str | None = None
     secondary_detector_status: str | None = None
     decision_policy: str | None = None
@@ -340,6 +369,7 @@ class ReaderDocument(BaseModel):
         "investigation-reader-v7",
         "investigation-reader-v8",
         "investigation-reader-v9",
+        "investigation-reader-v10",
     ] = "investigation-reader-v1"
     title: str
     explanation: str

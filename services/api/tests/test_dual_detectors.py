@@ -162,6 +162,29 @@ def test_interpretation_and_v9_brief_report_pair_both_detectors(client, app):
     assert "Soko-786" in text
     assert "DINOv3-L LoRA" in text
 
+    # Only the test fixture changes. The stored v9 report must still reconstruct.
+    assert doc.reading is None
+    snapshot.update(schema_version="report-v14", reader_policy="investigation-reader-v10")
+    secondary = next(f for f in analysis["findings"] if f["method_id"] == "dinov3l-lora")
+    secondary["value"].update(sigmoid_score=0.12, raw_logit=-1.99)
+    analysis["assessment"]["verdict"] = verdict(analysis["findings"], "COMPLETED").model_dump()
+    snapshot["review"] = review(analysis["findings"], analysis["stages"])
+    visual = build_document(snapshot)
+    snapshot["reader_document"] = visual.model_dump()
+    assert snapshot_document(snapshot) == visual
+    support, challenge = visual.reading.observations
+    assert support.direction == "support" and support.responses == [0.78]
+    assert challenge.direction == "challenge" and challenge.responses == [0.78, 0.12]
+    assert challenge.evidence_keys == ["detector", "secondary-detector"]
+    pdf = render_pdf(snapshot, "0" * 64)
+    reader = PdfReader(io.BytesIO(pdf))
+    text = " ".join(page.extract_text() for page in reader.pages)
+    assert challenge.title in text and "0.1200" in text
+    assert text.index("Evidence in favour") < text.index("Evidence against")
+    snapshot["reader_document"]["reading"]["observations"][0]["responses"] = [0.99]
+    with pytest.raises(ValueError, match="READER_DOCUMENT_MISMATCH"):
+        snapshot_document(snapshot)
+
 
 def test_benchmark_accepts_model_id_selection_and_fails_closed_when_unqualified(app, client):
     _, _, headers = account(app)

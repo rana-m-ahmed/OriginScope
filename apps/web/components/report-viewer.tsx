@@ -190,7 +190,7 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
   const brief = view?.presentation === "brief";
   const palette = doc?.policy === "investigation-reader-v6" ||
     doc?.policy === "investigation-reader-v7" ||
-    doc?.policy === "investigation-reader-v8"
+    doc?.policy === "investigation-reader-v8" || doc?.policy === "investigation-reader-v10"
     ? currentTheme
     : brief
     ? briefTheme

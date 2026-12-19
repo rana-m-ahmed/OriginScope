@@ -169,7 +169,8 @@ test("private case → note revision → verdict report → benchmark → reload
       ],
       { encoding: "utf8" },
     );
-    expect(text).toContain("What we found");
+    expect(text).toContain("Evidence in favour");
+    expect(text).toContain("Evidence against");
     expect(text).toContain("Revised human hypothesis");
     const returnToCase = page.url();
     await page.getByRole("link", { name: "Open visual report", exact: true }).click();
@@ -229,7 +230,7 @@ test("private case → note revision → verdict report → benchmark → reload
       );
     } else {
       await expect(
-        lab.getByText("A locally qualified official checkpoint is required.", {
+        lab.getByText("A locally qualified checkpoint is required for the selected model.", {
           exact: false,
         }),
       ).toBeVisible();

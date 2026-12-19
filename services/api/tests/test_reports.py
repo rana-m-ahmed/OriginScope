@@ -65,12 +65,12 @@ def test_real_pdf_json_bundle_receipt_versions_and_access(client, app, tmp_path)
         assert "Soko-786" in normalized
         assert "unchanged OwensLab commfor-224 classifier" in normalized
         assert 2 <= len(PdfReader(io.BytesIO(archive.read("report.pdf"))).pages) <= 4
-        assert text.index("What we found") < text.index("Evidence and supporting observations")
-        assert text.index("Next action") < text.index("What we found")
+        assert text.index("Evidence in favour") < text.index("Evidence against") < text.index("Technical appendix")
+        assert text.index("01 / Result") < text.index("Next action") < text.index("Evidence in favour")
         snapshot = json.loads(archive.read("report.json"))
-        assert snapshot["schema_version"] == "report-v13"
-        assert snapshot["reader_policy"] == "investigation-reader-v9"
-        assert snapshot["reader_document"]["policy"] == "investigation-reader-v9"
+        assert snapshot["schema_version"] == "report-v14"
+        assert snapshot["reader_policy"] == "investigation-reader-v10"
+        assert snapshot["reader_document"]["policy"] == "investigation-reader-v10"
         assert len(snapshot["reader_document"]["checks"]) == len(snapshot["analysis"]["stages"])
         assert snapshot["review"]["references"]
         assert all(f["method_configuration_sha256"] for f in snapshot["analysis"]["findings"])

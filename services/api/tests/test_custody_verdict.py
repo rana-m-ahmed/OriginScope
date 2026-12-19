@@ -72,6 +72,10 @@ def test_real_trusted_source_record_sets_consistent_assessment_and_report(
         assert response.status_code == 200
         document = response.json()["document"]
         assert document["title"] == heading
+        observation, = document["reading"]["observations"]
+        assert observation["direction"] == ("challenge" if source_type == "computationalCapture" else "support")
+        assert observation["evidence_keys"] == ["source-record"]
+        assert observation["steps"][2]["value"] == "Trusted under policy"
         assert document["explanation"] == result["assessment"]["origin_summary"]["explanation"]
         pdf = client.get(f"/v1/reports/{report['report_id']}/pdf", headers=authorization(receipt))
         text = " ".join(PdfReader(io.BytesIO(pdf.content)).pages[0].extract_text().split())

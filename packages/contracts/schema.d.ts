@@ -1213,6 +1213,36 @@ export interface components {
             /** Expected Revision */
             expected_revision: number;
         };
+        /** OriginObservation */
+        OriginObservation: {
+            /** Steps */
+            steps?: components["schemas"]["ReadingStep"][];
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "support" | "challenge";
+            /** Evidence Keys */
+            evidence_keys: string[];
+            /** Title */
+            title: string;
+            /** Observation */
+            observation: string;
+            /** Meaning */
+            meaning: string;
+            /** Limitation */
+            limitation: string;
+            /** Responses */
+            responses?: number[];
+        };
+        /** OriginReading */
+        OriginReading: {
+            sampling?: components["schemas"]["SamplingMap"] | null;
+            /** Scope */
+            scope: string;
+            /** Observations */
+            observations: components["schemas"]["OriginObservation"][];
+        };
         /** OriginSummary */
         OriginSummary: {
             /**
@@ -1375,6 +1405,7 @@ export interface components {
         };
         /** ReaderDocument */
         ReaderDocument: {
+            reading?: components["schemas"]["OriginReading"] | null;
             /** Detector Status */
             detector_status?: string | null;
             /** Secondary Detector Status */
@@ -1386,7 +1417,7 @@ export interface components {
              * @default investigation-reader-v1
              * @enum {string}
              */
-            policy: "investigation-reader-v1" | "investigation-reader-v2" | "investigation-reader-v3" | "investigation-reader-v4" | "investigation-reader-v5" | "investigation-reader-v6" | "investigation-reader-v7" | "investigation-reader-v8" | "investigation-reader-v9";
+            policy: "investigation-reader-v1" | "investigation-reader-v2" | "investigation-reader-v3" | "investigation-reader-v4" | "investigation-reader-v5" | "investigation-reader-v6" | "investigation-reader-v7" | "investigation-reader-v8" | "investigation-reader-v9" | "investigation-reader-v10";
             /** Title */
             title: string;
             /** Explanation */
@@ -1515,6 +1546,13 @@ export interface components {
             /** Score */
             score: number;
         };
+        /** ReadingStep */
+        ReadingStep: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+        };
         /** ReportInfo */
         ReportInfo: {
             /** Report Id */
@@ -1574,6 +1612,15 @@ export interface components {
              * @default false
              */
             include_case_notes: boolean;
+        };
+        /** SamplingMap */
+        SamplingMap: {
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
+            /** Boxes */
+            boxes: components["schemas"]["ReaderBox"][];
         };
         /** SessionInfo */
         SessionInfo: {

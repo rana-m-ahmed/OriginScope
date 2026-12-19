@@ -61,8 +61,10 @@ def test_document_requires_ready_authorized_report_and_matches_frozen_json(clien
     secondary_check = next(row for row in value["document"]["checks"] if row["check_key"] == "dinov3")
     assert secondary_check["title"] == "DINOv3-L LoRA AI detector"
     assert secondary_check["status"] == "UNSUPPORTED"
-    assert value["document"]["policy"] == "investigation-reader-v9"
+    assert value["document"]["policy"] == "investigation-reader-v10"
     assert not detector_check["finding_ids"]
+    assert not value["document"]["reading"]["observations"]
+    assert "Coverage is limited" in value["document"]["reading"]["scope"]
     assert receipt["access_token"] not in response.text
     before = response.content
     with app.state.database.transaction() as db:
@@ -321,3 +323,44 @@ def test_brief_pdf_renders_coverage_exhibit_in_isolated_child_process(client, ap
     )
     reader = PdfReader(io.BytesIO(completed.stdout))
     assert "75%" in " ".join(p.extract_text() for p in reader.pages)
+
+
+def test_visual_signed_record_separates_trust_claim_and_counterevidence():
+    from pathlib import Path
+
+    from services.api.app.interpretation import review
+    from services.api.app.source_types import PREFIXES
+    from services.api.app.verdict import verdict
+
+    archive = Path("docs/implementation_reports/sample-consumer-report/report.json")
+    snapshot = json.loads(archive.read_bytes())
+    snapshot.update(schema_version="report-v14", reader_policy="investigation-reader-v10")
+    analysis = snapshot["analysis"]
+    findings = analysis["findings"]
+    record = next(f["value"] for f in findings if f["claim_type"] == "PROVENANCE_PRESENCE")
+
+    def project():
+        analysis["assessment"]["verdict"] = verdict(findings, analysis["status"]).model_dump()
+        snapshot["review"] = review(findings, analysis["stages"])
+        return build_document(snapshot)
+
+    original = project()
+    signed, = original.reading.observations
+    assert signed.direction == "support"
+    assert signed.steps[0].value == analysis["original_sha256"][:12]
+    assert signed.steps[2].value == "Not trusted under policy"
+    assert signed.steps[3].value == "AI creation"
+    record["assertions"] = [{"actions": [
+        {"action": "c2pa.created", "digitalSourceType": PREFIXES[0] + "digitalCapture"},
+    ]}]
+    assert not project().reading.observations
+    record["trust"] = "TRUSTED_UNDER_POLICY"
+    trusted = project()
+    assert "camera capture" in trusted.explanation.lower()
+    capture, = trusted.reading.observations
+    assert capture.direction == "challenge"
+    assert capture.steps[-1].value == "Camera capture"
+    record["assertions"][0]["actions"].append(
+        {"action": "c2pa.created", "digitalSourceType": PREFIXES[0] + "trainedAlgorithmicMedia"}
+    )
+    assert {item.direction for item in project().reading.observations} == {"support", "challenge"}

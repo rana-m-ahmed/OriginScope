@@ -109,6 +109,10 @@ def build_document(snapshot):
 
     analysis = snapshot["analysis"]
     policy = snapshot.get("reader_policy", "investigation-reader-v1")
+    visual = policy == "investigation-reader-v10"
+    if visual:
+        # Reuse the frozen v9 measurement and technical appendix catalog.
+        policy = "investigation-reader-v9"
     revised = policy in (
         "investigation-reader-v2", "investigation-reader-v3", "investigation-reader-v4",
         "investigation-reader-v5", "investigation-reader-v6", "investigation-reader-v7",
@@ -119,7 +123,7 @@ def build_document(snapshot):
     review = snapshot["review"]
     validate_links(
         analysis, review, require_references=True,
-        require_finding_identity=snapshot.get("schema_version") in ("report-v10", "report-v11", "report-v12", "report-v13"),
+        require_finding_identity=snapshot.get("schema_version") in ("report-v10", "report-v11", "report-v12", "report-v13", "report-v14"),
     )
     findings = analysis["findings"]
     by_claim = {f["claim_type"]: f for f in findings}
@@ -619,6 +623,14 @@ def build_document(snapshot):
             "deep_requested": any(s["name"] == "stability" for s in analysis["stages"]),
         }
     )
+    if visual:
+        from .origin_reading import build_reading
+
+        document.policy = "investigation-reader-v10"
+        document.reading = build_reading(document, analysis, decision)
+        document.decision_policy = document.decision_policy.replace(
+            "unchanged OwensLab commfor-224)", "unchanged OwensLab commfor-224 classifier)"
+        )
     validate_document(document, analysis)
     return document
 
@@ -632,7 +644,7 @@ def validate_document(document, analysis):
     for check in document.checks:
         if not set(check.finding_ids) <= ids or not set(check.reference_ids) <= refs:
             raise ValueError("UNRESOLVED_READER_CHECK")
-    if document.policy in ("investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9") and len(document.checks) != len(analysis["stages"]):
+    if document.policy in ("investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9", "investigation-reader-v10") and len(document.checks) != len(analysis["stages"]):
         raise ValueError("INCOMPLETE_READER_CHECKS")
     if any(check.status == "COMPLETED" and not check.finding_ids for check in document.checks):
         raise ValueError("COMPLETED_READER_CHECK_WITHOUT_FINDING")
@@ -644,7 +656,7 @@ def validate_document(document, analysis):
         allowed = (
             ("AI_GENERATION_DECLARED", "AI_EDITING_DECLARED", "AI_GENERATION_LIKELY")
             if document.policy
-            in ("investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9")
+            in ("investigation-reader-v6", "investigation-reader-v7", "investigation-reader-v8", "investigation-reader-v9", "investigation-reader-v10")
             else ("AI_GENERATION_DECLARED", "AI_EDITING_DECLARED")
         )
         if decision["code"] not in allowed:
