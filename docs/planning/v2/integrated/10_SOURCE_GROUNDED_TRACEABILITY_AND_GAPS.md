@@ -120,3 +120,17 @@ Current ReaderEvidence has no explicit support/contradiction stance. Add a typed
 - [ ] Inspect all method payload schemas before visualizing them.
 - [ ] Confirm session/capability expiry and lock recovery.
 - [ ] Publish exact receipts; distinguish current results from historical reports.
+
+
+
+## 9. Latest report-version source confirmation
+
+A further source pass of `services/api/app/reports.py`, `report_document.py`, `contracts.py`, `visual_report.py`, `report-brief.tsx` and `brief.py` confirms:
+- Current generated snapshot schema is `report-v13`.
+- Current selected reader policy is `investigation-reader-v9`.
+- `ReaderDocument.policy` currently allows v1–v9 only.
+- The current presentation mapping already assigns report-v10 to `fieldbook` and report-v11/v12/v13 to `brief`.
+- The current user-facing HTML brief is `ReportBrief`; the corresponding PDF is `services/worker/reporting/brief.py`.
+- Current PDF theme registry maps reader-v5 to `tokens-v4.json` and reader-v6 through reader-v9 to `tokens-v5.json`.
+
+Therefore the next additive implementation target is **snapshot schema `report-v14` + reader policy `investigation-reader-v10` + new frozen report theme `tokens-v6.json`**. Map report-v14 to the existing brief presentation. Extend the existing brief HTML/PDF renderers; do not introduce an unrelated report renderer. Keep report-v10's existing fieldbook mapping intact.
