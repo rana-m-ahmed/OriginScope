@@ -148,3 +148,9 @@ Keep imperative Three.js 0.187.0 for one optional desktop-only scene. The curren
 - dispose all textures, geometry, materials, render targets and ImageBitmap resources;
 - test context-loss fallback, low GPU, WebGL unavailable and tab visibility;
 - stay out of workbench and report.
+
+
+
+### Documentation drift finding
+
+The root README still claims deep-green/warm-paper/copper branding. The current source token file and the design-system document both define cool-neutral/blue/teal Optical Editorial Lab. The root README is stale; do not use it as the palette source. Correct it during a separately approved non-planning documentation task, not in this planning-only change.
