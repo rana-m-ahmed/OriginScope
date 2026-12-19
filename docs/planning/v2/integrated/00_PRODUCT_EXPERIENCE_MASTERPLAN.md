@@ -199,3 +199,13 @@ Refine the existing Optical Editorial Lab identity. Do not introduce a second wa
 7. Finish accessibility, responsive, performance, security and comprehension gates.
 
 Landing spectacle is important, but it must not precede functional and report integrity work.
+
+
+
+
+### Canonical second-pass addenda
+
+- [10 — Source-grounded traceability and gaps](10_SOURCE_GROUNDED_TRACEABILITY_AND_GAPS.md): exact source/API mapping, PR/CI evidence, ownership and W0 blockers.
+- [11 — Visual storyboard and asset adaptation catalogue](11_VISUAL_STORYBOARD_AND_ASSET_ADAPTATION_CATALOGUE.md): buildable landing sequence, interaction states, reusable source patterns and asset licensing.
+
+The README currently describes a deep-green/warm-paper/copper interface, while current `theme.css` and `docs/ui-ux-redesign/02-design-system.md` define cool-neutral/blue/teal Optical Editorial Lab. Treat the source tokens and design-system document as current; README wording is stale and should be corrected in a separately approved documentation-maintenance task.
