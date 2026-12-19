@@ -1,196 +1,200 @@
 # OriginScope — Functional Dependency Roadmap
 
-**Baseline:** 2026-12-19. This is the recommended implementation sequence for a separate execution agent. It is not authorization to modify the repository outside approved packages.
+**Audit baseline:** \`main\` at \`c905fedaaf39a684293e713b5caa4e6c82577bb9\`.  
+**Purpose:** implementation order for a separate execution session. Planning only; no code change is authorized by this roadmap.
 
-## 1. Critical path
+## 1. Recommended sequence
 
-```text
-G0 Baseline + test truth
- ├── G0.5 CF/FVT-639 identity design and migration
- ├── G1 Evidence lifecycle
- ├── G6 API/database/contract baseline
- └── G10 Security threat model
-        ↓
-G2 Analysis/worker reliability
-        ↓
-G3 Forensic qualification ── G4 Detector qualification
-        ↓                       ↓
-             G5 Interpretation/verdict
-                       ↓
-G7 Workspace/case hardening
-G8 Benchmark reproducibility
-G9 Report/export integrity
-G11 Performance/operations
-                       ↓
-G12 Integrated regression + independent acceptance
-```
-
-G1, G6 and G10 can begin in parallel after G0. G0.5 can run in parallel with G1/G6 at the design/inventory stage, but code migration must be coordinated with frozen contracts and report compatibility. G2 depends on G0 and should precede major changes to forensics, models, benchmarks and report workers. G5 depends on qualified evidence/method semantics. G9 depends on G5 and identity decisions. G12 depends on all adopted packages.
-
-## 2. Package roadmap
-
-| Order | Group | Goal | Depends on | Parallelism | Approval gate |
+| Order | Package | Goal | Depends on | Parallelism / constraints | Exit gate |
 |---:|---|---|---|---|---|
-| 0 | G0 | Reproduce current baseline; reconcile receipts and test coverage | None | None | Baseline report approved |
-| 1 | G0.5 design | Decide canonical CF/FVT-639 IDs, provenance schema and alias rules | G0 | With G1/G6 audit | Identity ADR approved before code |
-| 2 | G1 | Evidence custody, crash consistency, retention/deletion and intake abuse | G0 | With G6/G10 | Custody/security tests pass |
-| 3 | G6 | API contracts, migration matrix, endpoint invariants | G0 | With G1 | Contract/migration gate |
-| 4 | G10 threat model | Define local/private threat boundary, outstanding OS isolation, quotas, backups | G0 | With G1/G6 | Threat model approved |
-| 5 | G0.5 implementation | Add canonical aliases and new-record identity without changing weights/behavior | G0.5 design, G6 | Limited parallelism | Old/new compatibility and parity |
-| 6 | G2 | Analysis/report/benchmark worker state machines, leases, fairness and recovery | G0, G1, G6 | Separate tests can parallelize | Crash-injection and fencing gate |
-| 7 | G3 | Method inventory, recipe validation, resource and scientific scope | G0, G1, G2 | Per-method audits can parallelize | Method qualification matrix approved |
-| 8 | G4 | CF/FVT runtime integration, identity, independent detector evaluation | G0.5, G2, G3 | Independent dataset curation can parallelize | Scientific approval; no unapproved cutoff |
-| 9 | G5 | Interpretation, evidence groups, verdict and policy compatibility | G3, G4, G6 | None for semantic changes | Finding-linked policy tests |
-| 10 | G7 | Owner/session/case/temporary workspace authorization and retention | G1, G6, G10 | With G8/G9 tests | Cross-owner denial matrix |
-| 11 | G8 | Dataset QA, frozen benchmark specs, row replay and metrics | G0.5, G2, G4, G6 | With G7/G9 | Reproducibility gate |
-| 12 | G9 | Report snapshot, requested checks, model identity, historical projection and exports | G0.5, G2, G5, G6 | With G7/G8 | Snapshot/export compatibility gate |
-| 13 | G10 implementation | OS-level parser/renderer controls, quotas, backup/WAL lifecycle, security tests | G1, G7, G9, threat model | Selected controls parallel | Independent security approval |
-| 14 | G11 | Representative performance/operations baseline and measured optimization | G1–G10 adopted changes | Instrumentation parallel | Baseline and regression proof |
-| 15 | G12 | Integrated full regression, acceptance, docs and release decision | All adopted packages | None for final signoff | Independent approval |
+| 0 | G0 — Baseline | Reproduce current state and reconcile source, tests and receipts | None | Single owner; freeze exact SHA | BASE-0 |
+| 1 | G0.5 — Identity architecture and ADR | Define CF/FVT-639 dimensions, aliases and four-axis qualification | G0 | Design may run with G1/G6 audits; no code until ADR | ID-1 design |
+| 2 | G1 — Evidence integrity | Custody, crash consistency, event coverage and retention semantics | G0 | Can parallel with G6 and early security design; avoid schema edits conflict | CUST-1 |
+| 3 | G6 — API/database/contracts | Contract semantics, migrations and generated TS baseline | G0 | Shared \`contracts.py\` and generated artifacts require one owner | API-1 |
+| 4 | G1.5 — Investigation lifecycle | Formal state machines, Quick/Deep revisions, assessment/report eligibility, cancellation and UI projection | G1 + G6 design; G0.5 identity contract | Must precede worker redesign and broad frontend state changes | INV-1 |
+| 5 | G2 — Worker reliability | Retry taxonomy, fencing, process cleanup, queue fairness and restart | G1.5 + G6; G1 custody events | One worker-state ADR across analysis/report/benchmark jobs | RETRY-1 / WRK-1 |
+| 6 | G0.5 implementation — Canonical detector migration | Dual-read/single-write CF/FVT-639 IDs and registry projections | G0.5 ADR + G1.5/G6 contracts + historical fixtures | Do not parallelize with report/model registry contract changes | ID-1 / ID-2 |
+| 7 | G3 — Forensic qualification | Method inventory, reference tests, sensitivity and permitted claims | G0/G1; G2 stable execution | Method science review can parallel with G4 data protocol; no new methods without ADR | METHOD-1 |
+| 8 | G4 — Detector qualification | Asset/parity/science/operational matrix and independent evaluation | G0.5 implementation + G2 + dataset governance | CF/FVT evaluations may parallel if dataset split governance common | MODEL-1 / SCI-1 |
+| 9 | G5 — Interpretation and verdict | Finding groups, C2PA trust policy, versioned verdict and history | G1.5 + G3 + G4 + G6 | Semantic policy and report projection must share reviewer | C2PA-1 / POL-1 |
+| 10 | G7 — Private workspace | Owner/session/case/dataset/report authorization and retention | G1 + G6 + G1.5 + early security | Can parallel with G8 after API contracts frozen | AUTH-1 |
+| 11 | G8 — Benchmark reliability | Dataset rights/lineage, frozen specs, replay and row fencing | G2 + G4 + G6 + G7 grants | Data governance before locked evaluation | DATA-1/2 / BEN-1 |
+| 12 | G9 — Report/export correctness | Snapshot consistency, failed/partial/cancelled report semantics, history and renderer | G1.5 + G2 + G5 + G6 + identity migration | Report schema/reader policy must not conflict with verdict/model identity changes | RPT-1 |
+| 13 | G10 — Integrated security qualification | OS isolation, process-tree control, quotas, backup/WAL and adversarial tests | G1/G2/G7/G9 + early security controls | Final independent security review; public profile separate | SEC-1..3 / PROC-1 |
+| 14 | G11 — Performance and operations | Telemetry, restore, workload baseline, capacity and measured optimization | Stable G1–G10 behavior | Instrumentation may start earlier; optimization after baseline | OPS-1 / OBS-1 / PERF-1 |
+| 15 | G12 — Independent system acceptance | Full matrix, known limitations, selected release profile | All selected-profile packages | No broad parallel feature development during signoff | FINAL |
 
-## 3. Implementation group briefs
+This honors the requested structure while moving G1.5 before G2 and canonical detector code migration after the API/lifecycle contract. Early security controls begin with G1/G6/G7/G2; G10 is final integrated security qualification, not the first time security is considered.
 
-### G0 — Repository baseline
+## 2. Critical path
 
-**Artifacts:** dated baseline report, exact commit SHA, test-to-behavior map, environment/asset inventory, migration status, CI status.  
-**Files:** README/AGENTS and implementation receipts for reconciliation; test suites and CI workflow for inspection.  
-**Exit:** all existing checks rerun or explicitly marked unavailable; no guessed status.
+\`\`\`text
+G0
+ ↓
+G0.5 identity ADR ───────────────┐
+ ↓                              │
+G1 + G6 + early security        │
+ ↓                              │
+G1.5 investigation lifecycle ←─┘
+ ↓
+G2 worker retry/fencing/process model
+ ↓
+G0.5 canonical ID implementation
+ ↓
+G3 forensic method qualification ──┐
+ ↓                                  ├──> G5 interpretation / C2PA policy
+G4 detector qualification ─────────┘              ↓
+                         G7 private workspace     G9 reports
+                         G8 benchmark governance ──┘
+                                   ↓
+                         G10 integrated security
+                                   ↓
+                         G11 operations/performance
+                                   ↓
+                         G12 independent acceptance
+\`\`\`
 
-### G0.5 — Detector identity migration
+### Why this order
+- G0 prevents planning against stale receipts.
+- G0.5 design comes early because model identity affects analysis config, benchmark specs, report snapshots and model cards.
+- G1/G6 are foundational; G1.5 cannot define domain semantics without evidence and contract realities.
+- G1.5 precedes G2 because cancellation, retry, reanalysis and report eligibility define what the worker must preserve.
+- Canonical detector writes follow identity ADR and stable contract semantics, not before.
+- G3/G4 establish what observations mean before G5 can change verdict semantics.
+- G7/G8/G9 can proceed after shared API/state contracts freeze, but report semantics depend on G5 and G0.5.
+- G10 final security qualification requires the actual process, report and workspace behavior.
+- G11 performance targets follow stable functionality and representative measurement.
 
-**Artifacts:** identity ADR, occurrence inventory, compatibility matrix, canonical registry contract, migration script/plan, before/after manifest and inference parity receipt.  
-**Files:** `services/api/app/analysis.py`, `model_registry.py`, `contracts.py`, `services/worker/inference/`, both manifests only if metadata fields require a safe additive update, benchmark worker/specs, report projections, frontend model labels, tests and docs.  
-**Exit:** canonical CF/FVT-639 new records; historical records retain old identity; no changed checkpoint/processor/adapter hash or inference output.  
-**Rollback:** revert alias writer while retaining read aliases; never rewrite immutable snapshots.
+## 3. Safe parallel work
 
-### G1 — Evidence lifecycle
+After G0:
+- G1 evidence/custody audit, G6 API/migration audit and early security threat-model update.
+- G0.5 identity occurrence inventory and ADR research can run with these audits.
+- Scientific protocol and dataset rights/curation planning can run while G2 is implemented, but cannot produce a qualification claim until G4.
+- Test authors can create isolated fixture corpora and traceability harnesses in parallel, provided they do not edit shared contracts.
+- Telemetry requirements and backup/restore runbook design can begin early; implementation waits for stable event/state semantics.
 
-**Artifacts:** custody invariant map, crash-point matrix, adversarial intake corpus, refcount/retention invariants, deletion/backup semantics.  
-**Files:** `evidence.py`, imaging subprocess, migrations only if required, evidence tests and security audit.  
-**Exit:** hashes stable; crash reconciliation and authorization verified.  
-**Rollback:** additive behavior only; retain old storage layout until verified migration complete.
+After G1.5/G2:
+- G3 method qualification and G4 detector evaluation can run in parallel with separate fixture/data owners.
+- G7 authorization tests and G8 dataset governance can run in parallel after contracts are frozen.
+- G9 report snapshot tests can be authored in parallel, but report schema changes must coordinate with identity and verdict policy changes.
+
+## 4. Shared-file conflicts and coordination rules
+
+| Shared resource | Potential collision | Rule |
+|---|---|---|
+| \`services/api/app/contracts.py\` + generated OpenAPI/TS | Identity fields, assessment/report states and error enums | One contract owner per PR; regenerate once; no parallel edits |
+| \`services/api/app/analysis.py\` | model registry, config snapshot, Quick/Deep and identity semantics | G1.5 domain ADR first; G0.5 migration after contract freeze |
+| \`services/worker/pipeline.py\` | retry taxonomy, cancellation, queue fairness and state finalization | One worker state-machine owner; no split PRs that assume different transitions |
+| \`services/worker/processes.py\` + resident adapters | process-tree handling and error-code mapping | Cross-platform process ADR; tests before implementation |
+| \`services/api/app/evidence.py\` + migrations | custody events, retention, quota and storage | G1 event schema reviewed before any migration; preserve object/refcount behavior |
+| \`services/api/app/forensic_policy.py\` + \`provenance.py\` | C2PA policy schema and SDK normalization | G5 policy owner; new policy ID for semantic changes |
+| \`model_registry.py\` + \`ml/*.json\` | four-axis qualification and canonical identity | No manifest/hash edits as a side effect of renaming |
+| \`reports.py\` + report document/reader modules | incomplete state, model IDs and historical policy | Immutable snapshot compatibility suite must pass before schema change |
+| migrations 001–010 | evidence, audit, investigation and job-state fields | Additive migration only after backup/restore test; sequential PRs |
+| benchmark specs/metrics | dataset lineage, canonical IDs, retry and model state | Freeze spec schema and replay fixtures before migration |
+
+## 5. Package handoff and required artifacts
+
+### G0 — Baseline
+- Exact commit, clean/dirty state, environment, dependency and model asset hashes.
+- Full backend/ruff/OpenAPI/contracts/typecheck/build/E2E receipts or explicit skip reasons.
+- Fresh and supported-upgrade migration matrix.
+- Reconciliation of readiness/feature matrix and dated historical receipts.
+- Test-to-behavior inventory.
+
+### G0.5 — Identity ADR
+- Canonical product ID proposal (\`cf\`, \`fvt-639\`), product display names.
+- Upstream/checkpoint/backbone/adapter/head/preprocessing/version fields.
+- Four qualification axes and transitions.
+- Alias map for \`soko-786\`, \`commfor-224\`, \`dinov3l-lora\`.
+- Historical compatibility and rollback plan.
+
+### G1 — Evidence/custody
+- Existing custody feature inventory; event coverage matrix.
+- Crash injection and refcount/retention invariants.
+- Proposed event envelope, threat boundary and independent export verifier.
+- Logical deletion/WAL/backup semantics.
+
+### G6 — API/database
+- Endpoint/state/error matrix.
+- Contract source and generated artifact diff.
+- Migration fresh/upgrade/concurrent/interrupted matrix.
+- Explicit evidence/analysis/report state schema semantics.
+
+### G1.5 — Investigation lifecycle
+- Domain glossary and state diagrams.
+- Quick/Deep/reanalysis/idempotency semantics.
+- Assessment vs run status vs report state mapping.
+- Cancellation linearization and retry boundaries.
+- Report eligibility and FAILED/CANCELLED report wording.
+- Frontend API-to-state projection and historical retrieval/deletion behavior.
+- No new aggregate/table unless ADR demonstrates need.
 
 ### G2 — Worker reliability
+- Shared failure taxonomy and retry table.
+- State transitions and fencing matrix for analysis/report/benchmark.
+- Process tree containment plan and platform support matrix.
+- Mixed queue starvation/restart and resource exhaustion tests.
 
-**Artifacts:** analysis/report/benchmark state diagrams, transition table, fencing matrix, fault-injection receipt, queue fairness results.  
-**Files:** `pipeline.py`, `processes.py`, inference child lifecycle, `reporting/jobs.py`, `benchmarks/jobs.py`, DB migrations only if state metadata is demonstrably missing.  
-**Exit:** stale worker writes rejected; interrupted eligible work resumes or ends deterministically; no loss of independent completed stages.
+### G0.5 implementation
+- Compatibility alias reader and canonical new writer.
+- Manifest/artifact hash and inference parity receipt.
+- Old report/benchmark replay.
+- No changed model behavior.
 
-### G3 — Forensic methods
+### G3/G4 — Science and models
+- Method qualification sheets and independent reference fixtures.
+- Rights-cleared dataset protocol, leakage audit, locked split.
+- Model four-axis qualification evidence.
+- Scoped-use decision; no blanket “AI detector accuracy” statement.
 
-**Artifacts:** method/recipe catalog, qualification status, input assumptions, resource budget, reference fixture pack and sensitivity report.  
-**Files:** `services/worker/forensics/`, `engine_cpu.py`, forensic policy, interpretation blind spots and tests.  
-**Exit:** each exposed method's claims are limited to what its validation supports. Research candidates remain gated.
+### G5 — Interpretation/C2PA
+- Trust policy version ADR and C2PA validation state table.
+- Historical trust decision replay.
+- Claim/finding/reference consistency tests.
 
-### G4 — Detector system
+### G7/G8/G9
+- Owner isolation and retention matrix.
+- Dataset lineage/rights manifest and benchmark replay.
+- Immutable report snapshot and artifact verification, including failed/cancelled analysis semantics.
 
-**Artifacts:** identity-parity receipt, model qualification matrix, independent evaluation protocol/results, threshold decision memo, resource profile.  
-**Files:** `model_registry.py`, `analysis.py`, `inference/`, `ml/*.json`, benchmark specs/workers, verdict policy only after approval, tests.  
-**Exit:** both detector assets independently identified and safely invoked; no unqualified cutoff or probability claim. FVT-639 label does not imply qualification.
+### G10/G11/G12
+- OS isolation/adversarial report, backup restore and WAL lifecycle.
+- Operational telemetry, representative performance baseline and runbook.
+- Independent acceptance checklist and release profile decision.
 
-### G5 — Interpretation and verdict
+## 6. Release-profile sequencing
 
-**Artifacts:** evidence claim taxonomy, conflict table, policy version ADR, historical fixtures and independent review.  
-**Files:** `interpretation.py`, `source_types.py`, `references.py`, `verdict.py`, `origin_summary.py`, report validators and tests.  
-**Exit:** all claims finding-linked; correlated channels not double-counted; policy history immutable.
+### Profile 1 — Local private demo
+Minimum: fresh local baseline, evidence/capability integrity, existing bounded queue, honest model/method status, private session safety, immutable exports, local-only warning, no public exposure. Preserve READY_PRIVATE_DEMO only if G0 confirms current state.
 
-### G6 — API/database/contracts
+### Profile 2 — Qualified private investigation platform
+Additional: G1.5 domain consistency, complete custody event coverage, scoped method/model scientific qualification, versioned C2PA trust, process containment, tested backup/restore/WAL, owner authorization, report comprehension and operational telemetry.
 
-**Artifacts:** endpoint matrix, migration matrix, contract generation receipt, DB integrity report.  
-**Files:** `main.py`, `contracts.py`, `database.py`, `migrations/`, `packages/contracts/`, web API clients and tests.  
-**Exit:** no DTO drift; fresh/upgrade/concurrent startup paths pass.
+### Profile 3 — Public/hosted deployment
+Additional: hosted identity/tenant isolation, quotas/rate limits, OS-level parser/model/renderer isolation, TLS/proxy/CSP, abuse response, backup/restore/purge, multi-host storage/queue design, independent security assessment, load/capacity targets and legal/privacy review. Not a continuation implied by local demo approval.
 
-### G7 — Private workspace
+## 7. Rollback and migration principles
 
-**Artifacts:** authorization matrix, session lifecycle matrix, retention/revocation tests and privacy review.  
-**Files:** `sessions.py`, `owners.py`, `cases.py`, `case_routes.py`, workspace contracts, frontend session/workspace components and tests.  
-**Exit:** no cross-owner access; private capabilities remain memory-only; local-only deployment claims stay accurate.
+- Branch from the exact approved baseline and record SHA in every PR.
+- Prefer additive schema and dual-read/single-write migration.
+- Back up SQLite and prove restore before migration.
+- Never rewrite analysis/report snapshots, historical verdicts or model identity.
+- Keep old aliases/readers until the supported history window is explicitly closed.
+- Do not run old/new worker binaries concurrently against an incompatible schema.
+- If a migration is not safely reversible, document forward repair and restore procedure.
+- Every PR states files changed, issue IDs, test IDs, output/hash parity, non-changes, risks and rollback.
 
-### G8 — Benchmark Lab
+## 8. First implementation package — exact handoff
 
-**Artifacts:** dataset admission rules, leakage/rights limitations, frozen spec schema, replay oracle and metric parity receipt.  
-**Files:** `benchmark_contracts.py`, `benchmark_preflight.py`, `benchmarks.py`, `services/worker/benchmarks/`, recompute script and tests.  
-**Exit:** deterministic development evaluation and replay; no independent accuracy claims from convenience data.
+**Start G0 only.** The first execution task is to produce a repository-grounded baseline report at the current main SHA:
+1. Reconfirm main head and working tree.
+2. Run the documented local backend, lint, OpenAPI, contract, typecheck, production build and browser E2E commands where environment permits.
+3. Separate model-disabled and real-model runs.
+4. Inspect existing tests' assertions and map them to the 34 issues.
+5. Reconcile readiness receipts and feature matrix with current code and CI.
+6. Report blockers and discrepancies; do not change application code.
+7. Submit G0 evidence for review before starting G0.5 ADR or implementation.
 
-### G9 — Reports
-
-**Artifacts:** report invariants, historical compatibility matrix, export manifest/hash receipt and renderer failure matrix.  
-**Files:** `reports.py`, `report_document.py`, `report_findings.py`, `report_validation.py`, `services/worker/reporting/`, report frontend access/client components and tests.  
-**Exit:** immutable snapshots, complete check states, valid references, historical reproducibility and checksum-verified artifacts.
-
-### G10 — Security and privacy
-
-**Artifacts:** updated threat model, OS isolation evidence, quotas/rate-limit test report, backup/restore and WAL lifecycle procedure, independent security signoff.  
-**Files:** upload/API boundaries, image parser and report renderer process wrappers, session/configuration, operational scripts/docs and adversarial tests.  
-**Exit:** all local release gates addressed; public release still requires separate hosted identity/deployment qualification.
-
-### G11 — Performance and operations
-
-**Artifacts:** representative workload definition, baseline dashboard/receipt, bottleneck analysis, optimization parity report and runbook.  
-**Files:** worker/forensics/inference/reporting hot paths, DB indexes only if measured, operational scripts/docs.  
-**Exit:** quantified improvement without semantic changes; no arbitrary concurrency/cache changes.
-
-### G12 — Integrated qualification
-
-**Artifacts:** complete QA receipt, test scenario matrix, independent review, known-limitations register, release decision.  
-**Files:** no broad feature work; only evidence-backed fixes and docs.  
-**Exit:** zero P0/P1 issues; approved P2 exceptions; every acceptance criterion demonstrated.
-
-## 4. Critical path and parallel work
-
-**Critical path:** G0 → G0.5 identity decision → G2 reliability → G3/G4 qualification → G5 policy → G9 report compatibility → G10 security → G12.
-
-**Safe parallel work after G0:**
-- G1 evidence audit, G6 contract/migration audit and G10 threat-model update.
-- Dataset curation/legal-rights review can run alongside G2 but cannot use results to claim qualification until G4 approval.
-- G7 authorization tests and G8 benchmark fixture design can proceed after their API/worker interfaces are frozen.
-- Report renderer threat modeling can run with G9 invariant tests, but code changes must coordinate with G2 worker state.
-
-**Do not parallelize:**
-- Competing changes to `contracts.py`/generated contracts.
-- Detector ID migration and report projection changes without a shared ADR.
-- Worker lease schema changes across analysis/report/benchmark jobs without one compatibility plan.
-- Verdict policy changes while report historical fixtures are being re-baselined.
-
-## 5. Required artifacts per PR
-
-Every implementation PR must include:
-1. Issue IDs addressed and exact current behavior.
-2. Files/functions changed and why.
-3. Explicit non-changes (especially original bytes, model weights, historical snapshots and thresholds).
-4. Migration/compatibility impact.
-5. Unit/integration/E2E tests and negative cases.
-6. Raw test output and environment.
-7. Before/after hashes where identity or evidence is involved.
-8. Rollback steps.
-9. Updated implementation receipt/feature matrix only after verification.
-10. Independent reviewer approval for P0/P1 and scientific/security changes.
-
-## 6. Rollback principles
-
-- Prefer additive schema changes and dual-read/single-write migrations.
-- Back up and restore-test SQLite before data migrations.
-- Preserve old detector aliases and report readers through a compatibility window.
-- Never delete historical model identities, verdict policies or report projection code until retention requirements and replay are satisfied.
-- Do not force-push or rewrite immutable artifacts.
-- If a migration cannot be safely reversed, provide forward repair and tested backup restore before deployment.
-
-## 7. Completion gates
-
-| Gate | Must be true |
-|---|---|
-| Baseline | Reproducible environment, tests and exact main commit recorded |
-| Evidence | Custody, authorization, refcounts, cleanup and crash tests pass |
-| Identity | CF/FVT-639 canonical new IDs; legacy history intact; weights/recipes unchanged |
-| Reliability | Analysis/report/benchmark leases and recovery proven |
-| Science | Methods and models have honest qualification status; independent evaluation approved where claimed |
-| Domain | Verdicts and interpretations are scoped, versioned and finding-linked |
-| Contracts | OpenAPI/TS generated and migration matrix passes |
-| Privacy | Session/case isolation, deletion semantics and backup policy proven |
-| Exports | Snapshot, PDF/JSON/ZIP and hashes verify |
-| Operations | Resource/performance baseline and runbooks approved |
-| Final | Independent QA signs all P0/P1 closure and remaining limitations |
-
-## 8. Execution-agent handoff
-
-Start with G0 and produce the baseline report before changing code. Submit the G0.5 identity ADR for reviewer approval before implementing any detector rename. Do not interpret this roadmap as approval to add PRNU, CFA, a new queue, a new database, hosted identity, Docker or public deployment. Those require separate evidence-based decisions.
+**Do not start with renaming detectors, changing schemas, adding methods, replacing the queue or redesigning the UI.**
