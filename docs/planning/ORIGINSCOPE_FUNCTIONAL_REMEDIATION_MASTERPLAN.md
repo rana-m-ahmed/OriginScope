@@ -1,11 +1,11 @@
 # OriginScope — Functional Remediation & Engineering Masterplan
 
-**Audit baseline:** \`main\` at \`c905fedaaf39a684293e713b5caa4e6c82577bb9\`  
+**Audit baseline:** `main` at `c905fedaaf39a684293e713b5caa4e6c82577bb9`  
 **Audit date:** 2026-12-19  
 **Scope:** Functional architecture, investigation lifecycle, evidence custody, scientific validity, model identity, reliability, trust policy, API/frontend consistency, security and operations.  
 **Status:** Planning only. No application source, model manifest, database schema, weights, dependency, workflow or runtime configuration was modified. No tests were executed in this audit.
 
-> The repository head was read from \`refs/heads/main\` and exactly matches the user-supplied SHA. All source findings below are anchored to that commit. Recheck the head before implementation.
+> The repository head was read from `refs/heads/main` and exactly matches the user-supplied SHA. All source findings below are anchored to that commit. Recheck the head before implementation.
 
 ## 1. Executive decision
 
@@ -21,20 +21,20 @@ No status is upgraded by this plan. No test result is claimed for the current au
 
 ### 1.2 Source-confirmed architecture facts
 
-- \`services/api/app/analysis.py\` creates a new immutable analysis configuration snapshot, stores its hash, stage rows and durable job intent in one DB transaction. Quick and Deep create different stage/config sets.
-- Analysis states are \`QUEUED\`, \`RUNNING\`, \`COMPLETED\`, \`PARTIAL\`, \`FAILED\`, \`CANCELLED\`; stage states include \`QUEUED\`, \`RUNNING\`, \`COMPLETED\`, \`UNSUPPORTED\`, \`NOT_APPLICABLE\`, \`ERROR\`, \`CANCELLED\`.
-- \`Worker.execute\` finalizes as COMPLETED only when every stage is COMPLETED or NOT_APPLICABLE; PARTIAL when at least one stage completed; otherwise FAILED. A detector being unsupported or failing does not erase successful independent observations.
-- \`Assessment.status\` is currently the literal \`INSUFFICIENT_EVIDENCE\`; it is an evidence sufficiency label, not the job lifecycle status.
-- \`POST /v1/analyses/{id}/cancel\` sets \`cancel_requested\`; queued work is cancelled immediately, running work observes cancellation at worker checkpoints.
-- \`create_report\` rejects only QUEUED/RUNNING analyses, validates finding/reference links, and can therefore admit terminal PARTIAL or FAILED analyses. This is safe only if report language clearly shows empty/failed/incomplete coverage and never suggests a successful forensic examination.
+- `services/api/app/analysis.py` creates a new immutable analysis configuration snapshot, stores its hash, stage rows and durable job intent in one DB transaction. Quick and Deep create different stage/config sets.
+- Analysis states are `QUEUED`, `RUNNING`, `COMPLETED`, `PARTIAL`, `FAILED`, `CANCELLED`; stage states include `QUEUED`, `RUNNING`, `COMPLETED`, `UNSUPPORTED`, `NOT_APPLICABLE`, `ERROR`, `CANCELLED`.
+- `Worker.execute` finalizes as COMPLETED only when every stage is COMPLETED or NOT_APPLICABLE; PARTIAL when at least one stage completed; otherwise FAILED. A detector being unsupported or failing does not erase successful independent observations.
+- `Assessment.status` is currently the literal `INSUFFICIENT_EVIDENCE`; it is an evidence sufficiency label, not the job lifecycle status.
+- `POST /v1/analyses/{id}/cancel` sets `cancel_requested`; queued work is cancelled immediately, running work observes cancellation at worker checkpoints.
+- `create_report` rejects only QUEUED/RUNNING analyses, validates finding/reference links, and can therefore admit terminal PARTIAL or FAILED analyses. This is safe only if report language clearly shows empty/failed/incomplete coverage and never suggests a successful forensic examination.
 - Report jobs use QUEUED/RUNNING/READY/ERROR, leases and bounded attempts. Rendering is read-only from a frozen snapshot. There is no report-cancel endpoint in the inspected route set.
 - Evidence authorization is capability-based with owner grants; evidence rows have expiry/retention fields and cascade to analyses/reports. Evidence lifecycle is derived from timestamps, grants and row existence, not a first-class evidence-state enum.
-- The current \`audit_events\` schema is only \`id, object_id, action, at\`. Observed writes include evidence accepted/deleted and analysis queued/finalized. Case events are a separate event stream. This is not a complete actor/configuration/authorization/tool-provenance custody ledger.
-- \`model_registry.py\` calls a model \`QUALIFIED_LOCAL_ASSET\` when a qualification receipt, manifest hash, adapter hash, required local files and parity tolerance pass. That is asset/runtime parity admission, not scientific validation.
-- \`forensic_policy.snapshot\` freezes ExifTool and C2PA SDK/adapter/trust-anchor identities, policy ID and settings with an analysis. C2PA remote manifest and OCSP fetch are disabled in the current local profile.
-- \`services/worker/processes.py\` uses bounded subprocess execution and kills the direct child on timeout/output overflow; its own docstring says this is not a complete OS sandbox. The resident model runtime has a separate bounded JSON channel.
-- \`evidence.py\` streams raw request bytes with byte/time limits, fsyncs the quarantine file, decodes a sanitized preview in a bounded child, verifies content type and original digest, and uses SQLite transactions/refcounts/reconciliation. Physical secure erasure and backup purge are explicitly not promised.
-- Existing tests are substantial and real: backend \`test_analysis.py\`, \`test_evidence.py\`, \`test_recovery.py\`, \`test_reports.py\`, \`test_verdict.py\`, \`test_dual_detectors.py\`, \`test_resident_runtime.py\`, etc.; browser E2E files cover Quick Check, report reader, workspace, session and temporary workspace. A test file touching a module is not proof that every requirement in that module is covered.
+- The current `audit_events` schema is only `id, object_id, action, at`. Observed writes include evidence accepted/deleted and analysis queued/finalized. Case events are a separate event stream. This is not a complete actor/configuration/authorization/tool-provenance custody ledger.
+- `model_registry.py` calls a model `QUALIFIED_LOCAL_ASSET` when a qualification receipt, manifest hash, adapter hash, required local files and parity tolerance pass. That is asset/runtime parity admission, not scientific validation.
+- `forensic_policy.snapshot` freezes ExifTool and C2PA SDK/adapter/trust-anchor identities, policy ID and settings with an analysis. C2PA remote manifest and OCSP fetch are disabled in the current local profile.
+- `services/worker/processes.py` uses bounded subprocess execution and kills the direct child on timeout/output overflow; its own docstring says this is not a complete OS sandbox. The resident model runtime has a separate bounded JSON channel.
+- `evidence.py` streams raw request bytes with byte/time limits, fsyncs the quarantine file, decodes a sanitized preview in a bounded child, verifies content type and original digest, and uses SQLite transactions/refcounts/reconciliation. Physical secure erasure and backup purge are explicitly not promised.
+- Existing tests are substantial and real: backend `test_analysis.py`, `test_evidence.py`, `test_recovery.py`, `test_reports.py`, `test_verdict.py`, `test_dual_detectors.py`, `test_resident_runtime.py`, etc.; browser E2E files cover Quick Check, report reader, workspace, session and temporary workspace. A test file touching a module is not proof that every requirement in that module is covered.
 
 ## 2. Architecture principles and non-goals
 
@@ -96,17 +96,17 @@ Identity must be structured, not one mutable display string:
 | Dimension | CF | FVT-639 |
 |---|---|---|
 | Product display name | CF | FVT-639 |
-| Canonical product ID | \`cf\` (proposed; ADR approval required) | \`fvt-639\` (proposed; ADR approval required) |
-| Upstream model identity | OwensLab \`commfor-224\` | OriginScope team detector; exact team artifact lineage |
+| Canonical product ID | `cf` (proposed; ADR approval required) | `fvt-639` (proposed; ADR approval required) |
+| Upstream model identity | OwensLab `commfor-224` | OriginScope team detector; exact team artifact lineage |
 | Backbone / architecture | Exact architecture as declared by upstream manifest/model card; do not infer from product name | DINOv3-L / ViT-L/16 backbone as declared by manifest |
 | Checkpoint identity | Exact upstream checkpoint revision + weights SHA-256 | Exact backbone checkpoint revision + backbone SHA-256 |
 | Adapter/head identity | Explicitly none unless upstream source says otherwise | LoRA adapter/head revision + SHA-256 |
 | Preprocessing recipe | Official OwensLab native processor, pinned and unchanged | Five native 256 px crops and exact processor recipe, pinned and unchanged |
 | Model version | Product registry version distinct from upstream revision | Product registry version distinct from backbone/adapter revision |
 | Qualification state | Independent dimensions below | Independent dimensions below |
-| Historical aliases | \`soko-786\`, \`commfor-224\` as appropriate to their actual old meanings | \`dinov3l-lora\` |
+| Historical aliases | `soko-786`, `commfor-224` as appropriate to their actual old meanings | `dinov3l-lora` |
 
-Never treat \`soko-786\`, \`commfor-224\` and \`cf\` as interchangeable upstream identities. The first was the former product display identity; the second is upstream model identity; the third is the proposed canonical product ID. Likewise, \`dinov3l-lora\` is a legacy internal identifier, not the new product identity.
+Never treat `soko-786`, `commfor-224` and `cf` as interchangeable upstream identities. The first was the former product display identity; the second is upstream model identity; the third is the proposed canonical product ID. Likewise, `dinov3l-lora` is a legacy internal identifier, not the new product identity.
 
 ### 5.2 Four independent qualification axes
 
@@ -117,9 +117,9 @@ Never treat \`soko-786\`, \`commfor-224\` and \`cf\` as interchangeable upstream
 
 Suggested qualification progression (four axes remain separate; do not collapse into one Boolean):
 
-\`UNVERIFIED → ASSET_INTEGRITY_PASSED → IMPLEMENTATION_PARITY_PASSED → SCIENTIFIC_EVALUATION_PENDING → SCIENTIFICALLY_QUALIFIED_FOR_SCOPED_USE → OPERATIONALLY_QUALIFIED_FOR_PROFILE\`
+`UNVERIFIED → ASSET_INTEGRITY_PASSED → IMPLEMENTATION_PARITY_PASSED → SCIENTIFIC_EVALUATION_PENDING → SCIENTIFICALLY_QUALIFIED_FOR_SCOPED_USE → OPERATIONALLY_QUALIFIED_FOR_PROFILE`
 
-Any axis can move to \`FAILED\`, \`EXPIRED\`, \`REVOKED\` or \`SUSPENDED\`; a new manifest/runtime/processor changes the relevant qualification and requires re-evaluation. \`SCIENTIFICALLY_QUALIFIED_FOR_SCOPED_USE\` must name the task, cohort, operating point, strata, known limitations and policy. It must not imply universal AI-origin accuracy.
+Any axis can move to `FAILED`, `EXPIRED`, `REVOKED` or `SUSPENDED`; a new manifest/runtime/processor changes the relevant qualification and requires re-evaluation. `SCIENTIFICALLY_QUALIFIED_FOR_SCOPED_USE` must name the task, cohort, operating point, strata, known limitations and policy. It must not imply universal AI-origin accuracy.
 
 ### 5.3 Migration invariants
 - New records write canonical product ID plus full upstream/checkpoint/adapter/preprocessing identity.
@@ -135,15 +135,15 @@ Any axis can move to \`FAILED\`, \`EXPIRED\`, \`REVOKED\` or \`SUSPENDED\`; a ne
 ## 6. G1 — Evidence integrity and custody
 
 ### 6.1 Existing mechanisms to preserve
-\`evidence.py\` already streams raw bytes, enforces byte and upload time limits, hashes the original, runs image decode in a timeout child, checks media-type agreement, writes sanitized previews, tracks shared object refcounts, records acceptance/deletion events and reconciles expired/orphan objects. \`test_evidence.py\` covers JPEG/PNG/WebP, original/preview hashes, duplicate refcounts, token isolation, idempotency, malformed media, limits and expiry/orphan cleanup.
+`evidence.py` already streams raw bytes, enforces byte and upload time limits, hashes the original, runs image decode in a timeout child, checks media-type agreement, writes sanitized previews, tracks shared object refcounts, records acceptance/deletion events and reconciles expired/orphan objects. `test_evidence.py` covers JPEG/PNG/WebP, original/preview hashes, duplicate refcounts, token isolation, idempotency, malformed media, limits and expiry/orphan cleanup.
 
 Do not replace these with a new storage or event subsystem by default.
 
 ### 6.2 Custody event coverage
-The existing \`audit_events(id, object_id, action, at)\` is intentionally minimal. It does not currently store actor/service, evidence digest, config/tool version, authorization decision/context, related analysis, outcome detail, clock source or event-chain integrity. Existing writes observed:
-- \`EVIDENCE_ACCEPTED\` and \`EVIDENCE_DELETED\` in evidence lifecycle;
-- \`ANALYSIS_QUEUED\` and \`ANALYSIS_COMPLETED/PARTIAL/FAILED\` in analysis lifecycle;
-- case-specific \`case_events\` for case actions (separate stream).
+The existing `audit_events(id, object_id, action, at)` is intentionally minimal. It does not currently store actor/service, evidence digest, config/tool version, authorization decision/context, related analysis, outcome detail, clock source or event-chain integrity. Existing writes observed:
+- `EVIDENCE_ACCEPTED` and `EVIDENCE_DELETED` in evidence lifecycle;
+- `ANALYSIS_QUEUED` and `ANALYSIS_COMPLETED/PARTIAL/FAILED` in analysis lifecycle;
+- case-specific `case_events` for case actions (separate stream).
 Do not assert that every stage, report, model call, C2PA trust evaluation, export or benchmark action is covered.
 
 Proposed custody/audit event envelope (additive design; schema change only after ADR):
@@ -174,7 +174,7 @@ This package formalizes the investigation as a domain aggregate over existing ev
 - **Evidence object:** immutable bytes addressed by digest; access/retention state is derived from evidence row, expiry, grants and object references.
 - **Analysis revision:** one immutable request/config/mode/model/policy snapshot and its own stage/job outcomes.
 - **Stage execution:** one named check within one analysis revision.
-- **Assessment projection:** deterministic API-time interpretation of findings + stages + policy; currently status is always \`INSUFFICIENT_EVIDENCE\`.
+- **Assessment projection:** deterministic API-time interpretation of findings + stages + policy; currently status is always `INSUFFICIENT_EVIDENCE`.
 - **Report revision:** immutable snapshot of a terminal analysis plus report policy/reader document and optional human case context.
 - **Investigation grouping:** currently implicit through evidence/analysis/case relationships; there is no confirmed first-class investigation aggregate or Quick-to-Deep parent link. Do not invent one without approved product semantics.
 
@@ -182,7 +182,7 @@ This package formalizes the investigation as a domain aggregate over existing ev
 
 **Evidence access/lifecycle (derived, not persisted enum today):**
 
-\`QUARANTINED → ACCEPTED_ACTIVE → EXPIRED_OR_REVOKED → RECONCILED/UNREFERENCED\`
+`QUARANTINED → ACCEPTED_ACTIVE → EXPIRED_OR_REVOKED → RECONCILED/UNREFERENCED`
 
 - QUARANTINED: upload temp file only; not available for analysis.
 - ACCEPTED_ACTIVE: original row and stored object ref exist; token or owner grant authorizes access.
@@ -193,7 +193,7 @@ This package formalizes the investigation as a domain aggregate over existing ev
 
 **Analysis revision:**
 
-\`QUEUED → RUNNING → {COMPLETED | PARTIAL | FAILED | CANCELLED}\`
+`QUEUED → RUNNING → {COMPLETED | PARTIAL | FAILED | CANCELLED}`
 
 - COMPLETED: every requested stage is COMPLETED or NOT_APPLICABLE.
 - PARTIAL: at least one stage COMPLETED, but one or more other stages are ERROR/UNSUPPORTED/CANCELLED or otherwise not successful.
@@ -204,7 +204,7 @@ This package formalizes the investigation as a domain aggregate over existing ev
 
 **Stage execution:**
 
-\`QUEUED → RUNNING → {COMPLETED | UNSUPPORTED | NOT_APPLICABLE | ERROR | CANCELLED}\`
+`QUEUED → RUNNING → {COMPLETED | UNSUPPORTED | NOT_APPLICABLE | ERROR | CANCELLED}`
 
 - COMPLETED requires a validated output or an explicit successful no-finding observation.
 - NOT_APPLICABLE means method preconditions do not apply (e.g. JPEG-only method on PNG); not a negative result.
@@ -216,7 +216,7 @@ This package formalizes the investigation as a domain aggregate over existing ev
 **Assessment projection:**
 - PENDING while analysis is QUEUED/RUNNING.
 - FINAL projection is derived from terminal status + findings + stage coverage + frozen verdict/interpretation policy.
-- The API schema currently hardcodes \`Assessment.status = INSUFFICIENT_EVIDENCE\`. Keep this meaning distinct from lifecycle completion. Do not replace it with COMPLETED/PARTIAL or claim sufficient forensic evidence merely because a worker completed.
+- The API schema currently hardcodes `Assessment.status = INSUFFICIENT_EVIDENCE`. Keep this meaning distinct from lifecycle completion. Do not replace it with COMPLETED/PARTIAL or claim sufficient forensic evidence merely because a worker completed.
 - Claims, verdict and panels must only reference persisted successful findings and applicable references. Stage failures are coverage gaps, never negative evidence.
 
 **Report eligibility:**
@@ -226,7 +226,7 @@ This package formalizes the investigation as a domain aggregate over existing ev
 
 **Report generation:**
 
-\`QUEUED → RUNNING → {READY | ERROR}\`
+`QUEUED → RUNNING → {READY | ERROR}`
 
 - READY only after snapshot hash, PDF validity, JSON and detached artifact receipt are committed under active lease.
 - ERROR has typed reason and retry eligibility; exhausted attempts terminal.
@@ -288,7 +288,7 @@ This package formalizes the investigation as a domain aggregate over existing ev
 |---|---|---:|---|
 | Process crash | child exits, killed worker, host restart | Yes, bounded | Reclaim after lease; new fencing token; terminate/reconcile orphan child |
 | Lease expiry | worker stalls past lease | Yes, bounded | Stale token cannot persist; requeue only eligible job |
-| Parser timeout | \`PARSER_TIMEOUT\`, decode timeout | Usually yes once policy-approved; bounded | Kill process tree; stage ERROR with typed code; preserve other findings |
+| Parser timeout | `PARSER_TIMEOUT`, decode timeout | Usually yes once policy-approved; bounded | Kill process tree; stage ERROR with typed code; preserve other findings |
 | Transient dependency failure | temporary executable/IO unavailable | Yes, bounded | classify only known transient codes; exponential backoff with jitter |
 | Permanent processing error | malformed parser output, unsupported recipe, invalid schema | No | terminal stage ERROR/UNSUPPORTED; no blind retry |
 | Invalid evidence | checksum mismatch, malformed/unsupported input | No | fail closed; revoke/quarantine as policy dictates; preserve audit |
@@ -306,7 +306,7 @@ Current code already bounds analysis attempts and report attempts; benchmark job
 - Retry idempotency: stable finding IDs and unique DB constraints; report snapshot hash unchanged; benchmark row key stable.
 - Fencing token checked at every persistence boundary, including heartbeat/lease renewal, stage result, finding insert, report artifact commit, benchmark row and metrics finalization.
 - Cancellation checked before launch, between stages, before persistence and after child return.
-- Process cleanup includes descendants/process groups, stdout/stderr drain threads, pipe closure and temporary-file cleanup. Direct \`Popen.kill()\` is not proof that descendants are terminated.
+- Process cleanup includes descendants/process groups, stdout/stderr drain threads, pipe closure and temporary-file cleanup. Direct `Popen.kill()` is not proof that descendants are terminated.
 - On Windows use a tested Job Object or equivalent process-tree strategy; on POSIX use process groups/session and group termination. Keep platform-specific implementation as a proposal pending support matrix.
 - Enforce CPU, memory, file descriptor, disk and wall-clock budgets where OS facilities permit. Timeout alone is not containment.
 - Worker shutdown is graceful: stop claiming, finish/cancel current stage according to policy, release/expire leases, terminate child trees, close DB handles and leave temp files reconcilable.
@@ -348,19 +348,19 @@ Every exposed method must have:
 
 | Method / source | Purpose + algorithmic family | Input / recipe | Current output semantics | Main confounders / error risks | Qualification / permitted interpretation |
 |---|---|---|---|---|---|
-| Container inventory — \`container.py\` | Bounded PNG/WebP chunk and JPEG marker parsing; structural inventory | JPEG/PNG/WebP bytes; \`encoded-container-v1\` | Chunk/marker counts, extent/state, first-scan boundary | Malformed but decodable files, trailing bytes, container variants | Engineering-verified structural observation; not provenance or manipulation attribution |
-| Metadata — \`metadata.py\` | ExifTool allowlist extraction, numeric tags and dimension consistency | Supported image + pinned ExifTool, allowlist policy | Selected EXIF/XMP fields, tool hash/version, declared-dimension mismatch | Metadata editable, stripped, copied, stale; tool parser/version | Metadata observation only; declaration not truth; privacy allowlist must remain |
-| Generator traces — \`generator_traces.py\` | Bounded scan of metadata segments and rule patterns for generator names/recipes/IPTC/AIGC labels | JPEG/PNG/WebP metadata; \`generator-traces-v1\` | Rule IDs, container locations, no matched text | Easily removed/forged/copy-pasted labels; false pattern matches; format coverage | Editable declaration/traces only; never pixel-origin proof |
-| C2PA provenance — \`provenance.py\` | Official C2PA SDK reader, active manifest, claim/signature/binding and trust validation normalization | Embedded supported C2PA; frozen SDK/profile/trust-anchor policy | Presence, validation, trust, assertions/ingredients, checks | Trust-root scope, no-network revocation, unsupported assertions, active manifest/history | Cryptographic validation and scoped claims only; signer trust is policy-relative, not factual truth |
-| Technical raster — \`technical.py\` | Format/ICC/JPEG quantization/chroma + bounded luminance stats | Original raster; \`bounded-raster-v1..v5\` | File structure, statistics, sampling and geometry | Format/platform pipeline, resize, scene content, texture, export | Descriptive technical measurements only |
-| Spatial context — \`spatial.py\` | Four-neighbour luminance residual, 4x4 cells, 8-pixel boundary differences, one JPEG re-encode | Native center crop ≤256 px; \`native-pixel-context-v1\` | Residual RMS, block-grid ratios, re-encode error | Scene edges, textures, quantization, resizing, prior compression | Context only; residual is explicitly not sensor noise or a double-JPEG test |
-| Multiscale — \`multiscale.py\` | Three-level orthonormal 2D Haar detail-energy decomposition; model crop geometry | Native center crop ≤256 px; \`native-haar3-v1\` | Band energy fractions and crop geometry | Content texture, scaling/interpolation, image dimensions | Texture/coverage context; no camera fingerprint or origin decision |
-| Regional phase/detail — \`regions.py\` | Five disjoint native windows; modulo-8 boundary MAE; four-neighbour residual | Encoded raster, five regions ≤96 px; \`native-region-phase-v1/v2\` | Phase profiles, local residual RMS, optional exposure context | Scene periodicity, edges, texture, resampling and JPEG | Descriptive periodicity only; no tamper localization/noise attribution |
-| JPEG coefficient / shifted-grid — \`compression.py\`, \`grid_evidence.py\` | DCT coefficient lattice distance over shifted 8×8 phases and independent windows | JPEG luma, bounded windows; recipe constants and method version | Phase candidates/margins and aligned requantization hypotheses | Natural content, quantizer changes, resizing, recompression, decoder differences | Experimental compression context; cannot establish prior quality, number of saves or editing history |
-| Copy-move — \`copy_move.py\`, \`local_matches.py\` | Local feature descriptors/matches, geometric transform verification, native patch matching | Raster under side/feature/patch caps; frozen method recipe | Candidate region pairs, transform/support measurements | Repeated natural patterns, texture, low resolution, crop/resize, interpolation, chance matches | Candidate correspondence only; requires human/context review; not proof of manipulation |
-| Grid evidence — \`grid_evidence.py\` | Corroboration of local grid/window measurements | Derived from compression/region observations | Corroboration and status fields | Shared input and correlated evidence; same-image repeated probes | Not independent votes; only supports a stated hypothesis |
-| Stability / transformed views — \`stability.py\` | Re-encode JPEG Q90/Q70, resize75+JPEG, optional PNG/WebP controls; compare same model logits | One original, bounded derivative size/time, recipe IDs v1–v4 | Score/logit deltas and derivative lineage | Transform pipeline, model sensitivity, deterministic processing | Model response stability only; repeated views are one source, not independent samples |
-| Deep CPU methods — \`deep_cpu.py\`, \`engine_cpu.py\` | JPEG coefficients and geometric correspondence research recipes with pinned optional dependencies | Deep mode; explicit package/release/recipe and size limits | Method-specific measurements or unsupported/error state | Dependency drift, recipe mismatch, input limits, content confounders | Experimental/context-only until method-specific validation signed |
+| Container inventory — `container.py` | Bounded PNG/WebP chunk and JPEG marker parsing; structural inventory | JPEG/PNG/WebP bytes; `encoded-container-v1` | Chunk/marker counts, extent/state, first-scan boundary | Malformed but decodable files, trailing bytes, container variants | Engineering-verified structural observation; not provenance or manipulation attribution |
+| Metadata — `metadata.py` | ExifTool allowlist extraction, numeric tags and dimension consistency | Supported image + pinned ExifTool, allowlist policy | Selected EXIF/XMP fields, tool hash/version, declared-dimension mismatch | Metadata editable, stripped, copied, stale; tool parser/version | Metadata observation only; declaration not truth; privacy allowlist must remain |
+| Generator traces — `generator_traces.py` | Bounded scan of metadata segments and rule patterns for generator names/recipes/IPTC/AIGC labels | JPEG/PNG/WebP metadata; `generator-traces-v1` | Rule IDs, container locations, no matched text | Easily removed/forged/copy-pasted labels; false pattern matches; format coverage | Editable declaration/traces only; never pixel-origin proof |
+| C2PA provenance — `provenance.py` | Official C2PA SDK reader, active manifest, claim/signature/binding and trust validation normalization | Embedded supported C2PA; frozen SDK/profile/trust-anchor policy | Presence, validation, trust, assertions/ingredients, checks | Trust-root scope, no-network revocation, unsupported assertions, active manifest/history | Cryptographic validation and scoped claims only; signer trust is policy-relative, not factual truth |
+| Technical raster — `technical.py` | Format/ICC/JPEG quantization/chroma + bounded luminance stats | Original raster; `bounded-raster-v1..v5` | File structure, statistics, sampling and geometry | Format/platform pipeline, resize, scene content, texture, export | Descriptive technical measurements only |
+| Spatial context — `spatial.py` | Four-neighbour luminance residual, 4x4 cells, 8-pixel boundary differences, one JPEG re-encode | Native center crop ≤256 px; `native-pixel-context-v1` | Residual RMS, block-grid ratios, re-encode error | Scene edges, textures, quantization, resizing, prior compression | Context only; residual is explicitly not sensor noise or a double-JPEG test |
+| Multiscale — `multiscale.py` | Three-level orthonormal 2D Haar detail-energy decomposition; model crop geometry | Native center crop ≤256 px; `native-haar3-v1` | Band energy fractions and crop geometry | Content texture, scaling/interpolation, image dimensions | Texture/coverage context; no camera fingerprint or origin decision |
+| Regional phase/detail — `regions.py` | Five disjoint native windows; modulo-8 boundary MAE; four-neighbour residual | Encoded raster, five regions ≤96 px; `native-region-phase-v1/v2` | Phase profiles, local residual RMS, optional exposure context | Scene periodicity, edges, texture, resampling and JPEG | Descriptive periodicity only; no tamper localization/noise attribution |
+| JPEG coefficient / shifted-grid — `compression.py`, `grid_evidence.py` | DCT coefficient lattice distance over shifted 8×8 phases and independent windows | JPEG luma, bounded windows; recipe constants and method version | Phase candidates/margins and aligned requantization hypotheses | Natural content, quantizer changes, resizing, recompression, decoder differences | Experimental compression context; cannot establish prior quality, number of saves or editing history |
+| Copy-move — `copy_move.py`, `local_matches.py` | Local feature descriptors/matches, geometric transform verification, native patch matching | Raster under side/feature/patch caps; frozen method recipe | Candidate region pairs, transform/support measurements | Repeated natural patterns, texture, low resolution, crop/resize, interpolation, chance matches | Candidate correspondence only; requires human/context review; not proof of manipulation |
+| Grid evidence — `grid_evidence.py` | Corroboration of local grid/window measurements | Derived from compression/region observations | Corroboration and status fields | Shared input and correlated evidence; same-image repeated probes | Not independent votes; only supports a stated hypothesis |
+| Stability / transformed views — `stability.py` | Re-encode JPEG Q90/Q70, resize75+JPEG, optional PNG/WebP controls; compare same model logits | One original, bounded derivative size/time, recipe IDs v1–v4 | Score/logit deltas and derivative lineage | Transform pipeline, model sensitivity, deterministic processing | Model response stability only; repeated views are one source, not independent samples |
+| Deep CPU methods — `deep_cpu.py`, `engine_cpu.py` | JPEG coefficients and geometric correspondence research recipes with pinned optional dependencies | Deep mode; explicit package/release/recipe and size limits | Method-specific measurements or unsupported/error state | Dependency drift, recipe mismatch, input limits, content confounders | Experimental/context-only until method-specific validation signed |
 
 ### 9.4 Research candidates — decision gates, not implementation approval
 
@@ -377,7 +377,7 @@ Every exposed method must have:
 **No new forensic method is approved for implementation by this plan.** Research proposals require protocol, data rights, independent ground truth, reference implementation, cost analysis, failure characterization and scientific review before a separate ADR.
 
 ### 9.5 Scientific qualification ladder
-\`INVENTORIED → IMPLEMENTATION_REPRODUCIBLE → REPEATABILITY_TESTED → CONTROLLED_SENSITIVITY_TESTED → INDEPENDENTLY_EVALUATED → SCOPED_USE_APPROVED\`
+`INVENTORIED → IMPLEMENTATION_REPRODUCIBLE → REPEATABILITY_TESTED → CONTROLLED_SENSITIVITY_TESTED → INDEPENDENTLY_EVALUATED → SCOPED_USE_APPROVED`
 
 Each method can be approved only for its narrow output claim (e.g. “measured candidate correspondence”), not automatically for image-origin attribution. Validation must include matched processing cohorts, parent/source grouping, false-positive and false-negative examples, confidence intervals, blinded/independent review and report-language review.
 
@@ -420,7 +420,7 @@ Any semantic change to trust roots, revocation, active manifest handling, assert
 
 ## 12. G6 — API, database and contracts
 
-Preserve \`contracts.py\` as the source of truth. Verify all API states, error codes, idempotency, request size/time bounds, auth, cache policy, cancellation, report admission and historical access. Migrations 001–010 use a serialized startup lock; test fresh install, supported upgrade path, interrupted migration, concurrent API/worker startup and FK integrity.
+Preserve `contracts.py` as the source of truth. Verify all API states, error codes, idempotency, request size/time bounds, auth, cache policy, cancellation, report admission and historical access. Migrations 001–010 use a serialized startup lock; test fresh install, supported upgrade path, interrupted migration, concurrent API/worker startup and FK integrity.
 
 Specific domain-contract work:
 - make analysis, stage, assessment, report and evidence lifecycle semantics explicit in API docs;
@@ -498,7 +498,7 @@ Independent reviewer verifies exact baseline, issue closures, state-machine inva
 
 ## 20. Revised dependency order
 
-\`G0 → G0.5 design ADR → (G1 + G6 + early G10 controls) → G1.5 → G2 → G0.5 implementation → G3 + G4 → G5 → (G7 + G8 + G9) → G10 final qualification → G11 → G12\`
+`G0 → G0.5 design ADR → (G1 + G6 + early G10 controls) → G1.5 → G2 → G0.5 implementation → G3 + G4 → G5 → (G7 + G8 + G9) → G10 final qualification → G11 → G12`
 
 This differs from the prior plan by placing G1.5 before worker redesign and detector code migration after worker/API lifecycle contracts are stable. G3 and G4 may run parallel research/evaluation work after baseline; policy integration waits for both. G7/G8/G9 can parallelize only after shared API contracts and job-state semantics are frozen.
 
