@@ -149,3 +149,11 @@ These are six source-documented patterns, not six hands-on interaction tests. A 
 ### Research coverage correction
 
 Fifteen live reference pages were successfully opened and inspected for structure/content: Stripe, Linear, Apple iPhone, C2PA, NASA Science, Vercel, Figma, Cloudflare, Sentry, Datadog, Notion, Awwwards, SiteInspire, Hankatt and Phenomenon Studio. The Format-3/Pendragon case study was surfaced in search but its page could not be opened; it is an additional discovery, not counted among the fifteen. The six motion/interaction patterns above are source-documented observations, not hands-on interaction tests. A live prototype review remains required.
+
+
+
+### Interaction-research source correction
+
+The six source-documented patterns counted as inspected are Linear's product lifecycle narrative; Figma's official prototype flow, click/hover/tap triggers, animations, overlays and scroll overflow documentation (https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma); Sentry's trace/span/error/log/session-replay relationship; GSAP ScrollTrigger's documented scrub/pin behavior; Phenomenon Studio's Osiris VR scroll-triggered spatial story; and Hankatt's image-led gallery/media-loading case study. The Figma help page was opened directly and confirms the interaction model.
+
+Framer Motionset and other Framer Marketplace pages could not be opened in this research session. They remain discovery-only candidates and are **not counted** as inspected interaction patterns. Their exact behavior and license have not been verified; do not copy or implement them without a fresh review.
