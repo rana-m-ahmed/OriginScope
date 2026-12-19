@@ -46,17 +46,15 @@ The interface uses deep green, warm paper, copper accents and locally served fon
 an interactive image study and optional 3D illustration with reduced-motion and mobile fallbacks. The [UI and report
 redesign receipt](docs/implementation_reports/PRODUCT_UI_REDESIGN_20261124.md) records the design and verification.
 
-## Start the already-installed local build
+## Start the complete local application
 
 From the repository root in PowerShell:
 
 ```powershell
-python -m scripts.run_local
+.\.venv\Scripts\python.exe -m scripts.run_local
 ```
 
-Open http://127.0.0.1:3000. API explorer: http://127.0.0.1:8000/docs. Ctrl+C stops all three services.
-The launcher enables the Soko-786 display model only when a local qualification receipt and optional ML environment exist.
-Do not start another instance on the same ports. Nothing deploys externally.
+That single command builds the web app, starts the API, worker and web server, and waits for the web page and API/worker to become ready. Open http://127.0.0.1:3000. API explorer: http://127.0.0.1:8000/docs. Press Ctrl+C to stop all three services. Logs are written under `.data/logs`. The launcher enables locally qualified models only when their qualification receipt and optional ML environment exist. Nothing deploys externally.
 
 ## Fresh checkout
 
@@ -75,11 +73,7 @@ npm.cmd --prefix apps/web ci
 ```
 
 ```powershell
-npm.cmd --prefix apps/web run build
-```
-
-```powershell
-python -m scripts.run_local
+.\.venv\Scripts\python.exe -m scripts.run_local
 ```
 
 Without qualified model assets the same journey works with `PARTIAL` results and explicit model `UNSUPPORTED`.
