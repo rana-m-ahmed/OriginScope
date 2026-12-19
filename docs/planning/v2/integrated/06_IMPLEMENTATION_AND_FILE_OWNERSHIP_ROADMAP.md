@@ -137,3 +137,9 @@ Run in disposable/approved execution worktree, never against unknown dirty user 
 - Performance: Web Vitals and route bundles before/after; 3D poster-first LCP; 3D offscreen/hidden cleanup; low-power/WebGL failure fallback.
 
 Historical baseline claims (268 backend tests, 26 skipped, 48 browser passes/4 failures; later 52 browser passes and 6 targeted backend tests) are not current receipts. Re-run and publish exact results.
+
+
+
+### Report version numbering correction
+
+The latest source snapshot is `report-v13` + `investigation-reader-v9`. The next three-section report is **`report-v14` + `investigation-reader-v10`**, not report-v10. Reuse the existing `ReportBrief` HTML component and `brief.py` PDF renderer. Add v10 to Pydantic policy literal, projection validation, reports.py allowlist/presentation map, visual_report.py dispatch and brief.py theme registry. Add `packages/report-theme/tokens-v6.json` and leave v4/v5 untouched. This correction supersedes any earlier shorthand that called the new report “report-v10”.
