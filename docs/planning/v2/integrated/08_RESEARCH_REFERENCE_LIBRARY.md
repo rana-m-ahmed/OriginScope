@@ -64,3 +64,82 @@ The shadcn registry directory warns that community registries are third-party an
 ## F. Research gaps
 
 This planning pass did not perform a full hands-on audit of every product reference, every component candidate, every component license or all live interactions. Before adopting any reference, capture screenshots/notes, verify current source/license and record the exact component/interaction. References are inspiration and evidence sources, not pre-approved dependencies.
+
+
+
+---
+
+## Second-pass live reference and component research — 2026-12-19
+
+### Research method and limitation
+
+Public pages and official documentation were opened through web retrieval on 2026-12-19. This is source inspection, not a full human browser session: some sites expose text/metadata but not their animations, some demos are blocked, and no screenshots were captured in this environment. Where a motion behavior is described by the site's own case study or documentation, it is recorded as a documented behavior—not claimed as independently measured frame-by-frame playback.
+
+### Website references (16 studied)
+
+| Reference | Exact URL | Inspected signal / transferable lesson | Adapt / avoid |
+|---|---|---|---|
+| Stripe | https://stripe.com/ | Product taxonomy and disciplined navigation; strong product hierarchy | Adapt clear information architecture; do not copy numerical proof or gradients |
+| Linear | https://linear.app/ | Product story organized as Intake → Plan → Build → Review; concise embedded product visuals | Adapt coherent workflow narrative and restrained hierarchy; avoid dark-theme cloning |
+| Apple iPhone | https://www.apple.com/iphone/ | Image-led product storytelling and carefully staged product sections; URL redirected from model-specific route | Adapt image scale and section pacing; no unverified claim about a specific animation |
+| C2PA | https://c2pa.org/ | Primary source for content provenance and transparency; clearly states standard purpose | Use for correct terminology, not as a “verified truth” badge |
+| NASA Science | https://science.nasa.gov/ | Scientific editorial hierarchy with imagery, mission context and readable research summaries | Adapt measured captions and scale; avoid institutional clutter |
+| Vercel | https://vercel.com/ | Clear product categories and developer-facing route hierarchy | Adapt concise technical product architecture; avoid generic dark SaaS look |
+| Figma | https://www.figma.com/ | Design/prototype/development handoff and interaction affordances | Adapt interactive demo and responsive proof; avoid AI positioning |
+| Cloudflare | https://www.cloudflare.com/ | Large product taxonomy and clear category navigation | Adapt information scent and grouping; avoid megamenu overload |
+| Sentry | https://sentry.io/welcome/ | Trace waterfall relates failing request, span, error, logs and replay | Adapt linked evidence context and source-to-observation traceability |
+| Datadog | https://www.datadoghq.com/ | Integrated platform framed by capability groups | Adapt capability grouping; avoid metric-heavy homepage |
+| Notion | https://www.notion.com/product | Product tour, use-case grouping and plain-language value proposition | Adapt task-oriented examples; avoid broad AI claims |
+| Awwwards | https://www.awwwards.com/ | Award, scrolling, typography and UI design categories for discovery | Use as discovery index, not a quality guarantee |
+| SiteInspire | https://www.siteinspire.com/ | Searchable categories for typographic, art-directed, grid and interactive sites | Use for reference discovery; do not assume every listed design is usable |
+| Hankatt — The Art of Noticing | https://hankatt.com/en/projects/the-art-of-noticing | Case study emphasizes image-led gallery, large media handling and uninterrupted browsing | Adapt image-first pacing and media performance; do not copy portfolio layout |
+| Phenomenon Studio — award-winning experiences | https://phenomenonstudio.com/article/awwwards-winning-digital-experiences-by-phenomenon/ | Case study documents emotional immersion before specifications and scroll-triggered spatial transitions | Adapt narrative timing selectively; avoid long pinned sections and dark glow |
+| Format-3 / Pendragon Cycle | https://format-3.co/curiosity/celebrating-our-award-winning-work-for-pendragon-cycle | Case study describes cinematic world-building and editorial craft | Adapt coherent story arc; do not reproduce fantasy spectacle for a forensic tool |
+
+### Five documented interaction/motion patterns studied
+
+1. **Linear workflow narrative:** homepage content presents Intake, Plan, Build and Review as a connected product lifecycle. Adapt the principle: landing sections should form one understandable investigation journey rather than unrelated feature cards. Source: https://linear.app/.
+2. **Figma prototype transitions:** Figma's official prototyping page documents click, hover, scroll, Smart Animate, variables/conditional logic and responsive prototype preview. Adapt a small user-controlled lens switch and one image-to-report transition; do not make the whole page a prototype playground. Source: https://www.figma.com/prototyping/.
+3. **Sentry trace waterfall:** the public page's image description ties a failing request to span, TypeError, related log and session replay. Adapt the evidence-to-source relationship: a user selecting a finding should reveal its method, output, references and related image region. Source: https://sentry.io/welcome/.
+4. **GSAP ScrollTrigger scrub/pin:** official docs describe viewport-linked play/pause/reverse and scrubbed progress. Study only; reject pin/scrub for OriginScope's primary narrative because native scroll and user control are more important than a forced cinematic sequence. Source: https://gsap.com/docs/v3/Plugins/ScrollTrigger/.
+5. **Phenomenon Osiris VR scroll narrative:** the agency case study says scroll events trigger spatial narrative transitions. Adapt only one short image-plane chapter transition; reject page-long scroll-controlled camera travel. Source: https://phenomenonstudio.com/article/awwwards-winning-digital-experiences-by-phenomenon/.
+6. **Framer Motionset (documented template behavior):** card forms gather into a ring then settle into a wall; reduced motion and a pre-script hero fallback are described. Study as a choreography example only; do not copy flying-card visual or use its limited template license as a source asset. Source: https://www.framer.com/marketplace/templates/motionset/.
+
+These are six source-documented patterns, not six hands-on interaction tests. A real prototype must still be tested in a browser.
+
+### Component and section catalogue
+
+| Candidate | Exact URL | Use | License / risk | Decision |
+|---|---|---|---|---|
+| shadcn/ui | https://ui.shadcn.com/docs | Source-owned patterns for dialog, command, forms | Main project MIT; copied source and community registry items still require individual review; Tailwind/helper assumptions | Study selectively |
+| Base UI | https://base-ui.com/ | Headless dialog, popover, menu, select and combobox | Verify exact package release/license and React 19 compatibility at adoption | Spike only if current controls fail |
+| Aceternity UI | https://ui.aceternity.com/ | Landing blocks and interactions inspiration | Inspect each component's source, dependencies, license and keyboard behavior | Study only |
+| React Bits | https://www.reactbits.dev/ | Animated image/typography components | Source-owning workflow is attractive; exact component license and accessibility must be checked, do not assume global terms | Study/copy only after audit |
+| Magic UI | https://magicui.design/ | Small motion patterns and landing blocks | React/Tailwind/Motion stack; current app is plain CSS; check each component and Pro terms | Reject as a wholesale dependency |
+| 21st.dev | https://21st.dev/ | Discovery and prompt/source snippets | Marketplace content varies; individual source/license/security audit required | Discovery only |
+| Motion for React | https://motion.dev/docs/react | Interruptible layout/gesture transitions | MIT; adds runtime and client code | Conditional spike only |
+| GSAP ScrollTrigger | https://gsap.com/docs/v3/Plugins/ScrollTrigger/ | Scroll-linked timeline | Strong tool but overlaps motion and may introduce scroll lock; license terms must be checked for exact use | Reject for initial implementation |
+| Theatre.js | https://www.theatrejs.com/ | Keyframe authoring for cinematic scenes | MIT; extra authoring/runtime surface | Defer |
+| React Three Fiber | https://r3f.docs.pmnd.rs/ | Declarative scene graph | R3F v9 pairs with React 19; MIT; existing imperative scene already works | Defer migration |
+| Lenis | https://lenis.dev/ | Smooth-scroll wrapper | MIT; nested scroll, touch and iframe caveats | Reject; keep native scroll |
+| Framer Motionset | https://www.framer.com/marketplace/templates/motionset/ | Reference for scroll choreography and reduced-motion fallback | Marketplace template license is limited; not approved for source reuse | Study only |
+| Framer WebGL Orb Hero | https://www.framer.com/marketplace/components/webgl-orb-hero/ | Responsive WebGL hero with fallback and reduced motion described | Limited license; orb metaphor is wrong for product | Reject as asset/template |
+| ORDOO | https://www.framer.com/marketplace/templates/ordoo/ | Monochrome 3D halftone sculpture and scroll morph | Single-use marketplace license; fake metrics and particle sculpture are poor fit | Reject |
+| Parvella | https://www.framer.com/marketplace/templates/parvella/ | Dot-to-statue morphing and reduced-motion description | Single-use, monolithic code component and placeholder content | Reject |
+
+### Asset source and license decisions
+
+- **Poly Haven** — https://polyhaven.com/license: asset catalogue states HDRIs, textures and models are CC0; commercial use and redistribution permitted without attribution. Still record exact asset ID and source snapshot.
+- **ambientCG** — https://docs.ambientcg.com/license/: assets are CC0 1.0; commercial use permitted, attribution not required. Record exact asset ID and local checksum.
+- These are acceptable for background material tests or neutral environment maps, not as a substitute for bespoke forensic imagery. Prefer locally hosted compressed assets.
+- No production asset is approved yet. No specific asset ID has been selected; this remains an asset procurement task in implementation.
+
+### Final research synthesis
+
+- Best visual inspiration: Hankatt image-led media handling + NASA scientific editorial clarity + Stripe/Linear information hierarchy.
+- Best product information architecture: Linear's workflow narrative and Sentry's linked trace context.
+- Best interactive demo principles: Figma's user-triggered prototype transitions and responsive preview.
+- Best motion technique: a single CSS/SVG image-plane reveal; optional existing Three.js depth after poster load.
+- Best component strategy: current custom CSS plus selected native semantic controls; no new dependency initially.
+- Best asset policy: commissioned/local source image first; Poly Haven/ambientCG CC0 only for secondary environment material.
+- Reject: generic orb/particle hero, card-swarm template, forced scroll smoothing, marketplace-wide template adoption, fabricated reference sample grids and decorative heatmaps.
