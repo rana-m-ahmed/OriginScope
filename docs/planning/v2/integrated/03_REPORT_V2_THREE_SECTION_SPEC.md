@@ -198,3 +198,9 @@ The report-v14 schema mapping in `reports.py` must return `presentation="brief"`
 Current `ReportBrief` is the actual public brief reader. It currently contains an overall verdict, “What we found”, detector panel, requested checks, measurements, limitations, reviewer notes and sources. Current `brief.py` uses the same projection for PDF. Refactor these existing components into the three primary sections rather than building a parallel report application. The existing `ReaderCheck` is the coverage ledger; the existing `notes` field remains reviewer annotations.
 
 Do not use “report-v10” to mean the new report schema. It is an existing schema version and currently maps to fieldbook presentation. The new schema is report-v14.
+
+
+
+### Additional source-confirmed report parity issue
+
+Current reader-v9 brief HTML selects `packages/report-theme/tokens-v4.json` through `report-viewer.tsx`, while the PDF renderer `brief.py` selects `tokens-v5.json` for reader-v9. The two files have different ink, muted, accent, border, masthead and status colors. This is a source-confirmed HTML/PDF visual-token mismatch. Do not silently change historical v9 styling as part of v10. For v10, add `tokens-v6.json` and have both HTML and PDF select that exact file; add a test that serializes/compares the resolved theme values. Treat any v9 correction as a separately approved historical presentation fix with before/after golden evidence.
