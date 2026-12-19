@@ -84,7 +84,7 @@ A workstream is complete only when:
 
 ### Critical path
 
-**P0 — Execution baseline and pipeline:** identify local execution branch and worktree, preserve dirty work, reconcile checkpoint and receipts, inspect CI's failing “complete local pipeline” step and reproduce in a disposable worktree. No redesign work starts on an unknown implementation baseline.
+**P0 — Execution baseline and pipeline:** identify local execution branch and worktree, preserve dirty work, reconcile checkpoint and receipts, reproduce the diagnosed benchmark error-message assertion in a disposable worktree and align the API/UI/test contract without weakening the 409 behavior. No redesign work starts on an unknown implementation baseline.
 
 **P1 — Contract freeze:** create exact source → API → UI state inventory. Freeze evidence-position semantics for reader-v10, report projection, coverage behavior, report tokens and historical dispatch. Pydantic remains canonical; regenerate OpenAPI and TS if the new field is approved.
 
