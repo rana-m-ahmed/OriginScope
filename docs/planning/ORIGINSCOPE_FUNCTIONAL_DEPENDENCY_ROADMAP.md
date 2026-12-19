@@ -1,6 +1,6 @@
 # OriginScope — Functional Dependency Roadmap
 
-**Audit baseline:** \`main\` at \`c905fedaaf39a684293e713b5caa4e6c82577bb9\`.  
+**Audit baseline:** `main` at `c905fedaaf39a684293e713b5caa4e6c82577bb9`.  
 **Purpose:** implementation order for a separate execution session. Planning only; no code change is authorized by this roadmap.
 
 ## 1. Recommended sequence
@@ -10,7 +10,7 @@
 | 0 | G0 — Baseline | Reproduce current state and reconcile source, tests and receipts | None | Single owner; freeze exact SHA | BASE-0 |
 | 1 | G0.5 — Identity architecture and ADR | Define CF/FVT-639 dimensions, aliases and four-axis qualification | G0 | Design may run with G1/G6 audits; no code until ADR | ID-1 design |
 | 2 | G1 — Evidence integrity | Custody, crash consistency, event coverage and retention semantics | G0 | Can parallel with G6 and early security design; avoid schema edits conflict | CUST-1 |
-| 3 | G6 — API/database/contracts | Contract semantics, migrations and generated TS baseline | G0 | Shared \`contracts.py\` and generated artifacts require one owner | API-1 |
+| 3 | G6 — API/database/contracts | Contract semantics, migrations and generated TS baseline | G0 | Shared `contracts.py` and generated artifacts require one owner | API-1 |
 | 4 | G1.5 — Investigation lifecycle | Formal state machines, Quick/Deep revisions, assessment/report eligibility, cancellation and UI projection | G1 + G6 design; G0.5 identity contract | Must precede worker redesign and broad frontend state changes | INV-1 |
 | 5 | G2 — Worker reliability | Retry taxonomy, fencing, process cleanup, queue fairness and restart | G1.5 + G6; G1 custody events | One worker-state ADR across analysis/report/benchmark jobs | RETRY-1 / WRK-1 |
 | 6 | G0.5 implementation — Canonical detector migration | Dual-read/single-write CF/FVT-639 IDs and registry projections | G0.5 ADR + G1.5/G6 contracts + historical fixtures | Do not parallelize with report/model registry contract changes | ID-1 / ID-2 |
@@ -28,7 +28,7 @@ This honors the requested structure while moving G1.5 before G2 and canonical de
 
 ## 2. Critical path
 
-\`\`\`text
+```text
 G0
  ↓
 G0.5 identity ADR ───────────────┐
@@ -52,7 +52,7 @@ G4 detector qualification ─────────┘              ↓
                          G11 operations/performance
                                    ↓
                          G12 independent acceptance
-\`\`\`
+```
 
 ### Why this order
 - G0 prevents planning against stale receipts.
@@ -83,14 +83,14 @@ After G1.5/G2:
 
 | Shared resource | Potential collision | Rule |
 |---|---|---|
-| \`services/api/app/contracts.py\` + generated OpenAPI/TS | Identity fields, assessment/report states and error enums | One contract owner per PR; regenerate once; no parallel edits |
-| \`services/api/app/analysis.py\` | model registry, config snapshot, Quick/Deep and identity semantics | G1.5 domain ADR first; G0.5 migration after contract freeze |
-| \`services/worker/pipeline.py\` | retry taxonomy, cancellation, queue fairness and state finalization | One worker state-machine owner; no split PRs that assume different transitions |
-| \`services/worker/processes.py\` + resident adapters | process-tree handling and error-code mapping | Cross-platform process ADR; tests before implementation |
-| \`services/api/app/evidence.py\` + migrations | custody events, retention, quota and storage | G1 event schema reviewed before any migration; preserve object/refcount behavior |
-| \`services/api/app/forensic_policy.py\` + \`provenance.py\` | C2PA policy schema and SDK normalization | G5 policy owner; new policy ID for semantic changes |
-| \`model_registry.py\` + \`ml/*.json\` | four-axis qualification and canonical identity | No manifest/hash edits as a side effect of renaming |
-| \`reports.py\` + report document/reader modules | incomplete state, model IDs and historical policy | Immutable snapshot compatibility suite must pass before schema change |
+| `services/api/app/contracts.py` + generated OpenAPI/TS | Identity fields, assessment/report states and error enums | One contract owner per PR; regenerate once; no parallel edits |
+| `services/api/app/analysis.py` | model registry, config snapshot, Quick/Deep and identity semantics | G1.5 domain ADR first; G0.5 migration after contract freeze |
+| `services/worker/pipeline.py` | retry taxonomy, cancellation, queue fairness and state finalization | One worker state-machine owner; no split PRs that assume different transitions |
+| `services/worker/processes.py` + resident adapters | process-tree handling and error-code mapping | Cross-platform process ADR; tests before implementation |
+| `services/api/app/evidence.py` + migrations | custody events, retention, quota and storage | G1 event schema reviewed before any migration; preserve object/refcount behavior |
+| `services/api/app/forensic_policy.py` + `provenance.py` | C2PA policy schema and SDK normalization | G5 policy owner; new policy ID for semantic changes |
+| `model_registry.py` + `ml/*.json` | four-axis qualification and canonical identity | No manifest/hash edits as a side effect of renaming |
+| `reports.py` + report document/reader modules | incomplete state, model IDs and historical policy | Immutable snapshot compatibility suite must pass before schema change |
 | migrations 001–010 | evidence, audit, investigation and job-state fields | Additive migration only after backup/restore test; sequential PRs |
 | benchmark specs/metrics | dataset lineage, canonical IDs, retry and model state | Freeze spec schema and replay fixtures before migration |
 
@@ -104,10 +104,10 @@ After G1.5/G2:
 - Test-to-behavior inventory.
 
 ### G0.5 — Identity ADR
-- Canonical product ID proposal (\`cf\`, \`fvt-639\`), product display names.
+- Canonical product ID proposal (`cf`, `fvt-639`), product display names.
 - Upstream/checkpoint/backbone/adapter/head/preprocessing/version fields.
 - Four qualification axes and transitions.
-- Alias map for \`soko-786\`, \`commfor-224\`, \`dinov3l-lora\`.
+- Alias map for `soko-786`, `commfor-224`, `dinov3l-lora`.
 - Historical compatibility and rollback plan.
 
 ### G1 — Evidence/custody
