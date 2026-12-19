@@ -131,3 +131,22 @@ Measure baseline first. Do not set a budget by guessing current route cost. Hard
 - [ ] WebGL failure leaves a complete page.
 - [ ] Asset ledger and license snapshot complete.
 - [ ] Visual review performed at all six widths.
+
+
+
+## 10. Final visual validation gate
+
+No high-fidelity runtime prototype, approved screenshot set or hands-on OriginScope visual test is present in this planning PR. All proposed visual outcomes remain **DOCUMENTED / PROPOSED**, not demonstrated.
+
+Before implementation of the full landing animation system, the creative owner must provide:
+- 1440px desktop hero;
+- 390px mobile hero;
+- 320px narrow mobile hero;
+- one functional Evidence Plate lens state;
+- one image → evidence exhibit → report transition;
+- exact static/reduced-motion/no-WebGL equivalent;
+- one workspace/report visual showing continuity with the landing identity.
+
+The prototype review must record feedback from creative direction, HCI, forensic science and accessibility/performance. Approval is based on the actual rendered prototype, not on generated inspiration images, reference websites or prose descriptions.
+
+Acceptance: clear hierarchy at first paint, image as protagonist, no false measurements, accessible keyboard/touch state changes, no scroll hijack, complete reduced-motion fallback, no horizontal overflow at 320px and no WebGL dependency for essential content.
