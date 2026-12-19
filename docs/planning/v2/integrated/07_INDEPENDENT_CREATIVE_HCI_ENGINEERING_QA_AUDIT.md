@@ -165,3 +165,7 @@ The plan is now directionally implementation-ready after W0; it is **not executi
 
 
 | A-16 | P1 | Earlier report-version shorthand was ambiguous | Actual latest `reports.py` snapshot is report-v13 / investigation-reader-v9; report-v10 already exists and maps to fieldbook | Use report-v14 / reader-v10, extend existing brief renderers and add tokens-v6 | Corrected in plan |
+
+
+
+| A-17 | P1 | Existing reader-v9 HTML/PDF theme tokens diverge | `report-viewer.tsx` selects `tokens-v4.json` for brief presentation, while `brief.py` maps reader-v9 to `tokens-v5.json`; values differ in ink, muted, accent, line, masthead, status surfaces | Add a dedicated v10 token file and assert HTML/PDF token parity; separately decide whether to correct v9 HTML without silently changing historical presentation | Open source-confirmed issue |
