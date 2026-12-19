@@ -79,7 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(session_router(database, store))
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+        allow_origins=sorted(settings.browser_origins),
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
         expose_headers=["X-Trace-ID", "X-Artifact-SHA256"],
@@ -379,6 +379,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     from .benchmark_routes import router as benchmark_router
 
     app.include_router(benchmark_router(database, settings, store, bearer, idempotency))
+    if settings.gateway_secret:
+        from .gateway import TrustedGateway
+
+        app.add_middleware(TrustedGateway, secret=settings.gateway_secret)
     return app
 
 

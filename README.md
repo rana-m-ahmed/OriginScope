@@ -1,3 +1,9 @@
+---
+title: OriginScope
+sdk: docker
+app_port: 7860
+---
+
 # OriginScope
 
 Latest workbench implementation: [bounded JPEG and geometric correspondence research](docs/implementation_reports/FORENSIC_WORKBENCH_20261125.md).

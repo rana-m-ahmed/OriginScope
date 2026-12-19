@@ -38,6 +38,9 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
             <ReportAccessProvider>
               <SiteNavigation />
               <main id="main" tabIndex={-1}>
+                {process.env.ORIGINSCOPE_DISPOSABLE_FIXTURES === "1" && (
+                  <p className="disposable-preview" role="status">Private QA preview. Use only test fixtures. Saved data may be lost when the service restarts.</p>
+                )}
                 {children}
               </main>
               <footer className="site-footer">

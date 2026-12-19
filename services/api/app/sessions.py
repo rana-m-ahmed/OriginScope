@@ -11,7 +11,6 @@ from .evidence import token_digest
 from .workspace_contracts import OwnerInfo, SessionInfo
 
 COOKIE = "originscope_session"
-ORIGINS = {"http://127.0.0.1:3000", "http://localhost:3000"}
 IDLE_SECONDS = 30 * 60
 LIFETIME_SECONDS = 8 * 60 * 60
 TEMPORARY_LIFETIME_SECONDS = 24 * 60 * 60
@@ -48,7 +47,7 @@ def validate_cookie(request):
             "Start a new temporary workspace or unlock a private workspace to continue.",
         )
     if request.method not in ("GET", "HEAD", "OPTIONS") and (
-        request.headers.get("origin") not in ORIGINS
+        request.headers.get("origin") not in request.app.state.settings.browser_origins
         or not secrets.compare_digest(request.headers.get("x-csrf-token", ""), owner["csrf_token"])
     ):
         raise DomainError(
@@ -101,7 +100,7 @@ def router(database, store):
         authorization = request.headers.get("authorization", "")
         if not authorization.startswith("Bearer "):
             raise DomainError(401, "OWNER_AUTH_REQUIRED", "Enter your local workspace key.")
-        if request.headers.get("origin") and request.headers["origin"] not in ORIGINS:
+        if request.headers.get("origin") and request.headers["origin"] not in request.app.state.settings.browser_origins:
             raise DomainError(
                 403, "SESSION_REQUEST_REFUSED", "Open the workspace from the local application."
             )
@@ -128,13 +127,14 @@ def router(database, store):
             )
             owner = owner_for_session(db, token)
         response.set_cookie(
-            COOKIE, token, httponly=True, samesite="strict", max_age=max(1, int(expires_at - now)), path="/"
+            COOKIE, token, httponly=True, samesite="strict", secure=request.app.state.settings.secure_session,
+            max_age=max(1, int(expires_at - now)), path="/"
         )
         return info(owner)
 
     @routes.post("/temporary", response_model=SessionInfo, status_code=201)
     def create_temporary(request: Request, response: Response):
-        if request.headers.get("origin") not in ORIGINS:
+        if request.headers.get("origin") not in request.app.state.settings.browser_origins:
             raise DomainError(
                 403, "SESSION_REQUEST_REFUSED", "Open the workspace from the local application."
             )
@@ -171,7 +171,7 @@ def router(database, store):
             )
             owner = owner_for_session(db, token)
         response.set_cookie(
-            COOKIE, token, httponly=True, samesite="strict",
+            COOKIE, token, httponly=True, samesite="strict", secure=request.app.state.settings.secure_session,
             max_age=TEMPORARY_LIFETIME_SECONDS, path="/",
         )
         return info(owner)
@@ -193,7 +193,7 @@ def router(database, store):
             else:
                 db.execute("DELETE FROM workspace_sessions WHERE session_hash=?", (token_digest(token),))
         response = Response(status_code=204)
-        response.delete_cookie(COOKIE, path="/", httponly=True, samesite="strict")
+        response.delete_cookie(COOKIE, path="/", httponly=True, samesite="strict", secure=request.app.state.settings.secure_session)
         if temporary:
             store.reconcile()
         return response

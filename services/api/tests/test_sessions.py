@@ -174,3 +174,67 @@ def test_temporary_workspace_creation_requires_local_origin(client):
         == 403
     )
     assert not client.cookies.get("originscope_session")
+
+
+def test_persistent_case_preserves_same_image_after_temporary_cleanup(client, app):
+    temporary = client.post("/v1/session/temporary", headers={"Origin": ORIGIN}).json()
+    receipt = upload(client).json()
+    _, key, session = unlock(client, app)
+    headers = {"Origin": ORIGIN, "X-CSRF-Token": session.json()["csrf_token"]}
+    case = client.post("/v1/cases", json={"title": "Persistent destination"}, headers=headers).json()
+    attached = client.post(
+        "/v1/cases/" + case["case_id"] + "/evidence",
+        json={"evidence_id": receipt["evidence_id"], "access_token": receipt["access_token"], "retain_days": 7},
+        headers={**headers, "Idempotency-Key": "persistent-transfer-key"},
+    )
+    assert attached.status_code == 200
+    assert attached.json()["evidence"][0]["retain_until"] > temporary["expires_at"]
+    with app.state.database.transaction() as db:
+        db.execute("UPDATE temporary_workspaces SET expires_at=? WHERE owner_id=?",
+                   (time.time() - 1, temporary["owner"]["owner_id"]))
+    assert cleanup_expired_temporary(app.state.database)
+    app.state.store.reconcile()
+    path = "/v1/evidence/" + receipt["evidence_id"]
+    assert client.get(path + "/content", headers={"Authorization": "Bearer " + key}).status_code == 200
+    assert client.get(path, headers={"Authorization": "Bearer " + receipt["access_token"]}).status_code == 404
+
+
+def test_hosted_gateway_requires_private_header_and_preserves_secure_same_origin_session(tmp_path):
+    from dataclasses import replace
+
+    from fastapi.testclient import TestClient
+
+    from services.api.app.config import Settings
+    from services.api.app.main import create_app
+
+    settings = Settings(data_dir=tmp_path / "gateway", frontend_origin="https://frontend.example",
+                        gateway_secret="g" * 48)
+    hosted = create_app(settings)
+    gateway = {"X-OriginScope-Gateway": settings.gateway_secret}
+    with TestClient(hosted, base_url="https://frontend.example") as client:
+        assert client.get("/health/live").status_code == 403
+        assert client.post("/v1/session/temporary", headers=gateway | {"Origin": ORIGIN}).status_code == 403
+        owner, key = create_owner(hosted.state.database, "Hosted test")
+        response = client.post("/v1/session", headers=gateway | {
+            "Origin": settings.frontend_origin, "Authorization": "Bearer platform-token",
+            "X-OriginScope-Authorization": "Bearer " + key,
+        })
+        assert response.status_code == 200
+        cookie = response.headers["set-cookie"]
+        assert "Secure" in cookie and "HttpOnly" in cookie and "SameSite=strict" in cookie
+        assert key not in response.text and settings.gateway_secret not in response.text
+        csrf = response.json()["csrf_token"]
+        assert client.get("/v1/session", headers=gateway).json()["owner"]["owner_id"] == owner.owner_id
+        assert client.post("/v1/cases", json={"title": "Denied"}, headers=gateway | {
+            "Origin": "https://wrong.example", "X-CSRF-Token": csrf,
+        }).status_code == 403
+        assert client.post("/v1/cases", json={"title": "Allowed"}, headers=gateway | {
+            "Origin": settings.frontend_origin, "X-CSRF-Token": csrf,
+        }).status_code == 201
+        assert client.delete("/v1/session", headers=gateway | {
+            "Origin": settings.frontend_origin, "X-CSRF-Token": csrf,
+        }).status_code == 204
+    with pytest.raises(ValueError):
+        replace(settings, frontend_origin=None)
+    with pytest.raises(ValueError):
+        replace(settings, frontend_origin="https://frontend.example/path")
