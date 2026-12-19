@@ -394,6 +394,7 @@ class ReaderImage(BaseModel):
 
 
 class ReportReadView(BaseModel):
+    case_id: str | None = None
     presentation: Literal["fieldbook", "brief"] | None = None
     report_id: str
     version: int

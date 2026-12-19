@@ -172,8 +172,13 @@ export default function ReportControls({
       )}
       {report?.status === "READY" && (
         <div className="report-downloads">
-          <OpenReport id={report.report_id} token={token} />
-          <button onClick={() => download("pdf")}>Download PDF</button>
+          <div className="report-ready-actions">
+            <div><strong>Visual report ready</strong><span>Revision {report.version} · saved evidence and sources</span></div>
+            <div className="actions">
+              <OpenReport id={report.report_id} token={token} />
+              <button className="secondary" onClick={() => download("pdf")}>Download PDF</button>
+            </div>
+          </div>
           <details>
             <summary>Technical exports</summary>
             <div className="actions">

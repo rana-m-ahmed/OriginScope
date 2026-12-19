@@ -30,7 +30,7 @@ export default function PageHeader({
       )}
       <div className="page-heading-row">
         <div>
-          <p className="eyebrow">{eyebrow}</p>
+          {eyebrow !== title && <p className="eyebrow">{eyebrow}</p>}
           <h1>{title}</h1>
           {intro && <p className="intro">{intro}</p>}
         </div>

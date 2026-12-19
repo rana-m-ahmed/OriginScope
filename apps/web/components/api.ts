@@ -35,6 +35,14 @@ api.use({
       if (typeof window !== "undefined")
         window.dispatchEvent(new Event("workspace-expired"));
     }
+    if (!response.ok && !response.headers.get("content-type")?.includes("application/json")) {
+      return Response.json({
+        code: "SERVICE_RESPONSE_UNAVAILABLE",
+        message: "The analysis service returned an unavailable response. Retry the request.",
+        trace_id: response.headers.get("X-Trace-ID") || "unavailable",
+        retryable: response.status >= 500,
+      }, { status: response.status });
+    }
     return response;
   },
 });

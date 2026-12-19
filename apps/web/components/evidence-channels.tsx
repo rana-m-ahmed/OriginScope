@@ -178,9 +178,9 @@ export const toneIcon: Record<Tone, IconName> = {
   muted: "minus",
 };
 
-type Row = { channel: Channel; tone: Tone; state: string; detail: string };
+type Row = { channel: Channel; tone: Tone; state: string; detail: string; findingId?: string };
 
-export default function EvidenceChannels({ analysis }: { analysis: Analysis }) {
+export default function EvidenceChannels({ analysis, onFinding }: { analysis: Analysis; onFinding?: (id: string) => void }) {
   const rows = channels.flatMap<Row>((channel) => {
     const stage = analysis.stages.find((item) => item.name === channel.stage);
     if (!stage) return [];
@@ -190,7 +190,7 @@ export default function EvidenceChannels({ analysis }: { analysis: Analysis }) {
         : item.method_id === "bounded-raster-diagnostics",
     );
     if (stage.status === "COMPLETED" && finding)
-      return [{ channel, ...channel.read(finding, analysis) }];
+      return [{ channel, ...channel.read(finding, analysis), findingId: finding.finding_id }];
     const running = stage.status === "QUEUED" || stage.status === "RUNNING";
     return [
       {
@@ -221,6 +221,12 @@ export default function EvidenceChannels({ analysis }: { analysis: Analysis }) {
             <div className="channel-copy">
               <strong>{row.channel.title}</strong>
               <span>{row.detail}</span>
+              {row.findingId && onFinding && analysis.assessment.review?.panels.some(panel => panel.finding_ids.includes(row.findingId!)) && (
+                <button className="channel-inspect" type="button" onClick={() => onFinding(row.findingId!)}>
+                  Inspect finding <Icon name="arrow" size={14} />
+                  <span className="sr-only"> for {row.channel.title}</span>
+                </button>
+              )}
             </div>
             <span className={`chip chip-${row.tone}`}>
               <Icon name={toneIcon[row.tone]} size={14} />

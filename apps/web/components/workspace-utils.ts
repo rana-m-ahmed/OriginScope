@@ -1,4 +1,27 @@
-import { apiUrl, auth } from "./api";
+import { api, apiUrl, auth } from "./api";
+import type { components } from "../../../packages/contracts/schema";
+
+export type AttachmentIntent = { signature: string; key: string } | null;
+
+/** Retrying an uncertain response keeps the original retention request fenced on the server. */
+export async function attachToCase(
+  intent: { current: AttachmentIntent },
+  caseId: string,
+  body: components["schemas"]["CaseAttachment"],
+  token: string,
+) {
+  const signature = JSON.stringify([caseId, body.evidence_id, body.retain_days]);
+  if (intent.current?.signature !== signature)
+    intent.current = { signature, key: crypto.randomUUID() };
+  const data = unwrap(await api.POST("/v1/cases/{case_id}/evidence", {
+    params: { path: { case_id: caseId } },
+    headers: { ...auth(token), "Idempotency-Key": intent.current.key },
+    body,
+  }));
+  intent.current = null;
+  return data;
+}
+
 
 export function unwrap<T>(result: { data?: T; error?: unknown }): T {
   if (result.error) throw new Error(message(result.error));

@@ -38,6 +38,7 @@ def test_document_requires_ready_authorized_report_and_matches_frozen_json(clien
     value = response.json()
     snapshot = client.get(path.removesuffix("document") + "json", headers=authorization(receipt)).json()
     assert value["document"] == snapshot["reader_document"]
+    assert value["case_id"] is None
     assert value["display_image"] == snapshot["display_image"]
     ids = {f["finding_id"] for f in snapshot["analysis"]["findings"]}
     refs = {r["reference_id"] for r in value["document"]["references"]}
@@ -364,3 +365,54 @@ def test_visual_signed_record_separates_trust_claim_and_counterevidence():
         {"action": "c2pa.created", "digitalSourceType": PREFIXES[0] + "trainedAlgorithmicMedia"}
     )
     assert {item.direction for item in project().reading.observations} == {"support", "challenge"}
+
+
+def test_v10_theme_is_frozen_and_landing_preview_matches_archived_fixture():
+    from pathlib import Path
+
+    from services.api.app.interpretation import review
+    from services.api.app.verdict import verdict
+    from services.worker.reporting.brief import THEMES
+
+    root = Path(__file__).resolve().parents[3]
+    theme = json.loads((root / "packages/report-theme/tokens-v6.json").read_bytes())
+    assert THEMES["investigation-reader-v10"] == theme == THEMES["investigation-reader-v8"]
+    web = (root / "apps/web/components/report-viewer.tsx").read_text(encoding="utf-8")
+    assert 'import evidenceTheme from "../../../packages/report-theme/tokens-v6.json"' in web
+    assert 'doc?.policy === "investigation-reader-v10" ? evidenceTheme' in web
+    raw = (root / "docs/implementation_reports/sample-consumer-report/report.json").read_bytes()
+    fixture = json.loads(raw)
+    preview = json.loads((root / "apps/web/components/example-reading.json").read_bytes())
+    assert hashlib.sha256(raw).hexdigest() == preview["fixture_sha256"]
+    assert fixture["display_image"]["sha256"] == preview["image_sha256"]
+    fixture.update(schema_version="report-v14", reader_policy="investigation-reader-v10")
+    analysis = fixture["analysis"]
+    analysis["assessment"]["verdict"] = verdict(analysis["findings"], analysis["status"]).model_dump()
+    fixture["review"] = review(analysis["findings"], analysis["stages"])
+    document = build_document(fixture)
+    assert preview["title"] == document.title
+    assert preview["observations"] == [o.model_dump() for o in document.reading.observations]
+
+
+def test_landing_plate_uses_exact_bundled_measurements():
+    from pathlib import Path
+
+    from PIL import Image
+
+    from services.worker.forensics.regions import inspect_regions
+
+    root = Path(__file__).resolve().parents[3]
+    image = root / "apps/web/public/art/wing-study-700.webp"
+    stored = json.loads((root / "apps/web/components/example-plate-measurements.json").read_bytes())
+    assert hashlib.sha256(image.read_bytes()).hexdigest() == stored["sha256"]
+    with Image.open(image) as raster:
+        assert raster.size == (stored["width"], stored["height"])
+        measured = inspect_regions(raster)
+    assert measured["recipe"]["id"] == stored["recipe"]
+    for expected, actual in zip(stored["regions"], measured["regions"], strict=True):
+        assert expected["rms"] == actual["residual_rms"]
+        box = actual["region"]
+        assert expected["box"] == {
+            "x": box["x"] / stored["width"], "y": box["y"] / stored["height"],
+            "w": box["width"] / stored["width"], "h": box["height"] / stored["height"],
+        }

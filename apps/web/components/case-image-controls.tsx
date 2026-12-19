@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
-import { api, apiUrl, auth } from "./api";
-import { message, unwrap, verifiedDownload } from "./workspace-utils";
+import { useEffect, useRef, useState } from "react";
+import { apiUrl, auth } from "./api";
+import { attachToCase, message, verifiedDownload, type AttachmentIntent } from "./workspace-utils";
+import { useWorkspaceSession } from "./workspace-session";
 import DownloadFeedback from "./download-feedback";
 
 export default function CaseImageControls({
@@ -16,6 +17,9 @@ export default function CaseImageControls({
   changed: () => Promise<void>;
 }) {
   const [show, setShow] = useState(false);
+  const { session } = useWorkspaceSession();
+  const maxDays = session?.kind === "TEMPORARY" ? 1 : 30;
+  const attachmentIntent = useRef<AttachmentIntent>(null);
   const [url, setUrl] = useState("");
   const [notice, setNotice] = useState("");
   const [digest, setDigest] = useState("");
@@ -103,8 +107,7 @@ export default function CaseImageControls({
       <details>
         <summary>Change this image&apos;s case retention</summary>
         <p>
-          Set case access to 1–30 days from now. Other grants or the original
-          anonymous lifetime may retain it longer.
+          {maxDays === 1 ? "Access ends no later than the temporary workspace expiry." : "Set case access to 1–30 days from now."} Other grants or original temporary access may retain it longer.
         </p>
         <form
           onSubmit={async (e) => {
@@ -113,13 +116,7 @@ export default function CaseImageControls({
             setBusy(true);
             setDigest("");
             try {
-              unwrap(
-                await api.POST("/v1/cases/{case_id}/evidence", {
-                  params: { path: { case_id: caseId } },
-                  headers: auth(token),
-                  body: { evidence_id: evidenceId, retain_days: days },
-                }),
-              );
+              await attachToCase(attachmentIntent, caseId, { evidence_id: evidenceId, retain_days: days }, token);
               await changed();
               setConsent(false);
               setNotice("Case retention updated.");
@@ -137,7 +134,7 @@ export default function CaseImageControls({
             id={`retain-${evidenceId}`}
             type="number"
             min={1}
-            max={30}
+            max={maxDays}
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
             required

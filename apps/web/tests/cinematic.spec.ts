@@ -27,10 +27,8 @@ test("reduced motion keeps the complete landing usable and evidence views select
       name: "Processing clues",
     }),
   ).toBeVisible();
-  await expect(page.locator(".hero-artwork")).toHaveAttribute(
-    "data-scene-state",
-    "poster",
-  );
+  await expect(page.locator(".measured-plate .measurement-window")).toHaveCount(5);
+  await expect(page.locator(".measured-values li")).toHaveCount(5);
   await expect(page.locator("canvas")).toHaveCount(0);
   expect(
     (
@@ -53,66 +51,27 @@ test("reduced motion keeps the complete landing usable and evidence views select
   });
 });
 
-test("optical scene responds to motion controls and sleeps offscreen", async ({
-  page,
-}, info) => {
-  test.setTimeout(90000);
+test("evidence plate lenses reveal image detail and respect motion controls", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Motion on" })).toBeVisible();
-  await page.getByRole("button", { name: "The details", exact: true }).click();
-  const art = page.locator(".hero-artwork");
-  if (info.project.use.viewport!.width < 768) {
-    await expect(art).toHaveAttribute("data-scene-state", "poster");
-    await expect(page.locator("canvas")).toHaveCount(0);
-    return;
-  }
-  await expect(art).toHaveAttribute("data-scene-state", "ready", {
-    timeout: 30000,
-  });
-  await expect(page.locator("canvas")).toHaveCount(1);
+  const plate = page.locator(".evidence-plate");
+  const zoom = plate.getByRole("button", { name: "2× zoom" });
+  await plate.getByRole("button", { name: "Pixels", exact: true }).click();
+  await expect(zoom).toHaveAttribute("aria-pressed", "true");
+  await expect(plate.locator(".plate-reading")).toContainText("2× view");
+  await plate.getByRole("button", { name: "History", exact: true }).click();
+  await expect(zoom).toHaveAttribute("aria-pressed", "false");
+  await expect(plate.locator(".plate-reading")).toContainText("Is there a signed record?");
   await page.getByRole("button", { name: "Motion on" }).click();
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(art).toHaveAttribute("data-scene-state", "poster");
+  await expect(page.locator(".landing")).toHaveAttribute("data-motion", "off");
+  await zoom.click();
+  await expect(plate.locator(".plate-image img")).toHaveCSS("transition-duration", "0s");
   await page.getByRole("button", { name: "Motion off" }).click();
-  await art.scrollIntoViewIfNeeded();
-  await expect(art).toHaveAttribute("data-scene-state", "ready", {
-    timeout: 30000,
-  });
-  await page
-    .getByRole("heading", { name: "Saved investigations." })
-    .scrollIntoViewIfNeeded();
-  // State-based: once offscreen, the renderer must stop advancing across 30 browser frames.
-  await expect
-    .poll(
-      () =>
-        page.locator(".optical-canvas").evaluate(
-          (host: HTMLElement) =>
-            new Promise<boolean>((resolve) => {
-              const start = host.dataset.frames;
-              let remaining = 30;
-              const tick = () =>
-                --remaining > 0 ? requestAnimationFrame(tick) : resolve(host.dataset.frames === start);
-              requestAnimationFrame(tick);
-            }),
-        ),
-      { timeout: 10000 },
-    )
-    .toBe(true);
-  await art.scrollIntoViewIfNeeded();
-  await page
-    .locator("canvas")
-    .evaluate((canvas) =>
-      canvas.dispatchEvent(new Event("webglcontextlost", { cancelable: true })),
-    );
-  await expect(art).toHaveAttribute("data-scene-state", "unavailable");
-  await expect(page.locator(".art-poster")).not.toHaveClass(
-    /art-poster-hidden/,
-  );
-  await page.getByRole("link", { name: "Guide", exact: true }).click();
+  await expect(page.locator(".landing")).toHaveAttribute("data-motion", "on");
+  await page.getByRole("button", { name: "The details", exact: true }).click();
+  await expect(page.locator(".measured-values li")).toHaveCount(5);
   await expect(page.locator("canvas")).toHaveCount(0);
 });
-
 test("motion choice survives navigation and reload with usable branding and an explicitly labeled illustration", async ({
   page,
   request,
@@ -148,9 +107,7 @@ test("motion choice survives navigation and reload with usable branding and an e
   expect(icon.status()).toBe(200);
 });
 
-test("unavailable WebGL retains artwork and inspection entry", async ({
-  page,
-}, info) => {
+test("unavailable WebGL retains measurements and inspection entry", async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
@@ -163,11 +120,8 @@ test("unavailable WebGL retains artwork and inspection entry", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.getByRole("button", { name: "The details", exact: true }).click();
-  await expect(page.locator(".hero-artwork")).toHaveAttribute(
-    "data-scene-state",
-    info.project.use.viewport!.width < 768 ? "poster" : "unavailable",
-  );
-  await expect(page.locator(".art-poster")).toBeVisible();
+  await expect(page.locator(".measured-plate img")).toBeVisible();
+  await expect(page.locator(".measured-values li")).toHaveCount(5);
   await expect(page.locator("canvas")).toHaveCount(0);
   await page
     .getByRole("link", { name: "Inspect an image", exact: true })

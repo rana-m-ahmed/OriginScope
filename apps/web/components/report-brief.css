@@ -674,3 +674,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+[data-reader-policy="investigation-reader-v10"] .reading-direction-counts {
+  display:flex; gap:18px; margin-top:12px; flex-wrap:wrap;
+}
+[data-reader-policy="investigation-reader-v10"] .reading-direction-counts a {
+  color:var(--report-paper); font-size:14px; text-decoration:underline;
+  text-underline-offset:3px;
+}
+[data-reader-policy="investigation-reader-v10"] .reading-direction-counts strong {
+  font-size:19px; font-variant-numeric:tabular-nums;
+}
+@media (max-width:620px) {
+  [data-reader-policy="investigation-reader-v10"] .brief-result { padding:18px; }
+  [data-reader-policy="investigation-reader-v10"] .brief-result h1 { font-size:clamp(38px,12vw,54px); margin:8px 0 10px; }
+  [data-reader-policy="investigation-reader-v10"] .brief-result p { font-size:16px; line-height:1.35; }
+  [data-reader-policy="investigation-reader-v10"] .brief-next { margin-top:12px; padding-top:9px; font-size:15px; }
+}

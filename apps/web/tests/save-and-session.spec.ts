@@ -62,6 +62,24 @@ test("save a temporary inspection, restore after reload and lock every open tab"
         { exact: true },
       )
       .check();
+    let lostAttachment = false;
+    let attachmentKey = "";
+    await page.route("**/api/v1/cases/*/evidence", async route => {
+      if (route.request().method() !== "POST") return route.continue();
+      const key = route.request().headers()["idempotency-key"];
+      if (!lostAttachment) {
+        attachmentKey = key;
+        const response = await route.fetch();
+        expect(response.status()).toBe(200);
+        lostAttachment = true;
+        await route.abort();
+      } else {
+        expect(key).toBe(attachmentKey);
+        await route.continue();
+      }
+    });
+    await page.getByRole("button", { name: "Save image to case" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: /failed|completed|connection|fetch/i })).toBeVisible();
     await page.getByRole("button", { name: "Save image to case" }).click();
     const caseLink = page.getByRole("link", { name: "Open case", exact: true });
     await expect(caseLink).toBeVisible();

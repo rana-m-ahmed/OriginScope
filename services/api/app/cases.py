@@ -91,9 +91,24 @@ def get_case(database, case_id, owner_id) -> CaseInfo:
     return CaseInfo(**case, evidence=evidence, notes=notes)
 
 
-def attach(database, case_id, owner_id, body):
+def attach(database, case_id, owner_id, body, key=None):
     with database.transaction() as db:
         authorized_case(db, case_id, owner_id)
+        if key:
+            prior = db.execute(
+                "SELECT evidence_id, retain_days FROM case_attachment_intents WHERE case_id=? AND idempotency_key=?",
+                (case_id, key),
+            ).fetchone()
+            if prior:
+                if (prior["evidence_id"], prior["retain_days"]) != (body.evidence_id, body.retain_days):
+                    raise DomainError(409, "IDEMPOTENCY_CONFLICT", "Retry key has a different attachment request.")
+                if not db.execute(
+                    "SELECT 1 FROM case_evidence WHERE case_id=? AND evidence_id=? AND retain_until>?",
+                    (case_id, body.evidence_id, time.time()),
+                ).fetchone():
+                    raise DomainError(409, "ATTACHMENT_EXPIRED", "The original attachment no longer has live access.")
+                # The grant was committed. Replaying must neither renew retention nor duplicate history.
+                return
         evidence = (
             authorize(db, body.evidence_id, body.access_token.get_secret_value(), allow_owner=False)
             if body.access_token
@@ -117,6 +132,11 @@ def attach(database, case_id, owner_id, body):
             "INSERT INTO case_evidence VALUES (?,?,?,?) ON CONFLICT(case_id,evidence_id) DO UPDATE SET retain_until=excluded.retain_until",
             (case_id, evidence["evidence_id"], until, time.time()),
         )
+        if key:
+            db.execute(
+                "INSERT INTO case_attachment_intents VALUES (?,?,?,?)",
+                (case_id, key, evidence["evidence_id"], body.retain_days),
+            )
         recalculate_retention(db)
         event(db, case_id, "EVIDENCE_ATTACHED", evidence["evidence_id"])
 

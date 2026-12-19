@@ -162,6 +162,12 @@ export default function BenchmarkManager({
         Use this lab for development evaluation. Dataset checks review submitted
         rights, labels and ancestry. They do not establish detector accuracy.
       </p>
+      <ol className="lab-flow" aria-label="Benchmark workflow">
+        <li><strong>Register</strong><span>Images and rights</span></li>
+        <li><strong>Review</strong><span>Dataset preflight</span></li>
+        <li><strong>Evaluate</strong><span>Qualified model</span></li>
+        <li><strong>Export</strong><span>Frozen run results</span></li>
+      </ol>
       <p role="status">{notice}</p>
       <details>
         <summary>Register images from the selected case</summary>

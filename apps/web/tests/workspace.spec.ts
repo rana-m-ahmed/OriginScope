@@ -137,11 +137,12 @@ test("private case → note revision → verdict report → benchmark → reload
       .click();
     const analysis = page.getByRole("region", { name: "Case analysis" });
     await expect(
-      analysis.getByRole("status").filter({ hasText: /^(COMPLETED|PARTIAL)$/ }),
+      analysis.getByRole("status").filter({ hasText: /^(Complete|Partially complete)$/ }),
     ).toBeVisible({ timeout: 60000 });
     await expect(
       analysis.getByRole("heading", { name: "Unclear" }),
     ).toBeVisible();
+    await expect(analysis.getByAltText("Sanitized preview of the image in the selected analysis")).toBeVisible();
     await analysis.getByLabel("Include this case", { exact: false }).check();
     await analysis
       .getByRole("button", { name: "Generate report", exact: true })
@@ -178,7 +179,8 @@ test("private case → note revision → verdict report → benchmark → reload
     await expect(page.locator(".reader-notes")).toContainText("Revised human hypothesis");
     await page.reload();
     await expect(page.locator(".reader-notes")).toContainText("Revised human hypothesis");
-    await page.goto(returnToCase);
+    await page.getByRole("link", { name: "Back to case", exact: true }).click();
+    await expect(page).toHaveURL(returnToCase);
     await page
       .getByRole("link", { name: "Benchmark Lab", exact: true })
       .click();

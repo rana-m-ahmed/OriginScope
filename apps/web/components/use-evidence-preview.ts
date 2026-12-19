@@ -6,7 +6,7 @@ import { message } from "./workspace-utils";
 export function useEvidencePreview(id?: string, token?: string, digest?: string, original?: string) {
   const [state, setState] = useState<{id: string; token: string; url?: string; error?: string} | null>(null);
   useEffect(() => {
-    if (!id || !token) return;
+    if (!id || token === undefined) return;
     const controller = new AbortController();
     const options = { headers: auth(token), signal: controller.signal };
     const endpoint = apiUrl + "/v1/evidence/" + encodeURIComponent(id);

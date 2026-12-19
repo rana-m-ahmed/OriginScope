@@ -25,7 +25,7 @@ export function ReportAccessProvider({
   const { session } = useWorkspaceSession();
   const previousSession = useRef(session);
   useEffect(() => {
-    if (previousSession.current && !session) {
+    if (previousSession.current && previousSession.current.owner.owner_id !== session?.owner.owner_id) {
       grants.current.clear();
       setEpoch((n) => n + 1);
     }

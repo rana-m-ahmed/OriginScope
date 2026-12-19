@@ -1,96 +1,60 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { useLandingMotion } from "./landing-motion";
+import { useState } from "react";
+import Icon, { type IconName } from "./icons";
 
-const layers = [
-  { id: "detector", label: "Detector reading", note: "An uncalibrated model response" },
-  { id: "signed", label: "Signed history", note: "Content Credentials, when attached" },
-  { id: "tags", label: "Editable tags", note: "Camera, software and AI labels" },
-  { id: "pixels", label: "Pixels", note: "The original bytes, never modified" },
+const lenses: { label: string; question: string; detail: string; icon: IconName }[] = [
+  { label: "Original", question: "Which file was examined?", detail: "A file fingerprint identifies the uploaded bytes. The preview is a display copy.", icon: "fingerprint" },
+  { label: "History", question: "Is there a signed record?", detail: "Content Credentials may describe creation or editing. The signature and signer trust are checked separately.", icon: "layers" },
+  { label: "Tags", question: "What does the file declare?", detail: "Camera, software and generator tags can be useful clues. Anyone can edit or copy them.", icon: "info" },
+  { label: "Pixels", question: "What patterns can be measured?", detail: "Image detail and encoding can be measured. Qualified detectors return experimental model responses.", icon: "pixels" },
 ];
 
-/**
- * Signature hero: the illustration separated into the layers an inspection reads. CSS 3D only
- * (no WebGL); pointer tilt runs only when landing motion is on. The upper planes are abstract
- * shapes, never sample values, so the illustration cannot be mistaken for a result.
- */
 export default function ImageStudy() {
   const [zoomed, setZoomed] = useState(false);
-  const motion = useLandingMotion();
-  const stack = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
-
-  function tilt(event: React.PointerEvent<HTMLDivElement>) {
-    if (!motion || event.pointerType !== "mouse" || !stack.current) return;
-    const box = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - box.left) / box.width - 0.5;
-    const y = (event.clientY - box.top) / box.height - 0.5;
-    cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => {
-      stack.current?.style.setProperty("--tilt-x", `${(-y * 6).toFixed(2)}deg`);
-      stack.current?.style.setProperty("--tilt-z", `${(x * 6).toFixed(2)}deg`);
-    });
-  }
-  function settle() {
-    cancelAnimationFrame(frame.current);
-    stack.current?.style.removeProperty("--tilt-x");
-    stack.current?.style.removeProperty("--tilt-z");
-  }
+  const [selected, setSelected] = useState(0);
+  const lens = lenses[selected];
 
   return (
-    <figure className="specimen-plate" data-zoomed={zoomed}>
-      <div className="stack-stage" onPointerMove={tilt} onPointerLeave={settle}>
-        <div className="evidence-stack" ref={stack}>
-          <div className="stack-plane plane-pixels">
-            <picture id="wing-study">
-              <source media="(max-width: 680px)" srcSet="/art/wing-study-700.webp" />
-              <img
-                src="/art/wing-study-1500.webp"
-                alt="Copper scales, dark veins and a translucent patch on an illustrated Atlas moth wing."
-                width="1500"
-                height="1000"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-          </div>
-          <div className="stack-plane plane-tags" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="stack-plane plane-signed" aria-hidden="true">
-            <span className="seal" />
-          </div>
-          <div className="stack-plane plane-detector" aria-hidden="true">
-            <span className="crop" />
-          </div>
-        </div>
+    <figure className="specimen-plate evidence-plate" data-zoomed={zoomed}>
+      <div className="plate-image">
+        <picture id="wing-study">
+          <source media="(max-width: 680px)" srcSet="/art/wing-study-700.webp" />
+          <img
+            src="/art/wing-study-1500.webp"
+            alt="Copper scales, dark veins and a translucent patch on an illustrated Atlas moth wing."
+            width="1500" height="1000" fetchPriority="high" decoding="async"
+          />
+        </picture>
       </div>
       <figcaption>
         <span className="specimen-caption">
           <strong>Atlas moth wing</strong>
           <span>AI-generated illustration</span>
         </span>
-        <button
-          className="plate-zoom"
-          type="button"
-          aria-pressed={zoomed}
-          aria-controls="wing-study"
-          onClick={() => setZoomed(!zoomed)}
-        >
+        <button className="plate-zoom" type="button" aria-pressed={zoomed}
+          aria-controls="wing-study" onClick={() => setZoomed(!zoomed)}>
           <span className="loupe-icon" aria-hidden="true" /> 2× zoom
         </button>
       </figcaption>
-      <ol className="stack-legend" aria-label="Layers an inspection reads">
-        {layers.map((layer) => (
-          <li key={layer.id} data-layer={layer.id}>
-            <strong>{layer.label}</strong>
-            <span>{layer.note}</span>
-          </li>
+      <div className="plate-lenses" role="group" aria-label="Evidence Plate perspectives">
+        {lenses.map((item, index) => (
+          <button type="button" key={item.label} aria-pressed={index === selected}
+            aria-controls="plate-lens-description" onClick={() => {
+              setSelected(index);
+              setZoomed(index === 3);
+            }}>
+            <Icon name={item.icon} size={17} /> <span>{item.label}</span>
+          </button>
         ))}
-      </ol>
+      </div>
+      <div className="plate-reading" id="plate-lens-description" aria-live="polite" aria-atomic="true">
+        <div className="plate-reading-copy" key={selected}>
+          <strong>{lens.question}</strong>
+          <p>{lens.detail}</p>
+          <small>{selected === 3 && zoomed ? "Illustrative 2× view of the image detail" : "Illustrative guide to the checks"}</small>
+        </div>
+      </div>
     </figure>
   );
 }

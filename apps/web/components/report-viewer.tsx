@@ -11,6 +11,7 @@ import { useWorkspaceSession } from "./workspace-session";
 import { verifiedDownload } from "./workspace-utils";
 import briefTheme from "../../../packages/report-theme/tokens-v4.json";
 import currentTheme from "../../../packages/report-theme/tokens-v5.json";
+import evidenceTheme from "../../../packages/report-theme/tokens-v6.json";
 import ReportBrief from "./report-brief";
 import ReportChart from "./report-charts";
 import Brand from "./brand";
@@ -188,9 +189,9 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
   const revised = doc && doc.policy !== "investigation-reader-v1";
   const fieldbook = view?.presentation === "fieldbook";
   const brief = view?.presentation === "brief";
-  const palette = doc?.policy === "investigation-reader-v6" ||
+  const palette = doc?.policy === "investigation-reader-v10" ? evidenceTheme : doc?.policy === "investigation-reader-v6" ||
     doc?.policy === "investigation-reader-v7" ||
-    doc?.policy === "investigation-reader-v8" || doc?.policy === "investigation-reader-v10"
+    doc?.policy === "investigation-reader-v8"
     ? currentTheme
     : brief
     ? briefTheme
@@ -230,7 +231,9 @@ export default function ReportViewer({ reportId }: { reportId: string }) {
       style={variables}
     >
       <div className="reader-toolbar">
-        <Link href="/analyze">Back to inspection</Link>
+        <Link href={view?.case_id ? `/workspace?case=${encodeURIComponent(view.case_id)}` : "/analyze"}>
+          {view?.case_id ? "Back to case" : "Back to inspection"}
+        </Link>
         <div className="reader-export-actions">
           <button onClick={() => download("pdf")}>Download PDF</button>
           <details>

@@ -10,7 +10,7 @@ test("landing to inspection, readable findings, verified report and confirmed de
   test.setTimeout(120000);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Image forensics.",
+    "How was this image made?",
   );
   const landing = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -44,9 +44,8 @@ test("landing to inspection, readable findings, verified report and confirmed de
     await expect(analysis.getByRole("heading", { name: "Unclear", exact: true })).toBeVisible();
     await expect(analysis.getByText(/The AI detector did not run on this image/)).toBeVisible();
   }
-  await analysis
-    .getByText("Explore completed findings", { exact: true })
-    .click();
+  await analysis.getByRole("button", { name: "Inspect finding for File integrity", exact: true }).click();
+  await expect(analysis.locator(".finding-card:focus")).toContainText("Original-file integrity");
   await expect(
     analysis.getByRole("heading", {
       name: "Original-file integrity",

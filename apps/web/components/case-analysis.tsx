@@ -79,11 +79,19 @@ export default function CaseAnalysis({
           Retry connection
         </button>
       )}
-      <p role="status">{error || analysis?.status || "Loading analysis…"}</p>
+      {error ? <p role="status">{error}</p> : !analysis ? <p role="status">Loading analysis…</p> : null}
       {active && analysis && (
         <>
           {preview?.error && <p role="status">{preview.error}</p>}
-          <AnalysisView analysis={analysis} preview={preview?.url} />
+          <div className="case-analysis-layout">
+            {preview?.url && (
+              <figure className="case-analysis-plate">
+                <img className="preview" src={preview.url} alt="Sanitized preview of the image in the selected analysis" />
+                <figcaption>Examined image · immutable original preserved</figcaption>
+              </figure>
+            )}
+            <div><AnalysisView analysis={analysis} preview={preview?.url} /></div>
+          </div>
           {pending(analysis.status) ? (
             <button className="secondary" onClick={cancel}>
               Cancel analysis

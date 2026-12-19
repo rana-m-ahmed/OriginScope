@@ -85,6 +85,12 @@ export default function ReportBrief({
             <p className="brief-trust">{doc.trust}</p>
           )}
           {reading && <p className="reading-scope">{reading.scope}</p>}
+          {reading && (
+            <div className="reading-direction-counts">
+              <a href="#support"><strong>{reading.observations.filter(item => item.direction === "support").length}</strong> In favour</a>
+              <a href="#challenge"><strong>{reading.observations.filter(item => item.direction === "challenge").length}</strong> Against</a>
+            </div>
+          )}
           <div className="brief-next">
             <strong>Next action</strong>
             <span>{doc.next_step}</span>

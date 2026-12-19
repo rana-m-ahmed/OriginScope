@@ -230,6 +230,7 @@ def report_document(database, report_id: str, token: str) -> ReportReadView:
             409, "REPORT_DOCUMENT_INVALID", "The report document failed its evidence check."
         ) from exc
     return ReportReadView(
+        case_id=snapshot.get("case_id"),
         presentation={
             "report-v10": "fieldbook",
             "report-v11": "brief",

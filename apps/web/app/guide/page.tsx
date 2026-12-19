@@ -11,12 +11,12 @@ const results = [
   {
     tone: "alert",
     title: "Likely AI-generated",
-    text: "A valid signed record declares AI creation, or the file's metadata contains an AI generation recipe or generator name, or the AI detector responded strongly (0.60 or above). Metadata can be copied and the detector is uncalibrated, so confirm with the original source when the stakes are high.",
+    text: "A valid signed record declares AI creation, or the file's metadata contains an AI generation recipe or generator name, or the detector responses meet the verdict policy's development bands. Metadata can be copied and the detector is uncalibrated, so confirm with the original source when the stakes are high.",
   },
   {
     tone: "caution",
     title: "Possibly AI-generated",
-    text: "The detector leaned towards AI (0.40 to 0.60), or an elevated response is tempered by camera-style tags. Treat it as a reason to look further, not a conclusion.",
+    text: "A weaker or secondary-only detector response, or other qualified evidence, calls for further review. Treat it as a reason to look further, not a conclusion.",
   },
   {
     tone: "caution",

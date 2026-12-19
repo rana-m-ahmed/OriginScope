@@ -1,4 +1,5 @@
 "use client";
+import { useRef } from "react";
 import type { components } from "../../../packages/contracts/schema";
 import CorrespondenceView from "./correspondence-view";
 import JpegGridView from "./jpeg-grid-view";
@@ -37,6 +38,16 @@ export default function AnalysisView({ analysis, preview }: { analysis: Analysis
     (stage) => !["QUEUED", "RUNNING"].includes(stage.status),
   ).length;
   const review = analysis.assessment.review;
+  const details = useRef<HTMLDetailsElement>(null);
+  const panels = useRef<(HTMLElement | null)[]>([]);
+  function inspectFinding(id: string) {
+    const index = review?.panels.findIndex(panel => panel.finding_ids.includes(id)) ?? -1;
+    if (index < 0 || !details.current) return;
+    details.current.open = true;
+    panels.current[index]?.focus();
+  }
+  const measured = analysis.stages.filter(stage => stage.status === "COMPLETED").length;
+  const unavailable = analysis.stages.filter(stage => stage.status === "UNSUPPORTED").length;
   const credentials = analysis.findings.find((finding) => finding.claim_type === "PROVENANCE_PRESENCE");
   const checks = credentials?.value.checks;
   const entries = checks && typeof checks === "object" ? Object.entries(checks) : [];
@@ -83,7 +94,14 @@ export default function AnalysisView({ analysis, preview }: { analysis: Analysis
         </div>
       )}
       <VerdictCard assessment={analysis.assessment} />
-      {!pending && <EvidenceChannels analysis={analysis} />}
+      {!pending && (
+        <div className="analysis-coverage" aria-label="Examination coverage">
+          <div><strong>{measured} / {analysis.stages.length}</strong><span>Checks completed</span></div>
+          <div><strong>{unavailable}</strong><span>Unavailable</span></div>
+          <div><strong>{analysis.stages.length - measured - unavailable}</strong><span>Other outcomes</span></div>
+        </div>
+      )}
+      {!pending && <EvidenceChannels analysis={analysis} onFinding={inspectFinding} />}
       {!pending && <h3 className="details-title">Details and records</h3>}
       <details>
         <summary>Check progress and availability</summary>
@@ -142,13 +160,18 @@ export default function AnalysisView({ analysis, preview }: { analysis: Analysis
         </details>
       )}
       {!pending && review && (
-        <details>
+        <details ref={details}>
           <summary>Explore completed findings</summary>
           <div className="finding-grid">
-            {review.panels.map((panel) => (
-              <article className="finding-card" key={panel.label}>
+            {review.panels.map((panel, index) => (
+              <article className="finding-card" key={panel.label} tabIndex={-1}
+                ref={element => { panels.current[index] = element; }}>
                 <span className="muted">{panel.label}</span>
                 <h3>{panel.title}</h3>
+                <div className="finding-observation">
+                  <strong>Observed</strong>
+                  <p>{panel.observation}</p>
+                </div>
                 <p>{panel.meaning}</p>
                 <details>
                   <summary>Alternative explanation and next step</summary>
@@ -156,6 +179,14 @@ export default function AnalysisView({ analysis, preview }: { analysis: Analysis
                   <p>{panel.example}</p>
                   <p>{panel.next_step}</p>
                   <p className="muted">Evidence scope &mdash; {panel.scope}</p>
+                  <dl className="finding-source">
+                    {analysis.findings.filter(finding => panel.finding_ids.includes(finding.finding_id)).map(finding => (
+                      <div key={finding.finding_id}>
+                        <dt>{finding.method_id} · {finding.method_version}</dt>
+                        <dd><code>{finding.finding_id}</code></dd>
+                      </div>
+                    ))}
+                  </dl>
                 </details>
                 <p className="source-links">
                   {panel.reference_ids.map((id) => {

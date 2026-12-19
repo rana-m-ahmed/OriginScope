@@ -1,0 +1,39 @@
+{
+  "fixture_sha256": "0f0af84f1f11f254d2cb972224a069b49910d7cc7848eeb127c3922aec12dfb8",
+  "image_sha256": "922bf628451663cbfa70c42b9edd01a68160457a8eb9410cf82885aea2716ee4",
+  "policy": "investigation-reader-v10",
+  "title": "Likely AI-generated",
+  "scope": "Deep inspection / Completed. 7 of 7 requested checks completed.",
+  "explanation": "A signed history record attached to this file says the picture was created using generative AI. The signature matches this file. The signer is not trusted under the configured policy; check the declaration against the original source.",
+  "observations": [
+    {
+      "steps": [
+        {
+          "label": "File fingerprint",
+          "value": "7073753a025f"
+        },
+        {
+          "label": "Signature",
+          "value": "Matches this file"
+        },
+        {
+          "label": "Signer",
+          "value": "Not trusted under policy"
+        },
+        {
+          "label": "Signed claim",
+          "value": "AI creation"
+        }
+      ],
+      "direction": "support",
+      "evidence_keys": [
+        "source-record"
+      ],
+      "title": "Signed record names AI creation",
+      "observation": "The signature matches this file. Signer not trusted under this policy.",
+      "meaning": "The signer says a generative tool created the image.",
+      "limitation": "The signature protects the statement. It cannot verify every detail of the scene.",
+      "responses": []
+    }
+  ]
+}

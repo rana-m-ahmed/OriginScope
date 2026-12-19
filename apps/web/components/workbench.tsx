@@ -108,6 +108,13 @@ export default function Workbench() {
     void loadDetectorStatus();
     return () => controller.abort();
   }, [evidence]);
+  const dimensionError = localPreview && localPreview.width > 0 && localPreview.height > 0
+    ? localPreview.width > 16000 || localPreview.height > 16000 || localPreview.width * localPreview.height > 30_000_000
+      ? "Choose an image within 30 megapixels and 16,000 pixels on each side."
+      : deep && localPreview.width * localPreview.height > 8_000_000
+        ? "Deep inspection supports up to 8 megapixels. Choose Quick Check for this image."
+        : ""
+    : "";
   const picker = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!picker.current) return;
@@ -194,7 +201,7 @@ export default function Workbench() {
   async function upload(event: React.FormEvent) {
     event.preventDefault();
     if (!file) return;
-    const error = fileError(file);
+    const error = fileError(file) || dimensionError;
     if (error) {
       setNotice(error);
       return;
@@ -251,6 +258,22 @@ export default function Workbench() {
   }
   return (
     <>
+      {evidence && (
+        <div className="inspection-context-bar">
+          <div>
+            <strong>Temporary inspection</strong>
+            <span>{file?.name || "Uploaded image"} · {deep ? "Deep inspection" : "Quick Check"}</span>
+            {analysis && !pending && analysis.assessment.origin_summary && (
+              <p className="inspection-mobile-result"><span>Assessment</span> <strong>{analysis.assessment.origin_summary.title}</strong></p>
+            )}
+          </div>
+          {analysis && !pending && <nav aria-label="Inspection actions">
+            <a href="#inspection-result">Findings</a>
+            <a href="#inspection-report">Report</a>
+            <a href="#inspection-save">Save to case</a>
+          </nav>}
+        </div>
+      )}
       <ol className="journey" aria-label="Inspection steps">
         {[
           ["Choose image", !evidence, !!evidence],
@@ -275,11 +298,7 @@ export default function Workbench() {
             aria-busy={busy}
           >
             <div className="panel-title-row">
-              <h2>Upload your image</h2>
-              <p className="detector-availability" aria-live="polite">
-                <Icon name="detector" size={16} />
-                {detectorStatus || "Checking AI detector availability…"}
-              </p>
+              <h2>Choose your image</h2>
             </div>
             <div
               className={`upload-dropzone${dragging ? " is-dragging" : ""}`}
@@ -387,12 +406,17 @@ export default function Workbench() {
                 </span>
               </label>
             </fieldset>
-            <button className="button-lg" disabled={busy || !file}>
+            {dimensionError && <p className="notice" role="alert">{dimensionError}</p>}
+            <button className="button-lg" disabled={busy || !file || !!dimensionError}>
               {busy ? <span className="spinner" aria-hidden="true" /> : <Icon name="arrow" size={18} />}
               {busy ? "Uploading and validating..." : "Upload and inspect"}
             </button>
           </form>
           <aside className="entry-context" aria-labelledby="inspection-context">
+            <p className="detector-availability" aria-live="polite">
+              <Icon name="detector" size={18} />
+              {detectorStatus || "Checking AI detector availability…"}
+            </p>
             <h2 id="inspection-context">{deep ? "Deep inspection examines" : "Quick Check examines"}</h2>
             <ul className="scope-list">
               {scope[deep ? "deep" : "quick"].examines.map((item) => (
@@ -402,7 +426,7 @@ export default function Workbench() {
                 </li>
               ))}
             </ul>
-            <h3>It cannot establish</h3>
+            <details className="inspection-limits"><summary>What the checks cannot establish</summary>
             <ul className="scope-list scope-limits">
               {limits.map((item) => (
                 <li key={item}>
@@ -411,6 +435,7 @@ export default function Workbench() {
                 </li>
               ))}
             </ul>
+            </details>
             <h3>Before you upload</h3>
             <p>
               Choose the earliest available copy, because sharing can remove source records. Temporary access lasts 24
@@ -463,7 +488,7 @@ export default function Workbench() {
               </p>
             </ConfirmAction>
           </aside>
-          <section className="panel" aria-label="Analysis">
+          <section className="panel analysis-surface" id="inspection-result" aria-label="Analysis">
             {analysis ? (
               <AnalysisView analysis={analysis} preview={analysis.evidence_id === evidence.evidence_id && analysis.original_sha256 === evidence.sha256 ? preview?.url : undefined} />
             ) : (
@@ -550,13 +575,11 @@ export default function Workbench() {
         </div>
       )}
       {analysis && evidence && !pending && (
-        <ReportControls
-          key={analysis.analysis_id}
-          analysisId={analysis.analysis_id}
-          token={evidence.access_token}
-        />
+        <div className="inspection-destination" id="inspection-report">
+          <ReportControls key={analysis.analysis_id} analysisId={analysis.analysis_id} token={evidence.access_token} />
+        </div>
       )}
-      {evidence && <SaveToCase key={evidence.evidence_id} receipt={evidence} />}
+      {evidence && <div className="inspection-destination" id="inspection-save"><SaveToCase key={evidence.evidence_id} receipt={evidence} /></div>}
     </>
   );
 }

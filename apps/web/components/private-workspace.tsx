@@ -31,7 +31,7 @@ export default function PrivateWorkspace({
           </p>
           <button
             type="button"
-            className="secondary"
+            className="button-lg"
             disabled={busy}
             onClick={async () => {
               setBusy(true);
@@ -48,10 +48,7 @@ export default function PrivateWorkspace({
             {busy ? "Starting..." : "Start a temporary workspace"}
           </button>
           <p className="muted">
-            No key or signup needed. It works in this browser for up to 24
-            hours; its cases and saved work are automatically deleted when it
-            expires. Your access cookie is HttpOnly and secrets are not saved
-            in local storage.
+            No key or signup needed. Your cases expire after at most 24 hours. Use a persistent workspace for longer retention.
           </p>
           <hr />
           <h3>Already have a private workspace?</h3>
@@ -164,7 +161,7 @@ export default function PrivateWorkspace({
         </button>
         <p role="alert">{notice}</p>
       </section>
-      <CaseManager token="" mode={view} />
+      <CaseManager key={session.owner.owner_id} token="" mode={view} />
     </>
   );
 }

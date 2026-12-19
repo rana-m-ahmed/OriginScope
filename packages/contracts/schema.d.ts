@@ -1581,6 +1581,8 @@ export interface components {
         };
         /** ReportReadView */
         ReportReadView: {
+            /** Case Id */
+            case_id?: string | null;
             /** Presentation */
             presentation?: ("fieldbook" | "brief") | null;
             /** Report Id */
@@ -3114,6 +3116,7 @@ export interface operations {
             query?: never;
             header?: {
                 authorization?: string | null;
+                "idempotency-key"?: string | null;
             };
             path: {
                 case_id: string;

@@ -107,8 +107,13 @@ def router(database, store, bearer, idempotency):
         return Response(status_code=204)
 
     @routes.post("/cases/{case_id}/evidence", response_model=CaseInfo)
-    def attach(case_id: str, body: CaseAttachment, account: Annotated[OwnerInfo, Depends(owner)]):
-        cases.attach(database, case_id, account.owner_id, body)
+    def attach(
+        case_id: str,
+        body: CaseAttachment,
+        account: Annotated[OwnerInfo, Depends(owner)],
+        key: Annotated[str | None, Depends(idempotency)],
+    ):
+        cases.attach(database, case_id, account.owner_id, body, key)
         return cases.get_case(database, case_id, account.owner_id)
 
     @routes.delete("/cases/{case_id}/evidence/{evidence_id}", status_code=204)

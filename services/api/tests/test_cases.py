@@ -163,6 +163,8 @@ def test_case_report_freezes_notes_and_requires_owner(app, client):
     assert "pdf" not in history.json()[0] and "snapshot" not in history.json()[0]
     snapshot = client.get(report_path + "/json", headers=headers).json()
     assert snapshot["case_context"]["notes"][0]["text"] == "Case hypothesis, not a finding."
+    assert client.get(report_path + "/document", headers=headers).json()["case_id"] == case["case_id"]
+    assert client.get(report_path + "/document", headers=authorization(receipt)).status_code == 404
     assert client.get(report_path + "/pdf", headers=authorization(receipt)).status_code == 404
     client.post(
         path + f"/notes/{note['note_id']}/revisions",
@@ -219,3 +221,25 @@ def test_owner_revocation_and_concurrent_note_revision(app, client):
     with app.state.database.transaction() as db:
         db.execute("UPDATE owner_keys SET revoked=1 WHERE owner_id=?", (info.owner_id,))
     assert client.get(path, headers=headers).status_code == 401
+
+
+def test_attachment_intent_replay_does_not_extend_or_duplicate_history(app, client):
+    _, _, headers = account(app)
+    _, _, other = account(app, "Different owner")
+    case = new_case(client, headers)
+    receipt = upload(client).json()
+    path = "/v1/cases/" + case["case_id"]
+    body = {"evidence_id": receipt["evidence_id"], "access_token": receipt["access_token"], "retain_days": 7}
+    keyed = {**headers, "Idempotency-Key": "attachment-retry-key"}
+    first = client.post(path + "/evidence", json=body, headers=keyed)
+    assert first.status_code == 200
+    second = client.post(path + "/evidence", json=body, headers=keyed)
+    assert second.status_code == 200
+    assert first.json()["evidence"] == second.json()["evidence"]
+    events = client.get(path + "/events", headers=headers).json()
+    assert sum(e["action"] == "EVIDENCE_ATTACHED" for e in events) == 1
+    assert client.post(path + "/evidence", json={**body, "retain_days": 8}, headers=keyed).status_code == 409
+    assert client.post(path + "/evidence", json=body, headers={**other, "Idempotency-Key": "attachment-retry-key"}).status_code == 404
+    assert client.delete(path + "/evidence/" + receipt["evidence_id"], headers=headers).status_code == 204
+    assert client.post(path + "/evidence", json=body, headers=keyed).status_code == 409
+    assert client.get(path, headers=headers).json()["evidence"] == []

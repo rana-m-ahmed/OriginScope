@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { components } from "../../../packages/contracts/schema";
 import { api, auth } from "./api";
-import { ensure, message, unwrap, verifiedDownload } from "./workspace-utils";
+import { attachToCase, ensure, message, unwrap, verifiedDownload, type AttachmentIntent } from "./workspace-utils";
 import CaseAnalysis from "./case-analysis";
 import BenchmarkManager from "./benchmark-manager";
 import CaseImageControls from "./case-image-controls";
@@ -127,7 +127,7 @@ export default function CaseManager({
   return (
     <>
       {mode === "benchmarks" ? (
-        <>
+        <div className="benchmark-layout">
           <section className="panel">
             <h2>Choose case evidence</h2>
             <p>
@@ -149,8 +149,8 @@ export default function CaseManager({
             </select>
             <p role="alert">{error}</p>
           </section>
-          <BenchmarkManager token={token} currentCase={benchCase} />
-        </>
+          <BenchmarkManager token={token} currentCase={benchCase?.case_id === selected ? benchCase : null} />
+        </div>
       ) : (
         <div className="case-layout">
           <aside
@@ -236,11 +236,16 @@ export default function CaseManager({
               />
             ) : (
               <section className="panel empty-state">
+                <Icon name="cases" size={32} />
                 <h2>Open or create a case</h2>
                 <p>
                   Create a case to keep images, reviewer notes and report
                   revisions together. Select an existing case to continue.
                 </p>
+                <button type="button" className="secondary" onClick={() => {
+                  setPickerOpen(true);
+                  requestAnimationFrame(() => document.getElementById("case-title")?.focus());
+                }}>Name a new case</button>
               </section>
             )}
           </div>
@@ -270,6 +275,8 @@ function CaseDetail({
   const [notice, setNotice] = useState("");
   const [digest, setDigest] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [showAttach, setShowAttach] = useState(true);
   const [days, setDays] = useState(1);
   const [consent, setConsent] = useState(false);
   const [note, setNote] = useState("");
@@ -290,9 +297,15 @@ function CaseDetail({
     key: string;
   } | null>(null);
   const noteIntent = useRef({ body: "", key: "" });
+  const attachmentIntent = useRef<AttachmentIntent>(null);
+  const analysisIntent = useRef({ signature: "", key: "" });
   useEffect(() => {
     if (data) onLoaded(data);
   }, [data, onLoaded]);
+  useEffect(() => {
+    if (data?.evidence.length) setShowAttach(false);
+    else setShowAttach(true);
+  }, [data?.evidence.length]);
   async function refresh() {
     const results = await Promise.all([
       api.GET("/v1/cases/{case_id}", {
@@ -379,21 +392,14 @@ function CaseDetail({
           bodySerializer: (value) => value as unknown as Blob,
         }),
       );
-      setData(
-        unwrap(
-          await api.POST("/v1/cases/{case_id}/evidence", {
-            params: { path: { case_id: caseId } },
-            headers: auth(token),
-            body: {
-              evidence_id: receipt.evidence_id,
-              access_token: receipt.access_token,
-              retain_days: days,
-            },
-          }),
-        ),
-      );
+      setData(await attachToCase(attachmentIntent, caseId, {
+        evidence_id: receipt.evidence_id,
+        access_token: receipt.access_token,
+        retain_days: days,
+      }, token));
       uploadIntent.current = null;
       setFile(null);
+      if (fileInput.current) fileInput.current.value = "";
       setConsent(false);
       setNotice("Image attached with explicit retention.");
       await onChanged();
@@ -437,7 +443,7 @@ function CaseDetail({
         </div>
         <p className="case-meta">
           {data.evidence.length} {data.evidence.length === 1 ? "image" : "images"} · {data.notes.length}{" "}
-          {data.notes.length === 1 ? "note" : "notes"} · revision {data.version}
+          {data.notes.length === 1 ? "note" : "notes"} · {runs.length} recent analyses · {reports.filter(report => report.status === "READY").length} ready reports · revision {data.version}
         </p>
         <DownloadFeedback message={notice} sha256={digest} />
         <nav className="section-nav" aria-label="Case sections">
@@ -469,11 +475,13 @@ function CaseDetail({
           />
         )}
         <section hidden={view !== "images"} aria-label="Case images">
+          <details className="case-attach" open={showAttach} onToggle={event => setShowAttach(event.currentTarget.open)}>
+            <summary>{data.evidence.length ? "Attach another image" : "Attach an image"}</summary>
           <form onSubmit={attach}>
-            <h3>Attach an image</h3>
             <label htmlFor="case-image">Case image</label>
             <input
               id="case-image"
+              ref={fileInput}
               type="file"
               accept="image/jpeg,image/png,image/webp"
               disabled={busy}
@@ -516,6 +524,7 @@ function CaseDetail({
               Upload and retain in case
             </button>
           </form>
+          </details>
           <label className="check">
             <input
               type="checkbox"
@@ -523,10 +532,13 @@ function CaseDetail({
               onChange={(e) => setDeep(e.target.checked)}
               disabled={busy}
             />
-            Use Deep processing sensitivity for new analyses (maximum 8 MP)
+            Deep inspection for new analyses (maximum 8 MP)
           </label>
           {data.evidence.length > 0 && <h3 className="list-title">Images in this case</h3>}
-          {data.evidence.map((image, index) => (
+          {data.evidence.map((image, index) => {
+            const latest = runs.filter(run => run.evidence_id === image.evidence_id)
+              .sort((a, b) => b.created_at - a.created_at)[0];
+            return (
             <article className="evidence-item" key={image.evidence_id}>
               <div className="evidence-item-head">
                 <span className="evidence-index" aria-hidden="true">
@@ -539,9 +551,11 @@ function CaseDetail({
                   <p className="muted">Retained until {when(image.retain_until)}</p>
                 </div>
               </div>
-              <p className="hash" title="Original SHA-256">
-                {image.sha256}
-              </p>
+              <div className="case-image-history">
+                <span>{latest ? `Latest analysis: ${readable[latest.status] ?? latest.status}` : "Awaiting examination"}</span>
+                {latest && <button className="secondary button-sm" onClick={() => setAnalysisId(latest.analysis_id)}>Open latest analysis</button>}
+              </div>
+              <details><summary>Original file fingerprint</summary><p className="hash">{image.sha256}</p></details>
               <CaseImageControls
                 caseId={caseId}
                 evidenceId={image.evidence_id}
@@ -553,11 +567,14 @@ function CaseDetail({
                   disabled={busy}
                   onClick={() =>
                     action(async () => {
+                      const signature = JSON.stringify([image.evidence_id, deep]);
+                      if (analysisIntent.current.signature !== signature)
+                        analysisIntent.current = { signature, key: crypto.randomUUID() };
                       const run = unwrap(
                         await api.POST("/v1/analyses", {
                           headers: {
                             ...auth(token),
-                            "Idempotency-Key": crypto.randomUUID(),
+                            "Idempotency-Key": analysisIntent.current.key,
                           },
                           body: {
                             evidence_id: image.evidence_id,
@@ -565,6 +582,7 @@ function CaseDetail({
                           },
                         }),
                       );
+                      analysisIntent.current = { signature: "", key: "" };
                       setAnalysisId(run.analysis_id);
                       await refresh();
                     })
@@ -622,7 +640,7 @@ function CaseDetail({
                 </ConfirmAction>
               </div>
             </article>
-          ))}
+          );})}
         </section>
         <section hidden={view !== "notes"} aria-label="Case notes">
           <h3>Reviewer notes</h3>
@@ -695,10 +713,13 @@ function CaseDetail({
               })}
             </ul>
             <ul className="history-list">
-              {reports.map((report) => (
+              {reports.map((report) => {
+                const associatedRun = runs.find(run => run.analysis_id === report.analysis_id);
+                const image = data.evidence.findIndex(item => item.evidence_id === associatedRun?.evidence_id);
+                return (
                 <li key={report.report_id}>
                   <span className="history-copy">
-                    <strong>Report revision {report.version}</strong>
+                    <strong>Report revision {report.version}{image >= 0 ? ` · Image ${image + 1}` : ""}</strong>
                     <small className={`status-text status-${report.status.toLowerCase()}`}>{readable[report.status] ?? report.status}</small>
                   </span>{" "}
                   {report.status === "READY" && (
@@ -725,7 +746,7 @@ function CaseDetail({
                     </>
                   )}
                 </li>
-              ))}
+              );})}
             </ul>
           </details>
           <details>
@@ -780,12 +801,14 @@ function CaseDetail({
           </ConfirmAction>
         )}
         {analysisId && (
-          <CaseAnalysis
-            key={analysisId}
-            analysisId={analysisId}
-            caseId={caseId}
-            token={token}
-          />
+          <div hidden={view === "notes" || view === "settings"}>
+            <CaseAnalysis
+              key={analysisId}
+              analysisId={analysisId}
+              caseId={caseId}
+              token={token}
+            />
+          </div>
         )}
       </section>
     </>

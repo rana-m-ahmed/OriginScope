@@ -33,7 +33,7 @@ THEMES = {
     "investigation-reader-v6": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
     "investigation-reader-v7": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
     "investigation-reader-v8": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
-    "investigation-reader-v10": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
+    "investigation-reader-v10": json.loads((ROOT / "packages/report-theme/tokens-v6.json").read_bytes()),
     "investigation-reader-v9": json.loads((ROOT / "packages/report-theme/tokens-v5.json").read_bytes()),
 }
 THEME = THEMES["investigation-reader-v5"]
