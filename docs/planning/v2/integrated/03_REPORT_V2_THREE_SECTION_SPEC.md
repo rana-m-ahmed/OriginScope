@@ -176,3 +176,25 @@ Fixtures: supports-only; contradictory-only; mixed; qualifying-only; contextual/
 Non-specialist formative test: ask a reader to explain (a) the result, (b) two supporting observations, (c) one contradictory/qualifying observation or why none exists, (d) what was not examined, and (e) what the report cannot prove. Target ≥80% correct on critical comprehension questions in a formative sample; report participant count and uncertainty and do not treat this as scientific model validation.
 
 HTML/PDF must consume the same immutable v10 projection. Golden tests must prove old v1–v9 render paths remain unchanged.
+
+
+
+## Critical second-pass correction — actual latest report version
+
+The source audit was extended into `services/api/app/reports.py` and the existing HTML/PDF brief renderers. The current main source creates snapshots with **`schema_version: report-v13` and `reader_policy: investigation-reader-v9`**. The previous section correctly proposed reader-v10 but did not state the next report schema number. The implementation target is therefore:
+
+- Snapshot schema: **`report-v14`**.
+- Reader policy: **`investigation-reader-v10`**.
+- Presentation: existing `brief` presentation (do not create a third presentation enum unless source needs it).
+- HTML renderer: evolve existing `apps/web/components/report-brief.tsx` and `report-viewer.tsx`.
+- PDF renderer: evolve existing `services/worker/reporting/brief.py`, dispatched by `services/worker/reporting/visual_report.py`.
+- Projection/validation: `services/api/app/report_document.py`, `reports.py`, canonical `contracts.py`.
+- Theme: add a new frozen `packages/report-theme/tokens-v6.json` for reader-v10; current reader-v6–v9 PDF uses tokens-v5. Do not edit tokens-v4/v5.
+
+The report-v14 schema mapping in `reports.py` must return `presentation="brief"`; report-document read authorization and accepted policy allowlist must include reader-v10. The worker PDF dispatch and theme lookup must include reader-v10. HTML and PDF consume the exact same frozen v10 ReaderDocument. Preserve report-v1–v13 and reader-v1–v9 behavior and fixtures.
+
+### Existing renderer to adapt, not replace
+
+Current `ReportBrief` is the actual public brief reader. It currently contains an overall verdict, “What we found”, detector panel, requested checks, measurements, limitations, reviewer notes and sources. Current `brief.py` uses the same projection for PDF. Refactor these existing components into the three primary sections rather than building a parallel report application. The existing `ReaderCheck` is the coverage ledger; the existing `notes` field remains reviewer annotations.
+
+Do not use “report-v10” to mean the new report schema. It is an existing schema version and currently maps to fieldbook presentation. The new schema is report-v14.
