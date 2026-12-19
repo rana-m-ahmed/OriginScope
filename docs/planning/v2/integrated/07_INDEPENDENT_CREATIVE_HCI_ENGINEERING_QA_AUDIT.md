@@ -127,7 +127,7 @@ This pass inspected the GitHub-visible source, OpenAPI, planning documents, impl
 
 | ID | Severity | Finding | Evidence / impact | Required correction | Status |
 |---|---|---|---|---|---|
-| A-01 | P0 | Execution baseline is not reconciled | Local implementation branch/checkpoint and worktree cannot be observed from GitHub; overwrite risk | W0 preserve local state and inspect checkpoint before implementation | Open blocker |
+| A-01 | P0 | Execution baseline is not reconciled | Local implementation branch/checkpoint and worktree cannot be observed from this execution environment; overwrite risk | W0 preserve local state and inspect checkpoint before implementation | Owner-blocked; hard stop until local W0 receipt |
 | A-02 | P1 | Landing concept is partially disconnected from real product | Current 3D scene is decorative three-ring optical assembly; hero itself is CSS image planes | Recompose around the actual specimen image and evidence questions; make all annotations truthful | Corrected in plan |
 | A-03 | P1 | Prior palette description contradicts source | Current theme is cool neutral/blue/teal Optical Editorial Lab | Retain/refine source identity; no green/copper migration | Corrected in plan |
 | A-04 | P1 | Case and analysis lifecycle can be misrepresented | API accepts one image per analysis but up to 100 case evidence attachments | Model case as a collection of individual evidence items and runs | Corrected in plan |
@@ -203,8 +203,8 @@ The planning package is **conditionally ready**: no unresolved P0 is identified,
 
 ### Final sign-off
 
-- **P0:** none identified in the planning package after this audit.
-- **Planning-package readiness:** conditionally ready; decisions are consolidated and blockers are traceable.
+- **P0:** A-01 remains owner-blocked because local implementation state cannot be inspected here. W0 is a hard stop; the implementation executor must resolve it before application edits.
+- **Planning-package readiness:** conditionally ready under the directive's explicit owner-blocked P0 allowance; decisions are consolidated and every blocker has an owner and verification path.
 - **Application implementation readiness:** not yet established; W0 is mandatory.
 - **CI/release readiness:** not ready; run 88 failed.
 - **Visual validation:** not established; prototype remains a required gate.
