@@ -93,3 +93,60 @@ The descriptions above are discovery pointers, not verified endpoint names. Repl
 ## 7. QA scenario inventory
 
 At minimum cover: fresh visitor, temporary session, locked session, expired evidence, one image with Quick, one image with Deep, partial methods, detector unsupported, retry after network failure, save-to-case, multiple case items where supported, multiple analysis runs where supported, note revisions, READY report, report expired, PDF hash mismatch, deletion cascade, benchmark preflight blocked, keyboard-only and reduced-motion journeys.
+
+
+
+---
+
+## Second-pass contract and state ownership matrix — 2026-12-19
+
+### Verified route-to-source inventory
+
+| Route | Source screen | Existing state owner | Existing operations | Boundary |
+|---|---|---|---|---|
+| `/` | `apps/web/app/page.tsx` | server page + LandingMotion context | static content and local asset read/hash | public; no fake live inspection |
+| `/analyze` | `workbench.tsx`, `inspection-session.tsx`, `analysis-view.tsx` | inspection provider + component state | upload, analysis start/status/cancel/export, report controls, save-to-case | one evidence item per analysis; capability in memory |
+| `/workspace` | `private-workspace.tsx`, `workspace-session.tsx`, `case-manager.tsx` | workspace session + case manager/detail | owner/session, case CRUD, attachment, notes/revisions, histories | owner-scoped; retention explicit |
+| `/reports/[reportId]` | `report-access.tsx`, `report-viewer.tsx` | report grant/session + reader state | report info/document/download | READY-only document, scoped grant |
+| `/benchmarks` | `benchmark-manager.tsx` | benchmark manager/session | dataset preflight/run/history/export | specialist/development workflow |
+| `/guide` | guide route/content | static route | anchors and internal links | public methodology explanation |
+
+### State ownership rules
+
+- **Server-owned:** case title/version, evidence retention, analysis status/stages/findings, report status/version/snapshot, case notes/revisions/events, model registry status.
+- **Capability/session-owned:** owner session, temporary workspace token, evidence token, report grant, CSRF token. Keep in memory only; never URL/localStorage/sessionStorage.
+- **Local presentation state:** open inspector, selected evidence row, current case subview, image zoom, drawer state, landing lens selection.
+- **Derived:** stage coverage counts, report eligibility, result section grouping, evidence-position filters. Derive from server payload and versioned policy; do not store a second copy.
+
+### State transition matrix additions
+
+| From | Event | To | UX response |
+|---|---|---|---|
+| No image | Valid one-image selection | Local preview | Show actual dimensions/type/size; retain file locally |
+| Local preview | Upload accepted | Temporary evidence | Show expiry and fingerprint receipt |
+| Upload accepted | Analysis request accepted | QUEUED/RUNNING | State that upload and analysis are distinct operations |
+| RUNNING | All stages terminal | COMPLETED/PARTIAL/FAILED/CANCELLED | Show each stage; overall status does not erase stage states |
+| Temporary evidence | Save to case confirmed | Case-attached evidence | Show case title and effective retain-until timestamp |
+| Case | New image attached | Case evidence list updated | Do not auto-run analysis unless user explicitly starts it |
+| Analysis | New revision created | Separate analysis row | Preserve previous analysis and report links |
+| Report queued/running | READY | Reader available | Fetch document and validate scoped access before render |
+| Any capability | Expired/locked/revoked | Protected content cleared | Remove preview/document/grant; explain safe recovery |
+
+### Missing or unverified screen states to add to test fixtures
+
+- Session create/unlock rejected; session expiry during analysis; temporary workspace expires before requested retention duration.
+- Upload accepted but analysis start fails; upload retry with same idempotency key; analysis poll network interruption and reconnect.
+- Evidence uploaded but not attached to case; attachment fails after upload; retention rejected; attachment duplicate.
+- Case updated by another request (409); note revision conflict (409); case delete while report grant remains; evidence detach while another retention grant exists.
+- Report queued, running, error, READY, expired grant, missing image, bad digest and PDF/JSON checksum mismatch.
+- Model registry unavailable, detector blocked externally, local asset qualified but model scientifically unqualified.
+- Browser back, refresh and reload with in-memory capability lost; lock clears private content.
+
+### Responsive and interaction additions
+
+- 360/390: one-column, upload button full width, no sticky bar over keyboard, image can fit width and zoom through explicit controls.
+- 768: one contextual panel at a time; case list opens as drawer or section.
+- 1024: main task + collapsible inspector; avoid three narrow columns.
+- 1440: adaptive split workspace with case/evidence rail, image/findings canvas and inspector.
+- 1920: reading width constrained; no stretching of report prose or giant image.
+- Drag/drop must have file-picker equivalent; panel resize must have collapse/open buttons; image region selection must have keyboard or coordinate-input alternative.
