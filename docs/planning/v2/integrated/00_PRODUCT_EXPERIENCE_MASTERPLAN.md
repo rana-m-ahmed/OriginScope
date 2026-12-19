@@ -144,3 +144,58 @@ A release candidate is acceptable only when:
 - Performance budgets are measured against baseline and met.
 - Complete backend and frontend test receipts name exact commit, command, environment and pass/fail/skip counts.
 - The four independent critique passes have no unresolved critical issue.
+
+
+
+---
+
+## Second-pass enhancement authority — 2026-12-19
+
+This section is the current decision authority where earlier paragraphs conflict. The original plan remains historical context; this second-pass addendum corrects source inaccuracies and adds implementation constraints.
+
+### Verified source corrections
+
+- The actual application tokens in `apps/web/app/theme.css` are **Optical Editorial Lab**: light-first cool neutral surfaces (`#f7f8fc`, white, ink `#121827`), blue action accent (`#365be3`), teal verification state and separate caution/error/processing/annotation semantics. Instrument Sans Variable and Instrument Serif are local. The previous warm-paper/deep-green/copper claim is not the current app palette and must not be used as the redesign baseline.
+- `apps/web/app/page.tsx` already has a four-part public structure: studio hero, evidence perspectives, report preview narrative and saved-investigation/continue panel. The hero is `ImageStudy` (CSS layered image), not `HeroArtwork`.
+- `HeroArtwork` and `optical-scene.ts` are used in the evidence-perspectives sequence. The Three.js scene is explicitly a decorative three-ring lens assembly; it is lazy-imported after the poster loads and only when landing motion is enabled on desktop. It pauses offscreen, caps DPR at 1.5, throttles toward 32fps and disposes geometry/materials/renderer. It handles context loss by falling back, but does not attempt context restoration. Treat it as a reusable implementation base, not proof that its current metaphor is right.
+- The hero specimen is an AI-generated Atlas moth wing illustration and is labelled as such. Keep this explicit disclosure if reused. It is not a real forensic case.
+- Current inspection accepts one image per analysis; case APIs support up to 100 evidence attachments and case analysis/report histories. Do not depict one multi-image analysis job.
+- Current reader policy contract supports `investigation-reader-v1` through `v9`; current reader document is already rich and versioned. Three-section semantics require a new policy, not in-place reinterpretation.
+
+### Selected product direction
+
+**One investigation context, three presentation surfaces:**
+1. Public editorial story — attract and explain.
+2. Operational investigation workspace — orient, act and inspect.
+3. Reader-first report — explain and preserve.
+
+The product should not force the case model onto every first-time user. A temporary inspection is a complete valid entry journey. A case is an explicit durable context with bounded retention. Multiple evidence items belong to a case; analyses and reports remain linked to their specific evidence/analysis snapshot.
+
+### Corrected creative decision
+
+Retain the conceptual territory **The Image Under Examination**, but sharpen the art direction to **The Evidence Plate**: a single specimen image treated as a carefully composed editorial forensic plate. The image is the protagonist; measurement marks and evidence overlays are sparse, labelled and meaningful. Use depth to reveal relationships between the same source image and the questions asked of it—not to stage an unrelated floating camera lens.
+
+### Design identity decision
+
+Refine the existing Optical Editorial Lab identity. Do not introduce a second warm-green-copper palette. The landing may use a controlled, more expressive image/ink treatment, but must derive from the same semantic tokens and remain recognizably OriginScope. Keep local Instrument fonts. Keep report palettes frozen by policy; the new report policy gets an explicitly versioned token set.
+
+### Core product corrections
+
+- Add an explicit distinction between **temporary inspection**, **saved evidence**, **private case**, **analysis revision**, **reviewer note revision**, and **immutable report snapshot** in UI copy and context.
+- Do not promise a “resume temporary analysis after reload” path: temporary evidence access is capability-scoped and currently expires; save-to-case requires the workspace/owner flow and explicit retention.
+- Case attachment is a separate operation from upload. Show attachment confirmation only after the server accepts the evidence capability and retention request.
+- An analysis revision creates another analysis; it does not overwrite the prior run. A report is tied to a specific analysis and immutable snapshot.
+- Do not show an owner-wide Reports index. Existing report discovery is through case report history and known report IDs.
+- Benchmark Lab remains a specialist, development-oriented surface, not part of the ordinary user’s core investigation journey.
+
+### Critical-path priority
+
+1. Reconcile execution branch and failing CI pipeline.
+2. Validate the current end-to-end temporary and case workflows.
+3. Freeze a semantic evidence-position contract and reader-v10 projection.
+4. Implement the three-section report and HTML/PDF parity.
+5. Integrate case context and inspection navigation without duplicating capabilities.
+6. Build the Evidence Plate landing story and test the image-led composition.
+7. Finish accessibility, responsive, performance, security and comprehension gates.
+
+Landing spectacle is important, but it must not precede functional and report integrity work.
