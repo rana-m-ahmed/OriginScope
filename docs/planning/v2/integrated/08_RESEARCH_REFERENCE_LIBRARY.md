@@ -157,3 +157,29 @@ Fifteen live reference pages were successfully opened and inspected for structur
 The six source-documented patterns counted as inspected are Linear's product lifecycle narrative; Figma's official prototype flow, click/hover/tap triggers, animations, overlays and scroll overflow documentation (https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma); Sentry's trace/span/error/log/session-replay relationship; GSAP ScrollTrigger's documented scrub/pin behavior; Phenomenon Studio's Osiris VR scroll-triggered spatial story; and Hankatt's image-led gallery/media-loading case study. The Figma help page was opened directly and confirms the interaction model.
 
 Framer Motionset and other Framer Marketplace pages could not be opened in this research session. They remain discovery-only candidates and are **not counted** as inspected interaction patterns. Their exact behavior and license have not been verified; do not copy or implement them without a fresh review.
+
+
+
+## Final consolidation — curated five-pattern adaptation catalogue
+
+This replaces broad library browsing with five concrete patterns. These are adaptation references, not approval to copy complete templates or add every library.
+
+| # | Pattern / source | What to adapt | OriginScope implementation | License / reuse rule | Why selected |
+|---|---|---|---|---|---|
+| 1 | Existing `ImageStudy` and `EvidencePerspectives` source components | Image-first hierarchy, lens selection, existing reduced-motion gate | Refactor current components into one captioned Evidence Plate; CSS/SVG first; retain current Three.js only if profiling justifies it | Internal source; preserve existing project conventions | Best fit to current application and avoids new dependency |
+| 2 | Figma prototyping guide — https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma | Explicit click/tap/keyboard-triggered state transitions, overlays and scroll overflow behavior | Model the Evidence Plate lens as an explicit user-controlled state; no copied proprietary UI assets | Reference behavior only; no code or visual assets copied | Clear interaction semantics and testable state transitions |
+| 3 | shadcn/ui Dialog, Select and Popover — https://ui.shadcn.com/docs/components/dialog and https://ui.shadcn.com/docs/components/select | Accessible primitive composition and source-owned styling | Copy/adapt only individual primitives when current custom components have a demonstrated accessibility gap | shadcn/ui repository MIT; verify exact copied file and any registry source/license; retain notices | Small, auditable source reuse without adopting a full template |
+| 4 | Motion for React — https://motion.dev/docs/react | Interruptible layout transitions and presence changes only where CSS/WAAPI is insufficient | Conditional use for a single image-to-report or lens transition; no global animation framework | Core Motion repository MIT; Motion+ and paid services are separate; verify exact package/version | React-native option if a real interaction cannot be handled by existing CSS |
+| 5 | Poly Haven — https://polyhaven.com/license and ambientCG — https://docs.ambientcg.com/license/ | Optional local environmental texture/material for a secondary scene | Use only for non-evidentiary background material; keep locally hosted and ledger the exact asset | CC0 according to the current source license pages; record asset ID, URL, license snapshot and SHA-256 | Rights-clear secondary materials without pretending they are forensic samples |
+
+### Additional visual references, not implementation sources
+
+- Linear, Stripe, Apple, NASA, C2PA, Vercel, Figma, Cloudflare, Sentry, Datadog and Notion were inspected for hierarchy, explanation, trust and product narrative.
+- Hankatt and Phenomenon Studio were inspected as image-led/spatial storytelling references.
+- No complete website section, marketplace template or proprietary artwork is approved for direct copying.
+- Component registry and marketplace licenses vary by individual source. Do not assume a blanket commercial license.
+- Research observations are source inspection, not usability testing or hands-on validation of the OriginScope prototype.
+
+### Procurement rule
+
+Every production asset needs a ledger entry: exact source/asset ID, author, license/version, attribution obligation, commercial/redistribution rights, local path, format/dimensions/bytes, SHA-256, transformations, role, illustrative/evidentiary status, approval owner and date. No hotlinked production asset.
