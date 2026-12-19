@@ -75,7 +75,7 @@ This planning pass did not perform a full hands-on audit of every product refere
 
 Public pages and official documentation were opened through web retrieval on 2026-12-19. This is source inspection, not a full human browser session: some sites expose text/metadata but not their animations, some demos are blocked, and no screenshots were captured in this environment. Where a motion behavior is described by the site's own case study or documentation, it is recorded as a documented behavior—not claimed as independently measured frame-by-frame playback.
 
-### Website references (16 studied)
+### Website references (15 live pages opened; one additional discovery only)
 
 | Reference | Exact URL | Inspected signal / transferable lesson | Adapt / avoid |
 |---|---|---|---|
@@ -143,3 +143,9 @@ These are six source-documented patterns, not six hands-on interaction tests. A 
 - Best component strategy: current custom CSS plus selected native semantic controls; no new dependency initially.
 - Best asset policy: commissioned/local source image first; Poly Haven/ambientCG CC0 only for secondary environment material.
 - Reject: generic orb/particle hero, card-swarm template, forced scroll smoothing, marketplace-wide template adoption, fabricated reference sample grids and decorative heatmaps.
+
+
+
+### Research coverage correction
+
+Fifteen live reference pages were successfully opened and inspected for structure/content: Stripe, Linear, Apple iPhone, C2PA, NASA Science, Vercel, Figma, Cloudflare, Sentry, Datadog, Notion, Awwwards, SiteInspire, Hankatt and Phenomenon Studio. The Format-3/Pendragon case study was surfaced in search but its page could not be opened; it is an additional discovery, not counted among the fifteen. The six motion/interaction patterns above are source-documented observations, not hands-on interaction tests. A live prototype review remains required.
