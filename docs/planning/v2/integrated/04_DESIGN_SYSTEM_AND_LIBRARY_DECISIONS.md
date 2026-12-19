@@ -83,3 +83,68 @@ Set a global reduced-motion policy. Disable parallax/autoplay/camera motion; rep
 ## 7. Rollback
 
 All library adoption is isolated to a single workstream and can be removed without changing domain logic or API contracts. If the spike fails accessibility, SSR, bundle or maintenance criteria, revert to existing primitives and CSS. The visual design must not depend on a library's default theme.
+
+
+
+---
+
+## Second-pass source-verified design-system and dependency decision — 2026-12-19
+
+### Actual tokens — authoritative correction
+
+The current theme is not warm paper / green / copper. `apps/web/app/theme.css` defines:
+- background `#f7f8fc`, white surface, ink `#121827`, muted `#5b6577`, borders in cool grey;
+- action accent `#365be3`, teal `#16a6a0`;
+- distinct verified, caution, danger, processing and annotation tokens;
+- local Instrument Sans Variable / Instrument Serif / system monospace;
+- 4px spacing base, restrained 4–14px radii, documented shadows, focus ring and 120/200/320/560ms motion tokens;
+- 1200px shell and 64px desktop / 56px mobile header.
+
+**Decision:** retain and refine this system. Do not replace it with a competing green/copper palette. Remove actual cascade drift and tune tokens based on contrast and prototype evidence. Landing may use more expressive image composition and display typography but still uses the same semantic identity. Do not recolor historic reports; add a dedicated v10 report token version.
+
+### Component stack
+
+Current package is pinned to Next.js 16.4.6, React/React DOM 19.3.1, Three.js 0.187.0, openapi-fetch 0.17.0, Instrument fonts, Playwright 1.65.1 and axe Playwright 4.14.0. It does not list Tailwind, shadcn, Radix, Base UI, React Aria, Motion, GSAP, R3F, Lenis, Recharts or ECharts.
+
+| Candidate | Actual current use | Decision | Specific use / rejection |
+|---|---|---|---|
+| Existing CSS + native semantic components | Core app | **KEEP** | First choice; current tokens and ordered stylesheet are real architecture |
+| shadcn/ui | Not installed | **STUDY / SELECTIVE SOURCE ONLY** | MIT source scaffolding; inspect each copied component and its helper/Tailwind assumptions. No global CLI migration |
+| Base UI | Not installed | **SPIKE ONLY** | Potentially useful for dialog/popover/combobox only if current custom control fails AT tests |
+| Radix UI | Not installed | **SPIKE ALTERNATIVE** | Do not add alongside Base UI; choose at most one primitive foundation |
+| React Aria Components | Not installed | **DEFER** | Strong alternative if a complex composite interaction fails accessibility; overlaps primitive role |
+| Motion for React (`motion`) | Not installed | **CONDITIONAL** | MIT; add only if measured React layout/gesture transitions cannot be maintained in CSS |
+| GSAP/ScrollTrigger | Not installed | **REJECT FOR V1** | Powerful scrub/pin timeline, but overlaps motion and risks scroll-lock; no need for two controllers |
+| Lenis | Not installed | **REJECT** | Native scroll is preferred; smooth-scroll adds touch/nested-scroll/reduced-motion integration cost |
+| React Three Fiber | Not installed | **DEFER** | R3F v9 pairs with React 19, but current imperative Three.js scene is small and already implemented; migration adds abstraction without demonstrated need |
+| Theatre.js | Not installed | **DEFER** | Useful authoring timeline but unnecessary for one small image-plane sequence |
+| Spline | Not installed | **REJECT AS RUNTIME DEPENDENCY** | External authoring/runtime and asset control are not justified |
+| Recharts/ECharts/Nivo/Visx/D3 | Not installed | **DEFER** | Current report visuals are schema-specific; SVG/HTML table is adequate until a measured need proves otherwise |
+| OpenSeadragon | Not installed | **DEFER** | No verified tiled-image/very-large-raster requirement |
+| React Bits / Aceternity / Magic UI / 21st.dev | Not installed | **STUDY, COPY ONLY SELECTED SOURCE** | Do not install whole registries/templates; component-by-component source, license, keyboard, reduced-motion and bundle review required |
+
+### Component adoption candidates
+
+- **Hero:** adapt a custom image-mask/reveal pattern, not a WebGL orb or particle sculpture.
+- **Editorial split section:** use current CSS grid and semantic content; no third-party component required.
+- **Scroll story:** intersection-triggered section reveals; no smooth-scroll manager or pinned scroll narrative.
+- **Evidence exhibit:** bespoke schema-backed image/crop + observation/meaning/alternative/limit layout.
+- **Timeline:** native ordered list with date/status and grouped activity; no generic timeline library.
+- **Navigation:** current navigation component; improve active context, focus and mobile disclosure.
+- **Report:** current ReaderDocument, reader and PDF renderer; do not use a template marketplace report component.
+- **Dialog/drawer/select:** keep native/custom unless test proves a real keyboard/focus gap; then run one Base UI vs Radix spike with the same test fixture.
+
+### Exact dependency policy
+
+No new package is approved by this plan. A dependency proposal must include exact package/version range, React/Next compatibility, license URL and snapshot, transitive dependency list, bundle delta, accessibility proof, SSR/hydration proof, maintenance signal, rollback and custom fallback. Do not change package manifests/lockfiles until a separate implementation approval.
+
+### 3D technical decision
+
+Keep imperative Three.js 0.187.0 for one optional desktop-only scene. The current code already handles lazy import, offscreen pausing, DPR cap, disposal and context-loss fallback. The reauthored scene must:
+- use one local, compressed texture/image plane and minimal geometry;
+- render only while visible and motion is enabled;
+- preserve poster as primary content and keep labels in HTML;
+- stop after the reveal settles; no idle continuous animation;
+- dispose all textures, geometry, materials, render targets and ImageBitmap resources;
+- test context-loss fallback, low GPU, WebGL unavailable and tab visibility;
+- stay out of workbench and report.
