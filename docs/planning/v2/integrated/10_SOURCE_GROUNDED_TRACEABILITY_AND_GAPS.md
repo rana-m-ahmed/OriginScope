@@ -134,3 +134,11 @@ A further source pass of `services/api/app/reports.py`, `report_document.py`, `c
 - Current PDF theme registry maps reader-v5 to `tokens-v4.json` and reader-v6 through reader-v9 to `tokens-v5.json`.
 
 Therefore the next additive implementation target is **snapshot schema `report-v14` + reader policy `investigation-reader-v10` + new frozen report theme `tokens-v6.json`**. Map report-v14 to the existing brief presentation. Extend the existing brief HTML/PDF renderers; do not introduce an unrelated report renderer. Keep report-v10's existing fieldbook mapping intact.
+
+
+
+## 10. Additional confirmed HTML/PDF theme mismatch
+
+For current `brief` presentation, `apps/web/components/report-viewer.tsx` selects imported `briefTheme` from `packages/report-theme/tokens-v4.json`. The PDF renderer `services/worker/reporting/brief.py` maps `investigation-reader-v9` to `tokens-v5.json`. The two token files differ in several visible colors. This is a source-confirmed current HTML/PDF visual parity issue, not merely an unverified suspicion.
+
+For report-v14/reader-v10, add `tokens-v6.json` and select the same exact semantic token values in both HTML and PDF. Add an automated theme-parity test. Do not silently restyle v1–v9 snapshots; any v9 correction must be separately scoped and validated against historical golden screenshots/PDFs.
