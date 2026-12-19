@@ -14,7 +14,7 @@ AGENTS.md imposes strict boundaries: preserve domain semantics, token architectu
 **Score: 7/10 direction, pending visual prototype.**
 
 Strengths:
-- “The Image Under Examination” gives the hero a specific subject and narrative.
+- “The Evidence Plate” gives the hero a specific image-led subject and narrative.
 - A recurring image plane can connect hero, evidence and report without unrelated 3D motifs.
 - Editorial typography and controlled negative space suit the scientific product.
 
@@ -23,7 +23,7 @@ Weaknesses and corrections:
 - Technical annotations can become pseudo-scientific decoration. Each mark must refer to an actual image boundary, selected region or labelled illustrative overlay.
 - Do not use fake scanlines, floating data, glowing edges or fabricated measurements.
 - Use one hero image as a recurring narrative anchor; do not change visual metaphor in every section.
-- The existing green/paper/copper identity should be refined, not replaced.
+- The existing Optical Editorial Lab cool-neutral/blue/teal identity should be refined, not replaced.
 
 ## 3. Independent pass B — HCI/product designer
 
@@ -133,7 +133,7 @@ This pass inspected the GitHub-visible source, OpenAPI, planning documents, impl
 | A-04 | P1 | Case and analysis lifecycle can be misrepresented | API accepts one image per analysis but up to 100 case evidence attachments | Model case as a collection of individual evidence items and runs | Corrected in plan |
 | A-05 | P1 | Current reader is not the requested three-section report | ReaderDocument v1–v9 and current HTML show overview/evidence/measurements/limits/sources | Add reader-v10 with explicit evidence position and immutable history | Corrected in plan |
 | A-06 | P1 | Comparison illustration could be mistaken for a corpus | Current ReaderMetric has camera/generated explanatory fields and hypothetical SVG; no verified matched cohort in this pass | Remove generalizing language; no corpus claims without frozen validated reference corpus | Corrected in plan |
-| A-07 | P1 | CI pipeline is failing on PR #2 | GitHub Actions run 48: pytest, Ruff, OpenAPI export, contracts, typecheck/build, contract diff and Playwright install passed; “complete local pipeline” failed | Inspect full job log and reproduce; do not call branch green | Open blocker |
+| A-07 | P1 | PR #2 CI fails in the final Playwright step | Current PR-head run 88: 268 backend tests passed, 26 skipped, Ruff/contracts/typecheck/build passed; 48/52 browser tests passed and four viewport variants failed on the same benchmark error-message assertion. The exact expected string is absent from current UI/backend source; current API message differs. | Align the test expectation with the canonical API/UI error contract without weakening the 409 behavior; rerun all browser widths | Diagnosed; implementation blocker |
 | A-08 | P2 | Existing route transitions do not yet prove a single shared case/inspection context | Separate inspection/workspace providers; case manager has own selected state | Integrate context without merging capability stores or persisting secrets | Plan specified |
 | A-09 | P2 | Landing page has only four main sections | Source page has hero, evidence, report and continue/case panel | Add carefully sequenced contradiction, report, trust and final CTA chapters | Plan specified |
 | A-10 | P2 | 3D fallback is strong but should be verified under GPU/context loss | Existing scene has poster fallback, lazy load, offscreen pause and disposal; no runtime verification here | Add automated context-loss and reduced-motion tests; no continuous idle loop | Plan specified |
@@ -156,7 +156,7 @@ This pass inspected the GitHub-visible source, OpenAPI, planning documents, impl
 
 ### Overall disposition
 
-The plan is now directionally implementation-ready after W0; it is **not execution-ready until A-01 and A-07 are closed**. No high-severity scientific or architectural decision is left ambiguous in the planning package. Local visual quality, performance and interaction remain unverified until runtime review.
+The planning package is **conditionally ready**: no unresolved P0 is identified, but application execution remains blocked on W0 local-state preservation and the P1 CI assertion correction. Local visual quality, performance and interaction remain unverified until the required prototype and runtime review.
 
 
 
@@ -169,3 +169,44 @@ The plan is now directionally implementation-ready after W0; it is **not executi
 
 
 | A-17 | P1 | Existing reader-v9 HTML/PDF theme tokens diverge | `report-viewer.tsx` selects `tokens-v4.json` for brief presentation, while `brief.py` maps reader-v9 to `tokens-v5.json`; values differ in ink, muted, accent, line, masthead, status surfaces | Add a dedicated v10 token file and assert HTML/PDF token parity; separately decide whether to correct v9 HTML without silently changing historical presentation | Open source-confirmed issue |
+
+
+## Final consolidation — independent adversarial disposition (2026-12-19)
+
+### Canonical decisions
+
+- Creative direction: **The Evidence Plate**, within the source-grounded **Optical Editorial Lab** identity.
+- Product model: one analysis per evidence item; cases organize multiple evidence items and their separate analysis/report histories.
+- Report target: report-v14 / investigation-reader-v10 / tokens-v6; historical report-v1–v13 and reader-v1–v9 remain unchanged.
+- Evidence position: explicit, versioned server-side relation; never infer from score, tone, color or method name.
+- Temporary and persistent case retention must be visibly distinct.
+- Existing source and CSS first; optional Three.js only after visual prototype and performance gates.
+
+### New source-confirmed findings
+
+| ID | Priority | Finding | Required action | Owner / gate |
+|---|---|---|---|---|
+| A-18 | P1 | Temporary-workspace cases are capped at temporary expiry; ending the temporary owner removes its case context. | Label temporary saves as ephemeral; add verified transfer or re-upload fallback. | W2 |
+| A-19 | P1 | Case attachment route has no idempotency-key contract; retry can update retain_until and emit another event. | Reconcile by GET after uncertain outcome; propose API idempotency only with explicit contract/test. | W2 / W1 |
+| A-20 | P1 | Current InterpretationPanel has no explicit relation to the primary verdict; ReaderEvidence has no position field. | Add a typed relation and policy ID; legacy/missing relation defaults CONTEXTUAL. | W1 / W3 |
+| A-21 | P1 | No approved high-fidelity OriginScope visual prototype or responsive screenshot evidence exists in PR #2. | Complete the 1440/390/320/reduced-motion prototype gate before full animation implementation. | W5 |
+| A-22 | P1 | Current PR-head CI failure is a stale error-copy assertion: test expects “A locally qualified official checkpoint is required.”; current backend returns “A locally qualified checkpoint is required for the selected model.”; UI helper surfaces the API error message. | Align canonical copy/test contract; preserve the unqualified-model 409 path; rerun 52 browser tests. | W0/W6 |
+| A-23 | P1 | Local implementation branch, working tree, stashes, worktrees and checkpoint cannot be inspected in this environment. | Verify and preserve on the actual implementation machine before edits. | W0 |
+| A-24 | P1 | Temporary-to-persistent transfer using an original evidence capability is technically permitted by current API structure but has no end-to-end post-cleanup proof. | Add an integration test for transfer, temp cleanup and continued persistent-case access; otherwise use re-upload fallback. | W2 |
+
+### P1 issue status
+
+- A-07: diagnosed; implementation CI blocker remains.
+- A-17: source-confirmed v9 HTML/PDF theme mismatch; v10 parity requirement is specified.
+- A-18–A-24: recorded with owners and verification paths.
+- A-15 root README branding drift remains P2 and is intentionally outside this planning-only PR.
+
+### Final sign-off
+
+- **P0:** none identified in the planning package after this audit.
+- **Planning-package readiness:** conditionally ready; decisions are consolidated and blockers are traceable.
+- **Application implementation readiness:** not yet established; W0 is mandatory.
+- **CI/release readiness:** not ready; run 88 failed.
+- **Visual validation:** not established; prototype remains a required gate.
+
+This is a planning sign-off only. It is not an implementation-complete or release approval.
