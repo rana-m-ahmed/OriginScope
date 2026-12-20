@@ -179,36 +179,112 @@ export default async function Page() {
           <h2>
             Follow the <em>original.</em>
           </h2>
-          <ol>
-            {[
-              [
-                "Upload",
-                "Choose a JPEG, PNG or still WebP up to 20 MiB and 30 megapixels.",
-                "upload",
-              ],
-              [
-                "Examine",
-                "See which checks finished and where evidence is missing.",
-                "checks",
-              ],
-              [
-                "Review",
-                "Open the report or download a verified copy before leaving the tab.",
-                "review",
-              ],
-            ].map(([title, text, img]) => (
-              <li key={title}>
-                <div>
-                  <img
-                    loading="lazy"
-                    src={"/samples/" + img + ".png"}
-                    alt={title + " stage of the butterfly inspection"}
-                  />
+          <ol className="wf-grid">
+            <li className="wf-card">
+              <div className="wf-card-head">
+                <span className="wf-step">01</span>
+                <span className="wf-kicker">Intake</span>
+              </div>
+              <div className="wf-stage wf-stage-upload" aria-hidden="true">
+                <div className="wf-dropzone">
+                  <div className="wf-thumb">
+                    <img
+                      loading="lazy"
+                      src={studyPath}
+                      width="1050"
+                      height="690"
+                      alt=""
+                    />
+                  </div>
+                  <div className="wf-file-meta">
+                    <strong>blue.png</strong>
+                    <span>1050 × 690 px · 734.3 KiB</span>
+                    <span className="wf-file-tag">
+                      <Icon name="fingerprint" size={13} /> Original preserved
+                    </span>
+                  </div>
                 </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
+              </div>
+              <h3>Upload</h3>
+              <p>
+                Choose a JPEG, PNG or still WebP up to 20 MiB and 30 megapixels.
+              </p>
+            </li>
+
+            <li className="wf-card">
+              <div className="wf-card-head">
+                <span className="wf-step">02</span>
+                <span className="wf-kicker">Pipeline</span>
+              </div>
+              <div className="wf-stage wf-stage-examine" aria-hidden="true">
+                <div className="wf-metrics">
+                  <div className="wf-metric">
+                    <strong className="tabular">
+                      6<span className="wf-denom"> / 8</span>
+                    </strong>
+                    <span>Completed</span>
+                  </div>
+                  <div className="wf-metric">
+                    <strong className="tabular">2</strong>
+                    <span>Unavailable</span>
+                  </div>
+                  <div className="wf-metric">
+                    <strong className="tabular">0</strong>
+                    <span>Other</span>
+                  </div>
+                </div>
+                <div className="wf-bar">
+                  <span className="is-done" />
+                  <span className="is-done" />
+                  <span className="is-done" />
+                  <span className="is-done" />
+                  <span className="is-done" />
+                  <span className="is-done" />
+                  <span />
+                  <span />
+                </div>
+                <div className="wf-status-line">
+                  <span className="wf-status-dot" />
+                  <span>Coverage saved · missing checks stay neutral</span>
+                </div>
+              </div>
+              <h3>Examine</h3>
+              <p>
+                See which checks finished and where evidence is missing.
+              </p>
+            </li>
+
+            <li className="wf-card">
+              <div className="wf-card-head">
+                <span className="wf-step">03</span>
+                <span className="wf-kicker">Output</span>
+              </div>
+              <div className="wf-stage wf-stage-review" aria-hidden="true">
+                <div className="wf-report-head">
+                  <div>
+                    <strong>Visual report ready</strong>
+                    <span>
+                      {measuredPlate.schema} · {measuredPlate.reader}
+                    </span>
+                  </div>
+                  <span className="wf-rev-badge">Rev 1</span>
+                </div>
+                <div className="wf-report-actions">
+                  <span className="wf-action-primary">
+                    Open report <Icon name="arrow" size={14} />
+                  </span>
+                  <span className="wf-action-secondary">PDF · JSON · ZIP</span>
+                </div>
+                <div className="wf-hash-line">
+                  <span>SHA-256 verified downloads</span>
+                </div>
+              </div>
+              <h3>Review</h3>
+              <p>
+                Open the report or download a verified copy before leaving the
+                tab.
+              </p>
+            </li>
           </ol>
           <ModeGuide />
         </div>

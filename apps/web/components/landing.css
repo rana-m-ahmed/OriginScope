@@ -757,30 +757,284 @@
   min-height: 44px;
   padding: var(--s-4) 0;
 }
-#workflow ol {
+#workflow ol.wf-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s-6);
+  align-items: stretch;
 }
-#workflow li {
+#workflow li.wf-card {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-5);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--night-raised) 92%, var(--blueprint)) 0%,
+    var(--night-raised) 100%
+  );
+  border: 1px solid var(--horizon);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ice) 12%, transparent);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
 }
-#workflow li > div {
-  background: var(--parchment);
-  height: clamp(104px, 10vw, 156px);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+#workflow li.wf-card:hover {
+  border-color: color-mix(in srgb, var(--ice) 42%, var(--horizon));
+  transform: translateY(-2px);
+}
+.wf-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wf-step {
+  color: var(--ice);
+  font-weight: 600;
+}
+.wf-kicker {
+  color: var(--muted-on-dark);
+}
+.wf-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 168px;
+  padding: var(--s-4);
   margin-bottom: var(--s-5);
+  background:
+    radial-gradient(
+      ellipse 80% 70% at 50% 0%,
+      color-mix(in srgb, var(--blueprint) 55%, transparent),
+      transparent 75%
+    ),
+    var(--night);
+  border: 1px solid color-mix(in srgb, var(--horizon) 90%, transparent);
   border-radius: var(--r-sm);
+  overflow: hidden;
 }
-#workflow img {
+/* 01 — Upload stage */
+.wf-dropzone {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: center;
+  padding: var(--s-3);
+  border: 1px dashed color-mix(in srgb, var(--ice) 32%, var(--horizon));
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--night-raised) 70%, transparent);
+}
+.wf-thumb {
+  aspect-ratio: 1050 / 690;
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  border: 1px solid var(--horizon);
+  background: var(--night);
+}
+.wf-thumb img {
   width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wf-file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.wf-file-meta strong {
+  color: var(--pure-white);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.wf-file-meta > span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-on-dark);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wf-file-meta .wf-file-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--ice);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+/* 02 — Examine stage */
+.wf-stage-examine {
+  gap: var(--s-3);
+}
+.wf-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+.wf-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.wf-metric + .wf-metric {
+  padding-left: var(--s-3);
+  border-left: 1px solid var(--horizon);
+}
+.wf-metric strong {
+  color: var(--pure-white);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.wf-denom {
+  color: var(--muted-on-dark);
+  font-size: 0.65em;
+}
+.wf-metric > span {
+  font-size: 11.5px;
+  color: var(--muted-on-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wf-bar {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+.wf-bar span {
+  height: 4px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--horizon) 90%, transparent);
+}
+.wf-bar span.is-done {
+  background: var(--ice);
+}
+.wf-status-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-on-dark);
+}
+.wf-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ice);
+  flex: none;
+}
+/* 03 — Review stage */
+.wf-stage-review {
+  gap: var(--s-3);
+}
+.wf-report-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.wf-report-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.wf-report-head strong {
+  color: var(--pure-white);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.wf-report-head span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-on-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wf-report-head .wf-rev-badge {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--ice) 35%, var(--horizon));
+  border-radius: var(--r-xs);
+  color: var(--ice);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.wf-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.wf-action-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  background: var(--ice);
+  color: var(--night);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+.wf-action-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-on-dark-strong);
+  color: var(--parchment);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.wf-hash-line {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-on-dark);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--horizon);
+}
+#workflow li.wf-card h3 {
+  margin: 0 0 var(--s-2);
+  color: var(--pure-white);
+  font-family: var(--font-ui);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+#workflow li.wf-card > p {
+  margin: 0;
+  color: var(--muted-on-dark);
+  font-size: 15px;
+  line-height: 1.55;
 }
 .mode-guide,
 .trust {
@@ -871,6 +1125,9 @@ body:has(.landing) .site-footer :is(a, p, .brand-symbol, .brand-wordmark span) {
   .chapter .es-inner {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
+  #workflow ol.wf-grid {
+    grid-template-columns: 1fr;
+  }
   .gallery-stage dl {
     position: static;
     grid-template-columns: 1fr 1fr;
@@ -898,7 +1155,7 @@ body:has(.landing) .site-footer :is(a, p, .brand-symbol, .brand-wordmark span) {
   }
   .gallery-stage dl,
   .optical-bench,
-  #workflow ol {
+  #workflow ol.wf-grid {
     grid-template-columns: 1fr;
   }
   .mount {
@@ -919,9 +1176,12 @@ body:has(.landing) .site-footer :is(a, p, .brand-symbol, .brand-wordmark span) {
   .chapter .measurement-window b {
     font-size: 10px;
   }
-  #workflow li > div {
-    height: auto;
-    min-height: 88px;
+  .wf-stage {
+    min-height: 148px;
+  }
+  .wf-dropzone {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: var(--s-3);
   }
 }
 @media (min-width: 768px) and (max-width: 1040px) {
