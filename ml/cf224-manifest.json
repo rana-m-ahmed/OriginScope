@@ -29,7 +29,7 @@
   "score_direction": "higher_is_synthetic",
   "threshold_policy": null,
   "adapter_path": "services/worker/inference/cf224.py",
-  "adapter_sha256": "95bb44da708e9ef2b980de1e0db555e3117d50a7a5b960aec81aefae037c4fa1",
+  "adapter_sha256": "60fb06be5e278caf187bb0da4f58592edd3347f4f54c2e45ae22bafaf0bf4d7d",
   "upstream_files": {
     "custom_transforms.py": "85e49fee816b20859d6f1f96fbe51d296c2d4c7b6c371326b764f57a58a25bdb",
     "dataloader.py": "e33032c6bf5e18c5ae3ae0a0391a8571a7bb2cfa4b140c0eb80f5ce86f14562b",

@@ -70,7 +70,7 @@
     "note": "NB-9 operating points support research triage only; observed T3 FPR at nominal 5%/1% R-cal targets was 15.2%/5.8%, so no hard production decision cutoff is claimed."
   },
   "adapter_path": "services/worker/inference/dinov3_lora.py",
-  "adapter_sha256": "3aa1541de6a0b8dd1e20ad313765b1de65e85e1f9a036cf367f5239445dc7498",
+  "adapter_sha256": "1f0e3109692e818d23de682ea168395e14718270dc3debc1ba49d1b5f4cea500",
   "runtime": {
     "torch": "2.14.0+cpu",
     "torchvision": "0.29.0",

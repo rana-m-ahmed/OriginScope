@@ -54,8 +54,13 @@ image = (
         f"pip install -r {APP_ROOT}/requirements.lock -r {APP_ROOT}/requirements.forensics.txt",
         f"python -m venv {APP_ROOT}/.venv-ml",
         f"{ML_PYTHON} -m pip install --upgrade pip",
-        f"{ML_PYTHON} -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r {APP_ROOT}/ml/requirements.lock",
+        # Install matching Linux CPU wheels for both torch and torchvision so C++ ops (torchvision::nms) match ABI.
+        f"{ML_PYTHON} -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.0+cpu torchvision==0.29.0+cpu",
+        f"{ML_PYTHON} -m pip install -r {APP_ROOT}/ml/requirements.lock --extra-index-url https://download.pytorch.org/whl/cpu",
         f"{ML_PYTHON} -m pip install -r {APP_ROOT}/requirements.lock -r {APP_ROOT}/requirements.forensics.txt",
+        f"{ML_PYTHON} -c \"import importlib.metadata as m, timm, torch, torchvision; "
+        "expected={'torch':'2.14.0+cpu','torchvision':'0.29.0+cpu','timm':'1.0.31','pillow':'13.0.0','numpy':'2.5.5','safetensors':'0.8.0'}; "
+        "got={k:m.version(k) for k in expected}; print('ML_RUNTIME:', got); assert got==expected, got\"",
     )
     .add_local_dir("services", f"{APP_ROOT}/services", ignore=IGNORE_DIRS)
     .add_local_dir("ml", f"{APP_ROOT}/ml", ignore=IGNORE_DIRS)

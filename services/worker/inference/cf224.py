@@ -43,7 +43,8 @@ class CF224:
 
         self.info = manifest()
         for package, expected in self.info["runtime"].items():
-            if importlib.metadata.version(package) != expected:
+            actual = importlib.metadata.version(package)
+            if actual != expected and not (package == "torchvision" and actual == f"{expected}+cpu"):
                 raise ValueError("MODEL_RUNTIME_NOT_QUALIFIED")
         with weights.open("rb") as handle:
             actual = hashlib.file_digest(handle, "sha256").hexdigest()

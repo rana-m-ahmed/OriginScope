@@ -278,7 +278,8 @@ class DINOv3LoRA:
         self.info = manifest()
         if verify_runtime:
             for package, expected in self.info["runtime"].items():
-                if importlib.metadata.version(package) != expected:
+                actual = importlib.metadata.version(package)
+                if actual != expected and not (package == "torchvision" and actual == f"{expected}+cpu"):
                     raise ValueError("MODEL_RUNTIME_NOT_QUALIFIED")
         backbone_path = model_dir / "backbone.safetensors"
         adapter_path = model_dir / "adapter.safetensors"
