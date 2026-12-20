@@ -27,6 +27,3 @@ services:
         sync: false
       - key: ORIGINSCOPE_GATEWAY_SECRET
         sync: false
-    dockerBuildArgs:
-      - key: INSTALL_ML
-        value: "0"
