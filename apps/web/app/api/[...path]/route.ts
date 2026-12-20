@@ -12,14 +12,15 @@ function problem(status: number, code: string, message: string) {
 }
 
 function upstream() {
-  const raw = process.env.ORIGINSCOPE_SPACE_URL;
-  const token = process.env.ORIGINSCOPE_SPACE_TOKEN;
+  const raw = process.env.ORIGINSCOPE_API_URL || process.env.ORIGINSCOPE_SPACE_URL;
+  const token = process.env.ORIGINSCOPE_SPACE_TOKEN || "";
   const gateway = process.env.ORIGINSCOPE_GATEWAY_SECRET;
-  if (!raw || !token || !gateway || gateway.length < 32) throw new Error("Gateway not configured");
+  if (!raw || !gateway || gateway.length < 32) throw new Error("Gateway not configured");
   const url = new URL(raw);
-  const privateSpace = url.protocol === "https:" && /^[a-z0-9-]+\.hf\.space$/.test(url.hostname) && !url.port;
+  const hfSpace = url.protocol === "https:" && /^[a-z0-9-]+\.hf\.space$/.test(url.hostname) && !url.port;
+  const modalHost = url.protocol === "https:" && /^[a-z0-9.-]+\.modal\.run$/.test(url.hostname) && !url.port;
   const local = !process.env.VERCEL && url.protocol === "http:" && url.hostname === "127.0.0.1";
-  if ((!privateSpace && !local) || url.username || url.password || url.pathname !== "/" || url.search || url.hash)
+  if ((hfSpace && !token) || (!hfSpace && !modalHost && !local) || url.username || url.password || url.pathname !== "/" || url.search || url.hash)
     throw new Error("Invalid upstream origin");
   return { url, token, gateway };
 }
@@ -41,7 +42,7 @@ async function proxy(request: Request, context: { params: Promise<{ path: string
   }
   const appAuth = request.headers.get("authorization");
   if (appAuth) headers.set("X-OriginScope-Authorization", appAuth);
-  headers.set("Authorization", `Bearer ${config.token}`);
+  if (config.token) headers.set("Authorization", `Bearer ${config.token}`);
   headers.set("X-OriginScope-Gateway", config.gateway);
   const body = request.method !== "GET" && request.method !== "HEAD" ? request.body : null;
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(110_000)]);
