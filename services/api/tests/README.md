@@ -33,8 +33,8 @@ Pytest suite covering API contracts, storage integrity, forensics, verdicts, dua
 ### Models, Verdicts & Interpretation
 | File | Covers |
 |---|---|
-| `test_model.py` | Soko-786 (`commfor-224`) qualification, fail-closed checks, opt-in real-ML parity |
-| `test_dual_detectors.py` | Paired `soko-786` + `dinov3l-lora` verdict/interpretation/report tests & opt-in real-ML end-to-end check |
+| `test_model.py` | CF-224 (`commfor-224`) and FVT-639 (`dinov3l-lora`) qualification, fail-closed checks, opt-in real-ML parity |
+| `test_dual_detectors.py` | Paired `CF-224` + `FVT-639` verdict/interpretation/report tests & opt-in real-ML end-to-end check |
 | `test_verdict.py` | Legacy `origin-verdict-v1` frozen semantics |
 | `test_verdict_v2.py` | `origin-verdict-v2` hierarchy, bands, conflicts, camera-EXIF caution |
 | `test_custody_verdict.py` | Custody vs origin verdict separation |

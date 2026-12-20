@@ -3,38 +3,29 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import LandingMotion from "../components/landing-motion";
+import HeroArtwork from "../components/hero-artwork";
 import ImageStudy from "../components/image-study";
 import ExampleReading from "../components/example-reading";
-import measuredPlate from "../components/example-plate-measurements.json";
-import EvidencePerspectives from "../components/evidence-perspectives";
+import measuredPlate from "../components/example-reading.json";
+import ModeGuide from "../components/evidence-perspectives";
 import Icon from "../components/icons";
 import "../components/landing.css";
 
 const capabilities = [
-  {
-    num: "01 / Custody",
-    title: "Immutable original",
-    text: "Raw binary intake with SHA-256 receipts. Stored originals are never re-encoded or modified.",
-  },
-  {
-    num: "02 / Credentials",
-    title: "Offline C2PA reader",
-    text: "Separates presence, signature binding, and signer trust. No remote manifest or OCSP fetches.",
-  },
-  {
-    num: "03 / Metadata",
-    title: "Allowlisted tags & traces",
-    text: "ExifTool allowlist excludes GPS and PII while scanning for 19 generator signatures and recipes.",
-  },
-  {
-    num: "04 / Detectors",
-    title: "Paired AI signals",
-    text: "CF-224 and FVT-639 run independently for cross-detector triage without summing scores.",
-  },
-];
+  ["File integrity", "A fingerprint identifies the exact file examined."],
+  [
+    "Recorded provenance",
+    "A signed record can describe who made a claim and what they declared.",
+  ],
+  ["Metadata", "Camera, software and generator tags may survive an edit."],
+  [
+    "Pixel analysis",
+    "Local detail and compression can reveal processing patterns.",
+  ],
+] as const;
 
 export default async function Page() {
-  const studyPath = "/art/wing-study-700.webp";
+  const studyPath = "/samples/blue.png";
   const bytes = await readFile(path.join(process.cwd(), "public", studyPath));
   const fingerprint = createHash("sha256").update(bytes).digest("hex");
   if (fingerprint !== measuredPlate.sha256)
@@ -53,258 +44,217 @@ export default async function Page() {
                 <em>image made?</em>
               </h1>
               <p className="es-hero-lede">
-                Inspect file integrity, signed history, editable traces and pixels. See clearly
-                what supports AI generation, what challenges it, and what remains uncertain.
+                Check an image for signs of AI generation. Compare its signed
+                history, metadata and pixel patterns in one report.
               </p>
               <div className="es-hero-actions">
                 <Link className="button es-cta-primary" href="/analyze">
-                  Inspect an image <Icon name="arrow" size={18} />
+                  <Icon name="upload" size={20} /> Inspect an image
                 </Link>
                 <a className="button es-cta-secondary" href="#evidence-title">
-                  Explore the checks
+                  Explore the checks <Icon name="arrow" size={18} />
                 </a>
               </div>
             </div>
 
-            <ImageStudy />
-
-            <ul className="es-hero-facts">
-              <li>
-                <Icon name="fingerprint" size={18} /> Originals are preserved byte-for-byte
-              </li>
-              <li>
-                <Icon name="info" size={18} /> Reports separate evidence from uncertainty
-              </li>
-            </ul>
+            <HeroArtwork />
           </div>
         </div>
       </section>
 
-      {/* 02 — Real Capabilities Strip */}
-      <section className="es-capabilities" aria-label="Core forensic channels">
+      <section id="gallery" className="chapter gallery">
         <div className="es-inner">
-          <ul className="es-cap-grid">
-            {capabilities.map((item) => (
-              <li key={item.num}>
-                <span className="es-cap-num">{item.num}</span>
-                <strong>{item.title}</strong>
-                <p>{item.text}</p>
+          <p className="bridge">What you see is only the surface.</p>
+          <h2>
+            Every image <em>leaves traces.</em>
+          </h2>
+          <div className="gallery-stage">
+            <div id="specimen-anchor" className="mount">
+              <img
+                loading="lazy"
+                src={studyPath}
+                width="1050"
+                height="690"
+                alt="Blue butterfly illustration with iridescent wings"
+              />
+            </div>
+            <dl>
+              {capabilities.map(([title, text]) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section className="chapter" id="laboratory">
+        <div className="es-inner">
+          <p className="es-eyebrow">Inside an inspection</p>
+          <h2 id="evidence-title">
+            From wing to <em>pixel.</em>
+          </h2>
+          <ImageStudy studyPath={studyPath} fingerprint={fingerprint} />
+        </div>
+      </section>
+      <section id="optics" className="chapter chamber">
+        <div className="es-inner">
+          <p className="bridge">No single signal tells the whole story.</p>
+          <h2>
+            Two perspectives. <em>Separate findings.</em>
+          </h2>
+          <p className="center">
+            One 1050 × 690 PNG, sampled two ways. Neither detector was available
+            in this sample run. These outlines show where each model would look.
+          </p>
+          <div className="optical-bench">
+            {["CF-224", "FVT-639"].map((name, i) => (
+              <figure key={name}>
+                <div className="sampling">
+                  <img
+                    loading="lazy"
+                    width="1050"
+                    height="690"
+                    src={studyPath}
+                    alt={
+                      i
+                        ? "Five aligned native crops at the center and four quadrants"
+                        : "Center crop after resizing the shorter edge"
+                    }
+                  />
+                  {i ? (
+                    [
+                      [392, 216],
+                      [128, 40],
+                      [656, 40],
+                      [128, 384],
+                      [656, 384],
+                    ].map(([x, y]) => (
+                      <i
+                        key={x + "-" + y}
+                        style={{
+                          left: x / 10.5 + "%",
+                          top: y / 6.9 + "%",
+                          width: 256 / 10.5 + "%",
+                          height: 256 / 6.9 + "%",
+                        }}
+                      />
+                    ))
+                  ) : (
+                    <i
+                      style={{
+                        left: (83 / 389) * 100 + "%",
+                        top: "6.25%",
+                        width: (224 / 389) * 100 + "%",
+                        height: "87.5%",
+                      }}
+                    />
+                  )}
+                </div>
+                <figcaption>
+                  <strong>{name}</strong>
+                  {i ? "Five native 256 px crops" : "One resized 224 px crop"}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <details>
+            <summary>How the detector views differ</summary>
+            <p>
+              CF-224 uses the encoded orientation, resizes the short edge to 256
+              pixels and takes the center 224 × 224 pixels. FVT-639 applies EXIF
+              orientation and samples up to five 256 × 256 windows aligned to
+              eight pixels without resizing. The two responses stay separate.
+              Neither is a probability of origin, and low responses cannot
+              establish camera capture.
+            </p>
+            <Link href="/guide#channels">Explore evidence channels</Link>
+          </details>
+        </div>
+      </section>
+      <section className="chapter" id="workflow">
+        <div className="es-inner">
+          <p className="es-eyebrow">The workflow</p>
+          <h2>
+            Follow the <em>original.</em>
+          </h2>
+          <ol>
+            {[
+              [
+                "Upload",
+                "Choose a JPEG, PNG or still WebP up to 20 MiB and 30 megapixels.",
+                "upload",
+              ],
+              [
+                "Examine",
+                "See which checks finished and where evidence is missing.",
+                "checks",
+              ],
+              [
+                "Review",
+                "Open the report or download a verified copy before leaving the tab.",
+                "review",
+              ],
+            ].map(([title, text, img]) => (
+              <li key={title}>
+                <div>
+                  <img
+                    loading="lazy"
+                    src={"/samples/" + img + ".png"}
+                    alt={title + " stage of the butterfly inspection"}
+                  />
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
               </li>
             ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 03 — Inside an Inspection */}
-      <section className="es-inspect-section" aria-labelledby="evidence-title" data-reveal>
-        <div className="es-inner">
-          <div className="es-section-head">
-            <p className="es-eyebrow">How it works</p>
-            <h2 id="evidence-title" className="es-display-h2">
-              Inside an <em>inspection</em>
-            </h2>
-            <p>
-              Examine the same illustration through each forensic lens used during an
-              investigation. Every method answers a distinct question.
-            </p>
-          </div>
-          <EvidencePerspectives studyPath={studyPath} fingerprint={fingerprint} />
-          <div className="es-inspect-footer">
-            <Link className="es-inline-link" href="/guide">
-              Read about the checks <Icon name="arrow" size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 04 — Signature Dark Chapter: Dual Independent Detectors */}
-      <section className="es-dark" aria-labelledby="detectors-title" data-reveal>
-        <div className="es-inner">
-          <div className="es-detectors-grid">
-            <div className="es-detectors-copy">
-              <p className="es-eyebrow">Statistical channel</p>
-              <h2 id="detectors-title" className="es-display-h2">
-                Two independent lenses. <em>Never summed.</em>
-              </h2>
-              <p className="es-detectors-lede">
-                When locally qualified, two distinct vision architectures run in isolated
-                child processes against the same immutable original. Disagreement is surfaced
-                plainly — never smoothed into a single score.
-              </p>
-              <Link className="es-inline-link" href="/guide#channels">
-                Understand detector bands <Icon name="arrow" size={16} />
-              </Link>
-            </div>
-
-            <figure className="es-detector-figure">
-              <picture>
-                <source media="(max-width: 720px)" srcSet="/art/dual-optics-760.webp" />
-                <img
-                  src="/art/dual-optics-1400.webp"
-                  alt="Two unmarked optical calibration plates beside brushed copper micrometer rails on deep forest slate."
-                  width="1344"
-                  height="756"
-                />
-              </picture>
-              <figcaption>
-                <span>Conceptual optics study · AI-generated artwork</span>
-                <span>Isolated CPU float32 inference</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div className="es-detector-specs">
-            <article className="es-detector-card" data-role="primary">
-              <span className="es-detector-role">01 · Primary detector</span>
-              <h3>CF-224</h3>
-              <p>
-                Product display name for the unchanged OwensLab <code>commfor-224</code>{" "}
-                checkpoint, pinned by manifest revision and SHA-256 parity receipt.
-              </p>
-              <dl className="es-detector-meta">
-                <dt>Input view</dt>
-                <dd>256 px resize → 224 px center crop</dd>
-                <dt>Orientation</dt>
-                <dd>Encoded raster (upstream policy)</dd>
-                <dt>Runtime</dt>
-                <dd>Resident child · float32</dd>
-              </dl>
-            </article>
-
-            <article className="es-detector-card" data-role="secondary">
-              <span className="es-detector-role">02 · Secondary detector</span>
-              <h3>FVT-639</h3>
-              <p>
-                Team-trained rank-16 attention LoRA over frozen{" "}
-                <code>vit_large_patch16_dinov3</code> (step 4,687 EMA) for cross-detector triage.
-              </p>
-              <dl className="es-detector-meta">
-                <dt>Input view</dt>
-                <dd>5× aligned native 256 px crops</dd>
-                <dt>Orientation</dt>
-                <dd>EXIF transposed · 16 px grid aligned</dd>
-                <dt>Runtime</dt>
-                <dd>Resident child · float32</dd>
-              </dl>
-            </article>
-          </div>
-
-          <p className="es-detector-note">
-            Neither response is a calibrated probability. Detectors miss many generated images
-            after compression, noise or resizing — a low score never proves camera capture.
-          </p>
-        </div>
-      </section>
-
-      {/* 05 — Traceable Examination Sequence */}
-      <section className="es-sequence" aria-labelledby="sequence-title" data-reveal>
-        <div className="es-inner">
-          <div className="es-sequence-head">
-            <div>
-              <p className="es-eyebrow">Workflow</p>
-              <h2 id="sequence-title" className="es-display-h2">
-                One image. A traceable examination.
-              </h2>
-            </div>
-            <Link href="/analyze" className="es-inline-link">
-              Start an inspection <Icon name="arrow" size={16} />
-            </Link>
-          </div>
-
-          <ol className="es-steps">
-            <li>
-              <span className="es-step-index" aria-hidden="true">01</span>
-              <strong>Choose an image</strong>
-              <p>
-                Stream JPEG, PNG or still WebP up to 20 MiB and 30 megapixels. Originals are
-                validated and fingerprinted immediately.
-              </p>
-            </li>
-            <li>
-              <span className="es-step-index" aria-hidden="true">02</span>
-              <strong>Review separated findings</strong>
-              <p>
-                Inspect completion status for every requested check alongside its exact scope,
-                limitations and linked primary sources.
-              </p>
-            </li>
-            <li>
-              <span className="es-step-index" aria-hidden="true">03</span>
-              <strong>Export verified proof</strong>
-              <p>
-                Open the interactive visual report or download checksum-verified PDF, JSON and
-                reviewer ZIP artifacts before closing your tab.
-              </p>
-            </li>
           </ol>
-
-          <div className="es-modes" aria-label="Inspection depth modes">
-            <div className="es-mode">
-              <span className="es-mode-label">Standard · Up to 30 MP</span>
-              <h3>Quick Check</h3>
-              <p>
-                Integrity, container structure, allowlisted metadata, generator traces, offline
-                C2PA, bounded raster statistics and paired detectors when qualified.
-              </p>
-            </div>
-            <div className="es-mode">
-              <span className="es-mode-label">Extended · Up to 8 MP</span>
-              <h3>Deep inspection</h3>
-              <p>
-                Everything in Quick Check, plus JPEG coefficient/grid analysis, repeated-region
-                correspondence and controlled processing-sensitivity probes.
-              </p>
-            </div>
-          </div>
+          <ModeGuide />
         </div>
       </section>
-
-      {/* 06 — Reports Band (Sage) */}
-      <section className="es-report-band" aria-labelledby="report-title" data-reveal>
+      <section className="chapter" id="reading">
         <div className="es-inner">
-          <div className="es-report-grid">
-            <div className="es-report-copy">
-              <p className="es-eyebrow">Reports</p>
-              <h2 id="report-title" className="es-display-h2">
-                From findings to a clear report.
+          <div className="reading-grid">
+            <div>
+              <p className="es-eyebrow">Sample report</p>
+              <h2>
+                From findings to a <em>clear report.</em>
               </h2>
               <p>
-                Every report freezes the analysis snapshot into one shared projection across the
-                web reader and PDF — presenting the result, evidence in favour, evidence against
-                and full technical appendix.
+                We know this butterfly was drawn in code. The file alone
+                couldn’t establish that. See how the report separates the result
+                from the limits of the inspection.
               </p>
-              <Link className="button es-cta-primary" href="/guide#result">
-                How to read a result <Icon name="arrow" size={18} />
-              </Link>
+              <Link href="/guide#result">How to read a result</Link>
             </div>
             <ExampleReading />
           </div>
+          <div className="trust">
+            <span>Original bytes preserved</span>
+            <span>Findings linked to checks</span>
+            <span>Access keys stay in memory</span>
+            <Link href="/guide#privacy">Privacy and retention</Link>
+          </div>
         </div>
       </section>
-
-      {/* 07 — Closing Call to Action */}
-      <section className="es-closing es-dark" aria-labelledby="closing-title" data-reveal>
+      <section className="chapter finale" id="rest">
         <div className="es-inner">
-          <div className="es-closing-grid">
-            <div className="es-closing-copy">
-              <p className="es-eyebrow">Start investigating</p>
-              <h2 id="closing-title" className="es-display-h2">
-                Examine the file. <em>Keep the uncertainty.</em>
-              </h2>
-              <p>
-                Upload an image for a temporary, private inspection. Access keys stay strictly in
-                browser memory and originals are never altered.
-              </p>
-            </div>
-            <div className="es-closing-actions">
-              <Link className="button es-cta-on-dark" href="/analyze">
-                Inspect an image <Icon name="arrow" size={18} />
-              </Link>
-              <Link className="es-inline-link" href="/guide">
-                Read the guide <Icon name="arrow" size={16} />
-              </Link>
-            </div>
+          <div className="mount" id="rest-anchor">
+            <img
+              loading="lazy"
+              src={studyPath}
+              width="1050"
+              height="690"
+              alt=""
+            />
           </div>
+          <h2>
+            Look closer. <em>Decide with evidence.</em>
+          </h2>
+          <Link className="button" href="/analyze">
+            Inspect an image <Icon name="arrow" />
+          </Link>
         </div>
       </section>
     </LandingMotion>

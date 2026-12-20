@@ -6,8 +6,8 @@ Isolated, resident child-process inference runtimes for the paired AI detectors.
 
 | Detector | Adapter | Resident Child Service | Parent Proxy |
 |---|---|---|---|
-| **Soko-786** (`commfor-224`, primary) | `cf224.py` (**pinned — do not edit for orchestration**) | `service.py` | `isolated.py` (`IsolatedCF224`) |
-| **DINOv3-L LoRA** (`dinov3l-lora`, secondary) | `dinov3_lora.py` | `dinov3_service.py` | `isolated_dinov3.py` (`IsolatedDINOv3`) |
+| **CF-224** (`commfor-224`, primary) | `cf224.py` (**pinned — do not edit for orchestration**) | `service.py` | `isolated.py` (`IsolatedCF224`) |
+| **FVT-639** (`dinov3l-lora`, secondary) | `dinov3_lora.py` | `dinov3_service.py` | `isolated_dinov3.py` (`IsolatedDINOv3`) |
 
 ## Shared Files
 | File | Role |

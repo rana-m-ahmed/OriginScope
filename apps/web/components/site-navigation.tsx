@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Brand from "./brand";
-import Icon, { type IconName } from "./icons";
+import Icon from "./icons";
 
-const links: { href: string; label: string; short?: string; icon: IconName }[] = [
-  { href: "/analyze", label: "Inspect", icon: "inspect" },
-  { href: "/guide", label: "Guide", icon: "guide" },
+const links = [
+  { href: "/", label: "Overview" },
+  { href: "/guide", label: "Guide" },
+  { href: "/analyze", label: "Inspect" },
 ];
 
 export default function SiteNavigation() {
@@ -18,21 +19,17 @@ export default function SiteNavigation() {
           <Brand />
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
-          {links.map(({ href, label, short, icon }) => (
-            <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
-              <Icon name={icon} size={18} />
-              {short ? (
-                <>
-                  <span className="nav-long">{label}</span>
-                  <span className="nav-short" aria-hidden="true">
-                    {short}
-                  </span>
-                </>
-              ) : (
-                <span>{label}</span>
-              )}
+          {links.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
+            >
+              {label}
+              {href === "/analyze" && <Icon name="arrow" size={18} />}
             </Link>
           ))}
+          {path === "/" && <span id="motion-slot" />}
         </nav>
       </div>
     </header>

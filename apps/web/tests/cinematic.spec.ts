@@ -2,6 +2,24 @@ import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("the specimen comparison works by keyboard and retains its position when paused", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const slider = page.getByRole("slider", { name: "Compare texture and mesh" });
+  const webgl = await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
+  if (webgl) await expect(page.locator(".model canvas")).toBeVisible({ timeout: 15000 });
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveValue("51");
+  await page.getByRole("button", { name: "Motion on" }).click();
+  await expect(page.locator(".model canvas")).toHaveCount(0);
+  await expect(page.locator(".model-poster")).toBeVisible();
+  await expect(slider).toHaveValue("51");
+  await slider.press("Home");
+  await expect(slider).toHaveAttribute("aria-valuetext", "0% texture, 100% mesh");
+  await slider.press("End");
+  await expect(slider).toHaveAttribute("aria-valuetext", "100% texture, 0% mesh");
+});
+
 test("reduced motion keeps the complete landing usable and evidence views selectable", async ({
   page,
 }, info) => {
@@ -15,13 +33,13 @@ test("reduced motion keeps the complete landing usable and evidence views select
   const asset = await study.locator("img").getAttribute("src");
   const bytes = await (await page.request.get(asset!)).body();
   await expect(study.locator("code")).toHaveText(createHash("sha256").update(bytes).digest("hex"));
-  await page.getByRole("button", { name: "Its history", exact: true }).click();
+  await page.getByRole("button", { name: "History", exact: true }).click();
   await expect(
     page.getByRole("heading", {
       name: "Signed image history",
     }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "The details", exact: true }).click();
+  await page.getByRole("button", { name: "Pixels", exact: true }).click();
   await expect(
     page.getByRole("heading", {
       name: "Processing clues",
@@ -29,6 +47,7 @@ test("reduced motion keeps the complete landing usable and evidence views select
   ).toBeVisible();
   await expect(page.locator(".measured-plate .measurement-window")).toHaveCount(5);
   await expect(page.locator(".measured-values li")).toHaveCount(5);
+  await page.locator(".measured-values").scrollIntoViewIfNeeded();
   await expect(page.locator("canvas")).toHaveCount(0);
   expect(
     (
@@ -68,8 +87,9 @@ test("evidence plate lenses reveal image detail and respect motion controls", as
   await expect(plate.locator(".plate-image img")).toHaveCSS("transition-duration", "0s");
   await page.getByRole("button", { name: "Motion off" }).click();
   await expect(page.locator(".landing")).toHaveAttribute("data-motion", "on");
-  await page.getByRole("button", { name: "The details", exact: true }).click();
+  await page.getByRole("button", { name: "Pixels", exact: true }).click();
   await expect(page.locator(".measured-values li")).toHaveCount(5);
+  await page.locator(".measured-values").scrollIntoViewIfNeeded();
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 test("motion choice survives navigation and reload with usable branding and an explicitly labeled illustration", async ({
@@ -119,9 +139,10 @@ test("unavailable WebGL retains measurements and inspection entry", async ({ pag
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await page.getByRole("button", { name: "The details", exact: true }).click();
+  await page.getByRole("button", { name: "Pixels", exact: true }).click();
   await expect(page.locator(".measured-plate img")).toBeVisible();
   await expect(page.locator(".measured-values li")).toHaveCount(5);
+  await page.locator(".measured-values").scrollIntoViewIfNeeded();
   await expect(page.locator("canvas")).toHaveCount(0);
   await page
     .getByRole("link", { name: "Inspect an image", exact: true })

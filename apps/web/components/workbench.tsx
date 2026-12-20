@@ -322,9 +322,6 @@ export default function Workbench() {
             className="panel upload-panel"
             aria-busy={busy}
           >
-            <div className="panel-title-row">
-              <h2>Choose your image</h2>
-            </div>
             <div
               className={`upload-dropzone${dragging ? " is-dragging" : ""}`}
               onDragOver={(event) => {
@@ -365,7 +362,7 @@ export default function Workbench() {
                     <Icon name="upload" size={22} />
                   </span>
                   <span>
-                    <strong>{file ? "Choose another image" : "Choose an image"}</strong>
+                    <strong>{file ? "Choose another image" : "Browse files"}</strong>
                     <small>or drop your file here</small>
                   </span>
                 </div>
@@ -410,8 +407,7 @@ export default function Workbench() {
                 <span>
                   <strong>Quick Check</strong>
                   <small>
-                    File details, signed history and a detector response when
-                    available.
+                    File details, signed history and available AI detectors.
                   </small>
                 </span>
               </label>
@@ -426,7 +422,7 @@ export default function Workbench() {
                 <span>
                   <strong>Deep inspection</strong>
                   <small>
-                    Explore JPEG coefficients and repeated regions. Compare detector responses when it is available. Up to 8 megapixels.
+                    Adds JPEG, repetition and processing checks. Up to 8 megapixels.
                   </small>
                 </span>
               </label>
@@ -443,7 +439,7 @@ export default function Workbench() {
               {detectorStatus || "Checking AI detector availability…"}
             </p>
             <h2 id="inspection-context">{deep ? "Deep inspection examines" : "Quick Check examines"}</h2>
-            <ul className="scope-list">
+            <ul className="scope-list" key={deep ? "deep" : "quick"}>
               {scope[deep ? "deep" : "quick"].examines.map((item) => (
                 <li key={item}>
                   <Icon name="check" size={16} />
@@ -463,8 +459,7 @@ export default function Workbench() {
             </details>
             <h3>Before you upload</h3>
             <p>
-              Choose the earliest available copy, because sharing can remove source records. Temporary access lasts 24
-              hours; download the report or JSON before reloading.
+              Your original stays intact. Access lasts up to 24 hours in this tab. Download your report before reloading.
             </p>
           </aside>
         </div>
@@ -502,9 +497,6 @@ export default function Workbench() {
               </dl>
             </details>
             <div className="actions">
-              <button type="button" className="secondary" onClick={startAnother}>
-                Inspect another image
-              </button>
               <ConfirmAction
                 label="Delete evidence"
                 title="Delete this temporary evidence?"

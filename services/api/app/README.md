@@ -25,7 +25,7 @@ Core FastAPI application and domain logic. Grouped below by responsibility to gu
 | File | Role |
 |---|---|
 | `analysis.py` | Pipeline stage definitions (`STAGES`), `ModelCard` registry, durable analysis creation & reads |
-| `model_registry.py` | Reads/validates pinned `qualification.json` receipts for `soko-786` (`commfor-224`) and `dinov3l-lora` |
+| `model_registry.py` | Reads/validates pinned `qualification.json` receipts for `CF-224` (`commfor-224`) and `FVT-639` (`dinov3l-lora`) |
 | `forensic_policy.py` | Freezes ExifTool & C2PA policy snapshots (default-deny PEM hash, tool SHA-256) into analysis configs |
 | `verdict.py` | Typed origin verdict engine (`origin-verdict-v2` current; `v1` frozen); pairs dual detectors without summing scores |
 | `origin_summary.py` | Short user-facing origin summary projected from completed findings and verdict |

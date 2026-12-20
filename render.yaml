@@ -1,0 +1,32 @@
+# Render Blueprint for the OriginScope backend (Docker web service).
+# Note: Free Render instances have 512 MB RAM — keep INSTALL_ML=0 on Free
+# (core forensics: C2PA, ExifTool, generator traces, JPEG/OpenCV, PDF reports).
+# To run CF-224 + FVT-639 detectors, switch plan to >= 4 GB RAM and set INSTALL_ML=1.
+services:
+  - type: web
+    name: originscope-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: PORT
+        value: "7860"
+      - key: ORIGINSCOPE_DATA
+        value: /data
+      - key: ORIGINSCOPE_DISPOSABLE_FIXTURES
+        value: "1"
+      - key: ORIGINSCOPE_TOKEN_HOURS
+        value: "24"
+      - key: ORIGINSCOPE_ENABLE_CF224
+        value: "0"
+      - key: ORIGINSCOPE_ENABLE_DINOV3
+        value: "0"
+      - key: ORIGINSCOPE_PREWARM_MODELS
+        value: "0"
+      - key: ORIGINSCOPE_FRONTEND_ORIGIN
+        sync: false
+      - key: ORIGINSCOPE_GATEWAY_SECRET
+        sync: false
+    dockerBuildArgs:
+      - key: INSTALL_ML
+        value: "0"

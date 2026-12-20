@@ -1,0 +1,3 @@
+﻿# Anatomy of Evidence · execution ledger
+A — main, existing uncommitted hero frozen in .data/anatomy/checkpoint. Before captures and timings in .data/anatomy/before*. First browser run 76/77, lost reply timed out during upload, two isolated reruns passed. Unrelated deployment files preserved.
+B — E1 .model split → E2 #gallery textured with annotation rails → E3 #laboratory wing detail and measured PNG → E4 #optics sampling geometry → E5 #workflow real interface crops → E6 #reading archived report → E7 #rest textured. Native scroll and DOM anchors. Verify static, then flight, interaction, accessibility and production. No new dependencies.

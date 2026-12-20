@@ -7,7 +7,7 @@ Next.js App Router pages, API proxy, global layout, theme tokens, and applicatio
 |---|---|
 | `layout.tsx` | Root HTML shell, fonts, `WorkspaceSessionProvider`, `InspectionProvider`, `ReportAccessProvider`, header/footer |
 | `template.tsx` | Route transition wrapper |
-| `page.tsx` | `/` — Landing page with interactive evidence plate and example reading |
+| `page.tsx` | `/` — Interactive butterfly comparison, measured example illustration and sample reading |
 | `analyze/page.tsx` | `/analyze` — Guided image upload, Quick/Deep inspection, findings, and report export |
 | `guide/page.tsx` | `/guide` — Method definitions, result key, detector disclosures, privacy guide |
 | `reports/[reportId]/page.tsx` | `/reports/[reportId]` — Interactive visual report reader (in-memory capability grant) |

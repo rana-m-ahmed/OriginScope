@@ -44,7 +44,7 @@ test("survey all major screens", async ({ page }) => {
   await page.getByRole("group", { name: "Evidence Plate perspectives" }).getByRole("button", { name: "History" }).click();
   await expect(page.locator("#plate-lens-description")).toContainText("Is there a signed record?");
   await shoot(page, "01-landing-history", errors);
-  await page.getByRole("button", { name: "The details", exact: true }).click();
+  await page.getByRole("button", { name: "Pixels", exact: true }).click();
   await expect(page.locator(".measured-values li")).toHaveCount(5);
   await shoot(page, "01-landing-measurements", errors);
   await page.goto("/guide");

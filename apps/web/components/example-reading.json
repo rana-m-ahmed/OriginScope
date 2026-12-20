@@ -1,39 +1,55 @@
 {
-  "fixture_sha256": "0f0af84f1f11f254d2cb972224a069b49910d7cc7848eeb127c3922aec12dfb8",
-  "image_sha256": "922bf628451663cbfa70c42b9edd01a68160457a8eb9410cf82885aea2716ee4",
-  "policy": "investigation-reader-v10",
-  "title": "Likely AI-generated",
-  "scope": "Deep inspection / Completed. 7 of 7 requested checks completed.",
-  "explanation": "A signed history record attached to this file says the picture was created using generative AI. The signature matches this file. The signer is not trusted under the configured policy; check the declaration against the original source.",
-  "observations": [
+  "sha256": "9a8cfbf8e1538af16cd34b8f393398994204ec6f86d70177400ba6f9ba2e0e5d",
+  "report_sha256": "89abb8fcbd3c7da6aff7eb061628ba1dc25a46fc576ad1439377e434359c3f27",
+  "schema": "report-v14",
+  "reader": "investigation-reader-v10",
+  "title": "Unclear",
+  "scope": "Standard inspection / Partial. 6 of 8 requested checks completed. Coverage is limited. Missing checks give no evidence either way.",
+  "explanation": "The available checks couldn\u2019t establish how this image was made. The AI detector did not run on this image.",
+  "next": "Ask for the earliest available copy and its source history.",
+  "history": "ABSENT",
+  "fields": 0,
+  "traces": 0,
+  "regions": [
     {
-      "steps": [
-        {
-          "label": "File fingerprint",
-          "value": "7073753a025f"
-        },
-        {
-          "label": "Signature",
-          "value": "Matches this file"
-        },
-        {
-          "label": "Signer",
-          "value": "Not trusted under policy"
-        },
-        {
-          "label": "Signed claim",
-          "value": "AI creation"
-        }
-      ],
-      "direction": "support",
-      "evidence_keys": [
-        "source-record"
-      ],
-      "title": "Signed record names AI creation",
-      "observation": "The signature matches this file. Signer not trusted under this policy.",
-      "meaning": "The signer says a generative tool created the image.",
-      "limitation": "The signature protects the statement. It cannot verify every detail of the scene.",
-      "responses": []
+      "name": "top left",
+      "rms": 11.080745431033911,
+      "height": 96,
+      "width": 96,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "name": "top right",
+      "rms": 11.238294612070229,
+      "height": 96,
+      "width": 96,
+      "x": 952,
+      "y": 0
+    },
+    {
+      "name": "center",
+      "rms": 22.210920068560583,
+      "height": 96,
+      "width": 96,
+      "x": 472,
+      "y": 296
+    },
+    {
+      "name": "bottom left",
+      "rms": 0.0,
+      "height": 96,
+      "width": 96,
+      "x": 0,
+      "y": 592
+    },
+    {
+      "name": "bottom right",
+      "rms": 0.0,
+      "height": 96,
+      "width": 96,
+      "x": 952,
+      "y": 592
     }
   ]
 }

@@ -1,86 +1,106 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLandingMotion } from "./landing-motion";
+import { wingTexture } from "./wing";
+
+const textures = [wingTexture(false), wingTexture(true)];
 
 export default function HeroArtwork() {
   const host = useRef<HTMLDivElement>(null);
-  const poster = useRef<HTMLImageElement>(null);
   const motion = useLandingMotion();
-  const [wide, setWide] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [split, setSplit] = useState(50);
+
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (poster.current?.complete && poster.current.naturalWidth)
-      setLoaded(true);
-    const query = matchMedia("(min-width: 768px)");
-    const sync = () => setWide(query.matches);
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    if (!motion || !wide || !loaded || !host.current) return;
+    if (
+      !motion ||
+      failed ||
+      (navigator as Navigator & { connection?: { saveData: boolean } })
+        .connection?.saveData
+    )
+      return;
+    const el = host.current!;
+    const maps = Array.from(
+      el.querySelectorAll<HTMLImageElement>(".wing-pair img:first-child"),
+    );
     let cancelled = false;
     let dispose: (() => void) | undefined;
-    const element = host.current;
-    const timer = setTimeout(() => {
-      void import("./optical-scene")
-        .then(({ createOpticalScene }) => {
-          if (cancelled) return;
-          dispose = createOpticalScene(
-            element,
-            () => {
-              if (!cancelled) setReady(true);
-            },
-            () => {
-              if (!cancelled) {
-                setReady(false);
-                setFailed(true);
-              }
-            },
-          );
-        })
-        .catch(() => {
-          if (!cancelled) {
-            setReady(false);
-            setFailed(true);
-          }
-        });
-    }, 300);
+    const fallback = () => {
+      if (!cancelled) setFailed(true);
+    };
+    void Promise.all([
+      import("./optical-scene"),
+      ...maps.map((img) => img.decode()),
+    ])
+      .then(([{ createSpecimen }]) => {
+        if (!cancelled) dispose = createSpecimen(el, maps, fallback);
+      })
+      .catch(fallback);
     return () => {
       cancelled = true;
-      clearTimeout(timer);
       dispose?.();
-      setReady(false);
-      setFailed(false);
     };
-  }, [motion, wide, loaded]);
+  }, [motion, failed]);
 
   return (
-    <div
-      className="hero-artwork"
-      data-scene-state={failed ? "unavailable" : ready ? "ready" : "poster"}
+    <figure
+      className="specimen"
+      aria-label="Interactive butterfly illustration"
     >
-      <img
-        ref={poster}
-        src="/art/optical-assembly.webp"
-        alt=""
-        width="1536"
-        height="1024"
-        fetchPriority="high"
-        onLoad={() => setLoaded(true)}
-        className={ready ? "art-poster art-poster-hidden" : "art-poster"}
-      />
       <div
         ref={host}
-        className={ready ? "optical-canvas is-ready" : "optical-canvas"}
-        aria-hidden="true"
-      />
-      <div className="art-light" aria-hidden="true" />
-    </div>
+        className="model"
+        data-split={split}
+        style={{ "--split": split + "%" } as CSSProperties}
+      >
+        <div className="model-poster" aria-hidden="true">
+          {textures.map((src, i) => (
+            <div key={i} className="wing-pair">
+              <img src={src} alt="" />
+              <img src={src} alt="" />
+            </div>
+          ))}
+          <svg viewBox="0 0 700 460">
+            <path
+              d="M282 102Q326 134 350 195Q374 134 418 102"
+              stroke="currentColor"
+              strokeWidth="2"
+              fill="none"
+            />
+            <ellipse cx="350" cy="260" rx="9" ry="83" fill="currentColor" />
+          </svg>
+        </div>
+        <div className="scan-line" aria-hidden="true">
+          <span>
+            <svg
+              width="24"
+              height="18"
+              viewBox="0 0 24 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path d="m8 5-4 4 4 4m8-8 4 4-4 4" />
+            </svg>
+          </span>
+        </div>
+        <input
+          aria-label="Compare texture and mesh"
+          aria-valuetext={split + "% texture, " + (100 - split) + "% mesh"}
+          type="range"
+          min="0"
+          max="100"
+          value={split}
+          onChange={(e) => setSplit(e.currentTarget.valueAsNumber)}
+        />
+      </div>
+      <figcaption>
+        <span>Texture</span>
+        <span>Drag to compare</span>
+        <span>Mesh</span>
+      </figcaption>
+    </figure>
   );
 }

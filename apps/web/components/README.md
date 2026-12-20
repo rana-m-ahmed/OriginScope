@@ -47,9 +47,10 @@ Reusable client/server UI components, API client, and in-memory state providers.
 |---|---|
 | `landing.css` | Evidence & Signal landing stylesheet scoped under `.landing` (uses `app/theme.css` tokens only) |
 | `landing-motion.tsx` | Progressive reveal wrapper respecting reduced-motion preference |
-| `image-study.tsx` | Interactive hero image plate |
-| `hero-artwork.tsx` + `optical-scene.ts` | Optional WebGL/3D optical assembly illustration with reduced-motion fallback |
-| `evidence-perspectives.tsx` | Interactive check-perspective switcher (`example-plate-measurements.json`) |
+| `hero-artwork.tsx` | Butterfly comparison slider and static fallback. Loads the 3D renderer only when visible with motion enabled. |
+| `wing.ts` + `optical-scene.ts` | Locally drawn wing textures and articulated Three.js model. Illustrative only, independent of user images and findings. |
+| `image-study.tsx` | Zoomable example illustration and shared perspective controls |
+| `evidence-perspectives.tsx` | Diagrams, fingerprint and measurements for the selected perspective (`example-plate-measurements.json`) |
 | `example-reading.tsx` + `example-reading.json` | Illustrative sample three-part report preview |
 
 ## Security Rules

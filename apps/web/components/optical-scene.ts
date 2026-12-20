@@ -1,247 +1,257 @@
+import { flight } from "./flight";
 import * as THREE from "three";
 
-/** Decorative, local-only optics. The renderer sleeps after its entrance settles. */
-export function createOpticalScene(
-  host: HTMLDivElement,
-  onReady: () => void,
-  onFailure: () => void,
+// The poster and both curved wings share a 700 × 460 orthographic frame.
+export function createSpecimen(
+  host: HTMLElement,
+  maps: HTMLImageElement[],
+  fail: () => void,
 ) {
-  let renderer: THREE.WebGLRenderer;
-  try {
-    renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: "low-power",
-    });
-  } catch {
-    onFailure();
-    return () => {};
-  }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
-  const canvas = renderer.domElement;
-  host.appendChild(canvas);
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("webgl2", {
+    alpha: true,
+    antialias: true,
+    powerPreference: "low-power",
+  });
+  if (!context) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
-  camera.position.set(4.8, 2.4, 7.7);
-  camera.lookAt(0, 0, 0);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const room = new THREE.Scene();
-  room.background = new THREE.Color(0x080706);
-  const stripGeometry = new THREE.PlaneGeometry(2, 10);
-  const stripMaterial = new THREE.MeshBasicMaterial({ color: 0xffecd3 });
-  for (const position of [
-    [-5, 3, 4],
-    [5, 2, -2],
-  ]) {
-    const strip = new THREE.Mesh(stripGeometry, stripMaterial);
-    strip.position.set(position[0], position[1], position[2]);
-    strip.lookAt(0, 0, 0);
-    room.add(strip);
-  }
-  const environment = pmrem.fromScene(room, 0.04);
-  scene.environment = environment.texture;
-  stripGeometry.dispose();
-  stripMaterial.dispose();
-  pmrem.dispose();
-
-  const assembly = new THREE.Group();
-  assembly.rotation.set(0.12, -0.13, -0.35);
-  scene.add(assembly);
-  const bronze = new THREE.MeshStandardMaterial({
-    color: 0xa67b50,
-    metalness: 1,
-    roughness: 0.27,
-    envMapIntensity: 1.1,
+  const camera = new THREE.OrthographicCamera(-350, 350, 230, -230, 1, 1500);
+  camera.position.z = 850;
+  const model = new THREE.Group();
+  scene.add(model);
+  const [surface, grid] = maps.map((img) => {
+    // SVG uploads can use the poster's CSS dimensions instead of its intrinsic
+    // dimensions. Rasterize once at a bounded density before uploading to GL.
+    const bitmap = document.createElement("canvas");
+    const density = host.clientWidth < 500 ? 2 : 3;
+    bitmap.width = 350 * density;
+    bitmap.height = 460 * density;
+    bitmap.getContext("2d")!.drawImage(img, 0, 0, bitmap.width, bitmap.height);
+    return new THREE.CanvasTexture(bitmap);
   });
-  const edge = new THREE.MeshStandardMaterial({
-    color: 0xd7b58a,
-    metalness: 1,
-    roughness: 0.19,
-  });
-  const black = new THREE.MeshStandardMaterial({
-    color: 0x171411,
-    metalness: 0.65,
-    roughness: 0.4,
-  });
-  const glass = new THREE.MeshPhysicalMaterial({
-    color: 0xf0dfc2,
-    transmission: 0.98,
+  const material = new THREE.ShaderMaterial({
     transparent: true,
-    opacity: 0.24,
-    thickness: 0.25,
-    roughness: 0.035,
-    metalness: 0,
-    ior: 1.5,
-    envMapIntensity: 0.7,
-    attenuationColor: new THREE.Color(0xb99c76),
-    attenuationDistance: 1.5,
+    side: THREE.DoubleSide,
+    uniforms: {
+      surface: { value: surface },
+      grid: { value: grid },
+      cut: { value: 0 },
+      light: { value: 0 },
+    },
+    vertexShader: `
+      varying vec2 coords;
+      varying float angle;
+      void main(){
+        coords=uv;
+        angle=(normalMatrix*normal).x;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader: `
+      uniform sampler2D surface, grid;
+      uniform float cut,light;
+      varying vec2 coords;
+      varying float angle;
+      void main(){
+        vec4 texel=gl_FragCoord.x<cut ? texture2D(surface,coords) : texture2D(grid,coords);
+        texel.rgb *= 1.0+0.22*sin(4.*angle+light);
+        gl_FragColor=texel;
+      }`,
   });
-  const parts: THREE.Group[] = [];
-  for (let index = 0; index < 3; index++) {
-    const part = new THREE.Group();
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(1.37, 0.075, 12, 96),
-      bronze,
+  const wing = new THREE.PlaneGeometry(350, 460, 70, 92);
+  // Camber along the span and corrugation around the radiating veins.
+  const points = wing.attributes.position;
+  for (let i = 0; i < points.count; i++) {
+    const x = points.getX(i) + 175,
+      y = points.getY(i);
+    const pleats = Math.cos(28 * Math.atan2(y, x));
+    points.setXYZ(
+      i,
+      x,
+      y,
+      Math.sin(x / 105) * (34 + 5 * pleats) - y * x * 0.00044,
     );
-    part.add(ring);
-    const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.39, 0.015, 8, 96),
-      edge,
-    );
-    rim.position.z = 0.07;
-    part.add(rim);
-    const lens = new THREE.Mesh(new THREE.SphereGeometry(1.3, 48, 24), glass);
-    lens.scale.z = 0.28;
-    part.add(lens);
-    if (index === 1) {
-      const aperture = new THREE.Mesh(
-        new THREE.RingGeometry(0.44, 1.27, 64),
-        black,
-      );
-      aperture.position.z = -0.18;
-      part.add(aperture);
-      for (let blade = 0; blade < 8; blade++) {
-        const seam = new THREE.Mesh(
-          new THREE.BoxGeometry(0.015, 0.7, 0.025),
-          bronze,
-        );
-        const angle = (blade * Math.PI) / 4;
-        seam.position.set(
-          Math.sin(angle) * 0.78,
-          Math.cos(angle) * 0.78,
-          -0.165,
-        );
-        seam.rotation.z = -angle + 0.5;
-        part.add(seam);
-      }
-    }
-    part.position.z = (index - 1) * 1.65;
-    parts.push(part);
-    assembly.add(part);
   }
-  scene.add(new THREE.HemisphereLight(0xffedcf, 0x151210, 1));
-  const light = new THREE.DirectionalLight(0xffdfb4, 3);
-  light.position.set(-3, 4, 5);
-  scene.add(light);
+  wing.computeVertexNormals();
+  const wings = [-1, 1].map((side) => {
+    const mesh = new THREE.Mesh(wing, material);
+    mesh.scale.x = side;
+    model.add(mesh);
+    return mesh;
+  });
 
-  let frame = 0;
-  let disposed = false;
-  let failed = false;
-  let visible = true;
-  let frames = 0;
-  let start = 0;
-  let previous = 0;
-  let targetX = 0.12;
-  let targetY = -0.13;
-  let entranceDone = false;
+  const shell = new THREE.MeshStandardMaterial({
+    color: 0x153872,
+    metalness: 0.52,
+    roughness: 0.36,
+  });
+  const joint = new THREE.SphereGeometry(1, 24, 16);
+  function segment(
+    x: number,
+    y: number,
+    width: number,
+    length: number,
+    z = 10,
+  ) {
+    const mesh = new THREE.Mesh(joint, shell);
+    mesh.position.set(x, y, z);
+    mesh.scale.set(width, length, width);
+    model.add(mesh);
+  }
+  for (let i = 0; i < 9; i++) segment(0, -27 - i * 10, 9 - i * 0.58, 11);
+  segment(0, 0, 13, 33);
+  segment(0, 33, 9, 10);
+  const antennae = [-1, 1].map((side) => {
+    const curve = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(0, 35, 12),
+      new THREE.Vector3(side * 24, 96, 58),
+      new THREE.Vector3(side * 68, 128, 38),
+    );
+    const tube = new THREE.TubeGeometry(curve, 24, 1.12, 6);
+    model.add(new THREE.Mesh(tube, shell));
+    segment(side * 68, 128, 2.6, 4, 38);
+    return tube;
+  });
+  scene.add(new THREE.HemisphereLight(0xb6efff, 0x468cff, 1.5));
+  const rim = new THREE.DirectionalLight(0xbdeeff, 8);
+  rim.position.set(2, 1, 1);
+  scene.add(rim);
 
-  function draw(time: number) {
+  // Scatter light along the outer contours in the mesh view. Depth varies
+  // independently of the wing so the points separate as the model turns.
+  const dust = new THREE.BufferGeometry();
+  const locations = [];
+  const colors = [];
+  for (let i = 0; i < 1100; i++) {
+    const y = Math.random() * 380 - 180;
+    const edge =
+      y > 0 ? 208 + 0.56 * y : 92 + Math.sqrt(205 ** 2 - (y + 23) ** 2) * 0.78;
+    const x = edge + (Math.random() ** 2 - 0.25) * 110;
+    if (x > 340) continue;
+    locations.push(x, y, Math.random() * 120 - 60);
+    const energy = Math.random() ** 3;
+    colors.push(0.28 * energy, 0.76 * energy, energy);
+  }
+  dust.setAttribute("position", new THREE.Float32BufferAttribute(locations, 3));
+  dust.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  const sparkle = new THREE.PointsMaterial({
+    size: 1.65,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const cloud = new THREE.Points(dust, sparkle);
+  model.add(cloud);
+
+  let targetX = 0,
+    targetY = 0,
+    frame = 0,
+    previous = 0,
+    stopped = false;
+  const start = performance.now();
+  function draw(now: number) {
     frame = 0;
-    if (disposed || failed || !visible || document.hidden) return;
-    if (time - previous < 32) {
-      frame = requestAnimationFrame(draw);
+    if (stopped || document.hidden) return;
+    const pose = controller.sample();
+    if (!pose.active) {
+      canvas.remove();
       return;
     }
-    previous = time;
-    if (!start) start = time;
-    const progress = Math.min((time - start) / 2600, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    parts.forEach((part, index) => {
-      part.position.z = (index - 1) * (1.65 + (1 - eased) * 0.6);
-    });
-    assembly.rotation.x += (targetX - assembly.rotation.x) * 0.09;
-    assembly.rotation.y += (targetY - assembly.rotation.y) * 0.09;
+    frame = requestAnimationFrame(draw);
+    const delta = Math.min(65, now - previous);
+    if (delta < (innerWidth > 1024 ? 14 : 31)) return;
+    const blend = 1 - Math.exp(-delta / 140);
+    if (!pose.interactive) reset();
+    model.rotation.z = pose.bank;
+    previous = now;
+    const t = (now - start) / 1000;
+    model.rotation.x += (targetX - model.rotation.x) * blend;
+    model.rotation.y += (targetY - model.rotation.y) * blend;
+    model.position.y = 4 * Math.sin(t * 1.6);
+    const fold =
+      Math.abs(pose.bank) * 1.2 +
+      0.16 +
+      0.14 * Math.sin(t * 1.55) +
+      0.5 * Math.exp(-t * 3);
+    wings[0].rotation.y = fold;
+    wings[1].rotation.y = -fold;
+    cloud.rotation.y = -fold * 0.7;
+    cloud.position.y = 6 * Math.sin(t);
+    sparkle.opacity =
+      0.85 *
+      (1 - pose.travel) *
+      Math.min(1, (100 - Number(host.dataset.split)) / 40);
+    material.uniforms.light.value = t * 1.4 + pose.light;
+    material.uniforms.cut.value =
+      canvas.width *
+      (pose.travel + ((1 - pose.travel) * Number(host.dataset.split)) / 100);
     try {
       renderer.render(scene, camera);
-      host.dataset.frames = String(++frames);
-      if (frames === 1) onReady();
+      if (!canvas.parentElement) host.append(canvas);
     } catch {
-      failed = true;
-      onFailure();
-      return;
+      cleanup();
+      fail();
     }
-    entranceDone = progress === 1;
-    if (
-      !entranceDone ||
-      Math.abs(targetX - assembly.rotation.x) > 0.001 ||
-      Math.abs(targetY - assembly.rotation.y) > 0.001
-    )
-      schedule();
-  }
-  function schedule() {
-    if (!disposed && !failed && visible && !document.hidden && !frame)
-      frame = requestAnimationFrame(draw);
   }
   function resize() {
-    if (disposed || failed) return;
-    const { width, height } = host.getBoundingClientRect();
-    if (!width || !height) return;
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    schedule();
+    renderer.setPixelRatio(
+      Math.min(devicePixelRatio, host.clientWidth < 500 ? 1.5 : 2),
+    );
+    renderer.setSize(host.clientWidth, host.clientHeight, false);
   }
-  function pointer(event: PointerEvent) {
-    if (event.pointerType !== "mouse") return;
-    const bounds = host.getBoundingClientRect();
-    targetX =
-      0.12 + ((event.clientY - bounds.top) / bounds.height - 0.5) * 0.12;
-    targetY =
-      -0.13 + ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.18;
-    schedule();
+  function move(event: PointerEvent) {
+    const box = host.getBoundingClientRect();
+    targetX = ((event.clientY - box.top) / box.height - 0.5) * 0.5;
+    targetY = ((event.clientX - box.left) / box.width - 0.5) * 0.58;
   }
   function reset() {
-    targetX = 0.12;
-    targetY = -0.13;
-    schedule();
+    targetX = targetY = 0;
   }
   function visibility() {
-    if (document.hidden) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    } else schedule();
-  }
-  function lost(event: Event) {
-    event.preventDefault();
-    failed = true;
     cancelAnimationFrame(frame);
-    frame = 0;
-    onFailure();
+    if (!document.hidden) frame = requestAnimationFrame(draw);
   }
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(host);
-  const intersection = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) schedule();
-    else {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    }
+  function lost() {
+    cleanup();
+    fail();
+  }
+  const controller = flight(host, canvas, () => {
+    if (!frame && !stopped && !document.hidden)
+      frame = requestAnimationFrame(draw);
   });
-  intersection.observe(host);
-  host.addEventListener("pointermove", pointer);
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  host.addEventListener("pointermove", move);
   host.addEventListener("pointerleave", reset);
   canvas.addEventListener("webglcontextlost", lost);
   document.addEventListener("visibilitychange", visibility);
-  resize();
-
-  return () => {
-    disposed = true;
+  function cleanup() {
+    if (stopped) return;
+    stopped = true;
+    controller.dispose();
+    observer.disconnect();
     cancelAnimationFrame(frame);
-    resizeObserver.disconnect();
-    intersection.disconnect();
-    host.removeEventListener("pointermove", pointer);
+    host.removeEventListener("pointermove", move);
     host.removeEventListener("pointerleave", reset);
     canvas.removeEventListener("webglcontextlost", lost);
     document.removeEventListener("visibilitychange", visibility);
-    scene.traverse((object) => {
-      if (object instanceof THREE.Mesh) object.geometry.dispose();
-    });
-    [bronze, edge, black, glass].forEach((material) => material.dispose());
-    environment.dispose();
+    [
+      surface,
+      grid,
+      wing,
+      joint,
+      material,
+      shell,
+      dust,
+      sparkle,
+      ...antennae,
+    ].forEach((resource) => resource.dispose());
     renderer.dispose();
     canvas.remove();
-  };
+  }
+  resize();
+  visibility();
+  return cleanup;
 }

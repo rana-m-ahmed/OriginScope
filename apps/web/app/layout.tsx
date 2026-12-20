@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f3f1eb", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#060c16", colorScheme: "light" };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

@@ -1,44 +1,43 @@
-/*
- * OriginScope design tokens — "Evidence & Signal".
- * Parchment editorial canvas, Obsidian ink, Mineral Teal brand, Deep Forest dark bands,
- * selective Copper accent, Sage supporting surfaces. Color encodes evidence STATE, never channel.
- * Every text token is contrast-checked against its surface (WCAG 2.2 AA).
- * Fill-only accents (--copper, --teal) are never used for small light text on light surfaces.
- * The report reader has its own versioned, print-safe palette in packages/report-theme.
- */
+/* OriginScope · Optical study. Only status colors encode evidence.
+ * The investigation reader owns its versioned palette. */
 :root {
   color-scheme: light;
 
-  /* Evidence & Signal — Core Brand Palette */
-  --obsidian: #172321;
-  --parchment: #f3f1eb;
-  --parchment-deep: #eae6dc;
-  --mineral-teal: #245b52;
-  --mineral-teal-hover: #1b463f;
-  --deep-forest: #14211f;
-  --deep-forest-raised: #1b2c29;
-  --copper: #c46a43;
-  --copper-ink: #9a4b2a;      /* 5.45:1 AA on Parchment, 6.15:1 on White */
-  --copper-light: #e4a486;    /* >6.5:1 AA on Deep Forest */
-  --sage: #d8e5d9;
-  --sage-soft: #e9f0e9;
-  --muted-slate: #5d6965;     /* 5.06:1 AA on Parchment, 5.72:1 on White */
-  --muted-on-dark: #b6c4be;   /* >8.5:1 AAA on Deep Forest */
+  --night: #060c16;
+  --night-raised: #0a1322;
+  --horizon: #18283e;
+  --ice: #87ddff;
+  --glow: #338aff;
+  --blueprint: #10305c;
+  --obsidian: #101c30;
+  --parchment: #f5f8fc;
+  --parchment-deep: #eaf0f8;
+  --mineral-teal: #194fb9;
+  --mineral-teal-hover: #123b8b;
+  --deep-forest: var(--night);
+  --deep-forest-raised: var(--night-raised);
+  --copper: #3186f8;
+  --copper-ink: #194fb9;
+  --copper-light: var(--ice);
+  --sage: #d8edff;
+  --sage-soft: #edf5ff;
+  --muted-slate: #52627a;
+  --muted-on-dark: #aebfd7;
   --pure-white: #ffffff;
 
   /* Semantic Aliases */
   --bg: var(--parchment);
   --surface: var(--pure-white);
   --surface-raised: var(--pure-white);
-  --sunken: #eae7df;
-  --sunken-2: #dfdbd1;
+  --sunken: #edf2f9;
+  --sunken-2: #dfe8f5;
   --text: var(--obsidian);
   --muted: var(--muted-slate);
-  --border: #dcd7cc;
-  --border-strong: #c9c3b6;
+  --border: #dce4ef;
+  --border-strong: #c6d2e4;
   --border-on-dark: rgb(216 229 217 / 0.18);
   --border-on-dark-strong: rgb(216 229 217 / 0.32);
-  --control-border: #76807b;
+  --control-border: #74839b;
   --ink-inverse: var(--parchment);
 
   /* Brand Actions */
@@ -46,8 +45,8 @@
   --accent-hover: var(--mineral-teal-hover);
   --accent-ink: var(--mineral-teal);
   --accent-soft: var(--sage-soft);
-  --accent-line: #b4cbb8;
-  --teal: #245b52;
+  --accent-line: #a4c7f5;
+  --teal: var(--accent);
 
   /* Evidence States (harmonized with Evidence & Signal, WCAG AA) */
   --verified: #1d5f4e;
@@ -61,7 +60,7 @@
   --danger-fill: #b43e47;
   --danger-soft: #f8e8e9;
   --danger-line: #e5b7bb;
-  --processing: #245b52;
+  --processing: var(--accent);
   --processing-soft: var(--sage-soft);
   --annotation: #485652;
   --annotation-soft: #ebefed;
@@ -122,13 +121,16 @@
   --dur-2: 240ms;
   --dur-3: 380ms;
   --dur-4: 640ms;
+  --dur-drift: 9s;
+  --model-glow: 0 0 12px var(--glow), 0 0 32px var(--glow);
+  --r-round: 50%;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Layout */
   --shell: 1240px;
   --gutter: clamp(18px, 4vw, 48px);
-  --header-h: 68px;
+  --header-h: 76px;
 
   /* Compatibility aliases for the versioned report stylesheet. */
   --display: var(--font-display);

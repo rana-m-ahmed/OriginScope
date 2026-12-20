@@ -24,4 +24,7 @@
 **/*.pth
 **/*.pt
 **/*.bin
+**/*.sqlite*
+**/*.db
+**/.data/
 **/tests/

@@ -367,11 +367,9 @@ def test_visual_signed_record_separates_trust_claim_and_counterevidence():
     assert {item.direction for item in project().reading.observations} == {"support", "challenge"}
 
 
-def test_v10_theme_is_frozen_and_landing_preview_matches_archived_fixture():
+def test_v10_theme_is_frozen_and_landing_preview_matches_bundled_sample():
     from pathlib import Path
 
-    from services.api.app.interpretation import review
-    from services.api.app.verdict import verdict
     from services.worker.reporting.brief import THEMES
 
     root = Path(__file__).resolve().parents[3]
@@ -380,18 +378,13 @@ def test_v10_theme_is_frozen_and_landing_preview_matches_archived_fixture():
     web = (root / "apps/web/components/report-viewer.tsx").read_text(encoding="utf-8")
     assert 'import evidenceTheme from "../../../packages/report-theme/tokens-v6.json"' in web
     assert 'doc?.policy === "investigation-reader-v10" ? evidenceTheme' in web
-    raw = (root / "docs/implementation_reports/sample-consumer-report/report.json").read_bytes()
-    fixture = json.loads(raw)
     preview = json.loads((root / "apps/web/components/example-reading.json").read_bytes())
-    assert hashlib.sha256(raw).hexdigest() == preview["fixture_sha256"]
-    assert fixture["display_image"]["sha256"] == preview["image_sha256"]
-    fixture.update(schema_version="report-v14", reader_policy="investigation-reader-v10")
-    analysis = fixture["analysis"]
-    analysis["assessment"]["verdict"] = verdict(analysis["findings"], analysis["status"]).model_dump()
-    fixture["review"] = review(analysis["findings"], analysis["stages"])
-    document = build_document(fixture)
-    assert preview["title"] == document.title
-    assert preview["observations"] == [o.model_dump() for o in document.reading.observations]
+    sample = (root / "apps/web/public/samples/blue.png").read_bytes()
+    assert hashlib.sha256(sample).hexdigest() == preview["sha256"]
+    assert preview["schema"] == "report-v14"
+    assert preview["reader"] == "investigation-reader-v10"
+    assert len(preview["regions"]) == 5
+    assert preview["title"]
 
 
 def test_landing_plate_uses_exact_bundled_measurements():

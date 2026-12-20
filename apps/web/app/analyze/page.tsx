@@ -1,14 +1,22 @@
+"use client";
+
+import { useInspection } from "../../components/inspection-session";
 import Workbench from "../../components/workbench";
 import ServiceStatus from "../../components/service-status";
 import PageHeader from "../../components/page-header";
 
 export default function Page() {
+  const { evidence } = useInspection();
   return (
     <div className="page-shell">
       <PageHeader
-        eyebrow="Inspect"
-        title="Inspect an image"
-        intro="Choose an image and a depth. Follow the checks, then read each evidence channel and its limits."
+        eyebrow={evidence ? "Inspection workspace" : "Inspect an image"}
+        title={evidence ? "Image analysis" : "Inspect an image"}
+        intro={
+          evidence
+            ? undefined
+            : "Start with the earliest copy you have. Sharing an image can strip its source records."
+        }
       />
       <ServiceStatus />
       <Workbench />

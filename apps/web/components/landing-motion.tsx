@@ -1,6 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+
+import { createPortal } from "react-dom";
 
 const MotionContext = createContext(false);
 export function useLandingMotion() {
@@ -12,9 +14,8 @@ export default function LandingMotion({
 }: {
   children: React.ReactNode;
 }) {
-  const root = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
-  const [available, setAvailable] = useState(false);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -26,64 +27,50 @@ export default function LandingMotion({
         /* A blocked preference store uses the system setting. */
       }
       setEnabled(!preference.matches && !optedOut);
-      setAvailable(true);
+      setSlot(document.getElementById("motion-slot"));
     }
     sync();
     preference.addEventListener("change", sync);
     return () => preference.removeEventListener("change", sync);
   }, []);
 
-  useEffect(() => {
-    if (!enabled || !root.current) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.animate(
-            [
-              { transform: "translateY(8px)" },
-              { transform: "translateY(0)" },
-            ],
-            { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" },
-          );
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.12 },
-    );
-    root.current
-      .querySelectorAll("[data-reveal]")
-      .forEach((node) => observer.observe(node));
-    return () => {
-      observer.disconnect();
-      root.current
-        ?.getAnimations({ subtree: true })
-        .forEach((animation) => animation.cancel());
-    };
-  }, [enabled]);
-
   return (
     <MotionContext.Provider value={enabled}>
-      <div ref={root} className="landing" data-motion={enabled ? "on" : "off"}>
+      <div className="landing" data-motion={enabled ? "on" : "off"}>
         {children}
-        {available && (
-          <button
-            className="motion-toggle secondary"
-            aria-pressed={enabled}
-            onClick={() => {
-              const next = !enabled;
-              setEnabled(next);
-              try {
-                if (next) localStorage.removeItem("originscope.motion");
-                else localStorage.setItem("originscope.motion", "off");
-              } catch {
-                /* Motion can still be controlled for this visit. */
-              }
-            }}
-          >
-            Motion {enabled ? "on" : "off"}
-          </button>
-        )}
+        {slot &&
+          createPortal(
+            <button
+              className="model-motion"
+              title={enabled ? "Pause motion" : "Enable motion"}
+              aria-label={enabled ? "Motion on" : "Motion off"}
+              aria-pressed={enabled}
+              onClick={() => {
+                const next = !enabled;
+                setEnabled(next);
+                try {
+                  if (next) localStorage.removeItem("originscope.motion");
+                  else localStorage.setItem("originscope.motion", "off");
+                } catch {
+                  /* Motion can still be controlled for this visit. */
+                }
+              }}
+            >
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="currentColor"
+              >
+                <path
+                  d={enabled ? "M4 3h3v12H4zM11 3h3v12h-3z" : "M4 2l11 7-11 7z"}
+                />
+              </svg>
+              <span>Motion {enabled ? "on" : "off"}</span>
+            </button>,
+            slot,
+          )}
       </div>
     </MotionContext.Provider>
   );
